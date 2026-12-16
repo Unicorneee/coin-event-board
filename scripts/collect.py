@@ -75,7 +75,7 @@ EVENT_WORDS = [
     "leaderboard", "lucky", "draw", "mystery box", "welcome", "new user", "win ",
     # 한국어
     "이벤트", "에어드랍", "에어드롭", "리워드", "경품", "혜택", "증정", "대회", "랭킹전", "페이백",
-    "캐시백", "드립니다", "지급", "추첨", "챌린지", "프로모션", "랜덤박스",
+    "캐시백", "드립니다", "추첨", "미션", "받아가세요", "챌린지", "프로모션", "랜덤박스",
 ]
 EXCLUDE_WORDS = [
     "delist", "will list", "lists ", "listing:", "new listing", "maintenance", "upgrade notice",
@@ -83,6 +83,9 @@ EXCLUDE_WORDS = [
     "network upgrade", "hard fork", "suspension", "suspend", "risk warning", "adjustment",
     "점검", "상장 폐지", "거래지원 종료", "거래 지원 종료", "유의 종목", "투자유의", "입출금 일시",
     "신규 거래지원", "원화 마켓 추가", "마켓 추가", "상장 안내", "보안",
+    "이벤트 종료", "종료 및 결과", "결과 안내", "당첨자", "지급 완료", "지급완료", "오지급", "연임", "징계",
+    "winners", "winner announcement", "results announcement", "has concluded", "has ended", "rewards distribution",
+    "kol introduction", "verified advertiser", "p2p school", "steam top-up",
 ]
 REGION_WORDS = [
     "mena", "south asia", "sea ", "sea]", "southeast asia", "latam", "latin america", "eea", "europe",
@@ -94,6 +97,8 @@ REGION_WORDS = [
 ]
 
 
+DONE_WORDS = ["이벤트 종료", "종료 및 결과", "결과 안내", "당첨자", "지급 완료", "지급완료", "오지급", "winners", "has concluded", "has ended",
+              "rewards distribution", "delist"]
 ALWAYS_WORDS = ["launchpool", "launchpad", "candydrop", "hodler", "megadrop", "airdrop", "에어드랍", "에어드롭"]
 REGION_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.strip(" ()]")) for w in REGION_WORDS) + r")(?![a-z])")
 
@@ -101,6 +106,8 @@ REGION_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.strip(" ()]")) for 
 def is_event(title: str) -> bool:
     t = " " + title.lower() + " "
     if REGION_RE.search(t):
+        return False
+    if any(w in t for w in DONE_WORDS):
         return False
     if any(w in t for w in ALWAYS_WORDS):
         return True
@@ -114,7 +121,8 @@ CATS = [
     ("퀴즈", ["quiz", "word of the day", "wotd", "learn & earn", "learn and earn", "퀴즈"]),
     ("추천", ["referral", "invite friends", "invite your friends", "친구 초대", "추천인"]),
     ("예치·Earn", ["earn", "apr", "apy", "staking", "savings", "flexible", "locked", "예치", "이자", "스테이킹"]),
-    ("거래대회", ["competition", "tournament", "leaderboard", "trading challenge", "랭킹전", "거래왕", "대회", "trading fest"]),
+    ("거래대회", ["competition", "tournament", "leaderboard", "trading challenge", "랭킹전", "거래왕", "대회", "trading fest",
+              "랭킹", "거래 미션", "트레이딩", "trade to", "trade and", "share up to", "trading campaign", "wsot", "frenzy"]),
     ("신규가입", ["new user", "welcome", "first deposit", "first trade", "신규", "웰컴", "가입"]),
     ("수수료", ["fee", "zero-fee", "수수료"]),
     ("예측", ["predict", "prediction", "예측"]),
@@ -302,13 +310,23 @@ def anchors(url, pattern, ex, base, src="공식 공지"):
         if m:
             posted = _d(*m.groups())
             title = title[:m.start()].strip()
+        m2 = re.search(r"\s*([A-Z][a-z]{2}) (\d{1,2}), (20\d\d)$", title)
+        if m2 and MONTHS.get(m2.group(1).lower()):
+            posted = posted or _d(m2.group(3), MONTHS[m2.group(1).lower()], m2.group(2))
+            title = title[:m2.start()].strip()
         title = re.sub(r"^(수수료 이벤트|이벤트|공지|안내|거래|입출금)\s+", "", title)
         out.append(item(ex, title, full, posted, src=src))
     return out
 
 
 def src_gate():
-    return anchors("https://www.gate.com/announcements/campaigns", r"/announcements/article/\d+", "gate", "https://www.gate.com")
+    last = None
+    for base in ("https://www.gate.com", "https://www.gate.io"):
+        try:
+            return anchors(base + "/announcements/campaigns", r"/announcements/article/\d+", "gate", base)
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise last
 
 
 def src_bithumb():
@@ -330,7 +348,18 @@ def src_upbit():  # 업비트 웹 내부 API — 해외 서버 차단 가능성 
     return out
 
 
-def src_okx():  # 실험적: 공지 섹션 HTML. 차단되면 언론 보도 경로로 대체됨
+def src_okx():  # 공식 공지 API 우선, 실패 시 공지 섹션 HTML
+    try:
+        r = http_get("https://www.okx.com/api/v5/support/announcements",
+                     params={"annType": "announcements-latest-events"}).json()
+        out = []
+        for a in walk(r):
+            if a.get("title") and a.get("url"):
+                out.append(item("okx", a["title"], a["url"], ms_to_date(a.get("pTime"))))
+        if out:
+            return out
+    except Exception:  # noqa: BLE001
+        pass
     return anchors("https://www.okx.com/help/section/announcements-latest-events", r"/help/[a-z0-9-]+$", "okx", "https://www.okx.com")
 
 
@@ -346,7 +375,7 @@ def src_news():
         soup = BeautifulSoup(r.text, "xml")
         for it in soup.find_all("item")[:15]:
             title = (it.title.get_text() if it.title else "").rsplit(" - ", 1)[0]
-            strong = ("이벤트", "에어드랍", "에어드롭", "프로모션", "경품", "페이백", "랭킹전", "리워드", "캐시백", "증정", "지급")
+            strong = ("이벤트", "에어드랍", "에어드롭", "프로모션", "경품", "페이백", "랭킹전", "리워드", "캐시백", "증정")
             if name not in title or not is_event(title) or not any(w in title for w in strong):
                 continue
             link = it.link.get_text() if it.link else ""
@@ -414,13 +443,27 @@ def save_json(path: Path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def url_key(u: str) -> str:
+    """쿼리·언어 경로를 무시한 공지 식별키 (같은 공지의 다른 주소를 하나로)."""
+    path = urllib.parse.urlparse(u or "").path.rstrip("/")
+    return path.rsplit("/", 1)[-1].lower() if path else (u or "")
+
+
 def norm_title(t: str) -> str:
     return re.sub(r"[\W_]+", "", t.lower())[:40]
 
 
 def collect(sources=SOURCES, fetch_detail=page_text):
     events = load_json(EVENTS_FILE, [])
-    by_url = {e.get("url"): e for e in events}
+    # 기존 자동 수집분도 현재 필터로 다시 거름 (수동 정리본은 유지)
+    events = [e for e in events if e.get("curated") or (is_event(e["title"]) and not (
+        not e.get("end") and e.get("posted", "9999") < (now_kst() - dt.timedelta(days=45)).strftime("%Y-%m-%d")))]
+    curated_keys = {url_key(e["url"]) for e in events if e.get("curated")}
+    events = [e for e in events if e.get("curated") or url_key(e["url"]) not in curated_keys]
+    by_url = {}
+    for e in events:
+        by_url[e.get("url")] = e
+        by_url.setdefault(url_key(e.get("url")), e)
     titles = {(e["ex"], norm_title(e["title"])) for e in events}
     status = {"lastRun": now_kst().isoformat(timespec="seconds"), "runner": os.environ.get("RUNNER", "github"), "sources": {}}
     fresh = []
@@ -437,8 +480,8 @@ def collect(sources=SOURCES, fetch_detail=page_text):
             continue
         for i in got:
             key = (i["ex"], norm_title(i["title"]))
-            if i["url"] in by_url:
-                old = by_url[i["url"]]  # 기존 항목: 비어 있던 기간만 채움
+            old = by_url.get(i["url"]) or by_url.get(url_key(i["url"]))
+            if old:  # 기존 항목: 비어 있던 기간만 채움
                 for k in ("start", "end", "period"):
                     if i.get(k) and not old.get(k):
                         old[k] = i[k]
