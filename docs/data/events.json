@@ -1621,7 +1621,7 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 1
+  "tries": 2
  },
  {
   "id": "binance-academy-btc-quiz",
@@ -1711,6 +1711,6 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 1
+  "tries": 2
  }
 ]
