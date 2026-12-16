@@ -2018,7 +2018,7 @@
    "auto": true,
    "at": "2026-12-17 08:11"
   },
-  "tries": 1
+  "tries": 2
  },
  {
   "ex": "okx",
@@ -2076,7 +2076,7 @@
    "auto": true,
    "at": "2026-12-17 08:11"
   },
-  "tries": 1
+  "tries": 2
  },
  {
   "id": "binance-academy-btc-quiz",
@@ -2194,7 +2194,7 @@
    "auto": true,
    "at": "2026-12-17 08:11"
   },
-  "tries": 1
+  "tries": 2
  },
  {
   "ex": "okx",
@@ -2233,6 +2233,6 @@
    "auto": true,
    "at": "2026-12-17 08:11"
   },
-  "tries": 1
+  "tries": 2
  }
 ]
