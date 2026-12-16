@@ -1,16 +1,16 @@
 {
- "lastRun": "2026-12-17T00:04:36+09:00",
+ "lastRun": "2026-12-17T00:34:56+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
-   "events": 14
+   "events": 13
   },
   "bybit": {
    "ok": true,
    "seen": 50,
-   "events": 31
+   "events": 30
   },
   "bitget": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "gate": {
    "ok": false,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.gate.com/announcements/campaigns"
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.gate.io/announcements/campaigns"
   },
   "okx": {
    "ok": false,
@@ -28,7 +28,7 @@
   "upbit": {
    "ok": true,
    "seen": 20,
-   "events": 18
+   "events": 6
   },
   "bithumb": {
    "ok": true,
@@ -38,14 +38,14 @@
   "coinone": {
    "ok": true,
    "seen": 22,
-   "events": 4
+   "events": 1
   },
   "news": {
    "ok": true,
-   "seen": 1,
-   "events": 1
+   "seen": 0,
+   "events": 0
   }
  },
- "added": 9,
- "total": 48
+ "added": 0,
+ "total": 33
 }

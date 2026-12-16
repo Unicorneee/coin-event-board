@@ -1,5 +1,195 @@
 [
  {
+  "ex": "binance",
+  "title": "Word of the Day: Test Your Knowledge on “Hong Kong Stocks on Binance ” to Unlock BNB Rewards!",
+  "url": "https://www.binance.com/en/support/announcement/detail/5cc98c2c05994a828b152be4232a3913",
+  "posted": "2026-12-07",
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "src": "공식 공지",
+  "period": "2026-12-07 ~ 2026-12-13 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-36cf2c1cd8",
+  "cat": "퀴즈",
+  "addedAt": "2026-12-16T21:00:18+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "자본 없이 몇 분 투자로 끝나는 이벤트",
+   "steps": [
+    "공지 링크에서 퀴즈 참여",
+    "보상함(Rewards Hub 등)에서 기한 내 수령"
+   ],
+   "capital": "없음",
+   "risks": [
+    "보상 소액·선착순",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "upbit",
+  "title": "[RITUAL, AI ONCHAIN] 선착순 거래 미션부터 TOP 트레이딩까지! 총 8,000,000 RITUAL 경품 받아가세요!",
+  "url": "https://upbit.com/service_center/notice?id=6882",
+  "posted": "2026-12-10",
+  "start": "2026-12-10",
+  "end": "2026-12-13",
+  "src": "공식 공지",
+  "period": "2026-12-10 ~ 2026-12-13",
+  "id": "upbit-608abe061b",
+  "cat": "거래대회",
+  "addedAt": "2026-12-17T00:04:47+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+   "steps": [
+    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
+    "최소 과제 거래량과 그 보상을 확인",
+    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
+    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
+   ],
+   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
+   "risks": [
+    "순위 경쟁 시 수수료가 보상 초과",
+    "선착순 소진",
+    "가격 변동",
+    "경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "binance",
+  "title": "Binance Alpha Trading Competition: Trade Billions Network (BILL) and Share $200K Worth of Rewards (2026-12-08)",
+  "url": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+  "posted": "2026-12-08",
+  "start": "2026-12-08",
+  "end": "2026-12-15",
+  "src": "공식 공지",
+  "period": "2026-12-08 ~ 2026-12-15 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-d629dc2402",
+  "cat": "거래대회",
+  "addedAt": "2026-12-16T21:00:15+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+   "steps": [
+    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
+    "최소 과제 거래량과 그 보상을 확인",
+    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
+    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
+   ],
+   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
+   "risks": [
+    "순위 경쟁 시 수수료가 보상 초과",
+    "선착순 소진",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "binance",
+  "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
+  "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
+  "posted": "2026-12-09",
+  "start": "2026-12-09",
+  "end": "2026-12-16",
+  "src": "공식 공지",
+  "period": "2026-12-09 ~ 2026-12-16 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-a712720f17",
+  "cat": "거래대회",
+  "addedAt": "2026-12-16T21:00:13+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+   "steps": [
+    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
+    "최소 과제 거래량과 그 보상을 확인",
+    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
+    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
+   ],
+   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
+   "risks": [
+    "순위 경쟁 시 수수료가 보상 초과",
+    "선착순 소진",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "bybit",
+  "title": "Legends Trading Challenge",
+  "url": "https://announcements.bybit.com/en/article/legends-trading-challenge--artb14828fa743f/?category=latest_activities",
+  "posted": "2026-12-16",
+  "start": "2026-12-02",
+  "end": "2026-12-16",
+  "src": "공식 공지",
+  "period": "2026-12-02 19:00 ~ 2026-12-16 23:00 (KST)",
+  "id": "bybit-0e35fcd1e7",
+  "cat": "거래대회",
+  "addedAt": "2026-12-16T21:00:19+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+   "steps": [
+    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
+    "최소 과제 거래량과 그 보상을 확인",
+    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
+    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
+   ],
+   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
+   "risks": [
+    "순위 경쟁 시 수수료가 보상 초과",
+    "선착순 소진",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  }
+ },
+ {
   "id": "binance-spot-tournament-16",
   "ex": "binance",
   "cat": "거래대회",
@@ -254,6 +444,73 @@
   "curated": true
  },
  {
+  "ex": "upbit",
+  "title": "[LIT MARKET WEEK] 퀴즈·거래 미션부터 TOP 랭킹까지! 총 80,000 LIT 경품 받아가세요!",
+  "url": "https://upbit.com/service_center/notice?id=6902",
+  "posted": "2026-12-16",
+  "start": "2026-12-16",
+  "end": "2026-12-22",
+  "src": "공식 공지",
+  "period": "2026-12-16 ~ 2026-12-22",
+  "id": "upbit-4c0bd68f3c",
+  "cat": "퀴즈",
+  "addedAt": "2026-12-17T00:04:46+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "자본 없이 몇 분 투자로 끝나는 이벤트",
+   "steps": [
+    "공지 링크에서 퀴즈 참여",
+    "보상함(Rewards Hub 등)에서 기한 내 수령"
+   ],
+   "capital": "없음",
+   "risks": [
+    "보상 소액·선착순"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "binance",
+  "title": "The On-Chain Trade & Win Campaign Season 8: Now Accessible on Binance Wallet With $100,000 Worth of Rewards",
+  "url": "https://www.binance.com/en/support/announcement/detail/71bf973bdbe342b287a2c2e9a3299deb",
+  "posted": "2026-12-09",
+  "start": "2026-12-09",
+  "end": "2026-12-23",
+  "src": "공식 공지",
+  "period": "2026-12-09 ~ 2026-12-23 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-960f6494a7",
+  "cat": "기타",
+  "addedAt": "2026-12-16T21:00:14+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
+ },
+ {
   "id": "binance-treats-futures",
   "ex": "binance",
   "cat": "거래대회",
@@ -324,6 +581,45 @@
    }
   ],
   "curated": true
+ },
+ {
+  "ex": "binance",
+  "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
+  "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
+  "posted": "2026-12-16",
+  "start": "2026-12-16",
+  "end": "2026-12-23",
+  "src": "공식 공지",
+  "period": "2026-12-16 ~ 2026-12-23 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-2800ac6bb0",
+  "cat": "거래대회",
+  "addedAt": "2026-12-16T21:00:09+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+   "steps": [
+    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
+    "최소 과제 거래량과 그 보상을 확인",
+    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
+    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
+   ],
+   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
+   "risks": [
+    "순위 경쟁 시 수수료가 보상 초과",
+    "선착순 소진",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
  },
  {
   "id": "okx-year-finale-3m",
@@ -447,6 +743,44 @@
    }
   ],
   "curated": true
+ },
+ {
+  "ex": "binance",
+  "title": "Binance Earn: Enjoy Up to 5% APR with USDC Flexible Products (2026-12-12)",
+  "url": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
+  "posted": "2026-12-11",
+  "start": "2026-12-12",
+  "end": "2026-12-30",
+  "src": "공식 공지",
+  "period": "2026-12-12 ~ 2026-12-30 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-ecc3586d2c",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-16T21:00:10+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+   "steps": [
+    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료 후 해지·환매 일정 확인"
+   ],
+   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
+   "risks": [
+    "락업 기간 중 출금 불가",
+    "보상 토큰 가격 하락",
+    "거래소 리스크",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
  },
  {
   "id": "gate-candydrop-196-xten",
@@ -735,6 +1069,44 @@
   }
  },
  {
+  "ex": "bybit",
+  "title": "WSOT 2026 Update: Lower Volume Thresholds, More Rewards Within Reach",
+  "url": "https://announcements.bybit.com/en/article/wsot-2026-update-lower-volume-thresholds-more-rewards-within-reach--art0ee3504ec96b/?category=latest_activities",
+  "posted": "2026-12-16",
+  "start": "2026-11-20",
+  "end": "2026-12-31",
+  "src": "공식 공지",
+  "period": "2026-11-20 09:00 ~ 2026-12-31 09:00 (KST)",
+  "id": "bybit-17bc76ea19",
+  "cat": "거래대회",
+  "addedAt": "2026-12-16T21:00:23+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+   "steps": [
+    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
+    "최소 과제 거래량과 그 보상을 확인",
+    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
+    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
+   ],
+   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
+   "risks": [
+    "순위 경쟁 시 수수료가 보상 초과",
+    "선착순 소진",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  }
+ },
+ {
   "id": "gate-gen-launchpool",
   "ex": "gate",
   "cat": "에어드롭",
@@ -923,6 +1295,44 @@
    }
   ],
   "curated": true
+ },
+ {
+  "ex": "binance",
+  "title": "Binance Earn: Enjoy Up to 13% APR with KGST Flexible Products – 100,000 KGST Limit Available! (2026-12-12)",
+  "url": "https://www.binance.com/en/support/announcement/detail/91f66bdfd608477ba5bead89b24f7953",
+  "posted": "2026-12-10",
+  "start": "2026-12-12",
+  "end": "2027-01-10",
+  "src": "공식 공지",
+  "period": "2026-12-12 ~ 2027-01-10 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-f6cf8414cc",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-16T21:00:12+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+   "steps": [
+    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료 후 해지·환매 일정 확인"
+   ],
+   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
+   "risks": [
+    "락업 기간 중 출금 불가",
+    "보상 토큰 가격 하락",
+    "거래소 리스크",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1
  },
  {
   "id": "coinone-trade-king-5",
@@ -1180,78 +1590,6 @@
  },
  {
   "ex": "binance",
-  "title": "Word of the Day: Test Your Knowledge on “Hong Kong Stocks on Binance ” to Unlock BNB Rewards!",
-  "url": "https://www.binance.com/en/support/announcement/detail/5cc98c2c05994a828b152be4232a3913",
-  "posted": "2026-12-07",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-36cf2c1cd8",
-  "cat": "퀴즈",
-  "addedAt": "2026-12-16T21:00:18+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "추천",
-   "summary": "자본 없이 몇 분 투자로 끝나는 이벤트",
-   "steps": [
-    "공지 링크에서 퀴즈 참여",
-    "보상함(Rewards Hub 등)에서 기한 내 수령"
-   ],
-   "capital": "없음",
-   "risks": [
-    "보상 소액·선착순",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "binance",
-  "title": "Binance Alpha Trading Competition: Trade Billions Network (BILL) and Share $200K Worth of Rewards (2026-12-08)",
-  "url": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
-  "posted": "2026-12-08",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-d629dc2402",
-  "cat": "거래대회",
-  "addedAt": "2026-12-16T21:00:15+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
-   "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
-   ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
-   "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "binance",
   "title": "Binance Updates the RWUSD Zero Trading Fee Promotion for All Users",
   "url": "https://www.binance.com/en/support/announcement/detail/d579912042e845428ffe86c46a55df0d",
   "posted": "2026-12-08",
@@ -1282,152 +1620,8 @@
    ],
    "auto": true,
    "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "binance",
-  "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
-  "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
-  "posted": "2026-12-09",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-a712720f17",
-  "cat": "거래대회",
-  "addedAt": "2026-12-16T21:00:13+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
-   "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
-   ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
-   "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "binance",
-  "title": "The On-Chain Trade & Win Campaign Season 8: Now Accessible on Binance Wallet With $100,000 Worth of Rewards",
-  "url": "https://www.binance.com/en/support/announcement/detail/71bf973bdbe342b287a2c2e9a3299deb",
-  "posted": "2026-12-09",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-960f6494a7",
-  "cat": "기타",
-  "addedAt": "2026-12-16T21:00:14+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "binance",
-  "title": "Binance Earn: Enjoy Up to 13% APR with KGST Flexible Products – 100,000 KGST Limit Available! (2026-12-12)",
-  "url": "https://www.binance.com/en/support/announcement/detail/91f66bdfd608477ba5bead89b24f7953",
-  "posted": "2026-12-10",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-f6cf8414cc",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-16T21:00:12+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
-   "steps": [
-    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료 후 해지·환매 일정 확인"
-   ],
-   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
-   "risks": [
-    "락업 기간 중 출금 불가",
-    "보상 토큰 가격 하락",
-    "거래소 리스크",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "upbit",
-  "title": "[RITUAL, AI ONCHAIN] 선착순 거래 미션부터 TOP 트레이딩까지! 총 8,000,000 RITUAL 경품 받아가세요!",
-  "url": "https://upbit.com/service_center/notice?id=6882",
-  "posted": "2026-12-10",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "upbit-608abe061b",
-  "cat": "거래대회",
-  "addedAt": "2026-12-17T00:04:47+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
-   "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
-   ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
-   "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
-    "가격 변동",
-    "경품 5만원 초과 시 제세공과금 22%"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
+  },
+  "tries": 1
  },
  {
   "id": "binance-academy-btc-quiz",
@@ -1485,43 +1679,6 @@
   "curated": true
  },
  {
-  "ex": "binance",
-  "title": "Binance Earn: Enjoy Up to 5% APR with USDC Flexible Products (2026-12-12)",
-  "url": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
-  "posted": "2026-12-11",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-ecc3586d2c",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-16T21:00:10+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
-   "steps": [
-    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료 후 해지·환매 일정 확인"
-   ],
-   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
-   "risks": [
-    "락업 기간 중 출금 불가",
-    "보상 토큰 가격 하락",
-    "거래소 리스크",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
   "ex": "bybit",
   "title": "Spot Trading Launch Promotion | Zero Fees on USDG/USDT",
   "url": "https://announcements.bybit.com/en-US/article/spot-trading-launch-promotion-zero-fees-on-usdg-usdt--art4bbcd96c31b0/",
@@ -1553,153 +1710,7 @@
    ],
    "auto": true,
    "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "binance",
-  "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
-  "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
-  "posted": "2026-12-16",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-2800ac6bb0",
-  "cat": "거래대회",
-  "addedAt": "2026-12-16T21:00:09+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
-   "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
-   ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
-   "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "bybit",
-  "title": "Legends Trading Challenge",
-  "url": "https://announcements.bybit.com/en/article/legends-trading-challenge--artb14828fa743f/?category=latest_activities",
-  "posted": "2026-12-16",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "bybit-0e35fcd1e7",
-  "cat": "거래대회",
-  "addedAt": "2026-12-16T21:00:19+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
-   "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
-   ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
-   "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "bybit",
-  "title": "WSOT 2026 Update: Lower Volume Thresholds, More Rewards Within Reach",
-  "url": "https://announcements.bybit.com/en/article/wsot-2026-update-lower-volume-thresholds-more-rewards-within-reach--art0ee3504ec96b/?category=latest_activities",
-  "posted": "2026-12-16",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "bybit-17bc76ea19",
-  "cat": "거래대회",
-  "addedAt": "2026-12-16T21:00:23+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
-   "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
-   ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
-   "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
- },
- {
-  "ex": "upbit",
-  "title": "[LIT MARKET WEEK] 퀴즈·거래 미션부터 TOP 랭킹까지! 총 80,000 LIT 경품 받아가세요!",
-  "url": "https://upbit.com/service_center/notice?id=6902",
-  "posted": "2026-12-16",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "upbit-4c0bd68f3c",
-  "cat": "퀴즈",
-  "addedAt": "2026-12-17T00:04:46+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "추천",
-   "summary": "자본 없이 몇 분 투자로 끝나는 이벤트",
-   "steps": [
-    "공지 링크에서 퀴즈 참여",
-    "보상함(Rewards Hub 등)에서 기한 내 수령"
-   ],
-   "capital": "없음",
-   "risks": [
-    "보상 소액·선착순"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  }
+  },
+  "tries": 1
  }
 ]
