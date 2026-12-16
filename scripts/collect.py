@@ -32,7 +32,7 @@ UA = {
     "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 TIMEOUT = 20
-MAX_DETAIL_FETCH = 15      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
+MAX_DETAIL_FETCH = 25      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
 MAX_AI_ENRICH = 8          # 한 번 실행에 Claude API로 보강하는 이벤트 수 상한
 KEEP_ENDED_DAYS = 14       # 종료 후 이 일수가 지나면 목록에서 삭제
 NEW_WINDOW_DAYS = 10       # 공지일이 이보다 오래된 미등록 공지는 새로 추가하지 않음
@@ -221,6 +221,87 @@ def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
         if s and e and e >= s:
             return s, e
     return "", ""
+
+
+def _rich_text(node, out):
+    """바이낸스 본문(JSON 리치텍스트)에서 글자만 모음."""
+    if isinstance(node, dict):
+        if isinstance(node.get("text"), str):
+            out.append(node["text"])
+        for k in ("child", "children", "content", "nodes"):
+            if k in node:
+                _rich_text(node[k], out)
+    elif isinstance(node, list):
+        for n in node:
+            _rich_text(n, out)
+
+
+def binance_text(url: str) -> str:
+    code = url.rstrip("/").rsplit("/", 1)[-1]
+    hdr = {"clienttype": "web", "lang": "en", "Referer": url}
+    last = None
+    for u in ("https://www.binance.com/bapi/apex/v1/public/apex/cms/article/detail/query",
+              "https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query"):
+        try:
+            d = http_get(u, headers=hdr, params={"articleCode": code}).json().get("data") or {}
+            body = d.get("body") or d.get("content") or ""
+            if isinstance(body, str) and body.strip().startswith(("{", "[")):
+                parts = []
+                _rich_text(json.loads(body), parts)
+                body = " ".join(parts)
+            elif isinstance(body, str) and "<" in body:
+                body = BeautifulSoup(body, "html.parser").get_text(" ", strip=True)
+            if body:
+                return body
+        except Exception as e:  # noqa: BLE001
+            last = e
+    if last:
+        raise last
+    return ""
+
+
+def upbit_text(url: str) -> str:
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+    nid = (q.get("id") or [""])[0]
+    d = http_get(f"https://api-manager.upbit.com/api/v1/announcements/{nid}").json()
+    body = ""
+    for a in walk(d):
+        if isinstance(a.get("body"), str):
+            body = a["body"]
+            break
+    return BeautifulSoup(body, "html.parser").get_text(" ", strip=True)
+
+
+def detail_text(url: str, ex: str = "") -> str:
+    """거래소에 맞는 방법으로 공지 본문 글자를 가져옴 (화면 뒤에서 불러오는 거래소는 내부 API 사용)."""
+    if ex == "binance":
+        try:
+            t = binance_text(url)
+            if t:
+                return t
+        except Exception:  # noqa: BLE001
+            pass
+    if ex == "upbit":
+        try:
+            t = upbit_text(url)
+            if t:
+                return t
+        except Exception:  # noqa: BLE001
+            pass
+    return page_text(url)
+
+
+def fill_period(ev: dict, text: str) -> None:
+    if ev.get("end") or not text:
+        return
+    s, e = extract_period(text)
+    if not e:
+        return
+    ev["start"] = ev.get("start") or s
+    ev["end"] = e
+    if not ev.get("period"):
+        tz = " (공지 시간 UTC 기준 — 한국 시간은 +9시간)" if "UTC" in text[:6000] else ""
+        ev["period"] = f"{s} ~ {e}{tz}"
 
 
 def page_text(url: str) -> str:
@@ -453,7 +534,7 @@ def norm_title(t: str) -> str:
     return re.sub(r"[\W_]+", "", t.lower())[:40]
 
 
-def collect(sources=SOURCES, fetch_detail=page_text):
+def collect(sources=SOURCES, fetch_detail=detail_text):
     events = load_json(EVENTS_FILE, [])
     # 기존 자동 수집분도 현재 필터로 다시 거름 (수동 정리본은 유지)
     events = [e for e in events if e.get("curated") or (is_event(e["title"]) and not (
@@ -500,13 +581,8 @@ def collect(sources=SOURCES, fetch_detail=page_text):
         if detail_budget > 0 and not ev["src"].startswith("언론"):
             detail_budget -= 1
             try:
-                text = fetch_detail(ev["url"])
-                if not ev["end"]:
-                    s, e = extract_period(text)
-                    ev["start"] = ev["start"] or s
-                    ev["end"] = e
-                    if s and e and not ev["period"]:
-                        ev["period"] = f"{s} ~ {e} (공지 기준 시간대는 원문 확인)"
+                text = fetch_detail(ev["url"], ev["ex"])
+                fill_period(ev, text)
                 time.sleep(1)
             except Exception as e:  # noqa: BLE001
                 print(f"  본문 읽기 실패 {ev['url']}: {e}", file=sys.stderr)
@@ -528,6 +604,20 @@ def collect(sources=SOURCES, fetch_detail=page_text):
         if not ev["summary"]:
             ev["summary"] = "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요."
         events.append(ev)
+
+    # 기간이 비어 있는 기존 자동 수집 이벤트: 본문을 다시 읽어 기간 보강 (이벤트당 최대 3회 시도)
+    for ev in events:
+        if detail_budget <= 0:
+            break
+        if ev.get("curated") or ev.get("end") or ev.get("tries", 0) >= 3 or ev.get("src", "").startswith("언론"):
+            continue
+        detail_budget -= 1
+        ev["tries"] = ev.get("tries", 0) + 1
+        try:
+            fill_period(ev, fetch_detail(ev["url"], ev["ex"]))
+            time.sleep(1)
+        except Exception as e:  # noqa: BLE001
+            print(f"  기간 보강 실패 {ev['url']}: {e}", file=sys.stderr)
 
     # 종료 후 오래된 항목 정리
     drop_before = (now_kst() - dt.timedelta(days=KEEP_ENDED_DAYS)).strftime("%Y-%m-%d")

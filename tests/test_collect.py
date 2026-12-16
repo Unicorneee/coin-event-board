@@ -29,6 +29,10 @@ assert C.extract_period("기간: 2026.12.14 ~ 2027.1.10") == ("2026-12-14", "202
 assert C.extract_period("Period: Dec 9 to Dec 31, 2026.") == ("2026-12-09", "2026-12-31")
 assert C.extract_period("신청 기간 12월 1일 ~ 1월 9일", 2026) == ("2026-12-01", "2027-01-09")
 assert C.extract_period("no dates here") == ("", "")
+assert C.extract_period("이벤트 기간: 2026년 12월 10일(수) 15:00 ~ 12월 24일(수) 23:59") == ("2026-12-10", "2026-12-24")
+# 바이낸스 리치텍스트 본문 파싱
+parts = []; C._rich_text({"node": "root", "child": [{"node": "p", "child": [{"node": "text", "text": "Promotion Period: 2026-12-10 08:00 (UTC) to 2026-12-23 23:59 (UTC)"}]}]}, parts)
+assert C.extract_period(" ".join(parts)) == ("2026-12-10", "2026-12-23")
 
 # 4) 수집·병합 (가짜 소스)
 def fake_bybit():
@@ -39,7 +43,7 @@ def fake_gate():
             C.item("gate", "Gate Will Delist PNUT", "https://x/gate/2")]
 def broken():
     raise ConnectionError("blocked")
-def fake_detail(url):
+def fake_detail(url, ex=''):
     return "Period: Dec 16, 2026, 4:00 to Dec 30, 2026, 4:00 (UTC)"
 
 events, fresh, status = C.collect({"bybit": fake_bybit, "gate": fake_gate, "upbit": broken}, fetch_detail=fake_detail)
@@ -66,5 +70,12 @@ assert any("새 이벤트 1건" in s and "Legends" in s for s in sent), sent
 C.notify(events3, [], post=post)
 assert sum("새 이벤트" in s for s in sent) == 1   # 같은 이벤트 재알림 없음
 
+# 기간 비어 있는 기존 이벤트 보강
+import json as _j
+evs = _j.loads(C.EVENTS_FILE.read_text()); evs.append({"id": "binance-x", "ex": "binance", "title": "Earn campaign", "url": "https://b/x", "posted": today, "end": "", "src": "공식 공지"})
+C.EVENTS_FILE.write_text(_j.dumps(evs))
+events4, _, _ = C.collect({}, fetch_detail=lambda u, ex="": "Promotion Period: 2026-12-10 08:00 (UTC) to 2026-12-23 23:59 (UTC)")
+b = next(e for e in events4 if e["id"] == "binance-x")
+assert b["end"] == "2026-12-23" and "UTC" in b["period"], b
 shutil.rmtree(tmp)
 print("모든 테스트 통과")
