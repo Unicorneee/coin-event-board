@@ -904,6 +904,11 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         status["logos"] = ensure_logos()
     except Exception as e:  # noqa: BLE001
         status["logos"] = {"error": str(e)[:100]}
+    try:  # iMac 로컬 AI(Ollama) 사용 가능 여부 점검 (번역 기능 준비용, 조회만 함)
+        r = requests.get("http://localhost:11434/api/tags", timeout=3)
+        status["ollama"] = [m.get("name") for m in r.json().get("models", [])]
+    except Exception as e:  # noqa: BLE001
+        status["ollama"] = f"없음: {type(e).__name__}"
     status["added"] = len(fresh)
     status["total"] = len(events)
     save_json(EVENTS_FILE, events)
