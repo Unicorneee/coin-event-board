@@ -1,7 +1,46 @@
 {
- "lastRun": "2026-12-16T09:00:00+09:00",
- "sources": {},
- "added": 0,
- "total": 18,
- "note": "초기 데이터(수동 정리 18건)"
+ "lastRun": "2026-12-16T09:53:23+09:00",
+ "sources": {
+  "binance": {
+   "ok": false,
+   "error": "HTTPError: 400 Client Error: Bad Request for url: https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=93&pageNo=1&pageSize=3"
+  },
+  "bybit": {
+   "ok": false,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=latest_activities&limit=50"
+  },
+  "bitget": {
+   "ok": true,
+   "seen": 10,
+   "events": 0
+  },
+  "gate": {
+   "ok": false,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.gate.com/announcements/campaigns"
+  },
+  "okx": {
+   "ok": false,
+   "error": "HTTPError: 404 Client Error: Not Found for url: https://www.okx.com/en-us/help/section/announcements-latest-events"
+  },
+  "upbit": {
+   "ok": false,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=20&category=event"
+  },
+  "bithumb": {
+   "ok": false,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://feed.bithumb.com/notice?category=2"
+  },
+  "coinone": {
+   "ok": true,
+   "seen": 24,
+   "events": 5
+  },
+  "news": {
+   "ok": true,
+   "seen": 1,
+   "events": 1
+  }
+ },
+ "added": 5,
+ "total": 21
 }

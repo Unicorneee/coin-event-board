@@ -1031,6 +1031,72 @@
   "curated": true
  },
  {
+  "ex": "coinone",
+  "title": "수수료 이벤트 지금 코인원에서 API로 거래하면 수수료가 완전 무료! 2026-08-21",
+  "url": "https://coinone.co.kr/info/notice/5677",
+  "posted": "2026-12-16",
+  "start": "2026-08-19",
+  "end": "2027-08-18",
+  "src": "공식 공지",
+  "period": "2026-08-19 ~ 2027-08-18 (공지 기준 시간대는 원문 확인)",
+  "id": "coinone-ccae316c84",
+  "cat": "수수료",
+  "addedAt": "2026-12-16T09:53:27+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "평소 하던 거래를 이 기간·대상 마켓으로 옮기면 비용 절감",
+   "steps": [
+    "대상 마켓·기간 확인",
+    "평소 매매를 대상 마켓에서 실행"
+   ],
+   "capital": "추가 비용 없음",
+   "risks": [
+    "대상 외 마켓은 정상 수수료"
+   ],
+   "auto": true,
+   "at": "2026-12-16 09:53"
+  }
+ },
+ {
+  "ex": "coinone",
+  "title": "수수료 이벤트 [코인원] 거래도, 빌리기도 수수료 완전 무료! 2026-08-26",
+  "url": "https://coinone.co.kr/info/notice/5702",
+  "posted": "2026-12-16",
+  "start": "2026-10-02",
+  "end": "2027-10-01",
+  "src": "공식 공지",
+  "period": "2026-10-02 ~ 2027-10-01 (공지 기준 시간대는 원문 확인)",
+  "id": "coinone-51004a2b01",
+  "cat": "수수료",
+  "addedAt": "2026-12-16T09:53:26+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "평소 하던 거래를 이 기간·대상 마켓으로 옮기면 비용 절감",
+   "steps": [
+    "대상 마켓·기간 확인",
+    "평소 매매를 대상 마켓에서 실행"
+   ],
+   "capital": "추가 비용 없음",
+   "risks": [
+    "대상 외 마켓은 정상 수수료"
+   ],
+   "auto": true,
+   "at": "2026-12-16 09:53"
+  }
+ },
+ {
   "id": "upbit-coin-moeugi-1jo",
   "ex": "upbit",
   "cat": "적립식",
@@ -1162,5 +1228,35 @@
    }
   ],
   "curated": true
+ },
+ {
+  "ex": "upbit",
+  "title": "데이터 재단, 네트워크 등록 데이터 1억건 돌파…업비트서 '빅 DATA 챌린지' 진행",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9KNnJDRzgxTE05bnlkUzlyNnlmaUNKTHBqVXMwUnlRdVJYa1lWTnFZMjhvLXQ2Zm9EMnRuU3FyemJ4c2o0YlBWSG1IamJFY1NQbWRYeUpmbk04alh2cTd5U0tLbmJJbkNjTlUtQw?oc=5",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(TradingView)",
+  "period": "",
+  "id": "upbit-b5809c53e7",
+  "cat": "기타",
+  "addedAt": "2026-12-16T09:53:31+09:00",
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [],
+   "auto": true,
+   "at": "2026-12-16 09:53"
+  }
  }
 ]
