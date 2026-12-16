@@ -684,19 +684,34 @@ def src_upbit():  # 업비트 웹 내부 API — 해외 서버 차단 가능성 
     return out
 
 
-def src_okx():  # 공식 공지 API 우선, 실패 시 공지 섹션 HTML
+def src_okx():  # 공식 공지 API: 공지 종류 목록을 먼저 받아 이벤트성 종류만 조회
+    hdr = {"Accept-Language": "en-US"}
+    errs = []
+    types = []
     try:
-        r = http_get("https://www.okx.com/api/v5/support/announcements",
-                     params={"annType": "announcements-latest-events"}).json()
-        out = []
+        r = http_get("https://www.okx.com/api/v5/support/announcement-types", headers=hdr).json()
+        if str(r.get("code")) not in ("0", ""):
+            errs.append(f"types code={r.get('code')} {r.get('msg', '')}")
         for a in walk(r):
-            if a.get("title") and a.get("url"):
-                out.append(item("okx", a["title"], a["url"], ms_to_date(a.get("pTime"))))
-        if out:
-            return out
-    except Exception:  # noqa: BLE001
-        pass
-    return anchors("https://www.okx.com/help/section/announcements-latest-events", r"/help/[a-z0-9-]+$", "okx", "https://www.okx.com")
+            t = a.get("annType")
+            if isinstance(t, str) and re.search(r"event|activ|promo|campaign|earn|jumpstart", t, re.I):
+                types.append(t)
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"types {type(e).__name__}: {str(e)[:80]}")
+    out = []
+    for t in (types or ["announcements-latest-events"])[:4]:
+        try:
+            r = http_get("https://www.okx.com/api/v5/support/announcements", headers=hdr, params={"annType": t}).json()
+            if str(r.get("code")) not in ("0", ""):
+                errs.append(f"{t} code={r.get('code')} {r.get('msg', '')}")
+            for a in walk(r):
+                if a.get("title") and a.get("url"):
+                    out.append(item("okx", a["title"], a["url"], ms_to_date(a.get("pTime"))))
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{t} {type(e).__name__}: {str(e)[:80]}")
+    if out:
+        return out
+    raise RuntimeError("OKX 공지 API 실패 — " + " | ".join(errs)[:300])
 
 
 NEWS_QUERIES = [("upbit", "업비트"), ("bithumb", "빗썸"), ("coinone", "코인원"), ("korbit", "코빗"), ("gopax", "고팍스")]
