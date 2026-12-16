@@ -1,6 +1,58 @@
 [
  {
   "ex": "binance",
+  "title": "Binance Updates the RWUSD Zero Trading Fee Promotion for All Users",
+  "url": "https://www.binance.com/en/support/announcement/detail/d579912042e845428ffe86c46a55df0d",
+  "posted": "2026-12-08",
+  "start": "",
+  "end": "2026-12-08",
+  "src": "공식 공지",
+  "period": "~ 2026-12-08 종료 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-67c9dde392",
+  "cat": "수수료",
+  "addedAt": "2026-12-16T21:00:16+09:00",
+  "summary": "Effective from 2026-12-08 23:59 (UTC) , standard maker and taker fees will apply to all users trading the RWUSD spot and margin pairs.",
+  "rules": [],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "평소 하던 거래를 이 기간·대상 마켓으로 옮기면 비용 절감",
+   "steps": [
+    "대상 마켓·기간 확인",
+    "평소 매매를 대상 마켓에서 실행"
+   ],
+   "capital": "추가 비용 없음",
+   "risks": [
+    "대상 외 마켓은 정상 수수료",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1,
+  "reward": "Starting from 2026-12-08 23:59 (UTC) , standard maker and taker fees will apply to all users when they trade RWUSD spot and margin trading pairs.",
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Starting from 2026-12-08 23:59 (UTC) , standard maker and taker fees will apply to all users when they trade RWUSD spot and margin trading pairs.",
+     "The trading volume of the aforementioned spot and margin trading pairs will count toward all users ’ VIP tier volume calculation effective from 2026-12-08 23:59…",
+     "For More Information: Binance Will List RWUSD and Introduce RWUSD Zero Trading Fee Promotion"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Users’ spot and margin trading volumes will be tabulated between 05:00 (UTC) and 09:00 (UTC) daily .",
+     "Please note that VIP tier and/or fee adjustment timings may differ from the timing when users’ spot and margin trading volumes are tabulated.",
+     "Binance reserves the right to disqualify trades that are deemed to be wash trades or illegally bulk account registrations, as well as trades that display attrib…",
+     "All trading volume and metrics related to the promotion are measured by Binance at its sole and absolute discretion."
+    ]
+   }
+  ],
+  "excerpt": true
+ },
+ {
+  "ex": "binance",
   "title": "Word of the Day: Test Your Knowledge on “Hong Kong Stocks on Binance ” to Unlock BNB Rewards!",
   "url": "https://www.binance.com/en/support/announcement/detail/5cc98c2c05994a828b152be4232a3913",
   "posted": "2026-12-07",
@@ -11,7 +63,7 @@
   "id": "binance-36cf2c1cd8",
   "cat": "퀴즈",
   "addedAt": "2026-12-16T21:00:18+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Hong Kong Stocks on Binance” .",
   "rules": [],
   "strategy": {
    "verdict": "추천",
@@ -28,42 +80,36 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
- },
- {
-  "ex": "upbit",
-  "title": "[RITUAL, AI ONCHAIN] 선착순 거래 미션부터 TOP 트레이딩까지! 총 8,000,000 RITUAL 경품 받아가세요!",
-  "url": "https://upbit.com/service_center/notice?id=6882",
-  "posted": "2026-12-10",
-  "start": "2026-12-10",
-  "end": "2026-12-13",
-  "src": "공식 공지",
-  "period": "2026-12-10 ~ 2026-12-13",
-  "id": "upbit-608abe061b",
-  "cat": "거래대회",
-  "addedAt": "2026-12-17T00:04:47+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "rules": [],
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
-   "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
-   ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
-   "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
-    "가격 변동",
-    "경품 5만원 초과 시 제세공과금 22%"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  },
-  "tries": 0
+  "tries": 1,
+  "reward": "Share of 14 BNB",
+  "how": "All eligible users may play up to two WOTD games per day to test their knowledge on the given topic.",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-07 00:00 (UTC) to 2026-12-13 23:59 (UTC) Complete Tasks to Unlock Your Share of 14 BNB WOTD is an educational word-guessing game, which allows users to…"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "All eligible users may play up to two WOTD games per day to test their knowledge on the given topic.",
+     "Users who achieve at least five correct answers during the Activity Period will be eligible to equally share a 4 BNB reward pool In addition, users who achieve…",
+     "All rewards will be distributed by 2026-12-27 23:59 (UTC) directly to the user’s Rewards Hub .",
+     "Eligible users should claim their vouchers before the expiration date."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Binance reserves the right to modify or cancel the Promotion at any time without prior notice.",
+     "Binance reserves the right to update the list of eligible countries/regions for the Promotion at any time.",
+     "Users who were previously able to participate may no longer be eligible to join or receive rewards under the updated terms.",
+     "These terms and conditions (“Activity Terms”) govern users’ participation in this WOTD activity (“Activity”)."
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "ex": "binance",
@@ -77,7 +123,7 @@
   "id": "binance-d629dc2402",
   "cat": "거래대회",
   "addedAt": "2026-12-16T21:00:15+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Binance Wallet is excited to launch the Billions Network Trading Competition on Binance Alpha! During the Promotion Periods, trade Billions Network (BILL) in your Binance Wallet (Keyless) or via Binance Alpha to receive…",
   "rules": [],
   "strategy": {
    "verdict": "소액만",
@@ -98,7 +144,47 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "share 25,000,000 BILL",
+  "how": "Click [Join] on the Binance App event page to participate in the promotion. Only trading volume generated after successfully clicking [Join] will be counted as…",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-08 13:00 (UTC) to 2026-12-15 13:00 (UTC) 2nd BILL Trading Competition Promotion Period: 2026-12-15 13:00 (UTC) to 2026-12-22 13:00 (UTC) General Rules​​…",
+     "The top 2,000 users by purchase volume of BILL tokens during the Promotion Period will share 25,000,000 BILL tokens equally (= 12,500 BILL per user).",
+     "Rewards will now place greater emphasis on early trading and consistent participation during the Promotion Period, making reward distribution fairer, returns cl…",
+     "To support this, we are introducing the Early Bird Boost Multiplier ."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All rewards will be calculated in accordance with the reward distribution rules above and will be claimable in BILL tokens by eligible users.",
+     "Token rewards will be made available to eligible users before 2027-01-05 13:00:00 (UTC) .",
+     "Eligible users must complete the claim within 14 days after rewards become claimable.",
+     "Any rewards not claimed within this period will be deemed forfeited and will not be reissued."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click [Join] on the Binance App event page to participate in the promotion.",
+     "Only trading volume generated after successfully clicking [Join] will be counted as valid trading volume for the competition.",
+     "Update your Binance App to the latest version, ensure you have created a Binance Wallet (Keyless) and backed it up .",
+     "During the Promotion Period, trade BILL on Binance Wallet (Keyless) or Binance Alpha."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Promotion Terms”) govern users’ participation in the promotion above (“Promotion”).",
+     "By participating in this Promotion, users agree to these Promotion Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promoti…",
+     "In the case of any inconsistency or conflict between these Promotion Terms, and any other incorporated terms, the provisions of these Promotion Terms shall prev…"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "ex": "binance",
@@ -112,7 +198,7 @@
   "id": "binance-a712720f17",
   "cat": "거래대회",
   "addedAt": "2026-12-16T21:00:13+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 8,000,000 SENT (Sentient) in token vouchers !",
   "rules": [],
   "strategy": {
    "verdict": "소액만",
@@ -133,7 +219,54 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "Up to 8,000,000 SENT",
+  "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
+  "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-09 10:00 (UTC) to 2026-12-16 10:00 (UTC) Join Now"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "All verified new, regular users and Binance VIP 1-3 users can participate.",
+     "Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Brokers are not eligible to participate.",
+     "Eligible Trading Pair(s) Trading pair(s): ALGO/USDC, STRK/USDC, SENT/USDT"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click the [Join Now] button on the landing page to register.",
+     "Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair(s) on Binance Spot during the Promotion Period.",
+     "Users who do not meet this threshold will not qualify for any reward under this Trading Volume Tournament.",
+     "Main Reward Structure: Statistical Period: 2026-12-09 10:00 (UTC) to 2026-12-16 10:00 (UTC) Rankings Based on the Cumulative Trading Volume Reward per Eligible…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”).",
+     "By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotion…",
+     "In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevai…",
+     "Only verified users who complete the aforementioned criteria for the tournament by the end of the Promotion Period may receive rewards."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All token voucher rewards will be distributed to eligible, winning users by 2026-12-30.",
+     "Users will be able to login and redeem their token voucher rewards via Profile > Rewards Hub .",
+     "All token voucher rewards will expire within 21 days after distribution.",
+     "Winning users should claim their vouchers before the expiration date, and no replacement reward will be provided."
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "ex": "bybit",
@@ -147,7 +280,7 @@
   "id": "bybit-0e35fcd1e7",
   "cat": "거래대회",
   "addedAt": "2026-12-16T21:00:19+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Trade any of nine TradFi Perps and compete for a share of up to 100,000 USDT in leaderboard rewards.",
   "rules": [],
   "strategy": {
    "verdict": "소액만",
@@ -168,7 +301,55 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "up to 100,000 USDT in leaderboard rewards",
+  "eligibility": "Register for Legends Trading Challenge and complete Identity Verification to be eligible for rewards.",
+  "how": "Register Join Legends Trading Challenge on the event page. Register Now",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "Dec 2–16, 2026"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Register Join Legends Trading Challenge on the event page.",
+     "Register Now",
+     "Trade Eligible TradFi Perps Choose from nine eligible TradFi Perps during the competition period.",
+     "Your eligible taker volume across these contracts counts toward your rank."
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "Register for Legends Trading Challenge and complete Identity Verification to be eligible for rewards.",
+     "Participation is subject to regional eligibility and TradFi Perps availability.",
+     "Eligible contracts are AAPLUSDT, AXPUSDT, KOUSDT, GOOGLUSDT, BACUSDT, CVXSTOCKUSDT, OXYUSDT, KRUSDT, and BSPUSDT.",
+     "How Rankings Work Your cumulative eligible taker trading volume during the competition determines your leaderboard rank."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "The base leaderboard pool is 1,000 USDT for the top 100 eligible traders.",
+     "From the 2,000 USDT tier onward, the top 200 eligible traders share the unlocked pool.",
+     "The leaderboard pool grows with total eligible participant trading volume, reaching 100,000 USDT at $3B.",
+     "The confirmed total at the close of the event determines the final tier."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Participation is subject to the eligibility criteria, product availability, and geographic restrictions listed on the event page.",
+     "Complete Identity Verification and register before the applicable deadline to be eligible for rewards.",
+     "Only fee-bearing taker trades in the nine eligible TradFi Perps during the competition period count toward the leaderboard.",
+     "Spot, options, and zero-fee trades are excluded."
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "binance-spot-tournament-16",
@@ -436,7 +617,7 @@
   "id": "upbit-4c0bd68f3c",
   "cat": "퀴즈",
   "addedAt": "2026-12-17T00:04:46+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "LIT을 거래하거나 입금하고, 퀴즈를 풀면 다양한 경품을 받을 수 있는 이벤트를 준비했습니다! 퀴즈·거래 미션부터 TOP 랭킹까지!",
   "rules": [],
   "strategy": {
    "verdict": "추천",
@@ -452,7 +633,53 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "총 80,000 LIT",
+  "how": "1. 이벤트 페이지에서 '이벤트 참여하기' 버튼을 눌러 주세요. 이벤트 페이지 바로가기 한 번만 참여 신청하면 동일 [LIT MARKET WEEK] 이벤트 내 모든 미션에 자동으로 신청돼요.",
+  "detail": [
+   {
+    "h": "참여 방법",
+    "items": [
+     "1. 이벤트 페이지에서 '이벤트 참여하기' 버튼을 눌러 주세요. 이벤트 페이지 바로가기",
+     "한 번만 참여 신청하면 동일 [LIT MARKET WEEK] 이벤트 내 모든 미션에 자동으로 신청돼요.",
+     "업비트 광고성 정보 수신동의와 개인(신용)정보 수집 및 이용 동의를 진행해 주세요.",
+     "이벤트 페이지에서 참여 신청 시 아직 동의하지 않은 항목을 확인할 수 있어요."
+    ]
+   },
+   {
+    "h": "기간",
+    "items": [
+     "참여 신청 기간 : 2026-12-16(수) 17:00:00 ~ 2026-12-22(화) 13:59:59",
+     "이벤트 기간 : 2026-12-16(수) 17:00:00 ~ 2026-12-22(화) 16:59:59",
+     "상세한 이벤트 기간은 각 이벤트별 안내를 확인해 주세요.",
+     "당첨 안내 : 2026-12-24(목) 이내"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "퀴즈는 이벤트 페이지에서 참여할 수 있으며, 5문제를 모두 맞혀야 미션 달성으로 인정돼요.",
+     "퀴즈를 모두 맞힌 회원 중 선착순 지급 대상에 포함된 회원에게 바우처가 제공돼요.",
+     "미션 달성 여부 확인 및 경품 지급까지 다소 시간이 소요될 수 있으며, 준비된 수량이 모두 소진되면 해당 미션은 조기 종료돼요. - 미션 조건을 달성했더라도 선착순 인원이 마감된 경우 경품 지급 대상에서 제외될 수 있어요.",
+     "선착순 지급 대상에 포함되면 '보상확인' 버튼이 활성화돼요."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "※ 경품 수량은 제세공과금 공제 전 기준입니다."
+    ]
+   },
+   {
+    "h": "미션·경품 구성",
+    "items": [
+     "거래 미션 1차 | 1,000만 원 이상 거래 (추첨 500명)",
+     "거래 미션 2차 | 1,000만 원 이상 거래 (추첨 500명)",
+     "거래 미션 3차 | 1억 원 이상 거래 (추첨 50명)"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "ex": "binance",
@@ -466,7 +693,7 @@
   "id": "binance-960f6494a7",
   "cat": "기타",
   "addedAt": "2026-12-16T21:00:14+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "focuses on tokens on BNB Chain and Robinhood Chain. Whether you are an experienced trader or new to on-chain trading, this event offers an opportunity to compete, earn rewards and fully explore Binance Wallet.",
   "rules": [],
   "strategy": {
    "verdict": "선택",
@@ -481,7 +708,45 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "After the event ends, there will be a 5-day public review period for the results, followed by a 3-day internal review period.",
+  "how": "Step 1: Log in to your Binance Wallet. Step 2: Click the [Join Now] button on the campaign page to sign up during the Registration Period.",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-09 08:00 (UTC) to 2026-12-23 00:00 (UTC) Public Review Period: 2026-12-23 00:00 (UTC) to 2026-12-28 00:00 (UTC) Internal Review Period: 2026-12-28 00:00…"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Step 1: Log in to your Binance Wallet.",
+     "Step 2: Click the [Join Now] button on the campaign page to sign up during the Registration Period.",
+     "Step 3: Start trading ( Web , App , or Extension versions) and climb the profit and loss (PnL) leaderboard to win rewards.",
+     "Note: products or services referred to here are subject to jurisdictional restrictions and may not be available to you."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Promotion Terms”) govern users’ participation in the promotion above (“Promotion”).",
+     "By participating in this Promotion, users agree to these Promotion Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promoti…",
+     "In the case of any inconsistency or conflict between these Promotion Terms, and any other incorporated terms, the provisions of these Promotion Terms shall prev…",
+     "Only users who maintain an active Binance Account on the Binance Platform are eligible to participate in this Campaign."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "After the event ends, there will be a 5-day public review period for the results, followed by a 3-day internal review period.",
+     "If users find any discrepancy in their activity data displayed on the campaign page, they should submit feedback before the public review period ends.",
+     "Submissions received after the deadline will not be accepted.",
+     "The rewards will be distributed in O tokens of equivalent value on the BNB Chain (the settlement price of O tokens will be based on the price at 00:00 UTC on th…"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "binance-treats-futures",
@@ -567,7 +832,7 @@
   "id": "binance-2800ac6bb0",
   "cat": "거래대회",
   "addedAt": "2026-12-16T21:00:09+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 400 BNB in token vouchers !",
   "rules": [],
   "strategy": {
    "verdict": "소액만",
@@ -588,7 +853,54 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "Up to 400 BNB",
+  "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
+  "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-16 10:00 (UTC) to 2026-12-23 10:00 (UTC) Join Now"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "All verified new, regular users and Binance VIP 1-3 users can participate.",
+     "Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Brokers are not eligible to participate.",
+     "Eligible Trading Pair(s) Trading pair(s): SOL/USDC, ALLO/USDT"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click the [Join Now] button on the landing page to register.",
+     "Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair(s) on Binance Spot during the Promotion Period.",
+     "Users who do not meet this threshold will not qualify for any reward under this Trading Volume Tournament.",
+     "Main Reward Structure: Statistical Period: 2026-12-16 10:00 (UTC) to 2026-12-23 10:00 (UTC) Rankings Based on the Cumulative Trading Volume Reward per Eligible…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”).",
+     "By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotion…",
+     "In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevai…",
+     "Only verified users who complete the aforementioned criteria for the tournament by the end of the Promotion Period may receive rewards."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All token voucher rewards will be distributed to eligible, winning users by 2027-01-06.",
+     "Users will be able to login and redeem their token voucher rewards via Profile > Rewards Hub .",
+     "All token voucher rewards will expire within 21 days after distribution.",
+     "Winning users should claim their vouchers before the expiration date, and no replacement reward will be provided."
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "okx-year-finale-3m",
@@ -725,7 +1037,7 @@
   "id": "binance-ecc3586d2c",
   "cat": "예치·Earn",
   "addedAt": "2026-12-16T21:00:10+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Binance Earn is excited to renew the campaign for the USDC Simple Earn Flexible Products ! During the Promotion Period, eligible users who subscribe to USDC Flexible Products may enjoy up to 5% APR.",
   "rules": [],
   "strategy": {
    "verdict": "선택",
@@ -745,7 +1057,37 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "Up to 5% APR",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-12 00:00:00 (UTC) to 2026-12-30 23:59:59 (UTC) Offered Products Product User Status Eligibility Total APR = Real-Time / Base APR + Bonus Tiered APR USDC…",
+     "5,000 USDC) VIP Users +4% Bonus Tiered APR (Tier 0",
+     "50,000 USDC) Start Earning Now!",
+     "Please Note: Only master accounts are eligible for the Bonus Tiered APR."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "Real-Time APR: Accrued and directly accumulated in users’ Earn Accounts every minute.",
+     "Real-Time APR is subject to change every minute, please refer to the respective product page(s) for full information.",
+     "Bonus Tiered APR: Distributed to users’ Spot Accounts every day.",
+     "The first reward will be given the day after accrual starts (two days after subscription)."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”).",
+     "By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotion…",
+     "In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevai…"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "gate-candydrop-196-xten",
@@ -1003,35 +1345,6 @@
  },
  {
   "ex": "bybit",
-  "title": "Souq of Global Markets: Win an iPhone and Tokens!",
-  "url": "https://announcements.bybit.com/en/article/souq-of-global-markets-win-an-iphone-and-tokens--artf5884e6684f3/?category=latest_activities",
-  "posted": "2026-12-16",
-  "start": "2026-12-01",
-  "end": "2026-12-31",
-  "src": "공식 공지",
-  "period": "2026-12-01 ~ 2026-12-31 (공지 기준 시간대는 원문 확인)",
-  "id": "bybit-c3cd3439e5",
-  "cat": "기타",
-  "addedAt": "2026-12-16T21:00:21+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "rules": [],
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  },
-  "tries": 0
- },
- {
-  "ex": "bybit",
   "title": "WSOT 2026 Update: Lower Volume Thresholds, More Rewards Within Reach",
   "url": "https://announcements.bybit.com/en/article/wsot-2026-update-lower-volume-thresholds-more-rewards-within-reach--art0ee3504ec96b/?category=latest_activities",
   "posted": "2026-12-16",
@@ -1042,7 +1355,7 @@
   "id": "bybit-17bc76ea19",
   "cat": "거래대회",
   "addedAt": "2026-12-16T21:00:23+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "To better reflect current market conditions and make WSOT 2026 rewards more accessible, Bybit is lowering the cumulative trading volume thresholds required to unlock prize pools in the Squad Showdown and Individual Showd…",
   "rules": [],
   "strategy": {
    "verdict": "소액만",
@@ -1063,7 +1376,17 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "Up to 3,200,000 USDT Individual Showdown: Up to",
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "(USDT) 1 0 0 170,000 2 10B 5B 340,000 3 30B 10B 530,000 4 60B 17B 670,000 5 100B 25B 820,000 6 150B 32B 1,000,000 7 200B 40B 1,250,000 8 250B 60B 1,500,000 9 35…"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "gate-gen-launchpool",
@@ -1267,7 +1590,7 @@
   "id": "binance-f6cf8414cc",
   "cat": "예치·Earn",
   "addedAt": "2026-12-16T21:00:12+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Binance Earn is excited to renew the campaign for KGST Simple Earn Flexible Products ! During the Promotion Period, users who subscribe to KGST Flexible Products may enjoy up to 13% APR, which includes exclusive Bonus Ti…",
   "rules": [],
   "strategy": {
    "verdict": "선택",
@@ -1287,7 +1610,34 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "Up to 13% APR",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-12 00:00:00 (UTC) to 2027-01-10 23:59:59 (UTC) Subscription Format: Complete subscription on a first-come, first-served basis in accordance with the ter…"
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "Bonus Tiered APR: Distributed to users’ Spot Accounts on a daily basis.",
+     "The first reward will be given the day after accrual starts (two days after subscription).",
+     "Real-Time APR: Accrued and directly accumulated in users’ Earn Accounts every minute.",
+     "Offered Products: Digital Asset Duration APR During Promotion Period Min."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”).",
+     "By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotion…",
+     "In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevai…"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "coinone-trade-king-5",
@@ -1429,6 +1779,51 @@
  },
  {
   "ex": "bybit",
+  "title": "Spot Trading Launch Promotion | Zero Fees on USDG/USDT",
+  "url": "https://announcements.bybit.com/en-US/article/spot-trading-launch-promotion-zero-fees-on-usdg-usdt--art4bbcd96c31b0/",
+  "posted": "2026-12-14",
+  "start": "2026-12-14",
+  "end": "2027-01-14",
+  "src": "공식 공지",
+  "period": "2026-12-14 ~ 2027-01-14",
+  "id": "bybit-2b58cc715a",
+  "cat": "수수료",
+  "addedAt": "2026-12-17T00:04:41+09:00",
+  "summary": "Four new Global Dollar (USDG) trading pairs will go live on Bybit Spot on Dec 14, 2026 . To celebrate the listing, you will enjoy zero Spot trading fees on USDG/USDT for 1 month, starting when the pair goes live.",
+  "rules": [],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "평소 하던 거래를 이 기간·대상 마켓으로 옮기면 비용 절감",
+   "steps": [
+    "대상 마켓·기간 확인",
+    "평소 매매를 대상 마켓에서 실행"
+   ],
+   "capital": "추가 비용 없음",
+   "risks": [
+    "대상 외 마켓은 정상 수수료",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 00:26"
+  },
+  "tries": 1,
+  "reward": "거래 수수료 무료 (대상 거래쌍·기간 한정)",
+  "how": "Once USDG/USDT goes live: Log in to your Bybit account and open Spot trading. Search for USDG/USDT .",
+  "detail": [
+   {
+    "h": "참여 방법",
+    "items": [
+     "Once USDG/USDT goes live: Log in to your Bybit account and open Spot trading.",
+     "Search for USDG/USDT .",
+     "Check that you have enough USDT to buy USDG or enough USDG to sell it.",
+     "Review your order details before submitting your order."
+    ]
+   }
+  ],
+  "excerpt": true
+ },
+ {
+  "ex": "bybit",
   "title": "Fiat-to-Crypto Frenzy: Complete Simple Tasks for a Chance to Win a Share of 80,000 USDT",
   "url": "https://announcements.bybit.com/en/article/fiat-to-crypto-frenzy-complete-simple-tasks-for-a-chance-to-win-a-share-of-80-000-usdt--art9bfd4ee5f492/?category=latest_activities",
   "posted": "2026-12-16",
@@ -1439,7 +1834,7 @@
   "id": "bybit-99a50706ab",
   "cat": "거래대회",
   "addedAt": "2026-12-16T21:00:24+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "summary": "Our Fiat-to-Crypto Frenzy Rewards event is back, bringing you more opportunities to explore crypto and win rewards.",
   "rules": [],
   "strategy": {
    "verdict": "소액만",
@@ -1460,7 +1855,27 @@
    "auto": true,
    "at": "2026-12-17 00:26"
   },
-  "tries": 0
+  "tries": 1,
+  "reward": "Share of 80,000 USDT",
+  "how": "Step 1: Create a new Bybit account and complete Identity Verification. Sign Up Now Step 2: Go to Rewards Hub and complete tasks to earn USDT bonuses and lucky d…",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "Nov 5, 2026, 10AM UTC to Mar 30, 2027, 11PM UTC"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Step 1: Create a new Bybit account and complete Identity Verification.",
+     "Sign Up Now Step 2: Go to Rewards Hub and complete tasks to earn USDT bonuses and lucky draw tickets.",
+     "Deposit at least 20 USDT via Bybit P2P, Fiat Deposit, or One-Click Buy",
+     "Accumulate a trading volume of at least 100 USDT in Spot or Derivatives Step 3: Use your lucky draw tickets to enter the weekly draw for a chance to win a share…"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "upbit-coin-moeugi-1jo",
@@ -1541,37 +1956,6 @@
   "curated": true
  },
  {
-  "ex": "binance",
-  "title": "Binance Updates the RWUSD Zero Trading Fee Promotion for All Users",
-  "url": "https://www.binance.com/en/support/announcement/detail/d579912042e845428ffe86c46a55df0d",
-  "posted": "2026-12-08",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "binance-67c9dde392",
-  "cat": "수수료",
-  "addedAt": "2026-12-16T21:00:16+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "rules": [],
-  "strategy": {
-   "verdict": "추천",
-   "summary": "평소 하던 거래를 이 기간·대상 마켓으로 옮기면 비용 절감",
-   "steps": [
-    "대상 마켓·기간 확인",
-    "평소 매매를 대상 마켓에서 실행"
-   ],
-   "capital": "추가 비용 없음",
-   "risks": [
-    "대상 외 마켓은 정상 수수료",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  },
-  "tries": 0
- },
- {
   "id": "binance-academy-btc-quiz",
   "ex": "binance",
   "cat": "퀴즈",
@@ -1625,36 +2009,5 @@
    }
   ],
   "curated": true
- },
- {
-  "ex": "bybit",
-  "title": "Spot Trading Launch Promotion | Zero Fees on USDG/USDT",
-  "url": "https://announcements.bybit.com/en-US/article/spot-trading-launch-promotion-zero-fees-on-usdg-usdt--art4bbcd96c31b0/",
-  "posted": "2026-12-14",
-  "start": "2026-12-14",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "bybit-2b58cc715a",
-  "cat": "수수료",
-  "addedAt": "2026-12-17T00:04:41+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "rules": [],
-  "strategy": {
-   "verdict": "추천",
-   "summary": "평소 하던 거래를 이 기간·대상 마켓으로 옮기면 비용 절감",
-   "steps": [
-    "대상 마켓·기간 확인",
-    "평소 매매를 대상 마켓에서 실행"
-   ],
-   "capital": "추가 비용 없음",
-   "risks": [
-    "대상 외 마켓은 정상 수수료",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 00:26"
-  },
-  "tries": 0
  }
 ]

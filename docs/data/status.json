@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T01:35:31+09:00",
+ "lastRun": "2026-12-17T02:06:03+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -41,23 +41,22 @@
    "events": 1
   },
   "news": {
-   "ok": true,
-   "seen": 0,
-   "events": 0
+   "ok": false,
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EB%B9%97%EC%8D%B8%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20when%3A7d&hl=ko&g"
   }
  },
  "logos": {
-  "upbit": "받음",
-  "bithumb": "받음",
-  "coinone": "받음",
-  "korbit": "받음",
-  "gopax": "받음",
-  "binance": "받음",
-  "bybit": "받음",
-  "okx": "받음",
-  "bitget": "받음",
-  "gate": "받음"
+  "upbit": "있음",
+  "bithumb": "있음",
+  "coinone": "있음",
+  "korbit": "있음",
+  "gopax": "있음",
+  "binance": "있음",
+  "bybit": "있음",
+  "okx": "있음",
+  "bitget": "있음",
+  "gate": "있음"
  },
  "added": 0,
- "total": 33
+ "total": 31
 }
