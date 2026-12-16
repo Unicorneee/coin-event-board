@@ -1956,6 +1956,129 @@
   "curated": true
  },
  {
+  "ex": "okx",
+  "title": "OKX × STRN Trade to Earn: Trade STRN to Share a 1,800,000 STRN Reward Pool",
+  "url": "https://www.okx.com/help/okx-strn-trade-to-earn-trade-strn-to-share-a-1-800-000-strn-reward-pool",
+  "posted": "2026-12-09",
+  "start": "",
+  "end": "",
+  "src": "공식 공지",
+  "period": "",
+  "id": "okx-c4d7114971",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T08:11:06+09:00",
+  "summary": "OKX Support center Announcements Latest events Article OKX × STRN Trade to Earn: Trade STRN to Share a 1,800,000 STRN",
+  "reward": "up to 13,000 STRN",
+  "eligibility": "",
+  "how": "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade STRN/USDT spot during…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Published on Dec 9, 2026 5 min read Dear OKX users, OKX is pleased to launch the STRN Trade to Earn campaign.",
+     "Enroll and trade STRN/USDT for a chance to share a total reward pool of 1,800,000 STRN!"
+    ]
+   },
+   {
+    "h": "기간",
+    "items": [
+     "December 9, 2026, 12:30 (UTC) — December 16, 2026, 12:30 (UTC) Join Now Campaign details Item Rule Total rewards 1,800,000 STRN Eligible Spot Trading Pair STRN/…",
+     "Effective volume = Σ (qualifying fill volume × pair multiplier × applicable early-bird multiplier) × cumulative trading-days multiplier.",
+     "Trading pair multiplier All eligible pairs use 1.00×.",
+     "Early-bird multiplier Earlier trades receive a higher multiplier."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade STRN/USDT spot during…",
+     "The minimum is 2,000 USDT equivalent in cumulative raw trading volume before multipliers.",
+     "Once you meet the minimum, your reward share is based on your effective trading volume.",
+     "Rewards will be distributed by December 19, 2026, 12:30 (UTC)."
+    ]
+   }
+  ],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+   "steps": [
+    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료 후 해지·환매 일정 확인"
+   ],
+   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
+   "risks": [
+    "락업 기간 중 출금 불가",
+    "보상 토큰 가격 하락",
+    "거래소 리스크",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 08:11"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "okx",
+  "title": "OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA",
+  "url": "https://www.okx.com/help/okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
+  "posted": "2026-12-10",
+  "start": "",
+  "end": "",
+  "src": "공식 공지",
+  "period": "",
+  "id": "okx-392f5aaa64",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T08:11:05+09:00",
+  "summary": "OKX Support center Announcements Latest events Article OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA Published on Dec 10, 2026 5 min read Dear OKX users, OKX is pleased to launch the ZETA Trade to Earn campaign…",
+  "reward": "up to 22,500 ZETA",
+  "eligibility": "",
+  "how": "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade ZETA/USDT spot during…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 11, 2026, 06:00 (UTC) — December 17, 2026, 06:00 (UTC) Join Now Campaign details Item Rule Total rewards 3,000,000 ZETA Eligible Spot Trading Pair ZETA…",
+     "Effective volume = Σ (qualifying fill volume × pair multiplier × applicable early-bird multiplier) × cumulative trading-days multiplier.",
+     "Trading pair multiplier All eligible pairs use 1.00×.",
+     "Early-bird multiplier Earlier trades receive a higher multiplier."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade ZETA/USDT spot during…",
+     "The minimum is 1,000 USDT equivalent in cumulative raw trading volume before multipliers.",
+     "Once you meet the minimum, your reward share is based on your effective trading volume.",
+     "Rewards are expected by December 20, 2026, 06:00 (UTC)."
+    ]
+   }
+  ],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+   "steps": [
+    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료 후 해지·환매 일정 확인"
+   ],
+   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
+   "risks": [
+    "락업 기간 중 출금 불가",
+    "보상 토큰 가격 하락",
+    "거래소 리스크",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 08:11"
+  },
+  "tries": 1
+ },
+ {
   "id": "binance-academy-btc-quiz",
   "ex": "binance",
   "cat": "퀴즈",
@@ -2009,5 +2132,107 @@
    }
   ],
   "curated": true
+ },
+ {
+  "ex": "okx",
+  "title": "OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT",
+  "url": "https://www.okx.com/help/okx-hold-to-earn-hold-select-tokenised-stocks-to-share-500000-usdt",
+  "posted": "2026-12-14",
+  "start": "",
+  "end": "",
+  "src": "공식 공지",
+  "period": "",
+  "id": "okx-6ef701874d",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T08:11:03+09:00",
+  "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT Published on Dec 15, 2026 9 min read Hold to Earn is a promotional rewards programme under Fl…",
+  "reward": "Share 500,000 USDT",
+  "eligibility": "",
+  "how": "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "15 December 2026, 00:00 – 14 January 2027, 00:00 (UTC) Total"
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "5 00,000 USDT Pool information Item Details Eligible assets xSPY xANT xSKHY xCRCL xMSTR xSPCX xSNDK xMU xQQQ xGOOGL xINTC xTSLA xNVDA xAMZN xAAPL xMETA Eligible…",
+     "Reward asset USDT Reward mode Share of a daily reward pool Minimum daily qualifying holding value USD 100 Maximum rewards per user per UTC day 650 USDT All elig…",
+     "They are not separate subscription pools."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
+     "Enrollment must be successful before you can be considered for rewards; holding an eligible asset alone does not enroll you automatically.",
+     "Rewards start from 00:00:00 UTC on the next UTC day after successful enrollment.",
+     "No rewards accrue for the UTC day on which you enroll."
+    ]
+   }
+  ],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+   "steps": [
+    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료 후 해지·환매 일정 확인"
+   ],
+   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
+   "risks": [
+    "락업 기간 중 출금 불가",
+    "보상 토큰 가격 하락",
+    "거래소 리스크",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 08:11"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "okx",
+  "title": "CFX (Conflux) Onchain Earn Service Impact Notice",
+  "url": "https://www.okx.com/help/cfx-conflux-onchain-earn-service-impact-notice",
+  "posted": "2026-12-14",
+  "start": "",
+  "end": "",
+  "src": "공식 공지",
+  "period": "",
+  "id": "okx-f8fbe57e49",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T08:11:07+09:00",
+  "summary": "OKX Support center Announcements Earn and Loan Article CFX (Conflux) Onchain Earn Service Impact Notice Published on Dec 14, 2026 2 min read Dear OKX users, Due to the ongoing Conflux (CFX) network upgrade, subscriptions…",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+   "steps": [
+    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료 후 해지·환매 일정 확인"
+   ],
+   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
+   "risks": [
+    "락업 기간 중 출금 불가",
+    "보상 토큰 가격 하락",
+    "거래소 리스크",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "auto": true,
+   "at": "2026-12-17 08:11"
+  },
+  "tries": 1
  }
 ]

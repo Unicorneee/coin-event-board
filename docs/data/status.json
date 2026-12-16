@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T07:40:21+09:00",
+ "lastRun": "2026-12-17T08:10:45+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -22,8 +22,9 @@
    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.gate.io/announcements/campaigns"
   },
   "okx": {
-   "ok": false,
-   "error": "HTTPError: 404 Client Error: Not Found for url: https://www.okx.com/help/section/announcements-latest-events"
+   "ok": true,
+   "seen": 50,
+   "events": 30
   },
   "upbit": {
    "ok": true,
@@ -58,6 +59,7 @@
   "bitget": "있음",
   "gate": "있음"
  },
- "added": 0,
- "total": 31
+ "ollama": "없음: ConnectionError",
+ "added": 4,
+ "total": 35
 }
