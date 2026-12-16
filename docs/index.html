@@ -66,7 +66,9 @@ header p{margin:0;opacity:.9;font-size:14px}
 main{padding:12px 0 60px}
 .list{display:grid;gap:10px}
 .ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;width:100%;padding:12px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
-.ex{width:54px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.4px}
+.ex{width:56px;display:grid;justify-items:center;gap:3px;color:var(--mute);font-size:10.5px;font-weight:500;letter-spacing:-.3px;white-space:nowrap}
+.ex i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px var(--rule);overflow:hidden;font-style:normal;font-size:13px;font-weight:700;color:#fff}
+.ex i img{width:30px;height:30px;object-fit:contain}
 .ev h3{margin:0;font-size:15px;line-height:1.35;font-weight:500}
 .meta{font-size:12.5px;color:var(--mute);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
 .vd{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid currentColor}
@@ -124,7 +126,8 @@ let events=[],status=null,mine=ls.get("mine",{}),seen=ls.get("seen",null),filt=l
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const dleft=e=>{const d=pd(e.end);return d?Math.round((d-today())/864e5):null};
-const ddTxt=n=>n==null?"기간 확인":n<0?"종료":n===0?"D-day":"D-"+n;
+const ddTxt=(n,e)=>n==null?(e&&e.ongoing?"상시":"기간 미정"):n<0?"종료":n===0?"D-day":"D-"+n;
+const logo=(k,x)=>`<span class="ex"><i style="background:${x[1]}"><img src="logos/${k}.png" alt="" onload="this.parentNode.style.background='#fff'" onerror="this.remove();this.parentNode.textContent='${x[0].slice(0,2)}'"></i>${esc(x[0])}</span>`;
 const isNew=e=>seen?!seen.includes(e.id):false;
 const title=e=>e.title_ko||e.title;
 
@@ -170,16 +173,18 @@ function render(){
  document.querySelector("#kNew+span").textContent="새로 올라옴";
  const a=shown();
  $("#list").innerHTML=a.length?a.map(e=>{const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),st=e.strategy||{},m=mine[e.id];
-  return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}"><span class="ex" style="background:${x[1]}">${esc(x[0])}</span><span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span></span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
+  return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span></span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n,e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
 }
+const per=e=>e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 (종료일 미정)":"");
 const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
- if(tab==="sum")return `<dl class="kv"><dt>기간</dt><dd>${esc(e.period||((e.start||"?")+" ~ "+(e.end||"원문 확인")))}</dd><dt>대상</dt><dd>${esc(e.eligibility||"원문 확인")}</dd><dt>보상</dt><dd>${esc(e.reward||"원문 확인")}</dd><dt>참여</dt><dd>${esc(e.how||"원문 확인")}</dd><dt>공지일</dt><dd>${esc(e.posted||"-")}</dd></dl>
+ if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+  ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
   ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
   ${e.summary?`<div class="blk"><h4>한눈에 보기</h4>${esc(e.summary)}</div>`:""}
   ${(e.rules||[]).length?`<div class="blk"><h4>꼭 알아둘 점</h4><ul>${li(e.rules)}</ul></div>`:""}`;
- if(tab==="det")return ((e.detail||[]).length?e.detail.map(s=>`<div class="blk"><h4>${esc(s.h)}</h4><ul>${li(s.items)}</ul></div>`).join(""):`<p class="src">자동 수집된 공지라 항목별 정리가 없습니다. 위 '원문 공지 열기'로 확인하거나 아래 'Claude에게 물어보기'를 쓰세요.</p>`)+`<p class="src" style="margin-top:12px">조건 해석이 갈리면 원문이 우선합니다. 출처: ${esc(e.src||"")}</p>`;
+ if(tab==="det")return ((e.detail||[]).length?e.detail.map(s=>`<div class="blk"><h4>${esc(s.h)}</h4><ul>${li(s.items)}</ul></div>`).join(""):`<p class="src">이 공지는 본문을 아직 읽지 못했습니다(다음 수집 때 재시도). 위 '원문 공지 열기'로 확인하세요.</p>`)+`<p class="src" style="margin-top:12px">${e.excerpt?(EX[e.ex]&&EX[e.ex][2]==="해외"?"원문(영문) 단락을 그대로 발췌했습니다. ":"원문 단락을 그대로 발췌했습니다. "):""}조건 해석이 갈리면 원문이 우선합니다. 출처: ${esc(e.src||"")}</p>`;
  return `${st.summary?`<div class="blk"><h4><span class="tag" style="background:${VC[st.verdict]||"#666"}">${esc(st.verdict||"")}</span> ${esc(st.summary)}</h4></div>`:""}
   ${(st.steps||[]).length?`<div class="blk"><h4>실행 순서</h4><ol>${li(st.steps)}</ol></div>`:""}
   ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}</div>`:""}
@@ -190,9 +195,9 @@ function detail(id){
  const e=events.find(x=>x.id===id);if(!e)return;openId=id;
  const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),u=okUrl(e.url),m=mine[id],p=$("#panel"),top=p.scrollTop;
  p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button>
- <span class="tag" style="background:${x[1]}">${esc(x[0])}</span> <span class="src">${esc(e.cat||"")}</span>
+ <span style="display:inline-flex;align-items:center;gap:8px">${logo(e.ex,x).replace('class="ex"','class="ex" style="width:auto;grid-auto-flow:column;gap:6px;font-size:13px"')}</span> <span class="src">· ${esc(e.cat||"")}</span>
  <h2>${esc(title(e))}</h2>
- <p class="per"><b>${ddTxt(n)}</b> · ${esc(e.period||((e.start||"?")+" ~ "+(e.end||"원문 확인")))}</p>
+ <p class="per"><b>${ddTxt(n,e)}</b>${per(e)?" · "+esc(per(e)):""}</p>
  ${u?`<a class="open" href="${esc(u)}" target="_blank" rel="noopener">원문 공지 열기 ↗</a>`:""}
  <div class="mine">${Object.entries(MS).map(([k,v])=>`<button data-m="${k}" aria-pressed="${m===k}">${v}</button>`).join("")}</div>
  <div class="tabs" role="tablist">${[["sum","요약"],["det","공지 상세"],["str","공략 전략"]].map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${v}</button>`).join("")}</div>

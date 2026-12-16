@@ -211,6 +211,18 @@ def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
             s, e = _d(y1, a, d1), _d(y2, b, d2)
             if s and e and e >= s:
                 return s, e
+    # 2-1) 종료일만 있는 공지: "ends at 2026-12-08 23:59", "until 2026-12-31", "2026.12.24까지"
+    m = re.search(r"(?:\bends?\b|\bend on\b|\bending\b|\buntil\b|\bthrough\b|\bclos(?:e|es|ing)\b|\bexpires?\b|마감|종료)"
+                  r"[^0-9]{0,30}(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})", t, re.I)
+    if m:
+        e = _d(*m.groups())
+        if e:
+            return "", e
+    m = re.search(r"(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})일?\s?(?:\([^)]{1,3}\))?\s?(?:\d{1,2}:\d{2}\s?)?까지", t)
+    if m:
+        e = _d(*m.groups())
+        if e:
+            return "", e
     # 3) 12월 1일 ~ 1월 9일 (연도 없음)
     m = re.search(r"(\d{1,2})월\s?(\d{1,2})일[^~]{0,20}?~\s*(?:(20\d\d)년\s?)?(\d{1,2})월\s?(\d{1,2})일", t)
     if m:
@@ -291,17 +303,147 @@ def detail_text(url: str, ex: str = "") -> str:
     return page_text(url)
 
 
+SECTIONS = [  # (표시 이름, 본문에서 찾을 제목들)
+    ("기간", ["promotion period", "activity period", "campaign period", "event period", "competition period",
+            "registration period", "이벤트 기간", "참여 기간", "진행 기간"]),
+    ("대상", ["eligibility", "eligible users", "who can participate", "who is eligible", "참여 대상", "이벤트 대상", "대상 :"]),
+    ("참여 방법", ["how to participate", "how to join", "how to qualify", "participation method", "참여 방법", "참여방법"]),
+    ("보상", ["rewards", "reward structure", "reward pool", "prize pool", "promotion details", "activity details",
+            "campaign details", "key updates", "경품", "혜택 안내", "보상 안내", "리워드"]),
+    ("유의사항", ["terms & conditions", "terms and conditions", "유의사항", "유의 사항"]),
+]
+BOILER = re.compile(r"(Fellow Binancians,?|This is a general announcement\.?|Dear (?:Bybit|Gate|OKX|Bitget)? ?(?:Traders|Users|users|Gate Users),?|"
+                    r"Products and services referred to here may not be available in your region\.?)", re.I)
+
+
+def _cut(txt: str, n: int) -> str:
+    txt = txt.strip(" :-–—•·■●▶")
+    if len(txt) <= n:
+        return txt
+    cut = txt[:n]
+    i = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("다. "))
+    return (cut[:i + 1] if i > n * 0.5 else cut.rstrip() + "…").strip()
+
+
+def extract_fields(text: str, title: str = "") -> dict:
+    """공지 본문에서 기간·대상·참여 방법·보상·유의사항 단락을 짧게 뽑음 (AI 미사용)."""
+    t = BOILER.sub(" ", re.sub(r"\s+", " ", text or "")).strip()
+    low = t.lower()
+    marks = []
+    for label, keys in SECTIONS:
+        best = None
+        for k in keys:
+            # 제목처럼 쓰인 경우만: 뒤에 ':' 가 오거나, 앞이 문장 경계(■·•·마침표 등)이고 뒤가 대문자/숫자/한글로 시작
+            for m in re.finditer(re.escape(k), low):
+                i, j = m.start(), m.end()
+                after = t[j:j + 3]
+                before = t[max(0, i - 2):i]
+                colon = after.lstrip().startswith((":", "："))
+                boundary = i == 0 or re.search(r"[.!?■●•▶\]\)]\s*$|^\s*$", before) is not None
+                starts = re.match(r"\s*[A-Z0-9가-힣\[(]", after) is not None
+                if colon or (boundary and starts and t[i].isupper() or boundary and k[0] >= "가"):
+                    best = (i, j + (len(after) - len(after.lstrip())) + (1 if colon else 0), label)
+                    break
+            if best:
+                break
+        if best:
+            marks.append(best)
+    marks.sort()
+    out, detail = {}, []
+    for n, (i, j, label) in enumerate(marks):
+        end = marks[n + 1][0] if n + 1 < len(marks) else min(len(t), j + 600)
+        seg = t[j:end].strip(" :")
+        if not seg:
+            continue
+        sents = [x.strip() for x in re.split(r"(?<=[.!?。])\s+|(?<=다\.)\s+|\s(?=\d\.\s)|\s(?=[•■●▶-]\s)", seg) if len(x.strip()) > 3]
+        items = [_cut(x, 160) for x in sents[:4]]
+        if items:
+            detail.append({"h": label, "items": items})
+        key = {"대상": "eligibility", "참여 방법": "how", "보상": "reward"}.get(label)
+        if key and not out.get(key):
+            out[key] = _cut(seg, 160)
+    # 보상: 본문에 단락이 없으면 제목의 금액 표현 사용
+    if not out.get("reward"):
+        m = re.search(r"((?:share|up to|win|earn|총)[^.!|]{0,40}?\d[\d,.]*\s?(?:%\s?APR|USDT|USDC|USD1|BNB|BTC|ETH|XRP|원|만원|[A-Z]{2,8})(?:\s(?:in|worth|상당)[^.!|]{0,25})?)", title, re.I)
+        if m:
+            out["reward"] = m.group(1).strip()
+    # 요약: 첫 단락 제목 앞까지의 도입부 1~2문장
+    body = t[:marks[0][0]] if marks else t
+    if title and body.lower().startswith(title.lower()[:30]):
+        body = body[len(title):]
+    first = " ".join(re.split(r"(?<=[.!?])\s+", body.strip())[:2])
+    if len(first) >= 25:
+        out["summary"] = _cut(first, 220)
+    if detail:
+        out["detail"] = detail
+    if re.search(r"until further notice|별도 (?:공지|안내) 시까지|상시 진행|no end date", low):
+        out["ongoing"] = True
+    return out
+
+
+def fill_fields(ev: dict, text: str) -> None:
+    f = extract_fields(text, ev.get("title", ""))
+    for k in ("reward", "eligibility", "how"):
+        if f.get(k) and not ev.get(k):
+            ev[k] = f[k]
+    if f.get("summary") and (not ev.get("summary") or ev["summary"].startswith("자동 수집된 공지")):
+        ev["summary"] = f["summary"]
+    if f.get("detail") and not ev.get("detail"):
+        ev["detail"] = f["detail"]
+    if f.get("ongoing") and not ev.get("end"):
+        ev["ongoing"] = True
+        ev["period"] = ev.get("period") or "종료일 미정 (별도 공지 시까지)"
+    if f.get("detail") or f.get("summary"):
+        ev["excerpt"] = True  # 화면에 '원문 발췌' 표시
+
+
 def fill_period(ev: dict, text: str) -> None:
     if ev.get("end") or not text:
         return
     s, e = extract_period(text)
     if not e:
         return
-    ev["start"] = ev.get("start") or s
+    ev["start"] = ev.get("start") or s or ""
     ev["end"] = e
     if not ev.get("period"):
         tz = " (공지 시간 UTC 기준 — 한국 시간은 +9시간)" if "UTC" in text[:6000] else ""
-        ev["period"] = f"{s} ~ {e}{tz}"
+        ev["period"] = (f"{s} ~ {e}" if s else f"~ {e} 종료") + tz
+
+
+def debug_dump(ev: dict, text: str) -> None:
+    """iMac에서만: 본문 원문을 로컬 폴더에 저장해 추출 규칙 점검용으로 씀 (저장소에는 올라가지 않음)."""
+    d = os.environ.get("DEBUG_DIR")
+    if d and text:
+        Path(d).mkdir(parents=True, exist_ok=True)
+        (Path(d) / f"{ev['id']}.txt").write_text(f"{ev['title']}\n{ev['url']}\n\n{text[:20000]}", encoding="utf-8")
+
+
+LOGO_DOMAINS = {"upbit": "upbit.com", "bithumb": "bithumb.com", "coinone": "coinone.co.kr", "korbit": "korbit.co.kr",
+                "gopax": "gopax.co.kr", "binance": "binance.com", "bybit": "bybit.com", "okx": "okx.com",
+                "bitget": "bitget.com", "gate": "gate.com"}
+
+
+def ensure_logos() -> dict:
+    """거래소 아이콘이 없으면 한 번만 받아 docs/logos/ 에 저장."""
+    folder = ROOT / "docs" / "logos"
+    folder.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for ex, dom in LOGO_DOMAINS.items():
+        f = folder / f"{ex}.png"
+        if f.exists() and f.stat().st_size > 200:
+            result[ex] = "있음"
+            continue
+        for u in (f"https://www.google.com/s2/favicons?domain={dom}&sz=128", f"https://icons.duckduckgo.com/ip3/{dom}.ico"):
+            try:
+                r = http_get(u)
+                if len(r.content) > 200:
+                    f.write_bytes(r.content)
+                    result[ex] = "받음"
+                    break
+            except Exception:  # noqa: BLE001
+                continue
+        result.setdefault(ex, "실패")
+    return result
 
 
 def page_text(url: str) -> str:
@@ -583,6 +725,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             try:
                 text = fetch_detail(ev["url"], ev["ex"])
                 fill_period(ev, text)
+                fill_fields(ev, text)
+                debug_dump(ev, text)
                 time.sleep(1)
             except Exception as e:  # noqa: BLE001
                 print(f"  본문 읽기 실패 {ev['url']}: {e}", file=sys.stderr)
@@ -609,12 +753,16 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     for ev in events:
         if detail_budget <= 0:
             break
-        if ev.get("curated") or ev.get("end") or ev.get("tries", 0) >= 3 or ev.get("src", "").startswith("언론"):
+        need = not ev.get("ongoing") and (not ev.get("end") or not ev.get("detail"))
+        if ev.get("curated") or not need or ev.get("tries", 0) >= 4 or ev.get("src", "").startswith("언론"):
             continue
         detail_budget -= 1
         ev["tries"] = ev.get("tries", 0) + 1
         try:
-            fill_period(ev, fetch_detail(ev["url"], ev["ex"]))
+            text = fetch_detail(ev["url"], ev["ex"])
+            fill_period(ev, text)
+            fill_fields(ev, text)
+            debug_dump(ev, text)
             time.sleep(1)
         except Exception as e:  # noqa: BLE001
             print(f"  기간 보강 실패 {ev['url']}: {e}", file=sys.stderr)
@@ -623,6 +771,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     drop_before = (now_kst() - dt.timedelta(days=KEEP_ENDED_DAYS)).strftime("%Y-%m-%d")
     events = [e for e in events if not e.get("end") or e["end"] >= drop_before]
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
+    try:
+        status["logos"] = ensure_logos()
+    except Exception as e:  # noqa: BLE001
+        status["logos"] = {"error": str(e)[:100]}
     status["added"] = len(fresh)
     status["total"] = len(events)
     save_json(EVENTS_FILE, events)

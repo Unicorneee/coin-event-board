@@ -7,6 +7,7 @@ import collect as C
 tmp = Path(tempfile.mkdtemp())
 C.DATA = tmp; C.EVENTS_FILE = tmp / "events.json"; C.STATUS_FILE = tmp / "status.json"; C.STATE_FILE = tmp / "notify_state.json"
 today = C.today_str()
+C.ensure_logos = lambda: {}  # 테스트에서는 아이콘 다운로드 안 함
 
 # 1) 필터
 assert C.is_event("Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers")
