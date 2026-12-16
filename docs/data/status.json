@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T01:05:19+09:00",
+ "lastRun": "2026-12-17T01:35:31+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -45,6 +45,18 @@
    "seen": 0,
    "events": 0
   }
+ },
+ "logos": {
+  "upbit": "받음",
+  "bithumb": "받음",
+  "coinone": "받음",
+  "korbit": "받음",
+  "gopax": "받음",
+  "binance": "받음",
+  "bybit": "받음",
+  "okx": "받음",
+  "bitget": "받음",
+  "gate": "받음"
  },
  "added": 0,
  "total": 33
