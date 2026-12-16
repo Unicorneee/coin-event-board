@@ -516,6 +516,8 @@ def tg_send(text: str, post=requests.post) -> bool:
 
 
 def notify(events, fresh, post=requests.post, site_url=None):
+    if not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
+        return []  # 알림 설정이 없는 실행기는 알림 기록을 건드리지 않음 (다른 실행기가 보낼 수 있게)
     state = load_json(STATE_FILE, None)
     first_run = state is None
     state = state or {"new": [], "d1": [], "d1_day": ""}
