@@ -422,7 +422,7 @@ def collect(sources=SOURCES, fetch_detail=page_text):
     events = load_json(EVENTS_FILE, [])
     by_url = {e.get("url"): e for e in events}
     titles = {(e["ex"], norm_title(e["title"])) for e in events}
-    status = {"lastRun": now_kst().isoformat(timespec="seconds"), "sources": {}}
+    status = {"lastRun": now_kst().isoformat(timespec="seconds"), "runner": os.environ.get("RUNNER", "github"), "sources": {}}
     fresh = []
     cutoff = (now_kst() - dt.timedelta(days=NEW_WINDOW_DAYS)).strftime("%Y-%m-%d")
 

@@ -18,12 +18,29 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: iMac이 최근 75분 안에 수집했으면 건너뜀 (iMac 꺼지면 자동으로 GitHub가 대신 수집)
+        id: gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as dt
+          skip = False
+          try:
+              s = json.load(open("docs/data/status.json"))
+              age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(s["lastRun"])).total_seconds() / 60
+              skip = s.get("runner") == "imac" and age < 75 and "${{ github.event_name }}" == "schedule"
+          except Exception:
+              pass
+          print("skip=" + ("true" if skip else "false"))
+          PY
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+        if: steps.gate.outputs.skip != 'true'
       - name: 수집
+        if: steps.gate.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -31,6 +48,7 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python scripts/collect.py
       - name: 결과 저장
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "event-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
