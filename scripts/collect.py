@@ -706,6 +706,7 @@ def src_news():
     """국내 거래소 이벤트 보도 (Google 뉴스 RSS). 거래소명+이벤트 단어가 제목에 모두 있어야 채택."""
     out = []
     for ex, name in NEWS_QUERIES:
+        time.sleep(3)  # 뉴스 검색 과다 요청(429) 방지
         q = urllib.parse.quote(f"{name} 이벤트 when:7d")
         r = http_get(f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko")
         soup = BeautifulSoup(r.text, "xml")
