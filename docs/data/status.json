@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T02:06:03+09:00",
+ "lastRun": "2026-12-17T02:36:29+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -41,8 +41,9 @@
    "events": 1
   },
   "news": {
-   "ok": false,
-   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EB%B9%97%EC%8D%B8%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20when%3A7d&hl=ko&g"
+   "ok": true,
+   "seen": 0,
+   "events": 0
   }
  },
  "logos": {
