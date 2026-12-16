@@ -195,7 +195,7 @@ function detail(id){
  const e=events.find(x=>x.id===id);if(!e)return;openId=id;
  const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),u=okUrl(e.url),m=mine[id],p=$("#panel"),top=p.scrollTop;
  p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button>
- <span style="display:inline-flex;align-items:center;gap:8px">${logo(e.ex,x).replace('class="ex"','class="ex" style="width:auto;grid-auto-flow:column;gap:6px;font-size:13px"')}</span> <span class="src">· ${esc(e.cat||"")}</span>
+ <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px"><span class="ex" style="width:auto"><i style="background:${x[1]}"><img src="logos/${e.ex}.png" alt="" onload="this.parentNode.style.background='#fff'" onerror="this.remove();this.parentNode.textContent='${x[0].slice(0,2)}'"></i></span><b>${esc(x[0])}</b><span class="src">· ${esc(e.cat||"")}</span></span>
  <h2>${esc(title(e))}</h2>
  <p class="per"><b>${ddTxt(n,e)}</b>${per(e)?" · "+esc(per(e)):""}</p>
  ${u?`<a class="open" href="${esc(u)}" target="_blank" rel="noopener">원문 공지 열기 ↗</a>`:""}
