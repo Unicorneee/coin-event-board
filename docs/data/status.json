@@ -1,13 +1,16 @@
 {
- "lastRun": "2026-12-16T09:53:23+09:00",
+ "lastRun": "2026-12-16T21:00:04+09:00",
+ "runner": "github",
  "sources": {
   "binance": {
-   "ok": false,
-   "error": "HTTPError: 400 Client Error: Bad Request for url: https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=93&pageNo=1&pageSize=3"
+   "ok": true,
+   "seen": 20,
+   "events": 15
   },
   "bybit": {
-   "ok": false,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=latest_activities&limit=50"
+   "ok": true,
+   "seen": 17,
+   "events": 9
   },
   "bitget": {
    "ok": true,
@@ -32,8 +35,8 @@
   },
   "coinone": {
    "ok": true,
-   "seen": 24,
-   "events": 5
+   "seen": 22,
+   "events": 4
   },
   "news": {
    "ok": true,
@@ -41,6 +44,6 @@
    "events": 1
   }
  },
- "added": 5,
- "total": 21
+ "added": 19,
+ "total": 39
 }
