@@ -1032,9 +1032,9 @@
  },
  {
   "ex": "coinone",
-  "title": "수수료 이벤트 지금 코인원에서 API로 거래하면 수수료가 완전 무료! 2026-08-21",
+  "title": "지금 코인원에서 API로 거래하면 수수료가 완전 무료!",
   "url": "https://coinone.co.kr/info/notice/5677",
-  "posted": "2026-12-16",
+  "posted": "2026-08-21",
   "start": "2026-08-19",
   "end": "2027-08-18",
   "src": "공식 공지",
@@ -1065,9 +1065,9 @@
  },
  {
   "ex": "coinone",
-  "title": "수수료 이벤트 [코인원] 거래도, 빌리기도 수수료 완전 무료! 2026-08-26",
+  "title": "[코인원] 거래도, 빌리기도 수수료 완전 무료!",
   "url": "https://coinone.co.kr/info/notice/5702",
-  "posted": "2026-12-16",
+  "posted": "2026-08-26",
   "start": "2026-10-02",
   "end": "2027-10-01",
   "src": "공식 공지",
@@ -1228,35 +1228,5 @@
    }
   ],
   "curated": true
- },
- {
-  "ex": "upbit",
-  "title": "데이터 재단, 네트워크 등록 데이터 1억건 돌파…업비트서 '빅 DATA 챌린지' 진행",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9KNnJDRzgxTE05bnlkUzlyNnlmaUNKTHBqVXMwUnlRdVJYa1lWTnFZMjhvLXQ2Zm9EMnRuU3FyemJ4c2o0YlBWSG1IamJFY1NQbWRYeUpmbk04alh2cTd5U0tLbmJJbkNjTlUtQw?oc=5",
-  "posted": "2026-12-15",
-  "start": "",
-  "end": "",
-  "src": "언론 보도(TradingView)",
-  "period": "",
-  "id": "upbit-b5809c53e7",
-  "cat": "기타",
-  "addedAt": "2026-12-16T09:53:31+09:00",
-  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
-   "risks": [],
-   "auto": true,
-   "at": "2026-12-16 09:53"
-  }
  }
 ]

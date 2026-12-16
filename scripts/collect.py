@@ -27,8 +27,9 @@ STATUS_FILE = DATA / "status.json"
 STATE_FILE = DATA / "notify_state.json"
 
 UA = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-    "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 TIMEOUT = 20
 MAX_DETAIL_FETCH = 15      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
@@ -59,8 +60,8 @@ def ms_to_kst(ms) -> str:
         return ""
 
 
-def http_get(url: str, **kw) -> requests.Response:
-    r = requests.get(url, headers=UA, timeout=TIMEOUT, **kw)
+def http_get(url: str, headers=None, **kw) -> requests.Response:
+    r = requests.get(url, headers={**UA, **(headers or {})}, timeout=TIMEOUT, **kw)
     r.raise_for_status()
     return r
 
@@ -239,9 +240,13 @@ def walk(obj):
             yield from walk(v)
 
 
-def src_bybit():  # 공식 API
-    r = http_get("https://api.bybit.com/v5/announcements/index",
-                 params={"locale": "en-US", "type": "latest_activities", "limit": 50}).json()
+def src_bybit():  # 공식 API → 실패 시 공지 사이트
+    try:
+        r = http_get("https://api.bybit.com/v5/announcements/index",
+                     params={"locale": "en-US", "type": "latest_activities", "limit": 50}).json()
+    except Exception:  # noqa: BLE001 — 미국 서버 차단 시
+        return anchors("https://announcements.bybit.com/en/?category=latest_activities&page=1",
+                       r"/article/", "bybit", "https://announcements.bybit.com")
     out = []
     for a in (r.get("result") or {}).get("list") or []:
         s = a.get("startDateTimestamp") or a.get("startDataTimestamp")
@@ -260,8 +265,18 @@ def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기)
 
 
 def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구조 변경 시 실패할 수 있음
-    r = http_get("https://www.binance.com/bapi/composite/v1/public/cms/article/list/query",
-                 params={"type": 1, "catalogId": 93, "pageNo": 1, "pageSize": 30}).json()
+    hdr = {"clienttype": "web", "lang": "en", "Referer": "https://www.binance.com/en/support/announcement"}
+    params = {"type": 1, "catalogId": 93, "pageNo": 1, "pageSize": 20}
+    last = None
+    for u in ("https://www.binance.com/bapi/apex/v1/public/apex/cms/article/list/query",
+              "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query"):
+        try:
+            r = http_get(u, headers=hdr, params=params).json()
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+    else:
+        raise last
     out = []
     for a in walk(r):
         if a.get("code") and a.get("title") and isinstance(a.get("code"), str) and len(a["code"]) >= 16:
@@ -282,7 +297,13 @@ def anchors(url, pattern, ex, base, src="공식 공지"):
         if full in seen or len(title) < 6:
             continue
         seen.add(full)
-        out.append(item(ex, title, full, src=src))
+        posted = ""
+        m = re.search(r"\s*(20\d\d)[-.](\d{1,2})[-.](\d{1,2})\.?$", title)
+        if m:
+            posted = _d(*m.groups())
+            title = title[:m.start()].strip()
+        title = re.sub(r"^(수수료 이벤트|이벤트|공지|안내|거래|입출금)\s+", "", title)
+        out.append(item(ex, title, full, posted, src=src))
     return out
 
 
@@ -325,7 +346,8 @@ def src_news():
         soup = BeautifulSoup(r.text, "xml")
         for it in soup.find_all("item")[:15]:
             title = (it.title.get_text() if it.title else "").rsplit(" - ", 1)[0]
-            if name not in title or not is_event(title):
+            strong = ("이벤트", "에어드랍", "에어드롭", "프로모션", "경품", "페이백", "랭킹전", "리워드", "캐시백", "증정", "지급")
+            if name not in title or not is_event(title) or not any(w in title for w in strong):
                 continue
             link = it.link.get_text() if it.link else ""
             pub = it.pubDate.get_text() if it.pubDate else ""
