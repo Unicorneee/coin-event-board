@@ -1,16 +1,16 @@
 {
- "lastRun": "2026-12-16T21:00:04+09:00",
- "runner": "github",
+ "lastRun": "2026-12-17T00:04:36+09:00",
+ "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
-   "events": 15
+   "events": 14
   },
   "bybit": {
    "ok": true,
-   "seen": 17,
-   "events": 9
+   "seen": 50,
+   "events": 31
   },
   "bitget": {
    "ok": true,
@@ -23,15 +23,17 @@
   },
   "okx": {
    "ok": false,
-   "error": "HTTPError: 404 Client Error: Not Found for url: https://www.okx.com/en-us/help/section/announcements-latest-events"
+   "error": "HTTPError: 404 Client Error: Not Found for url: https://www.okx.com/help/section/announcements-latest-events"
   },
   "upbit": {
-   "ok": false,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=20&category=event"
+   "ok": true,
+   "seen": 20,
+   "events": 18
   },
   "bithumb": {
-   "ok": false,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://feed.bithumb.com/notice?category=2"
+   "ok": true,
+   "seen": 30,
+   "events": 9
   },
   "coinone": {
    "ok": true,
@@ -44,6 +46,6 @@
    "events": 1
   }
  },
- "added": 19,
- "total": 39
+ "added": 9,
+ "total": 48
 }
