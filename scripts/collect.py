@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import html
 import json
 import os
 import re
@@ -211,6 +212,32 @@ def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
             s, e = _d(y1, a, d1), _d(y2, b, d2)
             if s and e and e >= s:
                 return s, e
+    # 1-1) Dec 2–16, 2026
+    m = re.search(r"([A-Z][a-z]{2,8})\.? (\d{1,2})\s?[–—-]\s?(\d{1,2}),? (20\d\d)", t)
+    if m and MONTHS.get(m.group(1)[:3].lower()):
+        mo = MONTHS[m.group(1)[:3].lower()]
+        s_, e_ = _d(m.group(4), mo, m.group(2)), _d(m.group(4), mo, m.group(3))
+        if s_ and e_ and e_ >= s_:
+            return s_, e_
+    # 1-2) 'for 1 month, starting ... Dec 14, 2026' / '... on Dec 14, 2026 ... for 1 month'
+    m = re.search(r"for (\d{1,2}|one|two|three) (month|week|day)s?", t, re.I)
+    d0 = re.search(r"(?:on|from|starting)\s+([A-Z][a-z]{2,8})\.? (\d{1,2}),? (20\d\d)", t)
+    if m and d0 and MONTHS.get(d0.group(1)[:3].lower()):
+        n = {"one": 1, "two": 2, "three": 3}.get(m.group(1).lower(), None) or int(m.group(1))
+        start = dt.date(int(d0.group(3)), MONTHS[d0.group(1)[:3].lower()], int(d0.group(2)))
+        unit = m.group(2).lower()
+        if unit == "month":
+            mm = start.month - 1 + n
+            end = dt.date(start.year + mm // 12, mm % 12 + 1, min(start.day, 28))
+        else:
+            end = start + dt.timedelta(days=n * (7 if unit == "week" else 1))
+        return start.isoformat(), end.isoformat()
+    # 2-0) 프로모션 변경·종료 공지: 'Effective from 2026-12-08 ...'
+    m = re.search(r"effective (?:from|as of|on)\s+(20\d\d)-(\d{1,2})-(\d{1,2})", t, re.I)
+    if m and re.search(r"standard (?:maker|trading|spot)|promotion (?:will )?end|zero[- ]fee", t, re.I):
+        e = _d(*m.groups())
+        if e:
+            return "", e
     # 2-1) 종료일만 있는 공지: "ends at 2026-12-08 23:59", "until 2026-12-31", "2026.12.24까지"
     m = re.search(r"(?:\bends?\b|\bend on\b|\bending\b|\buntil\b|\bthrough\b|\bclos(?:e|es|ing)\b|\bexpires?\b|마감|종료)"
                   r"[^0-9]{0,30}(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})", t, re.I)
@@ -303,21 +330,29 @@ def detail_text(url: str, ex: str = "") -> str:
     return page_text(url)
 
 
-SECTIONS = [  # (표시 이름, 본문에서 찾을 제목들)
-    ("기간", ["promotion period", "activity period", "campaign period", "event period", "competition period",
-            "registration period", "이벤트 기간", "참여 기간", "진행 기간"]),
-    ("대상", ["eligibility", "eligible users", "who can participate", "who is eligible", "참여 대상", "이벤트 대상", "대상 :"]),
-    ("참여 방법", ["how to participate", "how to join", "how to qualify", "participation method", "참여 방법", "참여방법"]),
-    ("보상", ["rewards", "reward structure", "reward pool", "prize pool", "promotion details", "activity details",
-            "campaign details", "key updates", "경품", "혜택 안내", "보상 안내", "리워드"]),
-    ("유의사항", ["terms & conditions", "terms and conditions", "유의사항", "유의 사항"]),
+HEADINGS = [  # (표시 이름, 강한 제목(대문자로 시작하면 콜론 없어도 인정), 약한 제목(콜론 필요))
+    ("기간", ["promotion periods", "promotion period", "activity period", "campaign period", "event period",
+            "competition period", "registration period"], ["period"]),
+    ("대상", ["registration criteria", "who can participate", "who is eligible", "eligibility criteria"],
+     ["eligibility", "eligible users", "eligible participants"]),
+    ("참여 방법", ["how to participate", "how to join", "how does it work", "how to get started", "how to qualify",
+               "how to earn", "general rules", "activity rules", "campaign rules"], ["tasks", "steps"]),
+    ("보상", ["rewards distribution", "reward distribution", "reward structure", "reward pool", "prize pool", "prize pools",
+            "offered products", "key updates", "reward details", "rewards details"], ["rewards", "reward", "prizes"]),
+    ("유의사항", ["terms & conditions", "terms and conditions", "event rules", "please note"], ["note", "notes"]),
 ]
-BOILER = re.compile(r"(Fellow Binancians,?|This is a general announcement\.?|Dear (?:Bybit|Gate|OKX|Bitget)? ?(?:Traders|Users|users|Gate Users),?|"
-                    r"Products and services referred to here may not be available in your region\.?)", re.I)
+KO_HEADS = [("기간", ["일정", "기간"]), ("참여 방법", ["참여", "방법"]), ("보상", ["경품", "보상", "혜택", "리워드"]),
+            ("대상", ["대상"]), ("유의사항", ["유의"])]
+BOILER = re.compile(r"(Fellow Binancians,?|This is a general announcement( and marketing communication)?\.?|"
+                    r"Products and services referred to here may not be available in your region\.?|Terms and conditions apply\.?|"
+                    r"안녕하세요\.? ?가장 신뢰받는 디지털 자산 거래소 업비트입니다\.?|Disclaimer: This is not available for users in the EEA\.?|"
+                    r"^\s*>\s?|^\s*Note:\s*)", re.I | re.M)
+REGION_ONLY = re.compile(r"(only (?:eligible )?users (?:in|from) the|exclusive(?:ly)? (?:to|for) users (?:in|from)|"
+                         r"only available (?:to|for) users (?:in|from))\s+(?:the\s+)?([A-Za-z ,&]+?)(?:\s+region|\s+who|[.,])", re.I)
 
 
 def _cut(txt: str, n: int) -> str:
-    txt = txt.strip(" :-–—•·■●▶")
+    txt = re.sub(r"\s+", " ", txt).strip(" :-–—•·■●▶|")
     if len(txt) <= n:
         return txt
     cut = txt[:n]
@@ -325,59 +360,133 @@ def _cut(txt: str, n: int) -> str:
     return (cut[:i + 1] if i > n * 0.5 else cut.rstrip() + "…").strip()
 
 
-def extract_fields(text: str, title: str = "") -> dict:
-    """공지 본문에서 기간·대상·참여 방법·보상·유의사항 단락을 짧게 뽑음 (AI 미사용)."""
-    t = BOILER.sub(" ", re.sub(r"\s+", " ", text or "")).strip()
+def clean_text(text: str) -> str:
+    t = html.unescape(text or "").replace("\xa0", " ")
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t)                 # 마크다운 이미지
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)               # 마크다운 링크 → 글자
+    t = re.sub(r"(\*\*|~~|__|\*)", "", t)
+    # 바이빗: 상단 메뉴 글자 제거 (Listing Billboard 이후, 제목·날짜 다음부터)
+    i = t.find("Listing Billboard")
+    if 0 <= i < 1500:
+        t = t[i + len("Listing Billboard"):]
+        m = re.search(r"([A-Z][a-z]{2} \d{1,2}, 20\d\d)\s+\1\s*", t[:600])
+        if m:
+            t = t[m.end():]
+    return BOILER.sub(" ", t)
+
+
+def _sents(seg: str, k: int = 4) -> list:
+    parts = re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z0-9가-힣])|\s(?=\d\.\s)|\s(?=[-•■●▶]\s)", seg)
+    return [_cut(x, 160) for x in parts if len(x.strip(" -•")) > 3][:k]
+
+
+def _md_fields(t: str) -> list:
+    """업비트식 마크다운: '## 제목' 단위로 나눠 분류."""
+    blocks, cur, buf = [], None, []
+    for line in t.splitlines():
+        m = re.match(r"\s*#{1,4}\s+(.+)", line)
+        if m:
+            if cur is not None:
+                blocks.append((cur, "\n".join(buf)))
+            cur, buf = m.group(1).strip(), []
+        else:
+            buf.append(line)
+    if cur is not None:
+        blocks.append((cur, "\n".join(buf)))
+    out, seen, missions = [], set(), []
+    for head, body in blocks:
+        if re.match(r"[①②③④⑤⑥⑦⑧⑨]", head):
+            missions.append(_cut(head.lstrip("①②③④⑤⑥⑦⑧⑨ "), 120))
+            continue
+        for label, keys in KO_HEADS:
+            if label not in seen and any(k in head for k in keys):
+                lines = [ln.strip(" -\t") for ln in body.splitlines()
+                         if ln.strip(" -\t*") and ln.count("|") < 2 and not ln.strip().startswith(("---", ":--"))]
+                items = [_cut(x, 160) for x in lines if not x.startswith("---")][:4]
+                if items:
+                    out.append({"h": label, "items": items})
+                    seen.add(label)
+                break
+    if missions:
+        out.append({"h": "미션·경품 구성", "items": missions[:6]})
+    return out
+
+
+def _plain_fields(t: str) -> list:
     low = t.lower()
     marks = []
-    for label, keys in SECTIONS:
-        best = None
-        for k in keys:
-            # 제목처럼 쓰인 경우만: 뒤에 ':' 가 오거나, 앞이 문장 경계(■·•·마침표 등)이고 뒤가 대문자/숫자/한글로 시작
-            for m in re.finditer(re.escape(k), low):
+    for label, strong, weak in HEADINGS:
+        found = None
+        for k in strong + weak:
+            for m in re.finditer(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", low):
                 i, j = m.start(), m.end()
-                after = t[j:j + 3]
-                before = t[max(0, i - 2):i]
-                colon = after.lstrip().startswith((":", "："))
-                boundary = i == 0 or re.search(r"[.!?■●•▶\]\)]\s*$|^\s*$", before) is not None
-                starts = re.match(r"\s*[A-Z0-9가-힣\[(]", after) is not None
-                if colon or (boundary and starts and t[i].isupper() or boundary and k[0] >= "가"):
-                    best = (i, j + (len(after) - len(after.lstrip())) + (1 if colon else 0), label)
+                rest = t[j:j + 4]
+                colon = rest.lstrip().startswith((":", "："))
+                if colon or (k in strong and t[i].isupper() and re.match(r"\s*[A-Z0-9(]", rest)):
+                    found = (i, j + (rest.find(":") + 1 if colon else 0), label)
                     break
-            if best:
+            if found:
                 break
-        if best:
-            marks.append(best)
+        if found:
+            marks.append(found)
     marks.sort()
-    out, detail = {}, []
+    out = []
     for n, (i, j, label) in enumerate(marks):
-        end = marks[n + 1][0] if n + 1 < len(marks) else min(len(t), j + 600)
-        seg = t[j:end].strip(" :")
-        if not seg:
-            continue
-        sents = [x.strip() for x in re.split(r"(?<=[.!?。])\s+|(?<=다\.)\s+|\s(?=\d\.\s)|\s(?=[•■●▶-]\s)", seg) if len(x.strip()) > 3]
-        items = [_cut(x, 160) for x in sents[:4]]
+        end = marks[n + 1][0] if n + 1 < len(marks) else min(len(t), j + 700)
+        items = _sents(t[j:end])
         if items:
-            detail.append({"h": label, "items": items})
-        key = {"대상": "eligibility", "참여 방법": "how", "보상": "reward"}.get(label)
+            out.append({"h": label, "items": items})
+    return out, (marks[0][0] if marks else None)
+
+
+def extract_fields(text: str, title: str = "") -> dict:
+    """공지 본문에서 기간·대상·참여 방법·보상·유의사항 단락을 짧게 뽑음 (AI 미사용)."""
+    t = clean_text(text)
+    out = {}
+    if re.search(r"(?m)^\s*#{1,4}\s", t):
+        detail, first_at = _md_fields(t), None
+        intro = re.split(r"(?m)^\s*(?:---|#{1,4}\s)", t)[0]
+    else:
+        t = re.sub(r"\s+", " ", t).strip()
+        detail, first_at = _plain_fields(t)
+        intro = t[:first_at] if first_at else t
+    # 보상: 제목의 금액 → 본문의 금액 표현 → 보상 단락 순
+    unit = r"\s?(?:%\s?APR|USDT|USDC|USD1|BNB|BTC|ETH|XRP|원|만원|[A-Z]{2,8})(?![a-z])"
+    m = None
+    for kw in (r"(?i:up to)", r"(?i:share of|share|pool of)", r"(?i:win)", r"총", r"(?i:earn)"):
+        pat = r"(" + kw + r"[^.!|]{0,30}?\d[\d,.]*" + unit + r"(?:\s(?:(?i:in|worth)|상당)[^.!|]{0,25})?)"
+        m = re.search(pat, title) or re.search(pat, t[:4000])
+        if m:
+            break
+    if m:
+        out["reward"] = _cut(re.sub(r"\s*(경품)?\s*받아가세요!?$", r" \1", m.group(1)).strip(), 120)
+    for d in detail:
+        key = {"대상": "eligibility", "참여 방법": "how", "보상": "reward"}.get(d["h"])
         if key and not out.get(key):
-            out[key] = _cut(seg, 160)
-    # 보상: 본문에 단락이 없으면 제목의 금액 표현 사용
+            out[key] = _cut(" ".join(d["items"][:2]), 160)
     if not out.get("reward"):
-        m = re.search(r"((?:share|up to|win|earn|총)[^.!|]{0,40}?\d[\d,.]*\s?(?:%\s?APR|USDT|USDC|USD1|BNB|BTC|ETH|XRP|원|만원|[A-Z]{2,8})(?:\s(?:in|worth|상당)[^.!|]{0,25})?)", title, re.I)
+        m = re.search(r"((?:share|up to|win|earn|총)[^.!|]{0,40}?\d[\d,.]*\s?(?:%\s?APR|USDT|USDC|USD1|BNB|BTC|ETH|XRP|원|만원|[A-Z]{2,8})"
+                      r"(?:\s(?:in|worth|상당|경품)[^.!|]{0,25})?)", title, re.I)
         if m:
             out["reward"] = m.group(1).strip()
-    # 요약: 첫 단락 제목 앞까지의 도입부 1~2문장
-    body = t[:marks[0][0]] if marks else t
-    if title and body.lower().startswith(title.lower()[:30]):
-        body = body[len(title):]
-    first = " ".join(re.split(r"(?<=[.!?])\s+", body.strip())[:2])
+    if not out.get("reward") and re.search(r"zero[- ]fees?|0 fees?|fee[- ]free|수수료 (?:무료|0)", title, re.I):
+        out["reward"] = "거래 수수료 무료 (대상 거래쌍·기간 한정)"
+    intro = re.sub(r"\s+", " ", intro).strip()
+    if title and intro.lower().startswith(title.lower()[:30]):
+        intro = intro[len(title):]
+    first = " ".join(re.split(r"(?<=[.!?])\s+", intro.strip())[:2])
     if len(first) >= 25:
         out["summary"] = _cut(first, 220)
     if detail:
         out["detail"] = detail
-    if re.search(r"until further notice|별도 (?:공지|안내) 시까지|상시 진행|no end date", low):
+    lowt = t.lower()
+    if re.search(r"until further notice|별도 (?:공지|안내) 시까지|상시 진행|no end date", lowt):
         out["ongoing"] = True
+    if re.search(r"본 이벤트는 종료|종료된 이벤트입니다|this (?:campaign|event|promotion) has (?:ended|concluded)", t, re.I):
+        out["ended"] = True
+    m = REGION_ONLY.search(t)
+    if m and REGION_RE.search(" " + m.group(2).lower() + " "):
+        out["region_only"] = m.group(2).strip()
     return out
 
 
@@ -393,6 +502,10 @@ def fill_fields(ev: dict, text: str) -> None:
     if f.get("ongoing") and not ev.get("end"):
         ev["ongoing"] = True
         ev["period"] = ev.get("period") or "종료일 미정 (별도 공지 시까지)"
+    if f.get("ended"):
+        ev["excluded"] = "종료된 이벤트"
+    if f.get("region_only"):
+        ev["excluded"] = f"지역 전용: {f['region_only']}"
     if f.get("detail") or f.get("summary"):
         ev["excerpt"] = True  # 화면에 '원문 발췌' 표시
 
@@ -769,7 +882,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
 
     # 종료 후 오래된 항목 정리
     drop_before = (now_kst() - dt.timedelta(days=KEEP_ENDED_DAYS)).strftime("%Y-%m-%d")
-    events = [e for e in events if not e.get("end") or e["end"] >= drop_before]
+    events = [e for e in events if (not e.get("end") or e["end"] >= drop_before) and not e.get("excluded")]
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:
         status["logos"] = ensure_logos()
