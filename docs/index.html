@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d63">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이벤트보드">
+<title>코인 거래소 이벤트 보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#93a1a3);--rule:light-dark(#e3e6e8,#22302f);--teal:light-dark(#0b5d63,#4fb3b9);--card:light-dark(#f6f8f8,#131d1f);--hot:light-dark(#c1121f,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--teal)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 18px}
+header h1{font:400 clamp(30px,7vw,44px)/1.05 "Libre Caslon Text","Noto Sans KR",serif;margin:0 0 6px}
+header p{margin:0;opacity:.9;font-size:14px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+.btn.main{background:#fff;color:#0b5d63;border-color:#fff;font-weight:700}
+.btn:disabled{opacity:.55}
+#status{font-size:13px;opacity:.9}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px}
+.kpi b{display:block;font-size:24px;line-height:1.1}
+.kpi span{font-size:12px;opacity:.85}
+</style>
+<header><div class="wrap">
+<h1>거래소 이벤트 보드</h1>
+<p>국내 · 해외 거래소 진행 중 이벤트 — 마감 임박순</p>
+<div class="kpi"><div><b id="kAll">–</b><span>진행 중</span></div><div><b id="kSoon">–</b><span>3일 내 마감</span></div><div><b id="kNew">–</b><span>최근 3일 신규</span></div></div>
+<div class="top"><button class="btn main" id="refresh">새로고침</button><button class="btn" id="health">수집 상태</button><span id="status">불러오는 중…</span></div>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--rule);background:var(--bg);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row2{display:flex;gap:8px;margin-top:6px;align-items:center}
+.row2 input{flex:1;min-height:40px;font-size:16px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink)}
+.row2 select{min-height:40px;font-size:15px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);padding:0 8px}
+</style>
+<div class="bar"><div class="wrap">
+<div class="chips" id="exChips"></div>
+<div class="row2"><input id="q" type="search" placeholder="이벤트·코인 검색" aria-label="검색">
+<select id="sort" aria-label="정렬"><option value="end">마감순</option><option value="new">최신순</option></select>
+<select id="hide" aria-label="표시"><option value="act">진행 중</option><option value="new">새로 올라온 것</option><option value="mine">참여 중</option><option value="all">전체(종료·숨김 포함)</option></select></div>
+</div></div>
+
+<style>
+main{padding:12px 0 60px}
+.list{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;width:100%;padding:12px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.ex{width:54px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.4px}
+.ev h3{margin:0;font-size:15px;line-height:1.35;font-weight:500}
+.meta{font-size:12.5px;color:var(--mute);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.vd{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid currentColor}
+.dd{font-weight:700;font-size:14px;text-align:end;white-space:nowrap}
+.dd.hot{color:var(--hot)}
+.ev.new h3::after{content:"NEW";margin-left:6px;font-size:10px;color:var(--hot);vertical-align:2px}
+.ev.done{opacity:.5}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin-top:18px;line-height:1.6}
+</style>
+<main><div class="wrap">
+<div class="list" id="list"></div>
+<p class="note">이벤트를 누르면 요약·공지 상세·공략 전략 탭과 원문 링크가 열립니다. 목록은 30분마다 자동 수집됩니다(AI 토큰 사용 없음). '자동' 표시 전략은 유형별 템플릿이니 원문 확인 후 판단하세요. 전략은 공지 기반 의견입니다. 보상 조건·대상 국가는 원문 공지가 우선합니다. 해외 거래소는 국내 미신고 사업자일 수 있어 접속 제한·입출금 리스크를 함께 고려하세요. 이벤트 보상 5만원 초과분은 국내 거래소 기준 제세공과금 22% 대상인 경우가 많습니다.</p>
+</div></main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.45)}
+.sheet.on{display:block}
+.panel{position:absolute;inset:auto 0 0 0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 18px 40px}
+@media(min-width:760px){.panel{inset:0 0 0 auto;width:580px;max-height:none;border-radius:0}}
+.panel h2{font-size:20px;line-height:1.3;margin:8px 0 6px}
+.close{float:right;min-width:44px;min-height:44px;border:0;background:none;font-size:24px}
+.tag{display:inline-block;padding:3px 10px;border-radius:8px;color:#fff;font-size:12px;font-weight:700}
+.per{font-size:14px;color:var(--mute);margin:0 0 10px}
+.per b{color:var(--hot)}
+.open{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;margin:8px 0 4px}
+.mine{display:flex;gap:6px;margin:8px 0}
+.mine button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--card);font-size:14px}
+.mine button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:flex;border-bottom:1px solid var(--rule);margin-top:10px;position:sticky;top:-16px;background:var(--bg);z-index:1}
+.tabs button{flex:1;min-height:46px;border:0;background:none;font-size:15px;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--teal)}
+.tp{padding-top:12px;font-size:14.5px}
+.kv{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 10px;margin:0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.blk{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:10px}
+.blk h4{margin:0 0 6px;font-size:14.5px}
+.blk ul,.blk ol{margin:0;padding-left:20px}.blk li{margin:3px 0}
+.ghost{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--teal);background:none;color:var(--teal);margin-top:14px}
+.src{font-size:12.5px;color:var(--mute)}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const EX={upbit:["업비트","#093687","국내"],bithumb:["빗썸","#f37321","국내"],coinone:["코인원","#0062df","국내"],korbit:["코빗","#1b48d8","국내"],gopax:["고팍스","#2a2a2a","국내"],binance:["바이낸스","#c99400","해외"],bybit:["바이빗","#1e2329","해외"],okx:["OKX","#000","해외"],bitget:["비트겟","#00a3b4","해외"],gate:["게이트","#2354e6","해외"]};
+const SRC={binance:"바이낸스",bybit:"바이빗",bitget:"비트겟",gate:"게이트",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",news:"국내 언론(업비트·빗썸·코인원·코빗·고팍스)"};
+const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24"};
+const MS={join:"참여 중",done:"완료",skip:"관심 없음"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okUrl=u=>/^https:\/\//.test(u||"")?u:"";
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let events=[],status=null,mine=ls.get("mine",{}),seen=ls.get("seen",null),filt=ls.get("filt",{ex:"all"}),tab=ls.get("tab","sum"),openId=null;
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const dleft=e=>{const d=pd(e.end);return d?Math.round((d-today())/864e5):null};
+const ddTxt=n=>n==null?"기간 확인":n<0?"종료":n===0?"D-day":"D-"+n;
+const isNew=e=>seen?!seen.includes(e.id):false;
+const title=e=>e.title_ko||e.title;
+
+async function load(manual){
+ const s=$("#status");s.textContent="불러오는 중…";
+ try{
+  const [a,b]=await Promise.all([fetch("data/events.json?t="+Date.now(),{cache:"no-store"}),fetch("data/status.json?t="+Date.now(),{cache:"no-store"})]);
+  if(!a.ok)throw new Error(a.status);
+  events=await a.json();status=b.ok?await b.json():null;
+  if(seen===null){seen=events.map(e=>e.id);ls.set("seen",seen)}
+  const d=status&&status.lastRun?new Date(status.lastRun):null;
+  s.textContent=d?"마지막 수집 "+d.toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  if(manual)s.textContent+=" · 최신 상태";
+  render();
+ }catch(e){s.textContent=navigator.onLine?"불러오기 실패 — 잠시 후 다시":"오프라인 — 마지막 저장본 표시";render()}
+}
+function markSeen(){seen=Array.from(new Set([...(seen||[]),...events.map(e=>e.id)]));ls.set("seen",seen)}
+function chips(){
+ const keys=["all","국내","해외",...Object.keys(EX).filter(k=>events.some(e=>e.ex===k))];
+ $("#exChips").innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${filt.ex===k}">${k==="all"?"전체":EX[k]?EX[k][0]:k}</button>`).join("");
+}
+function shown(){
+ const q=($("#q").value||"").trim().toLowerCase(),h=$("#hide").value;
+ let a=events.filter(e=>{
+  const x=EX[e.ex]||[],m=mine[e.id];
+  if(filt.ex!=="all"&&(filt.ex==="국내"||filt.ex==="해외"?x[2]!==filt.ex:e.ex!==filt.ex))return false;
+  const n=dleft(e);
+  if((h==="act"||h==="new")&&((n!=null&&n<0)||m==="skip"||m==="done"))return false;
+  if(h==="new"&&!isNew(e))return false;
+  if(h==="mine"&&m!=="join")return false;
+  if(q&&!(title(e)+" "+e.title+" "+(e.summary||"")+" "+(e.reward||"")).toLowerCase().includes(q))return false;
+  return true});
+ const s=$("#sort").value;
+ a.sort((x,y)=>s==="new"?String(y.posted||"").localeCompare(String(x.posted||"")):((dleft(x)??9999)-(dleft(y)??9999)));
+ return a;
+}
+function render(){
+ chips();
+ const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
+ $("#kAll").textContent=live.length;
+ $("#kSoon").textContent=live.filter(e=>{const n=dleft(e);return n!=null&&n<=3}).length;
+ $("#kNew").textContent=events.filter(isNew).length;
+ document.querySelector("#kNew+span").textContent="새로 올라옴";
+ const a=shown();
+ $("#list").innerHTML=a.length?a.map(e=>{const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),st=e.strategy||{},m=mine[e.id];
+  return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}"><span class="ex" style="background:${x[1]}">${esc(x[0])}</span><span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span></span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
+}
+const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
+function tabHtml(e){
+ const st=e.strategy||{};
+ if(tab==="sum")return `<dl class="kv"><dt>기간</dt><dd>${esc(e.period||((e.start||"?")+" ~ "+(e.end||"원문 확인")))}</dd><dt>대상</dt><dd>${esc(e.eligibility||"원문 확인")}</dd><dt>보상</dt><dd>${esc(e.reward||"원문 확인")}</dd><dt>참여</dt><dd>${esc(e.how||"원문 확인")}</dd><dt>공지일</dt><dd>${esc(e.posted||"-")}</dd></dl>
+  ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
+  ${e.summary?`<div class="blk"><h4>한눈에 보기</h4>${esc(e.summary)}</div>`:""}
+  ${(e.rules||[]).length?`<div class="blk"><h4>꼭 알아둘 점</h4><ul>${li(e.rules)}</ul></div>`:""}`;
+ if(tab==="det")return ((e.detail||[]).length?e.detail.map(s=>`<div class="blk"><h4>${esc(s.h)}</h4><ul>${li(s.items)}</ul></div>`).join(""):`<p class="src">자동 수집된 공지라 항목별 정리가 없습니다. 위 '원문 공지 열기'로 확인하거나 아래 'Claude에게 물어보기'를 쓰세요.</p>`)+`<p class="src" style="margin-top:12px">조건 해석이 갈리면 원문이 우선합니다. 출처: ${esc(e.src||"")}</p>`;
+ return `${st.summary?`<div class="blk"><h4><span class="tag" style="background:${VC[st.verdict]||"#666"}">${esc(st.verdict||"")}</span> ${esc(st.summary)}</h4></div>`:""}
+  ${(st.steps||[]).length?`<div class="blk"><h4>실행 순서</h4><ol>${li(st.steps)}</ol></div>`:""}
+  ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}</div>`:""}
+  ${(st.risks||[]).length?`<div class="blk"><h4>리스크</h4><ul>${li(st.risks)}</ul></div>`:""}
+  <p class="src" style="margin-top:12px">${st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
+}
+function detail(id){
+ const e=events.find(x=>x.id===id);if(!e)return;openId=id;
+ const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),u=okUrl(e.url),m=mine[id],p=$("#panel"),top=p.scrollTop;
+ p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button>
+ <span class="tag" style="background:${x[1]}">${esc(x[0])}</span> <span class="src">${esc(e.cat||"")}</span>
+ <h2>${esc(title(e))}</h2>
+ <p class="per"><b>${ddTxt(n)}</b> · ${esc(e.period||((e.start||"?")+" ~ "+(e.end||"원문 확인")))}</p>
+ ${u?`<a class="open" href="${esc(u)}" target="_blank" rel="noopener">원문 공지 열기 ↗</a>`:""}
+ <div class="mine">${Object.entries(MS).map(([k,v])=>`<button data-m="${k}" aria-pressed="${m===k}">${v}</button>`).join("")}</div>
+ <div class="tabs" role="tablist">${[["sum","요약"],["det","공지 상세"],["str","공략 전략"]].map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${v}</button>`).join("")}</div>
+ <div class="tp">${tabHtml(e)}</div>
+ <button class="ghost" id="ask">Claude에게 물어보기 (질문 복사)</button> <span class="src" id="asks">복사 후 Claude 앱에 붙여넣기 — 누를 때만 사용량 소모</span>`;
+ p.scrollTop=top;$("#sheet").classList.add("on");
+ $("#cl").onclick=close;
+ p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;ls.set("tab",tab);detail(id)});
+ p.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mine[id]===b.dataset.m?delete mine[id]:mine[id]=b.dataset.m;ls.set("mine",mine);detail(id);render()});
+ $("#ask").onclick=async()=>{
+  const q=`아래 거래소 이벤트의 원문 공지를 확인해서 (1) 대상·기간(KST)·과제·보상표·유의사항을 정리하고 (2) 한국 거주 개인투자자 기준으로 수수료 대비 보상 기대값을 숫자로 계산한 공략 전략을 알려줘.\n거래소: ${x[0]}\n제목: ${e.title}\n공지: ${e.url}`;
+  try{await navigator.clipboard.writeText(q);$("#asks").textContent="복사됨 — Claude 앱에 붙여넣으세요"}catch(err){$("#asks").textContent="복사 실패 — 길게 눌러 복사: "+q}
+ };
+}
+function health(){
+ const p=$("#panel");const src=(status&&status.sources)||{};
+ const rows=Object.keys(SRC).map(k=>{const s=src[k];return `<li><b>${SRC[k]}</b> — ${!s?"아직 실행 전":s.ok?`정상 (공지 ${s.seen}건 중 이벤트 ${s.events}건)`:`실패: ${esc(s.error)}`}</li>`}).join("");
+ p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button><h2>수집 상태</h2>
+ <p class="per">${status&&status.lastRun?"마지막 실행 "+esc(new Date(status.lastRun).toLocaleString("ko-KR")):"실행 기록 없음"} · 전체 ${events.length}건</p>
+ <div class="blk"><ul>${rows}</ul></div>
+ <p class="src" style="margin-top:12px">실패한 거래소는 다음 실행에서 자동 재시도합니다. 계속 실패하면 해당 거래소가 서버 접속을 막은 것이므로, 그 거래소는 언론 보도 경로로만 수집됩니다.</p>`;
+ $("#sheet").classList.add("on");$("#cl").onclick=close;openId=null;
+}
+function close(){$("#sheet").classList.remove("on");openId=null}
+$("#sheet").addEventListener("click",ev=>{if(ev.target.id==="sheet")close()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")close()});
+$("#list").addEventListener("click",ev=>{const b=ev.target.closest(".ev");if(b){$("#panel").scrollTop=0;detail(b.dataset.id)}});
+$("#exChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.ex=b.dataset.k;ls.set("filt",filt);render()});
+["q","sort","hide"].forEach(i=>$("#"+i).addEventListener("input",render));
+$("#refresh").onclick=()=>load(true);
+$("#health").onclick=health;
+$("#kNew").parentElement.style.cursor="pointer";
+$("#kNew").parentElement.onclick=()=>{$("#hide").value="new";render()};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")load()});
+window.addEventListener("pagehide",markSeen);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+load();
+}
+</script>
+</body>
+</html>

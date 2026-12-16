@@ -1,0 +1,70 @@
+"""네트워크 없이 수집기 로직을 검증하는 테스트: python tests/test_collect.py"""
+import json, shutil, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import collect as C
+
+tmp = Path(tempfile.mkdtemp())
+C.DATA = tmp; C.EVENTS_FILE = tmp / "events.json"; C.STATUS_FILE = tmp / "status.json"; C.STATE_FILE = tmp / "notify_state.json"
+today = C.today_str()
+
+# 1) 필터
+assert C.is_event("Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers")
+assert C.is_event("Initial Listing: Gate to List Genlayer (GEN) Spot Trading, Convert Trading and Launch Launchpool")
+assert not C.is_event("Gate Will Delist PNUT, LYN and GUA Perpetual Futures Trading Markets")
+assert not C.is_event("[MENA exclusive] New VIPs: Unlock a 50% APR Boost and Earn Up to 1,000 USDT Extra")
+assert not C.is_event("South Asia Convert Go: Swap and Earn Up to 150 USDT")
+assert C.is_event("Precision Trading Challenge: Share 10,000 USDT")      # 'cis' 오탐 없음
+assert C.is_event("Holiday Season Referral Rush: Share 25,000 USDT in Airdrops!")  # 'sea' 오탐 없음
+assert not C.is_event("Bitget spot copy trade now supports rIMMX/USDT")
+assert C.is_event("[이벤트] 익절 더블업 — 수익 나면 포인트 드립니다")
+assert not C.is_event("[점검] 지갑 점검 안내")
+# 2) 분류
+assert C.classify("Binance Earn: Enjoy Up to 5% APR with USDC Flexible Products") == "예치·Earn"
+assert C.classify("Word of the Day: Test Your Knowledge") == "퀴즈"
+assert C.classify("CandyDrop 196th: Trade and Invite Friends") == "에어드롭"
+# 3) 기간 추출
+assert C.extract_period("Promotion Period: 2026-12-10 08:00 (UTC) to 2026-12-23 23:59 (UTC)") == ("2026-12-10", "2026-12-23")
+assert C.extract_period("기간: 2026.12.14 ~ 2027.1.10") == ("2026-12-14", "2027-01-10")
+assert C.extract_period("Period: Dec 9 to Dec 31, 2026.") == ("2026-12-09", "2026-12-31")
+assert C.extract_period("신청 기간 12월 1일 ~ 1월 9일", 2026) == ("2026-12-01", "2027-01-09")
+assert C.extract_period("no dates here") == ("", "")
+
+# 4) 수집·병합 (가짜 소스)
+def fake_bybit():
+    return [C.item("bybit", "Stock Buzz AI Season: Share up to 500,000 USDT", "https://x/bybit/1", today, "2026-12-09", "2026-12-31"),
+            C.item("bybit", "[MENA exclusive] VIP Rewards", "https://x/bybit/2", today)]
+def fake_gate():
+    return [C.item("gate", "CandyDrop 196th: CandyDrop x Extended (XTEN)", "https://x/gate/1"),
+            C.item("gate", "Gate Will Delist PNUT", "https://x/gate/2")]
+def broken():
+    raise ConnectionError("blocked")
+def fake_detail(url):
+    return "Period: Dec 16, 2026, 4:00 to Dec 30, 2026, 4:00 (UTC)"
+
+events, fresh, status = C.collect({"bybit": fake_bybit, "gate": fake_gate, "upbit": broken}, fetch_detail=fake_detail)
+assert len(fresh) == 2, fresh
+assert status["sources"]["upbit"]["ok"] is False and status["sources"]["bybit"]["events"] == 1
+g = next(e for e in events if e["ex"] == "gate")
+assert g["end"] == "2026-12-30" and g["cat"] == "에어드롭" and g["strategy"]["auto"], g
+# 재실행: 중복 추가 없음
+events2, fresh2, _ = C.collect({"bybit": fake_bybit, "gate": fake_gate}, fetch_detail=fake_detail)
+assert not fresh2 and len(events2) == len(events)
+
+# 5) 알림: 첫 실행은 조용히, 다음 새 이벤트만 알림
+sent = []
+class R: status_code = 200; text = ""
+def post(url, **kw): sent.append(kw["json"]["text"]); return R()
+import os; os.environ["TELEGRAM_BOT_TOKEN"] = "t"; os.environ["TELEGRAM_CHAT_ID"] = "c"
+C.notify(events2, [], post=post)
+assert not any("새 이벤트" in s for s in sent)
+def fake_more():
+    return [C.item("bybit", "Legends Trading Challenge", "https://x/bybit/3", today)]
+events3, fresh3, _ = C.collect({"bybit": fake_more}, fetch_detail=fake_detail)
+C.notify(events3, fresh3, post=post)
+assert any("새 이벤트 1건" in s and "Legends" in s for s in sent), sent
+C.notify(events3, [], post=post)
+assert sum("새 이벤트" in s for s in sent) == 1   # 같은 이벤트 재알림 없음
+
+shutil.rmtree(tmp)
+print("모든 테스트 통과")

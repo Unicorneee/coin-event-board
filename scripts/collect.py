@@ -1,0 +1,538 @@
+"""코인 거래소 이벤트 자동 수집기 (GitHub Actions에서 실행, AI 토큰 0).
+
+흐름: 거래소별 공지 수집 → 이벤트만 골라냄 → 기간 추출(본문) → 분류·전략 템플릿
+     → (선택) Claude API로 요약 보강 → events.json 병합 → 텔레그램 알림.
+한 거래소가 실패해도 나머지는 계속 돈다. 실패 내역은 status.json에 남는다.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+from pathlib import Path
+
+import requests
+from bs4 import BeautifulSoup
+
+KST = dt.timezone(dt.timedelta(hours=9))
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "docs" / "data"
+EVENTS_FILE = DATA / "events.json"
+STATUS_FILE = DATA / "status.json"
+STATE_FILE = DATA / "notify_state.json"
+
+UA = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+}
+TIMEOUT = 20
+MAX_DETAIL_FETCH = 15      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
+MAX_AI_ENRICH = 8          # 한 번 실행에 Claude API로 보강하는 이벤트 수 상한
+KEEP_ENDED_DAYS = 14       # 종료 후 이 일수가 지나면 목록에서 삭제
+NEW_WINDOW_DAYS = 10       # 공지일이 이보다 오래된 미등록 공지는 새로 추가하지 않음
+
+
+def now_kst() -> dt.datetime:
+    return dt.datetime.now(KST)
+
+
+def today_str() -> str:
+    return now_kst().strftime("%Y-%m-%d")
+
+
+def ms_to_date(ms) -> str:
+    try:
+        return dt.datetime.fromtimestamp(int(ms) / 1000, KST).strftime("%Y-%m-%d")
+    except (TypeError, ValueError, OSError):
+        return ""
+
+
+def ms_to_kst(ms) -> str:
+    try:
+        return dt.datetime.fromtimestamp(int(ms) / 1000, KST).strftime("%Y-%m-%d %H:%M")
+    except (TypeError, ValueError, OSError):
+        return ""
+
+
+def http_get(url: str, **kw) -> requests.Response:
+    r = requests.get(url, headers=UA, timeout=TIMEOUT, **kw)
+    r.raise_for_status()
+    return r
+
+
+# ─────────────────────────────── 필터·분류 ───────────────────────────────
+EVENT_WORDS = [
+    # 영어
+    "campaign", "promotion", "competition", "tournament", "challenge", "airdrop", "reward", "rewards",
+    "prize", "share", "giveaway", "bonus", "earn", "apr", "launchpool", "launchpad", "candydrop",
+    "hodler", "quiz", "referral", "invite", "cashback", "voucher", "trading fest", "carnival",
+    "leaderboard", "lucky", "draw", "mystery box", "welcome", "new user", "win ",
+    # 한국어
+    "이벤트", "에어드랍", "에어드롭", "리워드", "경품", "혜택", "증정", "대회", "랭킹전", "페이백",
+    "캐시백", "드립니다", "지급", "추첨", "챌린지", "프로모션", "랜덤박스",
+]
+EXCLUDE_WORDS = [
+    "delist", "will list", "lists ", "listing:", "new listing", "maintenance", "upgrade notice",
+    "copy trade now supports", "copy trading now supports", "trading pairs", "will support",
+    "network upgrade", "hard fork", "suspension", "suspend", "risk warning", "adjustment",
+    "점검", "상장 폐지", "거래지원 종료", "거래 지원 종료", "유의 종목", "투자유의", "입출금 일시",
+    "신규 거래지원", "원화 마켓 추가", "마켓 추가", "상장 안내", "보안",
+]
+REGION_WORDS = [
+    "mena", "south asia", "sea ", "sea]", "southeast asia", "latam", "latin america", "eea", "europe",
+    "european", " eu ", "(eu)", "nigeria", "africa", "turkey", "türkiye", "uae", "dubai", "brazil",
+    "argentina", "mexico", "colombia", "vietnam", "indonesia", "philippines", "thailand", "pakistan",
+    "india", "bangladesh", "cis", "ukraine", "kazakhstan", "uzbekistan", "georgia", "poland", "france",
+    "italy", "spain", "germany", "japan", "australia", "balkan", "georgian", "arab", "egypt", "morocco",
+    "kenya", "ghana", "exclusive for", "exclusive]", "only for users in",
+]
+
+
+ALWAYS_WORDS = ["launchpool", "launchpad", "candydrop", "hodler", "megadrop", "airdrop", "에어드랍", "에어드롭"]
+REGION_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.strip(" ()]")) for w in REGION_WORDS) + r")(?![a-z])")
+
+
+def is_event(title: str) -> bool:
+    t = " " + title.lower() + " "
+    if REGION_RE.search(t):
+        return False
+    if any(w in t for w in ALWAYS_WORDS):
+        return True
+    if any(w in t for w in EXCLUDE_WORDS):
+        return False
+    return any(w in t for w in EVENT_WORDS)
+
+
+CATS = [
+    ("에어드롭", ["launchpool", "launchpad", "candydrop", "hodler", "airdrop", "에어드랍", "에어드롭", "megadrop"]),
+    ("퀴즈", ["quiz", "word of the day", "wotd", "learn & earn", "learn and earn", "퀴즈"]),
+    ("추천", ["referral", "invite friends", "invite your friends", "친구 초대", "추천인"]),
+    ("예치·Earn", ["earn", "apr", "apy", "staking", "savings", "flexible", "locked", "예치", "이자", "스테이킹"]),
+    ("거래대회", ["competition", "tournament", "leaderboard", "trading challenge", "랭킹전", "거래왕", "대회", "trading fest"]),
+    ("신규가입", ["new user", "welcome", "first deposit", "first trade", "신규", "웰컴", "가입"]),
+    ("수수료", ["fee", "zero-fee", "수수료"]),
+    ("예측", ["predict", "prediction", "예측"]),
+]
+
+
+def classify(title: str) -> str:
+    t = title.lower()
+    for cat, words in CATS:
+        if any(w in t for w in words):
+            return cat
+    return "기타"
+
+
+TEMPLATES = {
+    "거래대회": dict(verdict="소액만", summary="순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+                   steps=["공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)", "최소 과제 거래량과 그 보상을 확인",
+                          "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행", "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"],
+                   capital="거래대금 × 수수료율 × 2(왕복)가 곧 비용", risks=["순위 경쟁 시 수수료가 보상 초과", "선착순 소진", "가격 변동"]),
+    "신규가입": dict(verdict="선택", summary="신규 대상이면 입금·첫 거래 등 저비용 과제만 수행",
+                   steps=["대상 조건(가입일·거래 이력) 확인", "입금·첫 거래 같은 소액 과제부터", "대규모 거래량 과제는 수수료와 비교 후 패스"],
+                   capital="소액 입금 + 첫 거래 수수료", risks=["기존 회원은 대상 아님", "선착순 소진"]),
+    "예치·Earn": dict(verdict="선택", summary="보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+                    steps=["보너스 이율 적용 구간(예치 상한)과 기간 확인", "상한까지만 예치 — 초과분은 기본 이율", "종료 후 해지·환매 일정 확인"],
+                    capital="예치 원금 × 연이율 × 일수/365 로 기대 수익 계산", risks=["락업 기간 중 출금 불가", "보상 토큰 가격 하락", "거래소 리스크"]),
+    "에어드롭": dict(verdict="선택", summary="원금 손실이 적은 스테이블코인 풀 우선, 보상 토큰은 수령 즉시 매도 여부 판단",
+                   steps=["풀별 조건(최근 거래량 요건 등) 확인", "USDT 등 스테이블 풀에 예치", "보상 토큰 가격 추이를 보며 분할 매도"],
+                   capital="예치 원금(대부분 언제든 해지 가능)", risks=["신규 토큰 급락", "참여 조건 미충족 시 보상 없음"]),
+    "퀴즈": dict(verdict="추천", summary="자본 없이 몇 분 투자로 끝나는 이벤트", steps=["공지 링크에서 퀴즈 참여", "보상함(Rewards Hub 등)에서 기한 내 수령"],
+               capital="없음", risks=["보상 소액·선착순"]),
+    "추천": dict(verdict="소액만", summary="초대할 사람이 많을 때만 의미 — 지인 몇 명 수준이면 효과 미미",
+               steps=["피추천인 인정 조건(KYC·첫 거래 금액) 확인", "순위 보상이면 커트라인을 수시 확인"], capital="0원", risks=["피추천인 심사 탈락"]),
+    "수수료": dict(verdict="추천", summary="평소 하던 거래를 이 기간·대상 마켓으로 옮기면 비용 절감",
+                 steps=["대상 마켓·기간 확인", "평소 매매를 대상 마켓에서 실행"], capital="추가 비용 없음", risks=["대상 외 마켓은 정상 수수료"]),
+    "예측": dict(verdict="소액만", summary="최소 참여 보상만 노리고 예측 금액은 소액으로", steps=["참여 최소 금액 확인", "최소 금액으로만 예측"],
+               capital="예측 금액(손실 가능)", risks=["원금 손실"]),
+    "기타": dict(verdict="선택", summary="공지 조건 확인 후 비용 대비 보상으로 판단", steps=["원문 공지에서 대상·과제·보상 확인"], capital="공지 확인 필요", risks=[]),
+}
+
+
+def template_strategy(cat: str, ex: str) -> dict:
+    s = json.loads(json.dumps(TEMPLATES.get(cat, TEMPLATES["기타"]), ensure_ascii=False))
+    if ex in ("binance", "bybit", "okx", "bitget", "gate"):
+        s["risks"] = s["risks"] + ["해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"]
+    elif cat in ("거래대회", "신규가입"):
+        s["risks"] = s["risks"] + ["경품 5만원 초과 시 제세공과금 22%"]
+    s["auto"] = True
+    s["at"] = now_kst().strftime("%Y-%m-%d %H:%M")
+    return s
+
+
+# ─────────────────────────────── 기간 추출 ───────────────────────────────
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def _d(y, m, d) -> str:
+    try:
+        return dt.date(int(y), int(m), int(d)).isoformat()
+    except ValueError:
+        return ""
+
+
+def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
+    """공지 본문에서 (시작일, 종료일) 추출. 못 찾으면 빈 문자열."""
+    if not text:
+        return "", ""
+    t = re.sub(r"\s+", " ", text)
+    year_hint = year_hint or now_kst().year
+    # 1) 2026-12-10 08:00 (UTC) to 2026-12-23 23:59 (UTC) / 2026.12.14 ~ 2027.1.10
+    m = re.search(r"(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})[^~–—]{0,40}?(?:~|–|—|\bto\b|\buntil\b|-)\s*"
+                  r"(?:(20\d\d)[-./년 ]\s?)?(\d{1,2})[-./월 ]\s?(\d{1,2})", t, re.I)
+    if m:
+        y1, m1, d1, y2, m2, d2 = m.groups()
+        s = _d(y1, m1, d1)
+        y2 = y2 or (int(y1) + (1 if int(m2) < int(m1) else 0))
+        e = _d(y2, m2, d2)
+        if s and e and e >= s:
+            return s, e
+    # 2) Dec 9 to Dec 31, 2026 / December 10, 2026 ... to January 10, 2027
+    m = re.search(r"([A-Z][a-z]{2,8})\.? (\d{1,2})(?:, (20\d\d))?[^~]{0,40}?(?:to|until|–|-|~)\s*([A-Z][a-z]{2,8})\.? (\d{1,2}),? (20\d\d)", t)
+    if m:
+        mo1, d1, y1, mo2, d2, y2 = m.groups()
+        a, b = MONTHS.get(mo1[:3].lower()), MONTHS.get(mo2[:3].lower())
+        if a and b:
+            y1 = y1 or (int(y2) - (1 if a > b else 0))
+            s, e = _d(y1, a, d1), _d(y2, b, d2)
+            if s and e and e >= s:
+                return s, e
+    # 3) 12월 1일 ~ 1월 9일 (연도 없음)
+    m = re.search(r"(\d{1,2})월\s?(\d{1,2})일[^~]{0,20}?~\s*(?:(20\d\d)년\s?)?(\d{1,2})월\s?(\d{1,2})일", t)
+    if m:
+        m1, d1, y2, m2, d2 = m.groups()
+        y1 = year_hint
+        y2 = int(y2) if y2 else (y1 + (1 if int(m2) < int(m1) else 0))
+        s, e = _d(y1, m1, d1), _d(y2, m2, d2)
+        if s and e and e >= s:
+            return s, e
+    return "", ""
+
+
+def page_text(url: str) -> str:
+    r = http_get(url)
+    soup = BeautifulSoup(r.text, "html.parser")
+    for tag in soup(["script", "style", "noscript", "header", "footer", "nav"]):
+        tag.decompose()
+    return soup.get_text(" ", strip=True)
+
+
+# ─────────────────────────────── 거래소별 수집 ───────────────────────────────
+def item(ex, title, url, posted="", start="", end="", src="공식 공지", period=""):
+    return dict(ex=ex, title=(title or "").strip(), url=url, posted=posted or today_str(),
+                start=start, end=end, src=src, period=period)
+
+
+def walk(obj):
+    """중첩 JSON에서 dict를 전부 순회 (응답 구조가 조금 바뀌어도 견디도록)."""
+    if isinstance(obj, dict):
+        yield obj
+        for v in obj.values():
+            yield from walk(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from walk(v)
+
+
+def src_bybit():  # 공식 API
+    r = http_get("https://api.bybit.com/v5/announcements/index",
+                 params={"locale": "en-US", "type": "latest_activities", "limit": 50}).json()
+    out = []
+    for a in (r.get("result") or {}).get("list") or []:
+        s = a.get("startDateTimestamp") or a.get("startDataTimestamp")
+        e = a.get("endDateTimestamp") or a.get("endDataTimestamp")
+        per = f"{ms_to_kst(s)} ~ {ms_to_kst(e)} (KST)" if s and e else ""
+        out.append(item("bybit", a.get("title"), a.get("url"), ms_to_date(a.get("publishTime") or a.get("dateTimestamp")),
+                        ms_to_date(s), ms_to_date(e), period=per))
+    return out
+
+
+def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기)
+    r = http_get("https://api.bitget.com/api/v2/public/annoucements",
+                 params={"language": "en_US", "annType": "latest_news"}).json()
+    return [item("bitget", a.get("annTitle"), a.get("annUrl"), ms_to_date(a.get("cTime")))
+            for a in r.get("data") or [] if a.get("annUrl")]
+
+
+def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구조 변경 시 실패할 수 있음
+    r = http_get("https://www.binance.com/bapi/composite/v1/public/cms/article/list/query",
+                 params={"type": 1, "catalogId": 93, "pageNo": 1, "pageSize": 30}).json()
+    out = []
+    for a in walk(r):
+        if a.get("code") and a.get("title") and isinstance(a.get("code"), str) and len(a["code"]) >= 16:
+            out.append(item("binance", a["title"], f"https://www.binance.com/en/support/announcement/detail/{a['code']}",
+                            ms_to_date(a.get("releaseDate") or a.get("publishDate"))))
+    return out
+
+
+def anchors(url, pattern, ex, base, src="공식 공지"):
+    soup = BeautifulSoup(http_get(url).text, "html.parser")
+    out, seen = [], set()
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if not re.search(pattern, href):
+            continue
+        full = urllib.parse.urljoin(base, href)
+        title = a.get_text(" ", strip=True)
+        if full in seen or len(title) < 6:
+            continue
+        seen.add(full)
+        out.append(item(ex, title, full, src=src))
+    return out
+
+
+def src_gate():
+    return anchors("https://www.gate.com/announcements/campaigns", r"/announcements/article/\d+", "gate", "https://www.gate.com")
+
+
+def src_bithumb():
+    return anchors("https://feed.bithumb.com/notice?category=2", r"/notice/\d+", "bithumb", "https://feed.bithumb.com")
+
+
+def src_coinone():
+    return anchors("https://coinone.co.kr/info/notice", r"/info/notice/\d+", "coinone", "https://coinone.co.kr")
+
+
+def src_upbit():  # 업비트 웹 내부 API — 해외 서버 차단 가능성 높음
+    r = http_get("https://api-manager.upbit.com/api/v1/announcements",
+                 params={"os": "web", "page": 1, "per_page": 20, "category": "event"}).json()
+    out = []
+    for a in walk(r):
+        if a.get("id") and a.get("title") and (a.get("listed_at") or a.get("first_listed_at")):
+            out.append(item("upbit", a["title"], f"https://upbit.com/service_center/notice?id={a['id']}",
+                            str(a.get("listed_at") or a.get("first_listed_at"))[:10]))
+    return out
+
+
+def src_okx():  # 실험적: 공지 섹션 HTML. 차단되면 언론 보도 경로로 대체됨
+    return anchors("https://www.okx.com/help/section/announcements-latest-events", r"/help/[a-z0-9-]+$", "okx", "https://www.okx.com")
+
+
+NEWS_QUERIES = [("upbit", "업비트"), ("bithumb", "빗썸"), ("coinone", "코인원"), ("korbit", "코빗"), ("gopax", "고팍스")]
+
+
+def src_news():
+    """국내 거래소 이벤트 보도 (Google 뉴스 RSS). 거래소명+이벤트 단어가 제목에 모두 있어야 채택."""
+    out = []
+    for ex, name in NEWS_QUERIES:
+        q = urllib.parse.quote(f"{name} 이벤트 when:7d")
+        r = http_get(f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko")
+        soup = BeautifulSoup(r.text, "xml")
+        for it in soup.find_all("item")[:15]:
+            title = (it.title.get_text() if it.title else "").rsplit(" - ", 1)[0]
+            if name not in title or not is_event(title):
+                continue
+            link = it.link.get_text() if it.link else ""
+            pub = it.pubDate.get_text() if it.pubDate else ""
+            try:
+                posted = dt.datetime.strptime(pub[:25], "%a, %d %b %Y %H:%M:%S").replace(tzinfo=dt.timezone.utc).astimezone(KST).strftime("%Y-%m-%d")
+            except ValueError:
+                posted = today_str()
+            press = it.source.get_text() if it.source else "언론"
+            out.append(item(ex, title, link, posted, src=f"언론 보도({press})"))
+    return out
+
+
+SOURCES = {
+    "binance": src_binance, "bybit": src_bybit, "bitget": src_bitget, "gate": src_gate, "okx": src_okx,
+    "upbit": src_upbit, "bithumb": src_bithumb, "coinone": src_coinone, "news": src_news,
+}
+
+
+# ─────────────────────────────── AI 보강 (선택) ───────────────────────────────
+AI_MODEL = os.environ.get("AI_MODEL", "claude-haiku-5-5")
+
+
+def ai_enrich(ev: dict, text: str) -> dict | None:
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key or not text:
+        return None
+    prompt = (
+        "아래는 암호화폐 거래소 이벤트 공지 본문이다. 공지에 있는 사실만 써서 JSON 하나로 답하라. 없는 값은 빈 문자열.\n"
+        '{"title":"한국어 제목","period":"기간(KST로 환산, 한 줄)","start":"YYYY-MM-DD","end":"YYYY-MM-DD",'
+        '"reward":"보상 한 줄","eligibility":"대상 한 줄","how":"참여 방법 한 줄","summary":"2~3문장 요약",'
+        '"rules":["핵심 유의사항"],"detail":[{"h":"소제목","items":["공지 수치·조건을 항목별로"]}],'
+        '"strategy":{"verdict":"추천|선택|소액만|비추천","summary":"한 줄 결론","steps":["실행 순서"],'
+        '"capital":"필요 자본·수수료 비용 vs 기대 보상(숫자)","risks":["리스크"]}}\n'
+        "전략은 한국 거주 개인투자자 관점(수수료 대비 보상, 선착순, 국내 경품 제세공과금 22%, 해외 거래소의 한국 거주자 참여 가능 여부).\n\n"
+        f"거래소: {ev['ex']}\n제목: {ev['title']}\nURL: {ev['url']}\n본문:\n{text[:12000]}"
+    )
+    try:
+        r = requests.post("https://api.anthropic.com/v1/messages", timeout=90, headers={
+            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+            json={"model": AI_MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]})
+        r.raise_for_status()
+        txt = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+        m = re.search(r"\{.*\}", txt, re.S)
+        return json.loads(m.group(0)) if m else None
+    except Exception as e:  # noqa: BLE001 — 보강 실패는 무시하고 템플릿 유지
+        print(f"  AI 보강 실패: {e}", file=sys.stderr)
+        return None
+
+
+# ─────────────────────────────── 병합·저장 ───────────────────────────────
+def ev_id(ex: str, url: str) -> str:
+    return f"{ex}-" + hashlib.sha1(url.encode()).hexdigest()[:10]
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save_json(path: Path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def norm_title(t: str) -> str:
+    return re.sub(r"[\W_]+", "", t.lower())[:40]
+
+
+def collect(sources=SOURCES, fetch_detail=page_text):
+    events = load_json(EVENTS_FILE, [])
+    by_url = {e.get("url"): e for e in events}
+    titles = {(e["ex"], norm_title(e["title"])) for e in events}
+    status = {"lastRun": now_kst().isoformat(timespec="seconds"), "sources": {}}
+    fresh = []
+    cutoff = (now_kst() - dt.timedelta(days=NEW_WINDOW_DAYS)).strftime("%Y-%m-%d")
+
+    for name, fn in sources.items():
+        try:
+            items = fn()
+            got = [i for i in items if i.get("url") and i.get("title") and is_event(i["title"])]
+            status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got)}
+        except Exception as e:  # noqa: BLE001
+            status["sources"][name] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
+            print(f"[{name}] 실패: {e}", file=sys.stderr)
+            continue
+        for i in got:
+            key = (i["ex"], norm_title(i["title"]))
+            if i["url"] in by_url:
+                old = by_url[i["url"]]  # 기존 항목: 비어 있던 기간만 채움
+                for k in ("start", "end", "period"):
+                    if i.get(k) and not old.get(k):
+                        old[k] = i[k]
+                continue
+            if key in titles or i["posted"] < cutoff:
+                continue
+            titles.add(key)
+            fresh.append(i)
+
+    detail_budget, ai_budget = MAX_DETAIL_FETCH, MAX_AI_ENRICH
+    for i in fresh:
+        cat = classify(i["title"])
+        ev = {**i, "id": ev_id(i["ex"], i["url"]), "cat": cat, "addedAt": now_kst().isoformat(timespec="seconds"),
+              "summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": []}
+        text = ""
+        if detail_budget > 0 and not ev["src"].startswith("언론"):
+            detail_budget -= 1
+            try:
+                text = fetch_detail(ev["url"])
+                if not ev["end"]:
+                    s, e = extract_period(text)
+                    ev["start"] = ev["start"] or s
+                    ev["end"] = e
+                    if s and e and not ev["period"]:
+                        ev["period"] = f"{s} ~ {e} (공지 기준 시간대는 원문 확인)"
+                time.sleep(1)
+            except Exception as e:  # noqa: BLE001
+                print(f"  본문 읽기 실패 {ev['url']}: {e}", file=sys.stderr)
+        ev["strategy"] = template_strategy(cat, ev["ex"])
+        if text and ai_budget > 0:
+            ai = ai_enrich(ev, text)
+            if ai:
+                ai_budget -= 1
+                for k in ("period", "start", "end", "reward", "eligibility", "how", "summary"):
+                    if isinstance(ai.get(k), str) and ai[k].strip():
+                        ev[k] = ai[k].strip()
+                if isinstance(ai.get("title"), str) and ai["title"].strip():
+                    ev["title_ko"] = ai["title"].strip()
+                for k in ("rules", "detail"):
+                    if isinstance(ai.get(k), list):
+                        ev[k] = ai[k]
+                if isinstance(ai.get("strategy"), dict):
+                    ev["strategy"] = {**ai["strategy"], "auto": False, "ai": True, "at": now_kst().strftime("%Y-%m-%d %H:%M")}
+        if not ev["summary"]:
+            ev["summary"] = "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요."
+        events.append(ev)
+
+    # 종료 후 오래된 항목 정리
+    drop_before = (now_kst() - dt.timedelta(days=KEEP_ENDED_DAYS)).strftime("%Y-%m-%d")
+    events = [e for e in events if not e.get("end") or e["end"] >= drop_before]
+    events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
+    status["added"] = len(fresh)
+    status["total"] = len(events)
+    save_json(EVENTS_FILE, events)
+    save_json(STATUS_FILE, status)
+    return events, fresh, status
+
+
+# ─────────────────────────────── 텔레그램 알림 ───────────────────────────────
+EX_KO = {"upbit": "업비트", "bithumb": "빗썸", "coinone": "코인원", "korbit": "코빗", "gopax": "고팍스", "binance": "바이낸스",
+         "bybit": "바이빗", "okx": "OKX", "bitget": "비트겟", "gate": "게이트"}
+
+
+def tg_send(text: str, post=requests.post) -> bool:
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        return False
+    for chunk in [text[i:i + 3800] for i in range(0, len(text), 3800)]:
+        r = post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
+                 json={"chat_id": chat, "text": chunk, "disable_web_page_preview": True})
+        if getattr(r, "status_code", 200) >= 400:
+            print(f"텔레그램 전송 실패: {getattr(r, 'text', '')[:200]}", file=sys.stderr)
+            return False
+    return True
+
+
+def notify(events, fresh, post=requests.post, site_url=None):
+    state = load_json(STATE_FILE, None)
+    first_run = state is None
+    state = state or {"new": [], "d1": [], "d1_day": ""}
+    site_url = site_url or os.environ.get("SITE_URL", "")
+    sent_new = set(state["new"])
+    msgs = []
+    if first_run:  # 처음 실행: 기존 목록으로 알림 폭탄이 가지 않도록 '이미 알림'으로 표시만
+        sent_new.update(e["id"] for e in events)
+    else:
+        new = [e for e in events if e["id"] not in sent_new]
+        if new:
+            lines = [f"🆕 새 이벤트 {len(new)}건"]
+            for e in new[:15]:
+                end = f" · ~{e['end'][5:]}" if e.get("end") else ""
+                lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}\n{e['url']}")
+            if len(new) > 15:
+                lines.append(f"\n외 {len(new) - 15}건")
+            msgs.append("\n".join(lines))
+            sent_new.update(e["id"] for e in new)
+    # 마감 하루 전 알림: KST 09시 이후 그날 첫 실행에서 1회
+    now = now_kst()
+    tomorrow = (now + dt.timedelta(days=1)).strftime("%Y-%m-%d")
+    if now.hour >= 9 and state.get("d1_day") != now.strftime("%Y-%m-%d"):
+        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"]]
+        if due:
+            lines = [f"⏰ 내일({tomorrow[5:]}) 마감 {len(due)}건"]
+            for e in due:
+                lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}\n{e['url']}")
+            msgs.append("\n".join(lines))
+            state["d1"] = (state["d1"] + [e["id"] for e in due])[-500:]
+        state["d1_day"] = now.strftime("%Y-%m-%d")
+    for m in msgs:
+        tg_send(m + (f"\n\n📋 {site_url}" if site_url else ""), post=post)
+    state["new"] = sorted(sent_new)[-2000:]
+    save_json(STATE_FILE, state)
+    return msgs
+
+
+if __name__ == "__main__":
+    evs, fresh, st = collect()
+    print(json.dumps(st, ensure_ascii=False, indent=1))
+    notify(evs, fresh)
