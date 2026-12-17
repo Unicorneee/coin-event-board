@@ -5085,36 +5085,36 @@
   "title": "2026 Streamer of the Year: Starting Leaderboard Revealed — The Final Sprint Starts Now!",
   "url": "https://www.bitget.com/support/articles/12560603903433",
   "posted": "2026-12-17",
-  "start": "",
-  "end": "",
   "src": "공식 공지",
-  "period": "",
   "api_event": true,
   "id": "bitget-e89cd5bef0",
   "cat": "거래대회",
   "addedAt": "2026-12-17T13:17:55+09:00",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
+    "캐시백형",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:17"
-  }
+   "v": 5,
+   "at": "2026-12-17 14:20"
+  },
+  "tries": 1,
+  "start": "",
+  "end": "",
+  "period": ""
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion Latest news New listings Product updates Competiti…",
@@ -5154,10 +5154,7 @@
   "title": "Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion",
   "url": "https://www.bitget.com/support/articles/12560603902986",
   "posted": "2026-12-17",
-  "start": "",
-  "end": "",
   "src": "공식 공지",
-  "period": "",
   "api_event": true,
   "id": "bitget-e11e11b10a",
   "cat": "예치·Earn",
@@ -5165,26 +5162,27 @@
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 8%",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "예치금 × 8% × 일수/365 (공지 최대 이율 기준)",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "공지 최대 연이율 8% (상한은 공지 확인)",
+    "캐시백형",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 14:20"
+  },
+  "tries": 1,
+  "start": "",
+  "end": "",
+  "period": ""
  }
 ]
