@@ -1119,7 +1119,7 @@
   "title_ko": "게이트 예측시장·이벤트 계약 100 USDT 챌린지"
  },
  {
-  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1333명",
+  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1336명",
   "reward": "총 111000 OPG",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -1163,7 +1163,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T17:25:39+09:00",
+  "addedAt": "2026-12-17T17:56:23+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -1187,7 +1187,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 17:25"
+   "at": "2026-12-17 17:56"
   }
  },
  {
@@ -2564,7 +2564,7 @@
   }
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 382명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 387명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -2608,7 +2608,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T17:25:38+09:00",
+  "addedAt": "2026-12-17T17:56:21+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -2632,7 +2632,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 17:25"
+   "at": "2026-12-17 17:56"
   }
  },
  {
@@ -3457,7 +3457,7 @@
   "title_ko": "게이트 라이브 카니발 30회 — 방송 과제·추첨"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1603명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1628명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3475,7 +3475,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T17:25:41+09:00",
+  "addedAt": "2026-12-17T17:56:24+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -3498,7 +3498,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 17:25"
+   "at": "2026-12-17 17:56"
   },
   "tries": 1
  },
