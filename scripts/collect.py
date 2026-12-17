@@ -665,6 +665,13 @@ def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 
             time.sleep(0.3)
     return out
 
+def src_bitget_promo():  # 공지센터 '진행 중 대회·프로모션' 섹션 (API에서 이벤트 분류가 폐지되어 웹 섹션으로 보완)
+    items = anchors("https://www.bitget.com/en/support/sections/4413154768537", r"/support/articles/\d+", "bitget", "https://www.bitget.com")
+    for i in items:
+        i["api_event"] = True  # 섹션 자체가 '진행 중 프로모션'이라 키워드 검사 생략
+    return items
+
+
 def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구조 변경 시 실패할 수 있음
     hdr = {"clienttype": "web", "lang": "en", "Referer": "https://www.binance.com/en/support/announcement"}
     params = {"type": 1, "catalogId": 93, "pageNo": 1, "pageSize": 20}
@@ -989,7 +996,7 @@ def src_news():
 
 
 SOURCES = {
-    "binance": src_binance, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bitget": src_bitget, "gate": src_gate, "okx": src_okx,
+    "binance": src_binance, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bitget": src_bitget, "bitget_promo": src_bitget_promo, "gate": src_gate, "okx": src_okx,
     "upbit": src_upbit, "bithumb": src_bithumb, "coinone": src_coinone, "news": src_news,
 }
 
