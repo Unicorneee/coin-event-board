@@ -1190,7 +1190,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T21:02:17+09:00",
+  "addedAt": "2026-12-17T21:33:05+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1211,7 +1211,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 21:02"
+   "at": "2026-12-17 21:33"
   }
  },
  {
@@ -2587,7 +2587,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 437명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 445명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2606,7 +2606,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T21:02:17+09:00",
+  "addedAt": "2026-12-17T21:33:05+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2627,7 +2627,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 21:02"
+   "at": "2026-12-17 21:33"
   }
  },
  {
@@ -3252,7 +3252,8 @@
    "rule": true,
    "v": 11,
    "at": "2026-12-17 20:31"
-  }
+  },
+  "title_ko": "캔디봄 카니발 23회 — 거래하고 11만 USDT 나눠 받기"
  },
  {
   "rules": [],
@@ -3972,7 +3973,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1777명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1812명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3991,7 +3992,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T21:02:17+09:00",
+  "addedAt": "2026-12-17T21:33:05+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4012,7 +4013,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 21:02"
+   "at": "2026-12-17 21:33"
   }
  },
  {
@@ -5981,7 +5982,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "title_ko": "바이낸스 계정에 RLUSD 보유하고 기본 APR 최대 1.3배 받기"
  },
  {
   "rules": [],
@@ -6413,5 +6415,49 @@
   "period": "종료일 미정 (별도 공지 시까지)",
   "summary": "등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다. 이전 버전 앱을 사용 중이면 앱을 업데이트한 뒤 참여할 수 있습니다.",
   "excerpt": true
+ },
+ {
+  "summary": "The Gate ETF Christmas Trading Challenge is live for a limited time. Register and trade any Gate ETF for up to 2,400 USDT in leaderboard rewards.",
+  "reward": "Up to 80,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate ETF Christmas Trading Challenge: Climb the Leaderboard, Draw Daily & Share Up to 80,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103379",
+  "posted": "2026-12-17",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-38c20b112c",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-17T21:33:05+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 1,000 USDT 거래만 채우기 — 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 1,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 1,000 USDT × 내 수수료율 × 2(왕복)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 1,000 USDT",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 11,
+   "at": "2026-12-17 21:33"
+  }
  }
 ]

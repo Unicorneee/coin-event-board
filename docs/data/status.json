@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T21:02:07+09:00",
+ "lastRun": "2026-12-17T21:32:40+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -63,8 +63,9 @@
    "events": 3
   },
   "news": {
-   "ok": false,
-   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%97%85%EB%B9%84%ED%8A%B8%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20when%3A7"
+   "ok": true,
+   "seen": 0,
+   "events": 0
   }
  },
  "logos": {
@@ -80,6 +81,6 @@
   "gate": "있음"
  },
  "ollama": "없음: ConnectionError",
- "added": 10,
- "total": 104
+ "added": 11,
+ "total": 105
 }
