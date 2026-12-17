@@ -780,9 +780,7 @@
     ]
    }
   ],
-  "curated": true,
-  "period_kst": "2026-12-16 19:00 ~ 2026-12-23 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)"
+  "curated": true
  },
  {
   "ex": "okx",

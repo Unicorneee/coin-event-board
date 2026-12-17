@@ -102,3 +102,6 @@ _g = C._gate_ann_items({"data": {"list": [
     {"id": 3, "title": "Initial Listing: Gate to List XYZ"}]}})
 assert [g["url"] for g in _g] == ["https://www.gate.com/announcements/article/1"], _g
 print("게이트 공지 파서 통과")
+assert C.title_sim("Spot Trading Tournament Season 17", "현물 트레이딩 토너먼트 시즌16") == 0
+assert C.title_sim("CandyDrop 196th: CandyDrop x Extended (XTEN)", "CandyDrop 196 — XTEN 거래로 분배") >= 0.5
+print("회차 번호 중복 판별 통과")

@@ -1075,6 +1075,11 @@ def _tokens(t: str) -> set:
 
 def title_sim(a: str, b: str) -> float:
     x, y = _tokens(a), _tokens(b)
+    # 회차·시즌 번호가 서로 다르면 다른 이벤트 (예: 시즌16 vs 시즌17, Episode 21 vs 22)
+    nx = {w for w in x if w.isdigit() and len(w) <= 4 and not w.startswith("20")}
+    ny = {w for w in y if w.isdigit() and len(w) <= 4 and not w.startswith("20")}
+    if nx and ny and not (nx & ny):
+        return 0.0
     j = len(x & y) / max(1, len(x | y))
     tick = set(re.findall(r"\b[A-Z]{2,6}\b", a)) & set(re.findall(r"\b[A-Z]{2,6}\b", b))
     num = {w for w in x & y if w.isdigit() and not w.startswith("20")}
@@ -1239,6 +1244,12 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             c = OLD_CAT.get(e.get("cat"), e.get("cat") or "기타")
         e["cat"] = c
 
+    # 한글 제목 (Claude 예약 작업이 채움) — docs/data/titles_ko.json {url: 한글 제목}
+    tko = load_json(DATA / "titles_ko.json", {})
+    for e in events:
+        if tko.get(e.get("url")) and not e.get("curated"):
+            e["title_ko"] = tko[e["url"]]
+
     # 외부에서 읽어 온 본문(게이트 등 자동 접속이 막힌 공지) 반영 — docs/data/fetched_bodies.json {url: text}
     bodies = load_json(BODIES_FILE, {})
     for e in events:
@@ -1272,6 +1283,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         for a in events:
             if a.get("curated") or a.get("excluded") or a["ex"] != c["ex"] or title_sim(a["title"], c["title"]) < 0.5:
                 continue
+            if c.get("end") and a.get("end") and abs((dt.date.fromisoformat(c["end"]) - dt.date.fromisoformat(a["end"])).days) > 1:
+                continue  # 종료일이 다르면 다른 회차
             for k in ("start", "end", "period_kst", "period_basis"):
                 if a.get(k) and not c.get(k):
                     c[k] = a[k]
