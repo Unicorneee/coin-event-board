@@ -43,6 +43,7 @@ header p{margin:0;opacity:.9;font-size:14px}
 <h1>거래소 이벤트 보드</h1>
 <p>국내 · 해외 거래소 진행 중 이벤트 — 마감 임박순</p>
 <div class="kpi"><div><b id="kAll">–</b><span>진행 중</span></div><div><b id="kSoon">–</b><span>3일 내 마감</span></div><div><b id="kNew">–</b><span>최근 3일 신규</span></div></div>
+<div class="qsum" id="qsum"></div>
 <div class="top"><button class="btn main" id="refresh">새로고침</button><button class="btn" id="health">수집 상태</button><span id="status">불러오는 중…</span></div>
 </div></header>
 
@@ -58,6 +59,7 @@ header p{margin:0;opacity:.9;font-size:14px}
 <div class="bar"><div class="wrap">
 <div class="chips" id="exChips"></div>
 <div class="chips" id="catChips" style="margin-top:6px"></div>
+<div class="chips" id="vdChips" style="margin-top:6px"></div>
 <div class="row2"><input id="q" type="search" placeholder="이벤트·코인 검색" aria-label="검색">
 <select id="sort" aria-label="정렬"><option value="end">마감순</option><option value="new">최신순</option></select>
 <select id="hide" aria-label="표시"><option value="act">진행 중</option><option value="new">새로 올라온 것</option><option value="mine">참여 중</option><option value="all">전체(종료·숨김 포함)</option></select></div>
@@ -73,6 +75,14 @@ main{padding:12px 0 60px}
 .ev h3{margin:0;font-size:15px;line-height:1.35;font-weight:500}
 .meta{font-size:12.5px;color:var(--mute);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
 .vd{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid currentColor}
+.qa{display:flex;gap:6px;margin-top:4px;font-size:11px;color:var(--mute)}
+.qa i{font-style:normal;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.qa i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--qc,#999)}
+.qok{--qc:#1a8f4a}.qmid{--qc:#d49a00}.qbad{--qc:#c8323c}
+.qtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.qtab th,.qtab td{padding:5px 4px;border-bottom:1px solid var(--rule);text-align:right}
+.qtab th:first-child,.qtab td:first-child{text-align:left}
+.qsum{margin-top:8px;font-size:12.5px;opacity:.9}
 .dd{font-weight:700;font-size:14px;text-align:end;white-space:nowrap}
 .dd.hot{color:var(--hot)}
 .ev.new h3::after{content:"NEW";margin-left:6px;font-size:10px;color:var(--hot);vertical-align:2px}
@@ -116,7 +126,7 @@ main{padding:12px 0 60px}
 <script>
 {
 const EX={upbit:["업비트","#093687","국내"],bithumb:["빗썸","#f37321","국내"],coinone:["코인원","#0062df","국내"],korbit:["코빗","#1b48d8","국내"],gopax:["고팍스","#2a2a2a","국내"],binance:["바이낸스","#c99400","해외"],bybit:["바이빗","#1e2329","해외"],okx:["OKX","#000","해외"],bitget:["비트겟","#00a3b4","해외"],gate:["게이트","#2354e6","해외"]};
-const SRC={binance:"바이낸스",bybit:"바이빗",bitget:"비트겟",gate:"게이트",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",news:"국내 언론(업비트·빗썸·코인원·코빗·고팍스)"};
+const SRC={binance:"바이낸스",bybit:"바이빗 공지",bybit_launchpool:"바이빗 Launchpool API",bybit_splash:"바이빗 Token Splash API",bybit_puzzle:"바이빗 Puzzle Hunt API",bitget:"비트겟 공지 API",bitget_promo:"비트겟 진행 중 프로모션",gate:"게이트 (런치풀·공지 API)",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",news:"국내 언론(업비트·빗썸·코인원·코빗·고팍스)"};
 const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24","종료":"#666","신청 마감":"#666","강력추천":"#b8000f"};
 const MS={join:"참여 중",done:"완료",skip:"관심 없음"};
 const $=s=>document.querySelector(s);
@@ -150,6 +160,27 @@ function chips(){
  const keys=["all","국내","해외",...Object.keys(EX).filter(k=>events.some(e=>e.ex===k))];
  $("#exChips").innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${filt.ex===k}">${k==="all"?"전체":EX[k]?EX[k][0]:k}</button>`).join("");
 }
+// 수집·검토 상태: 기간 / 본문 / 분석 각각 ok·mid·bad
+function qa(e){
+ const st=e.strategy||{};
+ const pk=e.period_kst||"";
+ const period=e.ongoing?["ok","상시"]:pk&&/\(KST\)/.test(pk)?["ok","시각"]:e.end?["mid","날짜"]:["bad","미확인"];
+ const body=e.curated||(e.detail||[]).length?["ok","읽음"]:(e.summary&&!/^자동 수집된 공지/.test(e.summary))?["mid","요약"]:["bad","없음"];
+ const ana=e.curated?["ok","직접"]:st.rule?["ok","조건"]:st.summary?["mid","템플릿"]:["bad","없음"];
+ return {period,body,ana,done:period[0]!=="bad"&&body[0]!=="bad"&&ana[0]==="ok"};
+}
+const qaHtml=e=>{const q=qa(e);return `<span class="qa"><i class="q${q.period[0]}">기간 ${q.period[1]}</i><i class="q${q.body[0]}">본문 ${q.body[1]}</i><i class="q${q.ana[0]}">분석 ${q.ana[1]}</i></span>`};
+const VDORDER=["강력추천","추천","선택","소액만","비추천","신청 마감","미검토"];
+// 판정 필터 (강력추천은 별도 칩, '검토 미완료'는 기간·본문·분석 중 빠진 것이 있는 이벤트)
+const vdMatch=(e,v)=>{const st=e.strategy||{};if(v==="all")return true;if(v==="강력추천")return !!st.must;if(v==="미검토")return !qa(e).done;return !st.must&&st.verdict===v};
+function vdChips(){
+ const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
+ const cnt=k=>live.filter(e=>vdMatch(e,k)).length;
+ const keys=["all",...VDORDER.filter(k=>cnt(k)>0)];
+ $("#vdChips").innerHTML=keys.map(k=>`<button class="chip" data-v="${k}" aria-pressed="${(filt.vd||"all")===k}">${k==="all"?"모든 판정":(k==="미검토"?"⚠ 검토 미완료":k)} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
+ const done=live.filter(e=>qa(e).done).length;
+ $("#qsum").textContent=`검토 완료 ${done}/${live.length}건 · 기간 확인 ${live.filter(e=>qa(e).period[0]!=="bad").length} · 본문 ${live.filter(e=>qa(e).body[0]==="ok").length} · 조건 분석 ${live.filter(e=>qa(e).ana[0]==="ok").length}`;
+}
 const CATORDER=["강력추천","런치풀","런치패드·청약","에어드롭·보유","거래량 이벤트","거래대회(순위)","예치·Earn","퀴즈·출석","신규·복귀","추천인","수수료","예측","기타"];
 function catChips(){
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
@@ -162,6 +193,8 @@ function shown(){
  let a=events.filter(e=>{
   const x=EX[e.ex]||[],m=mine[e.id];
   if(filt.ex!=="all"&&(filt.ex==="국내"||filt.ex==="해외"?x[2]!==filt.ex:e.ex!==filt.ex))return false;
+  const v=filt.vd||"all";
+  if(!vdMatch(e,v))return false;
   const c=filt.cat||"all";
   if(c!=="all"&&(c==="강력추천"?!(e.strategy||{}).must:e.cat!==c))return false;
   const n=dleft(e);
@@ -175,7 +208,7 @@ function shown(){
  return a;
 }
 function render(){
- chips();catChips();
+ chips();catChips();vdChips();
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
  $("#kAll").textContent=live.length;
  $("#kSoon").textContent=live.filter(e=>{const n=dleft(e);return n!=null&&n<=3}).length;
@@ -183,7 +216,7 @@ function render(){
  document.querySelector("#kNew+span").textContent="새로 올라옴";
  const a=shown();
  $("#list").innerHTML=a.length?a.map(e=>{const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),st=e.strategy||{},m=mine[e.id];
-  return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto&&!st.rule?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span></span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n,e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
+  return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto&&!st.rule?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span>${qaHtml(e)}</span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n,e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
 }
 const per=e=>e.period_kst||e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 · 개인별 참여기간 또는 종료일 미정":"");
 const basis=e=>e.curated?"직접 정리":e.period_basis||(e.src==="공식 API (Gate 공지)"&&!e.end?"게이트 공지 본문은 자동 수집이 차단돼(403) 목록 요약만 있음 — 기간은 원문에서 확인":"")||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
@@ -224,12 +257,21 @@ function detail(id){
   try{await navigator.clipboard.writeText(q);$("#asks").textContent="복사됨 — Claude 앱에 붙여넣으세요"}catch(err){$("#asks").textContent="복사 실패 — 길게 눌러 복사: "+q}
  };
 }
+function qtab(){
+ const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
+ const exs=Object.keys(EX).filter(k=>live.some(e=>e.ex===k));
+ const r=(a,name)=>{const n=a.length,f=fn=>a.filter(fn).length,pc=(x)=>`<span class="${x===n?"qok":x>=n*.7?"qmid":"qbad"}" style="color:var(--qc)">${x}</span>`;
+  return `<tr><td>${name}</td><td>${n}</td><td>${pc(f(e=>qa(e).period[0]!=="bad"))}</td><td>${pc(f(e=>qa(e).body[0]==="ok"))}</td><td>${pc(f(e=>qa(e).ana[0]==="ok"))}</td><td>${pc(f(e=>qa(e).done))}</td></tr>`};
+ return exs.map(k=>r(live.filter(e=>e.ex===k),EX[k][0])).join("")+r(live,"<b>합계</b>");
+}
 function health(){
  const p=$("#panel");const src=(status&&status.sources)||{};
- const rows=Object.keys(SRC).map(k=>{const s=src[k];return `<li><b>${SRC[k]}</b> — ${!s?"아직 실행 전":s.ok?`정상 (공지 ${s.seen}건 중 이벤트 ${s.events}건)`:`실패: ${esc(s.error)}`}</li>`}).join("");
+ const rows=Array.from(new Set([...Object.keys(SRC),...Object.keys(src)])).map(k=>{const s=src[k];return `<li><b>${SRC[k]||k}</b> — ${!s?"아직 실행 전":s.ok?`정상 (공지 ${s.seen}건 중 이벤트 ${s.events}건)`:`실패: ${esc(s.error)}`}</li>`}).join("");
  p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button><h2>수집 상태</h2>
  <p class="per">${status&&status.lastRun?"마지막 실행 "+esc(new Date(status.lastRun).toLocaleString("ko-KR")):"실행 기록 없음"} · 전체 ${events.length}건</p>
- <div class="blk"><ul>${rows}</ul></div>
+ <div class="blk"><h4>거래소별 검토 상태 (진행 중 이벤트)</h4><table class="qtab"><tr><th>거래소</th><th>건수</th><th>기간</th><th>본문</th><th>분석</th><th>완료</th></tr>${qtab()}</table>
+ <p class="src" style="margin-top:6px">카드 표시 — 기간: 시각(시각까지 확인)·날짜(날짜만)·상시 / 본문: 읽음·요약(목록 요약만) / 분석: 조건(공지 조건을 규칙으로 읽음)·직접(직접 정리)·템플릿. 초록=확인, 노랑=부분, 빨강=없음.<br>표 기준 — 기간: 시각까지 확인·날짜만·상시를 확인으로 셈 · 본문: 공지 본문을 읽어 상세를 만든 건 · 분석: 공지 조건을 규칙으로 읽은 전략(직접 정리 포함) · 완료: 셋 모두 충족</p></div>
+ <div class="blk"><h4>수집 경로</h4><ul>${rows}</ul></div>
  <p class="src" style="margin-top:12px">실패한 거래소는 다음 실행에서 자동 재시도합니다. 계속 실패하면 해당 거래소가 서버 접속을 막은 것이므로, 그 거래소는 언론 보도 경로로만 수집됩니다.</p>`;
  $("#sheet").classList.add("on");$("#cl").onclick=close;openId=null;
 }
@@ -237,6 +279,7 @@ function close(){$("#sheet").classList.remove("on");openId=null}
 $("#sheet").addEventListener("click",ev=>{if(ev.target.id==="sheet")close()});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")close()});
 $("#list").addEventListener("click",ev=>{const b=ev.target.closest(".ev");if(b){$("#panel").scrollTop=0;detail(b.dataset.id)}});
+$("#vdChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.vd=b.dataset.v;ls.set("filt",filt);render()});
 $("#catChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.cat=b.dataset.c;ls.set("filt",filt);render()});
 $("#exChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.ex=b.dataset.k;ls.set("filt",filt);render()});
 ["q","sort","hide"].forEach(i=>$("#"+i).addEventListener("input",render));
