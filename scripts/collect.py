@@ -86,7 +86,7 @@ EXCLUDE_WORDS = [
     "신규 거래지원", "원화 마켓 추가", "마켓 추가", "상장 안내", "보안",
     "이벤트 종료", "종료 및 결과", "결과 안내", "당첨자", "지급 완료", "지급완료", "오지급", "연임", "징계",
     "winners", "winner announcement", "results announcement", "has concluded", "has ended", "rewards distribution",
-    "kol introduction", "verified advertiser", "p2p school", "steam top-up",
+    "impact notice", "service impact", "kol introduction", "verified advertiser", "p2p school", "steam top-up",
 ]
 REGION_WORDS = [
     "mena", "south asia", "sea ", "sea]", "southeast asia", "latam", "latin america", "eea", "europe",
@@ -203,7 +203,7 @@ def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
         if s and e and e >= s:
             return s, e
     # 2) Dec 9 to Dec 31, 2026 / December 10, 2026 ... to January 10, 2027
-    m = re.search(r"([A-Z][a-z]{2,8})\.? (\d{1,2})(?:, (20\d\d))?[^~]{0,40}?(?:to|until|–|-|~)\s*([A-Z][a-z]{2,8})\.? (\d{1,2}),? (20\d\d)", t)
+    m = re.search(r"([A-Z][a-z]{2,8})\.? (\d{1,2})(?:, (20\d\d))?[^~]{0,40}?(?:to|until|–|—|-|~)\s*([A-Z][a-z]{2,8})\.? (\d{1,2}),? (20\d\d)", t)
     if m:
         mo1, d1, y1, mo2, d2, y2 = m.groups()
         a, b = MONTHS.get(mo1[:3].lower()), MONTHS.get(mo2[:3].lower())
@@ -337,7 +337,7 @@ HEADINGS = [  # (표시 이름, 강한 제목(대문자로 시작하면 콜론 �
      ["eligibility", "eligible users", "eligible participants"]),
     ("참여 방법", ["how to participate", "how to join", "how does it work", "how to get started", "how to qualify",
                "how to earn", "general rules", "activity rules", "campaign rules"], ["tasks", "steps"]),
-    ("보상", ["rewards distribution", "reward distribution", "reward structure", "reward pool", "prize pool", "prize pools",
+    ("보상", ["campaign details", "rewards distribution", "reward distribution", "reward structure", "reward pool", "prize pool", "prize pools",
             "offered products", "key updates", "reward details", "rewards details"], ["rewards", "reward", "prizes"]),
     ("유의사항", ["terms & conditions", "terms and conditions", "event rules", "please note"], ["note", "notes"]),
 ]
@@ -655,14 +655,57 @@ def anchors(url, pattern, ex, base, src="공식 공지"):
     return out
 
 
+def _gate_items(data, kind):
+    out, keys = [], []
+    for a in walk(data):
+        title = next((a[k] for k in ("title", "activity_name", "name", "project_name", "subject") if isinstance(a.get(k), str) and a.get(k)), "")
+        link = next((a[k] for k in ("url", "link", "jump_url", "detail_url", "activity_url", "web_url", "h5_url") if isinstance(a.get(k), str) and a.get(k)), "")
+        if not title:
+            continue
+        keys = keys or sorted(a.keys())
+        st = next((a[k] for k in ("start_time", "start_timest", "begin_time", "startTime") if a.get(k)), None)
+        en = next((a[k] for k in ("end_time", "end_timest", "endTime", "finish_time") if a.get(k)), None)
+        conv = lambda v: ms_to_date(int(v) * (1000 if int(v) < 10**11 else 1)) if str(v).isdigit() else str(v)[:10]
+        if link and link.startswith("/"):
+            link = "https://www.gate.com" + link
+        if not link:
+            pid = a.get("pid") or a.get("id")
+            link = f"https://www.gate.com/launchpool?pid={pid}" if kind == "launchpool" and pid else ""
+        if not link:
+            continue
+        s_, e_ = (conv(st) if st else ""), (conv(en) if en else "")
+        name = title if kind != "launchpool" or "launchpool" in title.lower() else f"Launchpool: {title}"
+        out.append(item("gate", name, link, s_ or today_str(), s_, e_,
+                        period=f"{s_} ~ {e_}" if s_ and e_ else ""))
+    return out, keys
+
+
 def src_gate():
-    last = None
+    """게이트: 공식 API(api.gateio.ws) — 추천 활동 목록 + 런치풀 프로젝트. 실패 시 공지 페이지."""
+    out, errs = [], []
+    for kind, url in (("activity", "https://api.gateio.ws/api/v4/rewards/activity/activity-list"),
+                      ("launchpool", "https://api.gateio.ws/api/v4/launch/project-list")):
+        try:
+            r = http_get(url, headers={"Accept": "application/json"})
+            data = r.json()
+            d = os.environ.get("DEBUG_DIR")
+            if d:
+                Path(d).mkdir(parents=True, exist_ok=True)
+                (Path(d) / f"gate-{kind}.json").write_text(json.dumps(data, ensure_ascii=False)[:30000], encoding="utf-8")
+            got, keys = _gate_items(data, kind)
+            if not got:
+                errs.append(f"{kind}: 항목 0 (키 {keys[:8]})")
+            out += got
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{kind} {type(e).__name__}: {str(e)[:90]}")
+    if out:
+        return out
     for base in ("https://www.gate.com", "https://www.gate.io"):
         try:
             return anchors(base + "/announcements/campaigns", r"/announcements/article/\d+", "gate", base)
         except Exception as e:  # noqa: BLE001
-            last = e
-    raise last
+            errs.append(f"page {type(e).__name__}")
+    raise RuntimeError("Gate 실패 — " + " | ".join(errs)[:300])
 
 
 def src_bithumb():
