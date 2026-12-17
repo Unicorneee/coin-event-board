@@ -48,7 +48,9 @@ def extract_times(text: str):
         h, mi, ap = int(m.group(1)), m.group(2) or "00", m.group(3).lower()
         h = (h % 12) + (12 if ap == "p" else 0)
         return f"{h:02d}:{mi}"
-    t = re.sub(r"\b(\d{1,2})(?::(\d{2}))?\s?([AaPp])\.?[Mm]\.?(?![a-z])", _h24, t)
+    t = re.sub(r"\b(\d{1,2})(?::\s?(\d{2}))?\s?([AaPp])\.?[Mm]\.?(?![a-z])", _h24, t)
+    # "00:00 UTC on Nov 27, 2026" → "Nov 27, 2026 00:00 UTC"
+    t = re.sub(r"(\d{1,2}:\d{2}) (UTC(?:[+-]\d{1,2})?|KST) on ([A-Z][a-z]{2,8}\.? \d{1,2}),? (20\d\d)", r"\3, \4 \1 \2", t)
     pats = [
         _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+" + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+)?" + _T,
         _ENG + r",? " + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ENG + r",? )?" + _T,
@@ -122,6 +124,11 @@ def signals(text: str, title: str = "") -> dict:
         r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|never (?:traded|deposited|subscribed|staked)|"
         r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객)(?:만| 대상| 전용)|"
         r"생애 최초|거래 이력이 없는", low))
+    if s["new_only"]:
+        m = re.search(r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|신규 (?:가입자|회원|고객)?\s?(?:만|대상|전용)|생애 최초|이용 이력이 없는", low)
+        if m and re.search(r"추가|bonus|extra|additional|보너스", low[max(0, m.start() - 80): m.end() + 80]) \
+                and not re.search(r"신규|new user|welcome|웰컴|환영", (title or "").lower()):
+            s["new_only"], s["new_bonus"] = False, True
     s["first_come"] = bool(re.search(r"first[- ]come|선착순", low))
     s["lottery"] = bool(re.search(r"lucky draw|raffle|random(?:ly)? (?:selected|draw)|추첨|랜덤박스|mystery box", low))
     s["leaderboard"] = bool(re.search(r"leaderboard|top \d[\d,]* (?:users|traders|participants)|ranked by|ranking|순위|랭킹", low))
@@ -148,7 +155,7 @@ def signals(text: str, title: str = "") -> dict:
         re.search(r"1인(?:당)? 최대\s?([\d,]+(?:\.\d+)?)\s?([A-Z]{2,8}|원)", t)
     if m and "cap_reward" not in s:
         s["cap_reward"] = (_num(m.group(1)), m.group(2))
-    m = re.search(r"([\d,]+(?:\.\d+)?)\s?%\s?(?:APR|APY|연)", t)
+    m = re.search(r"([\d,]+(?:\.\d+)?)\s?%\s?(?:APR|APY|연)", t) or re.search(r"연(?:이율)?\s?([\d.]+)\s?%", t)
     if m:
         s["apr"] = _num(m.group(1))
     m = re.search(r"Tier \d+\s?[-–]\s?([\d,]+)\s?([A-Z]{2,8})", t) or \
@@ -200,6 +207,20 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         steps = ["공지의 참여 링크에서 퀴즈·게임 참여", "보상함(Rewards Hub 등)에서 기한 내 수령"]
         capital = "없음"
         reasons.append("퀴즈·학습형: 원금이 들지 않음")
+    elif re.search(r"launchpool|런치풀|candydrop|캔디드롭|hodler", title, re.I):
+        apr = sg.get("apr")
+        verdict = "선택"
+        summary = "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음" + (f" (공지 최고 연 {apr:g}%)" if apr else "")
+        steps = ["풀별 연이율·1인 한도 확인 (상세 탭)", "USDT 등 스테이블 풀 위주로 한도까지 예치", "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"]
+        capital = "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량"
+        reasons.append("런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수")
+        risks = ["보상 토큰 가격 급락", "풀 참여자 증가로 실제 연이율 하락"]
+    elif re.search(r"모으기|recurring buy|\bDCA\b|자동 매수", title, re.I):
+        verdict = "소액만"
+        summary = "공지의 최소 금액으로 적립식 매수를 설정해 필요 체결 횟수만 채우기"
+        steps = ["이벤트 페이지에서 참여 신청 (신청 기간 확인)", "대상 코인·최소 금액으로 적립식 매수 설정", "요구 체결 횟수를 채운 뒤 해지 여부 결정", "받은 바우처·쿠폰 사용 기한 확인"]
+        capital = "최소 설정 금액 × 요구 횟수 (매수한 코인은 내 자산으로 남음)"
+        reasons.append("적립식 매수형: 매수한 코인은 남고 비용은 수수료 수준")
     elif re.search(r"환영|웰컴|welcome|신규 (?:가입|회원)|new users?", title, re.I) or cat == "신규가입":
         verdict = "선택"
         m = re.search(r"(\d{1,2})일\(?\d*시간?\)? ?안에|누른 시각부터 (\d{1,2})일", t_all := re.sub(r"\s+", " ", text or ""))
@@ -285,6 +306,18 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         reasons.append("신규 사용자 전용 조건 있음")
         summary = "[신규 전용] " + summary
         risks.append("기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인")
+    reg = re.search(r"(?:신청|등록|응모|registration)\s?(?:기간|마감|deadline|period)?\s?[:：]?[^~\n]{0,40}~\s?(20\d\d)-(\d\d)-(\d\d)", re.sub(r"\s+", " ", clean_body(text)), re.I)
+    if reg:
+        rd = dt.date(*map(int, reg.groups()))
+        if rd < today and (days_left is None or days_left >= 0):
+            return {"verdict": "신청 마감", "summary": f"참여 신청이 {rd:%m-%d}에 마감됨 — 이미 신청했다면 미션만 진행",
+                    "steps": ["이미 신청한 경우에만 남은 미션 수행"], "capital": "", "risks": [],
+                    "reasons": [f"공지의 신청 기간 종료일 {rd} 경과 (이벤트 자체는 {ev.get('end') or '진행 중'}까지)"],
+                    "auto": True, "rule": True, "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
+        elif ev.get("end") and rd.isoformat() < ev["end"]:
+            reasons.append(f"참여 신청 마감 {rd:%m-%d} — 이벤트 종료일보다 빠름")
+    if sg.get("new_bonus"):
+        reasons.append("신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)")
     if sg.get("first_come"):
         reasons.append("선착순 — 늦으면 보상 소진")
         risks.append("선착순 소진")

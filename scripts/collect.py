@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
 EVENTS_FILE = DATA / "events.json"
 STATUS_FILE = DATA / "status.json"
+SKIP_FILE = DATA / "skip.json"  # 제외한 공지(종료·지역 전용·수동본 중복) — 매번 다시 읽지 않도록
 STATE_FILE = DATA / "notify_state.json"
 
 UA = {
@@ -34,7 +35,7 @@ UA = {
     "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 TIMEOUT = 20
-MAX_DETAIL_FETCH = 25      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
+MAX_DETAIL_FETCH = 40      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
 MAX_AI_ENRICH = 8          # 한 번 실행에 Claude API로 보강하는 이벤트 수 상한
 KEEP_ENDED_DAYS = 14       # 종료 후 이 일수가 지나면 목록에서 삭제
 NEW_WINDOW_DAYS = 45       # 공지일이 이보다 오래된 미등록 공지는 새로 추가하지 않음 (진행 중 장기 이벤트 포함)
@@ -81,7 +82,7 @@ EVENT_WORDS = [
 ]
 EXCLUDE_WORDS = [
     "delist", "will list", "lists ", "listing:", "new listing", "maintenance", "upgrade notice",
-    "copy trade now supports", "copy trading now supports", "trading pairs", "will support",
+    "copy trade now supports", "copy trading now supports", "now support", "cash dividend", "trading pairs", "will support",
     "network upgrade", "hard fork", "suspension", "suspend", "risk warning", "adjustment",
     "점검", "상장 폐지", "거래지원 종료", "거래 지원 종료", "유의 종목", "투자유의", "입출금 일시",
     "신규 거래지원", "원화 마켓 추가", "마켓 추가", "상장 안내", "보안",
@@ -647,12 +648,16 @@ def src_bybit_launchpool():  # 공식 API (인증 불필요)
     return out
 
 
-def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기)
-    r = http_get("https://api.bitget.com/api/v2/public/annoucements",
-                 params={"language": "en_US", "annType": "latest_news"}).json()
-    return [item("bitget", a.get("annTitle"), a.get("annUrl"), ms_to_date(a.get("cTime")))
-            for a in r.get("data") or [] if a.get("annUrl")]
-
+def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 이벤트 전용 분류는 2025-05 폐지 → 최신·상장 공지 100건에서 키워드로 거름
+    out, seen = [], set()
+    for t in ("latest_news", "coin_listings"):
+        r = http_get("https://api.bitget.com/api/v2/public/annoucements",
+                     params={"language": "en_US", "annType": t, "limit": 100}).json()
+        for a in r.get("data") or []:
+            if a.get("annUrl") and a["annUrl"] not in seen:
+                seen.add(a["annUrl"])
+                out.append(item("bitget", a.get("annTitle"), a.get("annUrl"), ms_to_date(a.get("cTime"))))
+    return out
 
 def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구조 변경 시 실패할 수 있음
     hdr = {"clienttype": "web", "lang": "en", "Referer": "https://www.binance.com/en/support/announcement"}
@@ -794,7 +799,33 @@ def src_gate():
 
 
 def src_bithumb():
-    return anchors("https://feed.bithumb.com/notice?category=2", r"/notice/\d+", "bithumb", "https://feed.bithumb.com")
+    """전체 공지 목록에서 분류가 '이벤트'·'수수료 이벤트'인 글만 (기존 category=2는 '신규서비스' 분류였음)."""
+    out, seen = [], set()
+    for url in ("https://feed.bithumb.com/notice", "https://feed.bithumb.com/notice?page=2"):
+        try:
+            soup = BeautifulSoup(http_get(url).text, "html.parser")
+        except Exception:  # noqa: BLE001
+            if out:
+                break
+            raise
+        for a in soup.find_all("a", href=True):
+            if not re.search(r"/notice/\d+", a["href"]):
+                continue
+            raw = a.get_text(" ", strip=True)
+            if not re.match(r"^(?:수수료 이벤트|이벤트|신규서비스/이벤트)\s", raw):
+                continue
+            full = urllib.parse.urljoin("https://feed.bithumb.com", a["href"])
+            if full in seen:
+                continue
+            seen.add(full)
+            posted = ""
+            m = re.search(r"\s*(20\d\d)[-.](\d{1,2})[-.](\d{1,2})\.?$", raw)
+            if m:
+                posted, raw = _d(*m.groups()), raw[:m.start()].strip()
+            title = re.sub(r"^(?:수수료 이벤트|이벤트|신규서비스/이벤트)\s+", "", raw)
+            title = re.sub(r"\s*NEW$", "", title)
+            out.append(item("bithumb", title, full, posted))
+    return out
 
 
 def src_coinone():
@@ -923,6 +954,12 @@ def save_json(path: Path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def title_sim(a: str, b: str) -> float:
+    tok = lambda t: {w for w in re.findall(r"[0-9a-z가-힣]{2,}", re.sub(r"(?<=\d),(?=\d)", "", t.lower()))}
+    x, y = tok(a), tok(b)
+    return len(x & y) / max(1, len(x | y))
+
+
 def url_key(u: str) -> str:
     """쿼리·언어 경로를 무시한 공지 식별키 (같은 공지의 다른 주소를 하나로)."""
     p = urllib.parse.urlparse(u or "")
@@ -951,6 +988,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         by_url[e.get("url")] = e
         by_url.setdefault(url_key(e.get("url")), e)
     titles = {(e["ex"], norm_title(e["title"])) for e in events}
+    skip = load_json(SKIP_FILE, {})
     status = {"lastRun": now_kst().isoformat(timespec="seconds"), "runner": os.environ.get("RUNNER", "github"), "sources": {}}
     fresh = []
     cutoff = (now_kst() - dt.timedelta(days=NEW_WINDOW_DAYS)).strftime("%Y-%m-%d")
@@ -978,7 +1016,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                     if i.get(k) and not old.get(k):
                         old[k] = i[k]
                 continue
-            if key in titles or i["posted"] < cutoff:
+            if url_key(i["url"]) in skip:
+                continue
+            if key in titles or i["posted"] < cutoff or (i.get("end") and i["end"] < now_kst().strftime("%Y-%m-%d")):
                 continue
             titles.add(key)
             fresh.append(i)
@@ -1016,6 +1056,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                         ev[k] = ai[k]
                 if isinstance(ai.get("strategy"), dict):
                     ev["strategy"] = {**ai["strategy"], "auto": False, "ai": True, "at": now_kst().strftime("%Y-%m-%d %H:%M")}
+        if ev.get("end") and ev["end"] < now_kst().strftime("%Y-%m-%d"):
+            continue  # 이미 끝난 공지는 새로 올리지 않음
         if not ev["summary"]:
             ev["summary"] = "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요."
         events.append(ev)
@@ -1056,8 +1098,23 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         except Exception as e:  # noqa: BLE001
             print(f"  기간 보강 실패 {ev['url']}: {e}", file=sys.stderr)
 
+    # 수동 정리본과 같은 이벤트(제목 유사)는 자동 수집분을 지우고, 수동본에 없는 기간만 채움
+    for c in [e for e in events if e.get("curated")]:
+        for a in events:
+            if a.get("curated") or a.get("excluded") or a["ex"] != c["ex"] or title_sim(a["title"], c["title"]) < 0.5:
+                continue
+            for k in ("start", "end", "period_kst", "period_basis"):
+                if a.get(k) and not c.get(k):
+                    c[k] = a[k]
+            a["excluded"] = True
+
     # 종료 후 오래된 항목 정리
     drop_before = (now_kst() - dt.timedelta(days=KEEP_ENDED_DAYS)).strftime("%Y-%m-%d")
+    for e in events:
+        if e.get("excluded") or (e.get("end") and e["end"] < drop_before):
+            skip[url_key(e["url"])] = f"{now_kst():%Y-%m-%d} {e.get('excluded') if isinstance(e.get('excluded'), str) else '중복/종료'}"
+    skip = {k: v for k, v in skip.items() if v[:10] >= (now_kst() - dt.timedelta(days=90)).strftime("%Y-%m-%d")}
+    save_json(SKIP_FILE, skip)
     events = [e for e in events if (not e.get("end") or e["end"] >= drop_before) and not e.get("excluded")]
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:
