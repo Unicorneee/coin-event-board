@@ -1070,7 +1070,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T07:45:57+09:00",
+  "addedAt": "2026-12-18T08:16:36+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1091,7 +1091,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 07:45"
+   "at": "2026-12-18 08:16"
   }
  },
  {
@@ -2467,7 +2467,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 560명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 564명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2486,7 +2486,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T07:45:57+09:00",
+  "addedAt": "2026-12-18T08:16:36+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2507,7 +2507,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 07:45"
+   "at": "2026-12-18 08:16"
   }
  },
  {
@@ -3853,7 +3853,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2313명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2335명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3872,7 +3872,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T07:45:57+09:00",
+  "addedAt": "2026-12-18T08:16:36+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3893,7 +3893,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 07:45"
+   "at": "2026-12-18 08:16"
   }
  },
  {
@@ -6257,7 +6257,8 @@
    "rule": true,
    "v": 11,
    "at": "2026-12-18 05:12"
-  }
+  },
+  "title_ko": "게이트 CFD 카피트레이딩 10기 — 5만 5천 USDT 나눠 받기"
  },
  {
   "ex": "coinone",
@@ -6377,7 +6378,8 @@
    "rule": true,
    "v": 11,
    "at": "2026-12-17 21:33"
-  }
+  },
+  "title_ko": "게이트 ETF 크리스마스 트레이딩 챌린지 — 순위 경쟁·매일 추첨, 최대 8만 USDT"
  },
  {
   "summary": "2026-12-17 16:00 0 0 Share Strike Gold with Tether Gold (XAUT)! 🪙 Buy XAUT with Banxa this December to unlock Mystery Boxes and a chance to win cash vouchers worth up to 50 USDT .",
@@ -6446,6 +6448,7 @@
   "tries": 4,
   "start": "",
   "end": "",
-  "period": ""
+  "period": "",
+  "title_ko": "비트겟 x Banxa — XAUT 구매하고 1만 USDT 나눠 받기"
  }
 ]
