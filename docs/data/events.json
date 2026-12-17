@@ -1117,7 +1117,7 @@
   "body_src": "f2d9077b90"
  },
  {
-  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1322명",
+  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1326명",
   "reward": "총 111000 OPG",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -1161,7 +1161,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T15:53:12+09:00",
+  "addedAt": "2026-12-17T16:24:05+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -1185,7 +1185,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:53"
+   "at": "2026-12-17 16:24"
   }
  },
  {
@@ -1299,9 +1299,9 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:53"
+   "at": "2026-12-17 16:24"
   },
-  "tries": 1
+  "tries": 2
  },
  {
   "id": "binance-word-of-day-quantum",
@@ -1336,6 +1336,7 @@
    "at": "2026-12-16",
    "must": true,
    "reasons": [
+    "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정",
     "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정"
    ]
   },
@@ -2458,7 +2459,7 @@
   "body_src": "0955b63aea"
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 351명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 360명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -2502,7 +2503,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T15:53:11+09:00",
+  "addedAt": "2026-12-17T16:24:04+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -2526,7 +2527,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:53"
+   "at": "2026-12-17 16:24"
   }
  },
  {
@@ -2606,6 +2607,76 @@
   "start": "2026-12-16",
   "end": "2026-12-23",
   "period_basis": "공지 원문 (시각 포함)"
+ },
+ {
+  "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Lite (STRN) is Now Live! Subscribe BTC, OKB, RLUSD or STRN to share 4,000,000 STRN Published on Dec 17, 2026 7 min read Flash Earn Stake to Earn is an…",
+  "reward": "share 4,000,000 STRN",
+  "eligibility": "You must complete identity verification to participate in this campaign. Sub-accounts and institutional users are not eligible to participate.",
+  "how": "",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 18, 2026, 7:00 am – December 23, 2026, 7:00 am (UTC) Users can start subscribing from December 17, 2026 07:00 (UTC).",
+     "During the pre-subscription period, users will continue to earn Simple Earn interest, while bonus airdrop rewards will only begin accruing after the campaign of…",
+     "Project token: STRN (Saturn) Airdrop total rewards: 4,000,000 STRN Reward Pools There are 4 subscription pools available for STRN Flash Earn Lite: Rewards Pool…",
+     "This campaign uses the Flash Earn Stake to Earn user tier system."
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "You must complete identity verification to participate in this campaign.",
+     "Sub-accounts and institutional users are not eligible to participate.",
+     "Important"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Users can redeem their funds anytime after subscribing and receive rewards instantly.",
+     "You can redeem from either the campaign page or under Assets > Earn .",
+     "After the campaign ends, if you do not redeem manually, your STRN will be automatically redeemed to your funding account within 4 hours; your other assets will…",
+     "Rewards are calculated in hourly cycles: A."
+    ]
+   }
+  ],
+  "ex": "okx",
+  "title": "OKX Flash Earn Lite (STRN) is Now Live! Subscribe BTC, OKB, RLUSD or STRN to share 4,000,000 STRN",
+  "url": "https://www.okx.com/help/okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn",
+  "posted": "2026-12-17",
+  "start": "2026-12-18",
+  "end": "2026-12-23",
+  "src": "공식 공지",
+  "period": "",
+  "id": "okx-79414aca68",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T16:24:09+09:00",
+  "period_kst": "2026-12-18 16:00 ~ 2026-12-23 16:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "must": false,
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 6,
+   "at": "2026-12-17 16:24"
+  }
  },
  {
   "summary": "XAUT Launchpool — 14일간 예치하면 XAUT 보상을 시간 단위로 나눠 받는 이벤트.",
@@ -3273,7 +3344,7 @@
   "body_src": "57ec8d2ef9"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1540명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1563명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3291,7 +3362,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T15:53:14+09:00",
+  "addedAt": "2026-12-17T16:24:07+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -3314,7 +3385,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:53"
+   "at": "2026-12-17 16:24"
   },
   "tries": 1
  },
@@ -5741,9 +5812,9 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:53"
+   "at": "2026-12-17 16:24"
   },
-  "tries": 3,
+  "tries": 4,
   "start": "",
   "end": "",
   "period": ""
@@ -5811,9 +5882,9 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:53"
+   "at": "2026-12-17 16:24"
   },
-  "tries": 3,
+  "tries": 4,
   "start": "",
   "end": "",
   "period": ""
@@ -5855,6 +5926,45 @@
    "rule": true,
    "v": 6,
    "at": "2026-12-17 15:53"
+  }
+ },
+ {
+  "summary": "Trade gStocks now to unlock exclusive new user rewards, cumulative trading rewards, and single-trade check-in bonuses. A total of $25,000 worth of ANTG rewards is up for grabs for a limited time, brin...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "gStocks Trading Carnival: $25,000 in ANTG Rewards for New and Existing Users",
+  "url": "https://www.gate.com/announcements/article/103373",
+  "posted": "2026-12-17",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-b6c767029c",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-17T16:24:09+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 6,
+   "at": "2026-12-17 16:24"
   }
  }
 ]
