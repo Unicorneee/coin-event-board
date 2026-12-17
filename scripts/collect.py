@@ -861,7 +861,7 @@ def _gate_ann_items(data):
         it = item("gate", t, url, posted, src="공식 API (Gate 공지)")
         body = raw.get("content") or raw.get("body") or raw.get("brief") or raw.get("summary") or ""
         if isinstance(body, str) and len(body) > 80:
-            it["body"] = BeautifulSoup(body, "html.parser").get_text(" ", strip=True)[:20000]
+            it["body"] = (BeautifulSoup(body, "html.parser").get_text(" ", strip=True) if "<" in body else body.strip())[:20000]
         out.append(it)
     return out
 
