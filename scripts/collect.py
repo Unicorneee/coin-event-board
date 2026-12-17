@@ -517,6 +517,11 @@ def extract_fields(text: str, title: str = "") -> dict:
 
 
 def fill_fields(ev: dict, text: str) -> None:
+    if ev.get("posted_approx") and ev.get("title"):
+        m = re.search(re.escape(re.sub(r"\s+", " ", ev["title"])[:30]) + r".{0,60}?(20\d\d)-(\d\d)-(\d\d)", re.sub(r"\s+", " ", text or ""))
+        if m:
+            ev["posted"] = "-".join(m.groups())
+            ev.pop("posted_approx", None)
     text = AZ.clean_body(text, ev.get("title", ""))  # 본문 앞 메뉴·뒤 관련 공지 목록·푸터가 보상·조건으로 잘못 읽히지 않게
     f = extract_fields(text, ev.get("title", ""))
     for k in ("reward", "eligibility", "how"):
@@ -712,6 +717,7 @@ def src_bitget_promo():  # 공지센터 '진행 중 대회·프로모션' 섹션
     items = anchors("https://www.bitget.com/en/support/sections/4413154768537", r"/support/articles/\d+", "bitget", "https://www.bitget.com")
     for i in items:
         i["api_event"] = True  # 섹션 자체가 '진행 중 프로모션'이라 키워드 검사 생략
+        i["posted_approx"] = True  # 목록에 게시일이 없음 → 본문의 게시일로 바로잡음
     return items
 
 

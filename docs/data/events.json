@@ -922,7 +922,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -994,7 +995,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "id": "binance-rlusd-xrp",
@@ -1212,7 +1214,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -1554,7 +1557,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -1626,7 +1630,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -1946,7 +1951,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -2035,7 +2041,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -2116,7 +2123,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "ex": "binance",
@@ -2508,7 +2516,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -3496,7 +3505,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -3568,7 +3578,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "id": "bybit-welcome-20",
@@ -4010,7 +4021,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -4091,7 +4103,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -4169,7 +4182,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -4474,7 +4488,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -4540,7 +4555,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "id": "gate-gen-launchpool",
@@ -4779,7 +4795,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "posted_approx": true
  },
  {
   "rules": [],
@@ -5810,7 +5827,8 @@
   "start": "",
   "end": "",
   "period": "",
-  "title_ko": "2026 올해의 스트리머 — 최종 순위 경쟁"
+  "title_ko": "2026 올해의 스트리머 — 최종 순위 경쟁",
+  "posted_approx": true
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion Latest news New listings Product updates Competiti…",
@@ -5881,7 +5899,8 @@
   "start": "",
   "end": "",
   "period": "",
-  "title_ko": "rSPCX 예치 연 8% — 기간 한정"
+  "title_ko": "rSPCX 예치 연 8% — 기간 한정",
+  "posted_approx": true
  },
  {
   "summary": "During the event, users who experience designated Gate Web3 trading services for the first time and complete the corresponding trading tasks can unlock exclusive rewards.",
