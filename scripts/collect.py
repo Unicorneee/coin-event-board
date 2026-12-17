@@ -149,6 +149,8 @@ def classify(title: str) -> str:
             break
     if pre:
         return pre
+    if re.search(r"\b(?:subscribe|stake|lock)\b.{0,50}\bto (?:share|get|earn)\b", t):
+        return "런치풀"
     if re.search(r"candy ?drop|candy ?bomb|token splash|puzzle hunt|캔디드롭", t):
         return "거래량 이벤트"
     if re.search(r"referral|invite friends|친구 초대|추천인", t):
@@ -515,6 +517,7 @@ def extract_fields(text: str, title: str = "") -> dict:
 
 
 def fill_fields(ev: dict, text: str) -> None:
+    text = AZ.clean_body(text, ev.get("title", ""))  # 본문 앞 메뉴·뒤 관련 공지 목록·푸터가 보상·조건으로 잘못 읽히지 않게
     f = extract_fields(text, ev.get("title", ""))
     for k in ("reward", "eligibility", "how"):
         if f.get(k) and not ev.get(k):
@@ -535,7 +538,7 @@ def fill_fields(ev: dict, text: str) -> None:
 
 
 def fill_period(ev: dict, text: str) -> None:
-    text = AZ.clean_body(text)
+    text = AZ.clean_body(text, ev.get("title", ""))
     if text and not ev.get("period_kst"):
         k = AZ.kst_period(text)
         if k:
@@ -663,7 +666,7 @@ def _bybit_spotx(kind: str, path: str, title_fmt: str, page: str, cat: str):
                 lines.append(f"{c} 예치 풀" + (f" — 연 {p_['apr']}%" if p_.get("apr") else "") +
                              (f" · 현재 예치 {p_['totalStakedAmount']} {c}" if p_.get("totalStakedAmount") else ""))
             tr = a.get("totalReward")
-            it.update(cat=cat, api_event=True, reward=f"총 {tr} {coin}" if tr else "",
+            it.update(cat=cat, api_event=True, api_detail=True, reward=f"총 {tr} {coin}" if tr else "",
                       summary=f"바이빗 {kind} — {coin}" + (f" 총 {tr}개 배분" if tr else "") + (". 참여자 " + str(a.get("totalParticipantCount") or a.get("participantCount")) + "명" if (a.get("totalParticipantCount") or a.get("participantCount")) else ""),
                       detail=[{"h": "풀 (공식 API 실시간)", "items": lines}] if lines else [])
             out.append(it)
@@ -1225,6 +1228,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         try:
             text = fetch_detail(ev["url"], ev["ex"])
             old = {k: ev.pop(k) for k in ("start", "end", "period") if k in ev} if not ev.get("period_basis") else {}
+            if (ev.get("strategy") or {}).get("v") != AZ.VERSION and not ev.get("api_detail"):
+                for k in ("reward", "eligibility", "how", "detail", "summary", "excerpt"):  # 규칙이 바뀌면 본문 해석도 새로
+                    ev.pop(k, None)
             fill_period(ev, text)
             if not ev.get("end"):  # 다시 읽어도 못 찾으면 예전 값 유지
                 for k, v in old.items():
@@ -1254,16 +1260,16 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     bodies = load_json(BODIES_FILE, {})
     for e in events:
         b = bodies.get(e.get("url"))
-        if not b or e.get("curated") or e.get("body_src") == hashlib.md5(b.encode()).hexdigest()[:10]:
+        if not b or e.get("curated") or e.get("body_src") == hashlib.md5((b + str(AZ.VERSION)).encode()).hexdigest()[:10]:
             continue
-        for k in ("start", "end", "period", "period_kst", "period_basis"):
+        for k in ("start", "end", "period", "period_kst", "period_basis", "reward", "eligibility", "how", "detail", "summary"):
             e.pop(k, None)
         fill_period(e, b)
         if e.get("period_kst") and e.get("period_basis", "").startswith("공지 원문"):
             e["period_basis"] = e["period_basis"].replace("공지 원문", "공지 원문 (Claude가 읽어 옴)")
         fill_fields(e, b)
         e["strategy"] = AZ.build_strategy(e, b)
-        e["body_src"] = hashlib.md5(b.encode()).hexdigest()[:10]
+        e["body_src"] = hashlib.md5((b + str(AZ.VERSION)).encode()).hexdigest()[:10]
 
     # 수동 정리본은 직접 쓴 전략을 유지하되, 강력추천 여부만 같은 규칙으로 판정
     for e in events:

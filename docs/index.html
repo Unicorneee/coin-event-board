@@ -136,7 +136,9 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let events=[],status=null,mine=ls.get("mine",{}),seen=ls.get("seen",null),filt=ls.get("filt",{ex:"all"}),tab=ls.get("tab","sum"),openId=null;
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
-const dleft=e=>{const d=pd(e.end);return d?Math.round((d-today())/864e5):null};
+// 종료 시각(KST)이 공지에 있으면 그 시각이 지나면 종료(-1)로 봄
+const endAt=e=>{const m=/~\s*(?:(20\d\d)-)?(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(e.period_kst||e.period||"");if(!m||!e.end)return null;const y=m[1]||e.end.slice(0,4);if(`${y}-${m[2]}-${m[3]}`!==e.end)return null;return new Date(`${y}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`)};
+const dleft=e=>{const d=pd(e.end);if(!d)return null;const t=endAt(e);if(t&&Date.now()>t.getTime())return -1;return Math.round((d-today())/864e5)};
 const ddTxt=(n,e)=>n==null?(e&&e.ongoing?"상시":"기간 미정"):n<0?"종료":n===0?"D-day":"D-"+n;
 const logo=(k,x)=>`<span class="ex"><i style="background:${x[1]}"><img src="logos/${k}.png" alt="" onload="this.parentNode.style.background='#fff'" onerror="this.remove();this.parentNode.textContent='${x[0].slice(0,2)}'"></i>${esc(x[0])}</span>`;
 const isNew=e=>seen?!seen.includes(e.id):false;
@@ -177,11 +179,11 @@ function vdChips(){
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
  const cnt=k=>live.filter(e=>vdMatch(e,k)).length;
  const keys=["all",...VDORDER.filter(k=>cnt(k)>0)];
- $("#vdChips").innerHTML=keys.map(k=>`<button class="chip" data-v="${k}" aria-pressed="${(filt.vd||"all")===k}">${k==="all"?"모든 판정":(k==="미검토"?"⚠ 검토 미완료":k)} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
+ $("#vdChips").innerHTML=keys.map(k=>`<button class="chip" data-v="${k}" aria-pressed="${(filt.vd||"all")===k}">${k==="all"?"모든 판정":(k==="미검토"?"⚠ 검토 미완료":k==="강력추천"?"⭐ 강력추천":k)} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
  const done=live.filter(e=>qa(e).done).length;
  $("#qsum").textContent=`검토 완료 ${done}/${live.length}건 · 기간 확인 ${live.filter(e=>qa(e).period[0]!=="bad").length} · 본문 ${live.filter(e=>qa(e).body[0]==="ok").length} · 조건 분석 ${live.filter(e=>qa(e).ana[0]==="ok").length}`;
 }
-const CATORDER=["강력추천","런치풀","런치패드·청약","에어드롭·보유","거래량 이벤트","거래대회(순위)","예치·Earn","퀴즈·출석","신규·복귀","추천인","수수료","예측","기타"];
+const CATORDER=["런치풀","런치패드·청약","에어드롭·보유","거래량 이벤트","거래대회(순위)","예치·Earn","퀴즈·출석","신규·복귀","추천인","수수료","예측","기타"];
 function catChips(){
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
  const cnt=k=>k==="강력추천"?live.filter(e=>(e.strategy||{}).must).length:live.filter(e=>e.cat===k).length;
@@ -224,6 +226,7 @@ const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
  if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["기간 근거",basis(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}</p>
   ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
   ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
   ${e.summary?`<div class="blk"><h4>한눈에 보기</h4>${esc(e.summary)}</div>`:""}
