@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T15:21:24+09:00",
+ "lastRun": "2026-12-17T15:52:47+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -40,7 +40,7 @@
   "gate": {
    "ok": true,
    "seen": 58,
-   "events": 35
+   "events": 34
   },
   "okx": {
    "ok": true,

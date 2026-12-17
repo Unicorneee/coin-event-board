@@ -742,7 +742,8 @@
     "마감 12/17 19:00(KST)",
     "비례풀 보상 규모 불확실"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-10 19:00 ~ 12-17 19:00 (KST)",
@@ -1034,7 +1035,8 @@
     "마감 임박",
     "지역 제한 여부 원문 확인 필요"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "보상 적립 2026-11-20 09:00 ~ 12-18 09:00 (KST) · 매주 금요일 지급",
@@ -1115,7 +1117,7 @@
   "body_src": "f2d9077b90"
  },
  {
-  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1320명",
+  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1322명",
   "reward": "총 111000 OPG",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -1159,7 +1161,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T15:21:50+09:00",
+  "addedAt": "2026-12-17T15:53:12+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -1183,7 +1185,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:21"
+   "at": "2026-12-17 15:53"
   }
  },
  {
@@ -1297,8 +1299,9 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:22"
-  }
+   "at": "2026-12-17 15:53"
+  },
+  "tries": 1
  },
  {
   "id": "binance-word-of-day-quantum",
@@ -1319,7 +1322,7 @@
    "워시트레이딩·다계정 실격"
   ],
   "strategy": {
-   "verdict": "추천",
+   "verdict": "강력추천",
    "summary": "정답 5개만 맞추면 A풀은 무자본. 평소 거래가 있다면 50달러 거래로 B풀까지",
    "steps": [
     "매일 1회 게임으로 정답 5개 이상 확보",
@@ -1330,7 +1333,11 @@
    "risks": [
     "참여자 수에 따라 1인 보상 극소액"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": true,
+   "reasons": [
+    "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정"
+   ]
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-14 09:00 ~ 12-21 08:59 (KST) · 지급 2027-01-03까지",
@@ -1448,7 +1455,8 @@
     "거래소 리스크",
     "GT 가격 변동"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-15 17:00 ~ 12-21 17:00 (KST)",
@@ -2297,7 +2305,8 @@
     "선착순 소진",
     "국내 미신고 해외거래소 이용 리스크"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-10 17:00 ~ 12-24 08:59 (KST)",
@@ -2449,7 +2458,7 @@
   "body_src": "0955b63aea"
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 339명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 351명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -2493,7 +2502,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T15:21:49+09:00",
+  "addedAt": "2026-12-17T15:53:11+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -2517,7 +2526,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:21"
+   "at": "2026-12-17 15:53"
   }
  },
  {
@@ -2682,7 +2691,8 @@
    "risks": [
     "국내 미신고 해외거래소 리스크"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-11-25 ~ 2026-12-25",
@@ -2770,7 +2780,7 @@
  {
   "id": "upbit-coin-moeugi-1jo",
   "ex": "upbit",
-  "cat": "적립식",
+  "cat": "기타",
   "title": "코인모으기 1조 돌파 기념 — 4주 코인모으기·어워즈 (최대 200만원 BTC)",
   "start": "2026-11-19",
   "end": "2026-12-29",
@@ -2800,7 +2810,8 @@
     "4주 동안 가격 변동",
     "종료일 미확인"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-11-19 시작 · 종료일은 업비트 앱 공지에서 확인 (업비트가 해외 서버 접속을 차단해 자동 확인 불가)",
@@ -2880,7 +2891,8 @@
     "바우처는 출금 불가",
     "예측 상품 원금 손실"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-15 17:00 ~ 12-29 17:00 (KST)",
@@ -3173,7 +3185,8 @@
     "신규 토큰 급락 시 보상 가치 하락",
     "유동성 낮으면 슬리피지 큼"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-16 13:00 ~ 12-30 13:00 (KST)",
@@ -3260,7 +3273,7 @@
   "body_src": "57ec8d2ef9"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1522명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1540명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3278,7 +3291,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T15:21:51+09:00",
+  "addedAt": "2026-12-17T15:53:14+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -3301,8 +3314,9 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 15:21"
-  }
+   "at": "2026-12-17 15:53"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Hit futures trading volume targets to boost your Cash Plus APR up to 9.5% Latest news New listings Product…",
@@ -3477,7 +3491,8 @@
     "국내 미신고 해외거래소 입출금 리스크",
     "선착순 소진"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-10-01 ~ 2026-12-31 (선착순, 풀 소진 시 종료)",
@@ -3575,7 +3590,8 @@
     "미국 주식 지수형 변동성",
     "예산 소진 시 바우처 없음"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-09 ~ 2026-12-31",
@@ -3719,7 +3735,8 @@
     "예측 실패 시 원금 손실",
     "지역 제한 가능성"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-14 18:00 ~ 12-31 18:00 (KST) · 일일 과제 리셋 매일 01:00 (KST)",
@@ -4483,7 +4500,8 @@
     "신규 상장 GEN 가격 급락",
     "거래소 리스크"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "채굴 2026-12-15 21:00 ~ 2027-01-05 21:00 (KST) · 출금 12/16 21:00 오픈",
@@ -4818,7 +4836,7 @@
  {
   "id": "bithumb-ikjeol-doubleup",
   "ex": "bithumb",
-  "cat": "수익 리워드",
+  "cat": "기타",
   "title": "익절 더블업 — 실현 수익만큼 포인트 (최대 64만원)",
   "start": "2026-12-01",
   "end": "2027-01-09",
@@ -4850,7 +4868,8 @@
     "물린 포지션 손실은 보상 없음",
     "포인트 지급까지 1개월 이상 대기"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "신청 12/1~2027-01-09 · 거래 인정 ~2027-01-19 · 지급 2027-01-29",
@@ -4917,7 +4936,8 @@
     "피추천인 리스크 심사 탈락",
     "국내 미신고 해외거래소 권유 리스크"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-10 19:00 ~ 2027-01-10 19:00 (KST) — 공지 종료연도 '2026'은 오기로 판단",
@@ -4976,7 +4996,8 @@
     "공동순위 분배로 기대 상금 감소",
     "세금 22%"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-14 ~ 2027-01-10 (코인원 서버 시간)",
@@ -5116,7 +5137,8 @@
     "원화 계좌 지급정지(사기 자금 연루)",
     "국내 미신고 해외거래소 이용 리스크"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-14 09:00 ~ 2027-01-14 08:59 (KST)",
@@ -5422,6 +5444,7 @@
     "원문에서 과제별 보상 확인"
    ],
    "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
    "risks": [
     "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
@@ -5434,10 +5457,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 5,
-   "at": "2026-12-17 13:49"
+   "v": 6,
+   "at": "2026-12-17 15:53"
   },
-  "tries": 5,
+  "tries": 6,
   "start": "",
   "end": "",
   "period": ""
@@ -5493,49 +5516,6 @@
   "body_src": "502f3bec7b"
  },
  {
-  "summary": "Gate Launchpool is set to launch project #389: XAUT (Tether Gold). Users can stake BTC, ETH, or XAUT to share 20 XAUT tokens for free.",
-  "reward": "share 20 XAUT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
-  "url": "https://www.gate.com/announcements/article/103246",
-  "posted": "2026-12-10",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-e6644430bd",
-  "cat": "런치풀",
-  "addedAt": "2026-12-17T12:46:52+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음",
-   "steps": [
-    "풀별 연이율·1인 한도 확인 (상세 탭)",
-    "USDT 등 스테이블 풀 위주로 한도까지 예치",
-    "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"
-   ],
-   "capital": "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량",
-   "risks": [
-    "보상 토큰 가격 급락",
-    "풀 참여자 증가로 실제 연이율 하락",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 5,
-   "at": "2026-12-17 13:49"
-  },
-  "tries": 2
- },
- {
   "id": "binance-academy-btc-quiz",
   "ex": "binance",
   "cat": "퀴즈·출석",
@@ -5563,7 +5543,8 @@
    "risks": [
     "보상 극소액"
    ],
-   "at": "2026-12-16"
+   "at": "2026-12-16",
+   "must": false
   },
   "addedAt": "2026-12-16T00:00:00Z",
   "period": "2026-12-01 ~ 별도 공지 시까지 (매월 선착순 5,000명)",
@@ -5614,18 +5595,17 @@
     "보상 지급일 확인"
    ],
    "capital": "추가 비용 없음 (평소 거래 기준)",
-   "risks": [
-    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
-   ],
+   "must": false,
+   "risks": [],
    "reasons": [
     "자동 참여형: 별도 신청 불필요"
    ],
    "auto": true,
    "rule": true,
-   "v": 5,
-   "at": "2026-12-17 13:49"
+   "v": 6,
+   "at": "2026-12-17 15:53"
   },
-  "tries": 4,
+  "tries": 5,
   "ongoing": true,
   "start": "",
   "end": "",
@@ -5656,6 +5636,7 @@
     "선물·레버리지 상품이면 1배로"
    ],
    "capital": "비용 ≈ 5,000 원 × 내 수수료율 × 2(왕복)",
+   "must": false,
    "risks": [
     "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
@@ -5666,10 +5647,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 5,
-   "at": "2026-12-17 13:49"
+   "v": 6,
+   "at": "2026-12-17 15:53"
   },
-  "tries": 6,
+  "tries": 7,
   "start": "2026-07-29"
  },
  {
@@ -5697,6 +5678,7 @@
     "포인트·쿠폰 유효기간 안에 사용"
    ],
    "capital": "소액 입금·첫 거래 수수료",
+   "must": false,
    "risks": [
     "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
    ],
@@ -5705,10 +5687,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 5,
-   "at": "2026-12-17 13:49"
+   "v": 6,
+   "at": "2026-12-17 15:53"
   },
-  "tries": 6,
+  "tries": 7,
   "ongoing": true,
   "start": "2026-12-04",
   "period": "종료일 미정 (별도 공지 시까지)"
@@ -5748,6 +5730,7 @@
     "대상 가맹점·카테고리에서 결제"
    ],
    "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
+   "must": false,
    "risks": [
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
@@ -5757,10 +5740,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 5,
-   "at": "2026-12-17 14:51"
+   "v": 6,
+   "at": "2026-12-17 15:53"
   },
-  "tries": 2,
+  "tries": 3,
   "start": "",
   "end": "",
   "period": ""
@@ -5817,6 +5800,7 @@
     "대상 가맹점·카테고리에서 결제"
    ],
    "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
+   "must": false,
    "risks": [
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
@@ -5826,12 +5810,51 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 5,
-   "at": "2026-12-17 14:51"
+   "v": 6,
+   "at": "2026-12-17 15:53"
   },
-  "tries": 2,
+  "tries": 3,
   "start": "",
   "end": "",
   "period": ""
+ },
+ {
+  "summary": "During the event, users who experience designated Gate Web3 trading services for the first time and complete the corresponding trading tasks can unlock exclusive rewards.",
+  "reward": "Share 5,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Web3 First Trade Surprise: Make Your First On-Chain Trade and Share 5,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103370",
+  "posted": "2026-12-17",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-cce8e37cfb",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-17T15:53:16+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 6,
+   "at": "2026-12-17 15:53"
+  }
  }
 ]
