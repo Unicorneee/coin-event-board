@@ -681,31 +681,69 @@ def _gate_items(data, kind):
     return out, keys
 
 
+def _num(v):
+    try:
+        f = float(v)
+        return f"{f:,.0f}" if f >= 100 else f"{f:g}"
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def _gate_launchpool_detail(it, raw):
+    pools = raw.get("reward_pools") or []
+    lines, elig = [], []
+    for p in pools:
+        lines.append(f"{p.get('coin')} 예치 풀 — 연 {p.get('rate_year')}% · 1인 최대 {_num(p.get('personal_max_amount'))} {p.get('coin')}")
+        cfg = p.get("transaction_config") or []
+        if cfg:
+            elig.append(f"{p.get('coin')} 풀: 최근 거래량 {_num(cfg[0].get('transaction_amount'))} USDT 이상이면 최대 {_num(cfg[0].get('mortgage_limit'))}까지 예치")
+    it["reward"] = f"총 {_num(raw.get('total_amount'))} {raw.get('name')} (예치 비례 배분)"
+    it["eligibility"] = " / ".join(elig) or "거래량 조건 없음 (공식 API 기준)"
+    it["how"] = "게이트 Launchpool 페이지에서 원하는 풀에 예치"
+    it["summary"] = f"{raw.get('name')} Launchpool — {raw.get('days', '')}일간 예치하면 {raw.get('name')} 보상을 시간 단위로 나눠 받는 이벤트."
+    it["detail"] = [{"h": "예치 풀 (공식 API 실시간)", "items": lines}] + ([{"h": "대상·예치 한도", "items": elig}] if elig else [])
+    it["cat"] = "에어드롭"
+    it["api_detail"] = True
+
+
 def src_gate():
-    """게이트: 공식 API(api.gateio.ws) — 추천 활동 목록 + 런치풀 프로젝트. 실패 시 공지 페이지."""
+    """게이트: 공식 API(api.gateio.ws) — 런치풀·캔디드롭·HODLer 에어드롭·추천 활동. 실패 시 공지 페이지."""
     out, errs = [], []
-    for kind, url in (("activity", "https://api.gateio.ws/api/v4/rewards/activity/activity-list"),
-                      ("launchpool", "https://api.gateio.ws/api/v4/launch/project-list")):
+    conv = lambda v: ms_to_date(int(v) * (1000 if int(v) < 10**11 else 1)) if str(v).isdigit() else str(v)[:10]
+    endpoints = (("launchpool", "https://api.gateio.ws/api/v4/launch/project-list"),
+                 ("candydrop", "https://api.gateio.ws/api/v4/launch/candydrop/activity-list"),
+                 ("hodler", "https://api.gateio.ws/api/v4/launch/hodler-airdrop/project-list"),
+                 ("activity", "https://api.gateio.ws/api/v4/rewards/activity/activity-list"))
+    dbg = os.environ.get("DEBUG_DIR")
+    for kind, url in endpoints:
         try:
-            r = http_get(url, headers={"Accept": "application/json"})
-            data = r.json()
-            d = os.environ.get("DEBUG_DIR")
-            if d:
-                Path(d).mkdir(parents=True, exist_ok=True)
-                (Path(d) / f"gate-{kind}.json").write_text(json.dumps(data, ensure_ascii=False)[:30000], encoding="utf-8")
-            got, keys = _gate_items(data, kind)
-            if not got:
-                errs.append(f"{kind}: 항목 0 (키 {keys[:8]})")
-            out += got
+            data = http_get(url, headers={"Accept": "application/json"}).json()
+            if dbg:
+                Path(dbg).mkdir(parents=True, exist_ok=True)
+                (Path(dbg) / f"gate-{kind}.json").write_text(json.dumps(data, ensure_ascii=False)[:30000], encoding="utf-8")
+            if kind == "launchpool":
+                for raw in (data if isinstance(data, list) else walk(data)):
+                    if not isinstance(raw, dict) or not raw.get("name") or "reward_pools" not in raw:
+                        continue
+                    s_, e_ = conv(raw.get("start_timest", "")), conv(raw.get("end_timest", ""))
+                    it = item("gate", f"Launchpool: {raw['name']} 예치하고 {raw['name']} 받기", f"https://www.gate.com/launchpool?pid={raw.get('pid')}",
+                              s_, s_, e_, src="공식 API (Gate Launchpool)", period=f"{s_} ~ {e_}")
+                    _gate_launchpool_detail(it, raw)
+                    it["api_event"] = True
+                    out.append(it)
+            else:
+                got, keys = _gate_items(data, kind)
+                for g in got:
+                    g["src"] = f"공식 API (Gate {kind})"
+                if not got and dbg:
+                    errs.append(f"{kind}: 항목 0 (키 {keys[:8]})")
+                out += got
         except Exception as e:  # noqa: BLE001
             errs.append(f"{kind} {type(e).__name__}: {str(e)[:90]}")
+    if dbg and errs:
+        (Path(dbg) / "gate-errors.txt").write_text("\n".join(errs), encoding="utf-8")
     if out:
         return out
-    for base in ("https://www.gate.com", "https://www.gate.io"):
-        try:
-            return anchors(base + "/announcements/campaigns", r"/announcements/article/\d+", "gate", base)
-        except Exception as e:  # noqa: BLE001
-            errs.append(f"page {type(e).__name__}")
     raise RuntimeError("Gate 실패 — " + " | ".join(errs)[:300])
 
 
@@ -892,10 +930,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     detail_budget, ai_budget = MAX_DETAIL_FETCH, MAX_AI_ENRICH
     for i in fresh:
         cat = classify(i["title"])
-        ev = {**i, "id": ev_id(i["ex"], i["url"]), "cat": cat, "addedAt": now_kst().isoformat(timespec="seconds"),
-              "summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": []}
+        ev = {"summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": [],
+              **i, "id": ev_id(i["ex"], i["url"]), "cat": i.get("cat") or cat, "addedAt": now_kst().isoformat(timespec="seconds")}
         text = ""
-        if detail_budget > 0 and not ev["src"].startswith("언론"):
+        if detail_budget > 0 and not ev["src"].startswith("언론") and not ev.get("api_detail"):
             detail_budget -= 1
             try:
                 text = fetch_detail(ev["url"], ev["ex"])
@@ -929,7 +967,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         if detail_budget <= 0:
             break
         need = not ev.get("ongoing") and (not ev.get("end") or not ev.get("detail"))
-        if ev.get("curated") or not need or ev.get("tries", 0) >= 4 or ev.get("src", "").startswith("언론"):
+        if ev.get("curated") or ev.get("api_detail") or not need or ev.get("tries", 0) >= 4 or ev.get("src", "").startswith("언론"):
             continue
         detail_budget -= 1
         ev["tries"] = ev.get("tries", 0) + 1
