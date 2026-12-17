@@ -12,6 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
+VERSION = 3  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -191,7 +192,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
 
     if days_left is not None and days_left < 0:
         return {"verdict": "종료", "summary": "이미 종료된 이벤트", "steps": [], "capital": "", "risks": [],
-                "reasons": [f"종료일 {ev['end']} 경과"], "auto": True, "rule": True,
+                "reasons": [f"종료일 {ev['end']} 경과"], "auto": True, "rule": True, "v": VERSION,
                 "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
     if (sg.get("quiz") or cat == "퀴즈") and sg.get("min_volume"):
         mv = sg["min_volume"]
@@ -313,7 +314,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
             return {"verdict": "신청 마감", "summary": f"참여 신청이 {rd:%m-%d}에 마감됨 — 이미 신청했다면 미션만 진행",
                     "steps": ["이미 신청한 경우에만 남은 미션 수행"], "capital": "", "risks": [],
                     "reasons": [f"공지의 신청 기간 종료일 {rd} 경과 (이벤트 자체는 {ev.get('end') or '진행 중'}까지)"],
-                    "auto": True, "rule": True, "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
+                    "auto": True, "rule": True, "v": VERSION, "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
         elif ev.get("end") and rd.isoformat() < ev["end"]:
             reasons.append(f"참여 신청 마감 {rd:%m-%d} — 이벤트 종료일보다 빠름")
     if sg.get("new_bonus"):
@@ -331,6 +332,6 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         risks.append("국내 거래소 경품 5만원 초과 시 제세공과금 22%")
 
     return {"verdict": verdict, "summary": summary, "steps": steps, "capital": capital,
-            "risks": list(dict.fromkeys(risks)), "reasons": reasons, "auto": True, "rule": True,
+            "risks": list(dict.fromkeys(risks)), "reasons": reasons, "auto": True, "rule": True, "v": VERSION,
             **({"daily": daily_info} if daily_info else {}),
             "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}

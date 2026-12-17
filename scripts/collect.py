@@ -1070,16 +1070,16 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         if ev.get("curated"):
             continue
         if ev.get("api_detail") or ev.get("src", "").startswith("언론"):
-            if not (ev.get("strategy") or {}).get("rule"):
+            if not (ev.get("strategy") or {}).get("v") == AZ.VERSION:
                 ev["strategy"] = AZ.build_strategy(ev, "")
             continue
         if ev.get("end") and ev["end"] < today_kst:
-            if not (ev.get("strategy") or {}).get("rule"):
+            if not (ev.get("strategy") or {}).get("v") == AZ.VERSION:
                 ev["strategy"] = AZ.build_strategy(ev, "")
             continue
-        need = (not ev.get("ongoing") and not ev.get("end")) or not ev.get("detail") or not (ev.get("strategy") or {}).get("rule") \
+        need = (not ev.get("ongoing") and not ev.get("end")) or not ev.get("detail") or not (ev.get("strategy") or {}).get("v") == AZ.VERSION \
             or not ev.get("period_kst")
-        if not need or (ev.get("tries", 0) >= 4 and (ev.get("strategy") or {}).get("rule")):
+        if not need or (ev.get("tries", 0) >= 4 and (ev.get("strategy") or {}).get("v") == AZ.VERSION):
             continue
         detail_budget -= 1
         ev["tries"] = ev.get("tries", 0) + 1
