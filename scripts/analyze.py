@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 10  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 11  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -137,6 +137,10 @@ def signals(text: str, title: str = "") -> dict:
         r"생애 최초|거래 이력이 없는", low))
     if s["new_only"] and re.search(r"\(all users\)|all users can|open to all|모든 (?:회원|고객|사용자)|전체 (?:회원|고객)", low):
         s["new_only"], s["new_bonus"] = False, True  # 신규 전용 풀이 일부만 있는 경우
+    if s["new_only"]:  # '이벤트 1만 신규 전용'처럼 일부 과제에만 걸린 경우는 신규 추가 혜택으로
+        m0 = re.search(r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) (?:new |first-time )?users|never traded|new users? only|신규 (?:가입자|회원|고객|유저|사용자)", low)
+        if m0 and re.search(r"(?:event|task|pool|reward) ?[1-9]|이벤트 ?[1-9]", low[max(0, m0.start() - 50):m0.start()]) and re.search(r"(?:event|task|이벤트) ?[2-9]", low):
+            s["new_only"], s["new_bonus"] = False, True
     if s["new_only"]:
         m = re.search(r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|신규 (?:가입자|회원|고객)?\s?(?:만|대상|전용)|생애 최초|이용 이력이 없는", low)
         if m and re.search(r"추가|bonus|extra|additional|보너스", low[max(0, m.start() - 80): m.end() + 80]) \
@@ -270,7 +274,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         steps = ["대상 기능·종목으로 평소 거래", "보상 지급일 확인"]
         capital = "추가 비용 없음 (평소 거래 기준)"
         reasons.append("자동 참여형: 별도 신청 불필요")
-    elif re.search(r"creator|streamer|square|insights|post to|first post|글 ?쓰", title, re.I) and not sg.get("min_deposit"):
+    elif re.search(r"creator|streamer|square|insights|post to|first post|comment challenge|글 ?쓰|댓글", title, re.I) and not sg.get("min_deposit"):
         verdict = "선택"
         summary = "글·방송 등 콘텐츠 활동형 — 해당 활동을 하는 사람만 의미 있음, 거래로 노릴 이벤트 아님"
         steps = ["참여 등록", "공지의 게시·방송 조건(팔로워·조회수 등) 확인", "보상 지급 방식(바우처·현금) 확인"]
