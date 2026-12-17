@@ -22,8 +22,21 @@ assert C.is_event("[이벤트] 익절 더블업 — 수익 나면 포인트 드�
 assert not C.is_event("[점검] 지갑 점검 안내")
 # 2) 분류
 assert C.classify("Binance Earn: Enjoy Up to 5% APR with USDC Flexible Products") == "예치·Earn"
-assert C.classify("Word of the Day: Test Your Knowledge") == "퀴즈"
-assert C.classify("CandyDrop 196th: Trade and Invite Friends") == "에어드롭"
+assert C.classify("Word of the Day: Test Your Knowledge") == "퀴즈·출석"
+assert C.classify("CandyDrop 196th: Trade and Invite Friends") == "거래량 이벤트"
+assert C.classify("Launchpool: GEN 예치하고 GEN 받기") == "런치풀"
+assert C.classify("Binance Launchpad: Subscribe to ABC Token Sale") == "런치패드·청약"
+assert C.classify("Bitget PoolX is listing Ethereum (ETH): Lock ETH to get 50,000 USDT airdrop") == "런치풀"
+assert C.classify("Spot Trading Tournament Season 17") == "거래대회(순위)"
+assert C.classify("OKX Flash Earn Hold to Earn: Hold ZETA") == "에어드롭·보유"
+assert C.classify("[이벤트] 총 2.7억원 상당, 파이트(FIGHT) 순입금 에어드랍") == "에어드롭·보유"
+import analyze as AZ
+_q = AZ.build_strategy({"title": "Word of the Day: Test Your Knowledge", "cat": "퀴즈·출석", "ex": "binance", "end": "2099-01-01"},
+                       "Answer the quiz to get 5 USDT token voucher.")
+assert _q["must"] and _q["verdict"] == "강력추천", _q
+_l = AZ.build_strategy({"title": "Earn 6% on ZETA", "cat": "예치·Earn", "ex": "okx", "end": "2099-01-01"}, "Enjoy up to 6% APR")
+assert not _l["must"], _l
+print("카테고리·강력추천 통과")
 # 3) 기간 추출
 assert C.extract_period("Promotion Period: 2026-12-10 08:00 (UTC) to 2026-12-23 23:59 (UTC)") == ("2026-12-10", "2026-12-23")
 assert C.extract_period("기간: 2026.12.14 ~ 2027.1.10") == ("2026-12-14", "2027-01-10")
@@ -51,7 +64,7 @@ events, fresh, status = C.collect({"bybit": fake_bybit, "gate": fake_gate, "upbi
 assert len(fresh) == 2, fresh
 assert status["sources"]["upbit"]["ok"] is False and status["sources"]["bybit"]["events"] == 1
 g = next(e for e in events if e["ex"] == "gate")
-assert g["end"] == "2026-12-30" and g["cat"] == "에어드롭" and g["strategy"]["auto"], g
+assert g["end"] == "2026-12-30" and g["cat"] == "거래량 이벤트" and g["strategy"]["auto"], g
 # 재실행: 중복 추가 없음
 events2, fresh2, _ = C.collect({"bybit": fake_bybit, "gate": fake_gate}, fetch_detail=fake_detail)
 assert not fresh2 and len(events2) == len(events)
@@ -64,12 +77,13 @@ import os; os.environ["TELEGRAM_BOT_TOKEN"] = "t"; os.environ["TELEGRAM_CHAT_ID"
 C.notify(events2, [], post=post)
 assert not any("새 이벤트" in s for s in sent)
 def fake_more():
-    return [C.item("bybit", "Legends Trading Challenge", "https://x/bybit/3", today)]
-events3, fresh3, _ = C.collect({"bybit": fake_more}, fetch_detail=fake_detail)
+    return [C.item("bybit", "Legends Trading Challenge", "https://x/bybit/3", today),
+            C.item("bybit", "Word of the Day Quiz: Answer to get 1 USDT", "https://x/bybit/4", today)]
+events3, fresh3, _ = C.collect({"bybit": fake_more}, fetch_detail=lambda u, ex="": "Answer the quiz. Period: 2099-01-01 08:00 (UTC) to 2099-01-03 08:00 (UTC)")
 C.notify(events3, fresh3, post=post)
-assert any("새 이벤트 1건" in s and "Legends" in s for s in sent), sent
+assert any("강력추천 이벤트 1건" in s and "Word of the Day" in s and "Legends" not in s for s in sent), sent  # 강력추천만 알림
 C.notify(events3, [], post=post)
-assert sum("새 이벤트" in s for s in sent) == 1   # 같은 이벤트 재알림 없음
+assert sum("강력추천 이벤트" in s for s in sent) == 1   # 같은 이벤트 재알림 없음
 
 # 기간 비어 있는 기존 이벤트 보강
 import json as _j

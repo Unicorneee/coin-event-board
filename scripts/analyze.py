@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 5  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 6  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -134,6 +134,7 @@ def signals(text: str, title: str = "") -> dict:
         if m and re.search(r"추가|bonus|extra|additional|보너스", low[max(0, m.start() - 80): m.end() + 80]) \
                 and not re.search(r"신규|new user|welcome|웰컴|환영", (title or "").lower()):
             s["new_only"], s["new_bonus"] = False, True
+    s["lock"] = bool(re.search(r"locked (?:product|staking|savings)|lock(?:-up)? period|락업|중도 해지 불가", low))
     s["first_come"] = bool(re.search(r"first[- ]come|선착순", low))
     s["lottery"] = bool(re.search(r"lucky draw|raffle|random(?:ly)? (?:selected|draw)|추첨|랜덤박스|mystery box", low))
     # 본문 각주의 '리더보드·순위' 언급 오판 방지: 2회 이상 나올 때만 순위형으로 봄
@@ -192,7 +193,8 @@ FOREIGN = {"binance", "bybit", "okx", "bitget", "gate"}
 def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> dict:
     today = today or dt.datetime.now(KST).date()
     title = ev.get("title", "")
-    cat = ev.get("cat", "기타")
+    cat = {"퀴즈·출석": "퀴즈", "에어드롭·보유": "에어드롭", "거래대회(순위)": "거래대회", "신규·복귀": "신규가입",
+           "추천인": "추천", "런치풀": "에어드롭", "거래량 이벤트": "거래대회"}.get(ev.get("cat", "기타"), ev.get("cat", "기타"))
     sg = signals(text or " ".join(" ".join(d.get("items", [])) for d in ev.get("detail") or []), title)
     reasons, steps, risks = [], [], []
     daily_info = None
@@ -218,7 +220,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
                  f"거래 미션은 최소 {_fmt(mv[0])} {unit} 왕복 수수료가 보상 기대값보다 작을 때만"]
         capital = f"퀴즈 0원 / 거래 미션 비용 ≈ {_fmt(mv[0])} {unit} × 수수료율 × 2"
         reasons += ["퀴즈 미션: 원금 불필요", f"거래 미션 최소 거래량 {_fmt(mv[0])} {unit}"]
-    elif sg.get("quiz") or cat == "퀴즈":
+    elif cat == "퀴즈" or (sg.get("quiz") and cat == "기타"):
         verdict, summary = "추천", "자본 없이 몇 분이면 끝나는 이벤트 — 기간 안에 참여만 하면 됨"
         steps = ["공지의 참여 링크에서 퀴즈·게임 참여", "보상함(Rewards Hub 등)에서 기한 내 수령"]
         capital = "없음"
@@ -231,7 +233,8 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         capital = f"최소 {_fmt(md)}원어치 코인 입금" + (f" → 보상 약 {_fmt(md * pct / 100)}원 ({pct:g}%)" if pct else "") + " · 보유 기간 동안 가격 변동은 본인 부담"
         reasons.append(f"순입금형: 최소 {_fmt(md)}원" + (f", 입금액의 {pct:g}%" if pct else ""))
         risks = ["지급일까지 묶이는 동안 코인 가격 하락", "출금하면 보상 없음"]
-    elif sg.get("pro_rata") and not sg.get("min_volume") and re.search(r"trade|trading|거래|candybomb|candydrop", title, re.I):
+    elif (sg.get("pro_rata") or re.search(r"candy|token splash|puzzle hunt|캔디", title, re.I)) and not sg.get("min_volume") \
+            and re.search(r"trade|trading|거래|candy|splash|puzzle", title, re.I):
         verdict = "선택"
         summary = "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기"
         steps = ["이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)", "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인", "평소 거래를 대상 종목으로"]
@@ -256,7 +259,15 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         steps = ["대상 기능·종목으로 평소 거래", "보상 지급일 확인"]
         capital = "추가 비용 없음 (평소 거래 기준)"
         reasons.append("자동 참여형: 별도 신청 불필요")
-    elif re.search(r"launchpool|런치풀|candydrop|캔디드롭|hodler", title, re.I):
+    elif ev.get("cat") == "런치패드·청약" or re.search(r"launchpad|청약|token sale", title, re.I):
+        verdict = "선택"
+        summary = "신규 코인을 공모가로 사는 청약 — 배정 물량이 적고 상장 직후 가격이 공모가 아래로 갈 수도 있음"
+        steps = ["보유 스냅샷 기간·필요 코인(BNB·MNT·BGB·GT 등)과 1인 청약 한도 확인", "청약 신청 → 배정분만 결제, 미배정분은 반환",
+                 "상장 시각에 매도/보유 계획 미리 정하기"]
+        capital = "청약 대금 (미배정분은 반환) + 스냅샷용 보유 코인의 가격 변동"
+        reasons.append("런치패드·청약형: 공모가 매수 — 원금 손실 가능")
+        risks = ["상장 후 공모가 하회", "스냅샷용 코인 가격 하락"]
+    elif re.search(r"launchpool|런치풀|hodler|poolx|megadrop", title, re.I):
         apr = sg.get("apr")
         verdict = "선택"
         summary = "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음" + (f" (공지 최고 연 {apr:g}%)" if apr else "")
@@ -379,7 +390,21 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     elif cat in ("거래대회", "신규가입", "기타"):
         risks.append("국내 거래소 경품 5만원 초과 시 제세공과금 22%")
 
-    return {"verdict": verdict, "summary": summary, "steps": steps, "capital": capital,
+    # ── 강력추천: 원금 위험이 거의 없고, 기존 회원도 참여 가능하며, 보상이 확정(추첨·순위 아님)인 경우만 (의견)
+    must, why = False, ""
+    open_all = not (sg.get("new_only") or sg.get("dormant_only") or reasons and "신규 회원 전용" in reasons)
+    certain = not (sg.get("lottery") or sg.get("leaderboard") or sg.get("first_come"))
+    stable_apr = sg.get("apr") and (sg.get("apr_cap") or ("", ""))[1] in ("USDT", "USDC", "FDUSD", "USD1") \
+        or (sg.get("apr") and re.search(r"\b(?:USDT|USDC|FDUSD|USD1)\b", title))
+    if open_all and verdict != "종료":
+        if cat == "퀴즈" and certain:  # 제목이 퀴즈·출석인 것만 (본문에 퀴즈가 곁들여진 거래 이벤트 제외)
+            must, why = True, "무자본 퀴즈·출석, 보상 확정"
+        elif stable_apr and sg.get("apr", 0) >= 8 and not sg.get("lock"):
+            must, why = True, f"스테이블코인 연 {sg['apr']:g}% — 원금 변동 거의 없음"
+    if must:
+        verdict = "강력추천"
+        reasons.insert(0, f"강력추천 기준 충족: {why}")
+    return {"verdict": verdict, "summary": summary, "steps": steps, "capital": capital, "must": must,
             "risks": list(dict.fromkeys(risks)), "reasons": reasons, "auto": True, "rule": True, "v": VERSION,
             **({"daily": daily_info} if daily_info else {}),
             "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}

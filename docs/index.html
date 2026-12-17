@@ -57,6 +57,7 @@ header p{margin:0;opacity:.9;font-size:14px}
 </style>
 <div class="bar"><div class="wrap">
 <div class="chips" id="exChips"></div>
+<div class="chips" id="catChips" style="margin-top:6px"></div>
 <div class="row2"><input id="q" type="search" placeholder="이벤트·코인 검색" aria-label="검색">
 <select id="sort" aria-label="정렬"><option value="end">마감순</option><option value="new">최신순</option></select>
 <select id="hide" aria-label="표시"><option value="act">진행 중</option><option value="new">새로 올라온 것</option><option value="mine">참여 중</option><option value="all">전체(종료·숨김 포함)</option></select></div>
@@ -116,7 +117,7 @@ main{padding:12px 0 60px}
 {
 const EX={upbit:["업비트","#093687","국내"],bithumb:["빗썸","#f37321","국내"],coinone:["코인원","#0062df","국내"],korbit:["코빗","#1b48d8","국내"],gopax:["고팍스","#2a2a2a","국내"],binance:["바이낸스","#c99400","해외"],bybit:["바이빗","#1e2329","해외"],okx:["OKX","#000","해외"],bitget:["비트겟","#00a3b4","해외"],gate:["게이트","#2354e6","해외"]};
 const SRC={binance:"바이낸스",bybit:"바이빗",bitget:"비트겟",gate:"게이트",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",news:"국내 언론(업비트·빗썸·코인원·코빗·고팍스)"};
-const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24","종료":"#666","신청 마감":"#666"};
+const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24","종료":"#666","신청 마감":"#666","강력추천":"#b8000f"};
 const MS={join:"참여 중",done:"완료",skip:"관심 없음"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -149,11 +150,20 @@ function chips(){
  const keys=["all","국내","해외",...Object.keys(EX).filter(k=>events.some(e=>e.ex===k))];
  $("#exChips").innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${filt.ex===k}">${k==="all"?"전체":EX[k]?EX[k][0]:k}</button>`).join("");
 }
+const CATORDER=["강력추천","런치풀","런치패드·청약","에어드롭·보유","거래량 이벤트","거래대회(순위)","예치·Earn","퀴즈·출석","신규·복귀","추천인","수수료","예측","기타"];
+function catChips(){
+ const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
+ const cnt=k=>k==="강력추천"?live.filter(e=>(e.strategy||{}).must).length:live.filter(e=>e.cat===k).length;
+ const keys=["all",...CATORDER.filter(k=>cnt(k)>0)];
+ $("#catChips").innerHTML=keys.map(k=>`<button class="chip" data-c="${k}" aria-pressed="${(filt.cat||"all")===k}">${k==="all"?"모든 유형":(k==="강력추천"?"⭐ ":"")+k} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
+}
 function shown(){
  const q=($("#q").value||"").trim().toLowerCase(),h=$("#hide").value;
  let a=events.filter(e=>{
   const x=EX[e.ex]||[],m=mine[e.id];
   if(filt.ex!=="all"&&(filt.ex==="국내"||filt.ex==="해외"?x[2]!==filt.ex:e.ex!==filt.ex))return false;
+  const c=filt.cat||"all";
+  if(c!=="all"&&(c==="강력추천"?!(e.strategy||{}).must:e.cat!==c))return false;
   const n=dleft(e);
   if((h==="act"||h==="new")&&((n!=null&&n<0)||m==="skip"||m==="done"))return false;
   if(h==="new"&&!isNew(e))return false;
@@ -165,7 +175,7 @@ function shown(){
  return a;
 }
 function render(){
- chips();
+ chips();catChips();
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
  $("#kAll").textContent=live.length;
  $("#kSoon").textContent=live.filter(e=>{const n=dleft(e);return n!=null&&n<=3}).length;
@@ -227,6 +237,7 @@ function close(){$("#sheet").classList.remove("on");openId=null}
 $("#sheet").addEventListener("click",ev=>{if(ev.target.id==="sheet")close()});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")close()});
 $("#list").addEventListener("click",ev=>{const b=ev.target.closest(".ev");if(b){$("#panel").scrollTop=0;detail(b.dataset.id)}});
+$("#catChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.cat=b.dataset.c;ls.set("filt",filt);render()});
 $("#exChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.ex=b.dataset.k;ls.set("filt",filt);render()});
 ["q","sort","hide"].forEach(i=>$("#"+i).addEventListener("input",render));
 $("#refresh").onclick=()=>load(true);

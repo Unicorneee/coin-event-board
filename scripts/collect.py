@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
 EVENTS_FILE = DATA / "events.json"
 STATUS_FILE = DATA / "status.json"
-SKIP_FILE = DATA / "skip.json"  # 제외한 공지(종료·지역 전용·수동본 중복) — 매번 다시 읽지 않도록
+SKIP_FILE = DATA / "skip.json"
+BODIES_FILE = DATA / "fetched_bodies.json"  # 자동 접속이 막힌 공지 본문 (Claude 예약 작업이 채움)  # 제외한 공지(종료·지역 전용·수동본 중복) — 매번 다시 읽지 않도록
 STATE_FILE = DATA / "notify_state.json"
 
 UA = {
@@ -119,21 +120,27 @@ def is_event(title: str) -> bool:
     return any(w in t for w in EVENT_WORDS)
 
 
+# 카테고리 (위에서부터 먼저 맞는 것). 이름은 화면 필터 칩에 그대로 쓰임
 CATS = [
-    ("에어드롭", ["launchpool", "launchpad", "candydrop", "hodler", "airdrop", "에어드랍", "에어드롭", "megadrop"]),
-    ("퀴즈", ["quiz", "word of the day", "wotd", "learn & earn", "learn and earn", "퀴즈"]),
-    ("추천", ["referral", "invite friends", "invite your friends", "친구 초대", "추천인"]),
-    ("예치·Earn", ["earn", "apr", "apy", "staking", "savings", "flexible", "locked", "예치", "이자", "스테이킹"]),
-    ("거래대회", ["competition", "tournament", "leaderboard", "trading challenge", "랭킹전", "거래왕", "대회", "trading fest",
-              "랭킹", "거래 미션", "트레이딩", "trade to", "trade and", "share up to", "trading campaign", "wsot", "frenzy"]),
-    ("신규가입", ["new user", "welcome", "first deposit", "first trade", "신규", "웰컴", "가입"]),
-    ("수수료", ["fee", "zero-fee", "수수료"]),
-    ("예측", ["predict", "prediction", "예측"]),
+    ("런치패드·청약", ["launchpad", "startup", "token sale", "token subscription", " ido ", " ieo ", "청약", "코인 판매", "token sale"]),
+    ("런치풀", ["launchpool", "poolx", "megadrop", "런치풀", "lock to get", "stake to earn new", "stake to get"]),
+    ("에어드롭·보유", ["hodler", "hold to earn", "holding reward", "airdrop", "에어드랍", "에어드롭", "보유", "순입금"]),
+    ("퀴즈·출석", ["quiz", "word of the day", "wotd", "learn & earn", "learn and earn", "퀴즈", "check-in", "check in", "출석", "scratch card"]),
+    ("거래량 이벤트", ["candybomb", "candydrop", "token splash", "puzzle hunt", "trade to share", "trade to earn", "trade and share",
+                   "share up to", "trading volume", "거래 미션", "거래하면", "거래량", "trade to win", "frenzy", "페스타"]),
+    ("거래대회(순위)", ["competition", "tournament", "leaderboard", "championship", "trading challenge", "랭킹전", "거래왕", "대회",
+                   "랭킹", "wsot", "streak challenge", "all-stars"]),
+    ("예치·Earn", ["earn", "apr", "apy", "staking", "savings", "flexible", "locked", "dual investment", "예치", "이자", "스테이킹"]),
+    ("신규·복귀", ["new user", "welcome", "first deposit", "first trade", "comeback", "welcome back", "신규", "웰컴", "가입", "다시 오신", "환영"]),
+    ("추천인", ["referral", "invite friends", "invite your friends", "친구 초대", "추천인"]),
+    ("수수료", ["fee", "zero-fee", "수수료", "cashback", "캐시백", "빠른체결"]),
+    ("예측", ["predict", "prediction", "예측", "event contract"]),
 ]
+OLD_CAT = {"에어드롭": "에어드롭·보유", "퀴즈": "퀴즈·출석", "거래대회": "거래대회(순위)", "신규가입": "신규·복귀", "추천": "추천인"}
 
 
 def classify(title: str) -> str:
-    t = title.lower()
+    t = f" {title.lower()} "
     for cat, words in CATS:
         if any(w in t for w in words):
             return cat
@@ -167,6 +174,7 @@ TEMPLATES = {
 
 
 def template_strategy(cat: str, ex: str) -> dict:
+    cat = {v: k for k, v in OLD_CAT.items()}.get(cat, cat)
     s = json.loads(json.dumps(TEMPLATES.get(cat, TEMPLATES["기타"]), ensure_ascii=False))
     if ex in ("binance", "bybit", "okx", "bitget", "gate"):
         s["risks"] = s["risks"] + ["해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"]
@@ -618,35 +626,53 @@ def src_bybit():  # 공식 API → 실패 시 공지 사이트
     return out
 
 
-def src_bybit_launchpool():  # 공식 API (인증 불필요)
-    r = http_get("https://api.bybit.com/v5/spot-x/launchpool/project/list", params={"status": 1, "limit": 10}).json()
+def _bybit_spotx(kind: str, path: str, title_fmt: str, page: str, cat: str):
+    """바이빗 공식 spot-x API (인증 불필요): 진행 중(status=1)·예정(status=0) 프로젝트."""
+    out, dumps = [], []
+    for status in (1, 0):
+        r = http_get(f"https://api.bybit.com/v5/spot-x/{path}/project/list", params={"status": status, "limit": 10}).json()
+        dumps.append(r)
+        for a in (r.get("result") or {}).get("list") or []:
+            coin = a.get("rewardCoin") or a.get("activityCoin") or ""
+            tkeys = [k for k in a if k.lower().endswith("time")]
+            st = next((a[k] for k in tkeys if "start" in k.lower() or "begin" in k.lower()), None)
+            en = next((a[k] for k in tkeys if "end" in k.lower()), None)
+            s_, e_ = ms_to_date(st) if st else "", ms_to_date(en) if en else ""
+            it = item("bybit", title_fmt.format(coin=coin) + (" (예정)" if status == 0 else ""), page.format(pid=a.get("projectId", "")),
+                      s_, s_, e_, src=f"공식 API (Bybit {kind})")
+            if st and en:
+                it["period_kst"] = f"{ms_to_kst(st)} ~ {ms_to_kst(en)} (KST)"
+                it["period_basis"] = "공식 API (시각 포함)"
+            lines = []
+            for p_ in a.get("pools") or []:
+                c = p_.get("stakeCoin", "")
+                lines.append(f"{c} 예치 풀" + (f" — 연 {p_['apr']}%" if p_.get("apr") else "") +
+                             (f" · 현재 예치 {p_['totalStakedAmount']} {c}" if p_.get("totalStakedAmount") else ""))
+            tr = a.get("totalReward")
+            it.update(cat=cat, api_event=True, reward=f"총 {tr} {coin}" if tr else "",
+                      summary=f"바이빗 {kind} — {coin}" + (f" 총 {tr}개 배분" if tr else "") + (". 참여자 " + str(a.get("totalParticipantCount") or a.get("participantCount")) + "명" if (a.get("totalParticipantCount") or a.get("participantCount")) else ""),
+                      detail=[{"h": "풀 (공식 API 실시간)", "items": lines}] if lines else [])
+            out.append(it)
     d = os.environ.get("DEBUG_DIR")
     if d:
         Path(d).mkdir(parents=True, exist_ok=True)
-        (Path(d) / "bybit-launchpool.json").write_text(json.dumps(r, ensure_ascii=False)[:30000], encoding="utf-8")
-    out = []
-    for a in (r.get("result") or {}).get("list") or []:
-        coin = a.get("rewardCoin") or a.get("activityCoin") or ""
-        pid = a.get("projectId", "")
-        st = a.get("startTime") or a.get("stakeBeginTime") or a.get("startTimestamp")
-        en = a.get("endTime") or a.get("stakeEndTime") or a.get("endTimestamp")
-        s_, e_ = ms_to_date(st), ms_to_date(en)
-        it = item("bybit", f"Launchpool: {coin} 예치하고 {coin} 받기", f"https://www.bybit.com/en/trade/spot/launchpool?projectId={pid}",
-                  s_, s_, e_, src="공식 API (Bybit Launchpool)", period=f"{ms_to_kst(st)} ~ {ms_to_kst(en)} (KST)" if st and en else "")
-        pools = a.get("stakePoolList") or a.get("poolList") or a.get("pools") or []
-        lines = []
-        for p in pools if isinstance(pools, list) else []:
-            c = p.get("stakeCoin") or p.get("coin") or ""
-            apr = p.get("apr") or p.get("estimateApr") or p.get("aprE8")
-            mx = p.get("maxStakeLimit") or p.get("personalMaxStake") or p.get("maxStake")
-            lines.append(f"{c} 예치 풀" + (f" — 연 {apr}%" if apr else "") + (f" · 1인 최대 {mx} {c}" if mx else ""))
-        it.update(cat="에어드롭", api_detail=True, api_event=True, period_basis="공식 API",
-                  reward=f"{coin} 보상 (예치 비례 배분)", how="바이빗 Launchpool 페이지에서 원하는 풀에 예치",
-                  summary=f"{coin} Launchpool — 지정 코인을 예치하면 {coin}을 나눠 받는 이벤트.",
-                  detail=[{"h": "예치 풀 (공식 API)", "items": lines}] if lines else [])
-        out.append(it)
+        (Path(d) / f"bybit-{path.replace('/', '-')}.json").write_text(json.dumps(dumps, ensure_ascii=False)[:30000], encoding="utf-8")
     return out
 
+
+def src_bybit_launchpool():
+    return _bybit_spotx("Launchpool", "launchpool", "Launchpool: {coin} 예치하고 {coin} 받기",
+                        "https://www.bybit.com/en/trade/spot/launchpool", "런치풀")
+
+
+def src_bybit_splash():
+    return _bybit_spotx("Token Splash", "token-splash", "Token Splash: {coin} 거래하고 {coin} 나눠 받기",
+                        "https://www.bybit.com/en/trade/spot/token-splash", "거래량 이벤트")
+
+
+def src_bybit_puzzle():
+    return _bybit_spotx("Puzzle Hunt", "puzzle", "Puzzle Hunt: {coin} 조각 모아 보상 받기",
+                        "https://www.bybit.com/en/trade/spot/puzzle-hunt", "거래량 이벤트")
 
 def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 이벤트 전용 분류는 2025-05 폐지 → 최신·상장 공지를 페이지로 넘겨 키워드로 거름
     out, seen = [], set()
@@ -966,7 +992,7 @@ def src_news():
 
 
 SOURCES = {
-    "binance": src_binance, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bitget": src_bitget, "bitget_promo": src_bitget_promo, "gate": src_gate, "okx": src_okx,
+    "binance": src_binance, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bybit_splash": src_bybit_splash, "bybit_puzzle": src_bybit_puzzle, "bitget": src_bitget, "bitget_promo": src_bitget_promo, "gate": src_gate, "okx": src_okx,
     "upbit": src_upbit, "bithumb": src_bithumb, "coinone": src_coinone, "news": src_news,
 }
 
@@ -1022,7 +1048,7 @@ def save_json(path: Path, obj):
 KO_EN = {"스테이킹": "staking", "런치풀": "launchpool", "캔디드롭": "candydrop", "예측시장": "prediction", "예측": "prediction",
          "챌린지": "challenge", "신규": "new", "유저": "user", "퀴즈": "quiz", "토너먼트": "tournament", "트레이딩": "trading",
          "현물": "spot", "시즌": "season", "에어드롭": "airdrop", "추천": "referral", "웰컴": "welcome", "위크": "week", "리더보드": "leaderboard"}
-PROGRAM = {"launchpool", "candydrop", "hodler", "staking", "prediction", "tournament", "quiz", "referral", "welcome", "airdrop", "megadrop"}
+PROGRAM = {"splash", "puzzle", "launchpool", "candydrop", "hodler", "staking", "prediction", "tournament", "quiz", "referral", "welcome", "airdrop", "megadrop"}
 
 
 def _tokens(t: str) -> set:
@@ -1102,6 +1128,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                         old[k] = i[k]
                 continue
             if url_key(i["url"]) in skip:
+                continue
+            if i.get("api_event") and i.get("src", "").startswith("공식 API (Bybit") and any(
+                    e["ex"] == i["ex"] and title_sim(e["title"], i["title"]) >= 0.6 for e in events):
                 continue
             if key in titles or i["posted"] < cutoff or (i.get("end") and i["end"] < now_kst().strftime("%Y-%m-%d")):
                 continue
@@ -1189,6 +1218,28 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         except Exception as e:  # noqa: BLE001
             print(f"  기간 보강 실패 {ev['url']}: {e}", file=sys.stderr)
 
+    # 카테고리는 매 실행 제목으로 다시 매김 (분류 규칙이 바뀌어도 기존 이벤트에 반영). 수동본은 규칙이 '기타'면 기존 값 유지
+    for e in events:
+        c = classify(e.get("title", ""))
+        if e.get("curated") and c == "기타":
+            c = OLD_CAT.get(e.get("cat"), e.get("cat") or "기타")
+        e["cat"] = c
+
+    # 외부에서 읽어 온 본문(게이트 등 자동 접속이 막힌 공지) 반영 — docs/data/fetched_bodies.json {url: text}
+    bodies = load_json(BODIES_FILE, {})
+    for e in events:
+        b = bodies.get(e.get("url"))
+        if not b or e.get("curated") or e.get("body_src") == hashlib.md5(b.encode()).hexdigest()[:10]:
+            continue
+        for k in ("start", "end", "period", "period_kst", "period_basis"):
+            e.pop(k, None)
+        fill_period(e, b)
+        if e.get("period_kst") and e.get("period_basis", "").startswith("공지 원문"):
+            e["period_basis"] = e["period_basis"].replace("공지 원문", "공지 원문 (Claude가 읽어 옴)")
+        fill_fields(e, b)
+        e["strategy"] = AZ.build_strategy(e, b)
+        e["body_src"] = hashlib.md5(b.encode()).hexdigest()[:10]
+
     # 수동 정리본과 같은 이벤트(제목 유사)는 자동 수집분을 지우고, 수동본에 없는 기간만 채움
     for c in [e for e in events if e.get("curated")]:
         for a in events:
@@ -1255,10 +1306,11 @@ def notify(events, fresh, post=requests.post, site_url=None):
         sent_new.update(e["id"] for e in events)
     else:
         today = now_kst().strftime("%Y-%m-%d")
-        new = [e for e in events if e["id"] not in sent_new and not (e.get("end") and e["end"] < today)]
+        new = [e for e in events if e["id"] not in sent_new and not (e.get("end") and e["end"] < today)
+               and (e.get("strategy") or {}).get("must")]  # 알림은 '강력추천'만
         sent_new.update(e["id"] for e in events if e.get("end") and e["end"] < today)
         if new:
-            lines = [f"🆕 새 이벤트 {len(new)}건"]
+            lines = [f"⭐ 강력추천 이벤트 {len(new)}건"]
             for e in new[:15]:
                 pk = re.search(r"~ (\d{4}-(\d\d-\d\d \d\d:\d\d))", e.get("period_kst") or "")
                 end = f" · ~{pk.group(2)} KST" if pk else (f" · ~{e['end'][5:]}" if e.get("end") else "")
@@ -1273,9 +1325,9 @@ def notify(events, fresh, post=requests.post, site_url=None):
     now = now_kst()
     tomorrow = (now + dt.timedelta(days=1)).strftime("%Y-%m-%d")
     if now.hour >= 9 and state.get("d1_day") != now.strftime("%Y-%m-%d"):
-        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"]]
+        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"] and (e.get("strategy") or {}).get("must")]
         if due:
-            lines = [f"⏰ 내일({tomorrow[5:]}) 마감 {len(due)}건"]
+            lines = [f"⏰ 강력추천 이벤트 내일({tomorrow[5:]}) 마감 {len(due)}건"]
             for e in due:
                 lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}\n{e['url']}")
             msgs.append("\n".join(lines))
