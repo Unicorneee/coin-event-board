@@ -1070,7 +1070,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T00:36:51+09:00",
+  "addedAt": "2026-12-18T01:07:30+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1091,7 +1091,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 00:36"
+   "at": "2026-12-18 01:07"
   }
  },
  {
@@ -2467,7 +2467,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 486명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 490명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2486,7 +2486,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T00:36:51+09:00",
+  "addedAt": "2026-12-18T01:07:30+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2507,7 +2507,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 00:36"
+   "at": "2026-12-18 01:07"
   }
  },
  {
@@ -3853,7 +3853,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1976명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2001명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3872,7 +3872,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T00:36:51+09:00",
+  "addedAt": "2026-12-18T01:07:30+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3893,7 +3893,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 00:36"
+   "at": "2026-12-18 01:07"
   }
  },
  {
@@ -6339,5 +6339,74 @@
    "v": 11,
    "at": "2026-12-17 21:33"
   }
+ },
+ {
+  "summary": "2026-12-17 16:00 0 0 Share Strike Gold with Tether Gold (XAUT)! 🪙 Buy XAUT with Banxa this December to unlock Mystery Boxes and a chance to win cash vouchers worth up to 50 USDT .",
+  "reward": "up to 50 USDT",
+  "eligibility": "",
+  "how": "Step 1: Register for the campaign via the \"Join\" button. Step 2: Complete the weekly tasks to unlock Mystery Boxes.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "17 Dec (16:00 UTC)",
+     "31 Dec (15:59 UTC)"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Step 1: Register for the campaign via the \"Join\" button.",
+     "Step 2: Complete the weekly tasks to unlock Mystery Boxes. 🪙 Buy XAUT, Open Mystery Boxes Buy XAUT with Banxa to unlock a Mystery Box for each task you complete…",
+     "Tasks refresh every week, so come back in Week 2 for a fresh set!",
+     "Week 1: 17 Dec (16:00 UTC)"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "To qualify, users must register for the campaign via the \"Join\" button using their main account and complete identity verification (KYC) .",
+     "This promotion is open to users who can make purchases through Banxa in the following regions: EEA countries (30): Austria, Belgium, Bulgaria, Cyprus, Czech Rep…",
+     "US states and territories (5): American Samoa, Texas, Virginia, Washington and Wisconsin.",
+     "Only XAUT purchases made with Banxa count towards the tasks"
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "Bitget x Banxa: Buy XAUT to share 10,000 USDT!",
+  "url": "https://www.bitget.com/support/articles/12560603903399",
+  "posted": "2026-12-17",
+  "src": "공식 공지",
+  "api_event": true,
+  "id": "bitget-bdce1f06b3",
+  "cat": "기타",
+  "addedAt": "2026-12-18T01:07:30+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "선착순 소진",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "선착순 — 늦으면 보상 소진",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 11,
+   "at": "2026-12-18 01:07"
+  },
+  "tries": 1,
+  "start": "",
+  "end": "",
+  "period": ""
  }
 ]
