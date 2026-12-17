@@ -763,20 +763,30 @@ def _gate_launchpool_detail(it, raw):
     it["api_detail"] = True
 
 
-def _probe(method, url, variants, log):
+def _probe(method, url, variants, log, headers=None):
     """게이트 신규 API는 필수 파라미터 문서가 불완전 → 후보 조합을 차례로 시도하고 응답을 기록."""
     for v in variants:
         try:
             if method == "GET":
-                r = requests.get(url, params=v, headers={**UA, "Accept": "application/json"}, timeout=TIMEOUT)
+                r = requests.get(url, params=v, headers={**UA, "Accept": "application/json", **(headers or {})}, timeout=TIMEOUT)
             else:
-                r = requests.post(url, json=v, headers={**UA, "Accept": "application/json", "Content-Type": "application/json"}, timeout=TIMEOUT)
+                r = requests.post(url, json=v, headers={**UA, "Accept": "application/json", "Content-Type": "application/json", **(headers or {})}, timeout=TIMEOUT)
             log.append(f"{method} {url.rsplit('/api/v4', 1)[-1]} {json.dumps(v)} → {r.status_code} {r.text[:300]}")
             if r.ok:
                 return r.json()
         except Exception as e:  # noqa: BLE001
             log.append(f"{method} {url} {v} → {type(e).__name__}: {str(e)[:120]}")
     return None
+
+
+def _gate_body(d) -> str:
+    for raw in walk(d):
+        if isinstance(raw, dict):
+            for k in ("content", "body", "html", "article_content", "detail"):
+                v = raw.get(k)
+                if isinstance(v, str) and len(v) > 300:
+                    return BeautifulSoup(v, "html.parser").get_text(" ", strip=True)[:20000]
+    return ""
 
 
 def _gate_ann_items(data):
@@ -786,8 +796,9 @@ def _gate_ann_items(data):
             continue
         t = raw.get("title") or raw.get("name")
         aid = raw.get("id") or raw.get("article_id")
-        url = raw.get("url") or raw.get("link") or (f"https://www.gate.com/announcements/article/{aid}" if aid else "")
-        if not t or not url or not isinstance(t, str):
+        url = raw.get("url") or raw.get("link") or (f"/announcements/article/{aid}" if aid else "")
+        url = urllib.parse.urljoin("https://www.gate.com", url) if url else ""
+        if not t or not url or not isinstance(t, str) or re.search(r"launchpool project|to list |initial listing", t, re.I):
             continue
         ts = raw.get("release_time") or raw.get("publish_time") or raw.get("created_at") or raw.get("time") or ""
         posted = ms_to_date(int(ts) * (1000 if int(ts) < 10**11 else 1)) if str(ts).isdigit() else str(ts)[:10]
@@ -828,7 +839,7 @@ def src_gate():
         errs.append(f"launchpool {type(e).__name__}: {str(e)[:90]}")
     # 2) 캔디드롭·HODLer (필수 파라미터 탐색)
     for kind, path in (("candydrop", "/launch/candydrop/activity-list"), ("hodler", "/launch/hodler-airdrop/project-list")):
-        data = _probe("GET", base + path, [{}, {"status": "ongoing"}, {"status": 1}, {"status": "active"}, {"page": 1, "limit": 20}], log)
+        data = _probe("GET", base + path, [{}], log, headers={"Timestamp": str(int(time.time()))})  # 키 없이 되는지 1회만 확인 (서명 필요 시 400/401)
         if data is None:
             errs.append(f"{kind}: 응답 없음")
             continue
@@ -843,6 +854,27 @@ def src_gate():
                                                         {"page": 1, "limit": 50, "language": "en"}], log)
     if data is not None:
         ann = _gate_ann_items(data)
+        # 본문: 공지 상세 API 후보를 한 번 탐색해 성공한 경로로 이벤트 글만 채움
+        evs = [a for a in ann if is_event(a["title"])][:40]
+        if evs:
+            aid = evs[0]["url"].rstrip("/").rsplit("/", 1)[-1]
+            route = None
+            for m, path, body in (("POST", "/ann/article_detail", {"id": int(aid)}), ("POST", "/ann/get_article", {"id": int(aid)}),
+                                  ("POST", "/ann/detail", {"id": int(aid)}), ("GET", "/ann/article", {"id": aid}),
+                                  ("GET", f"/ann/article/{aid}", {}), ("POST", "/ann/article", {"id": int(aid)})):
+                d = _probe(m, base + path, [body], log)
+                if d and _gate_body(d):
+                    route = (m, path)
+                    break
+            if route:
+                for a in evs:
+                    i_ = a["url"].rstrip("/").rsplit("/", 1)[-1]
+                    d = _probe(route[0], base + (route[1] if "{" not in route[1] and not route[1].endswith(aid) else f"/ann/article/{i_}"),
+                               [{"id": int(i_)} if route[0] == "POST" else ({"id": i_} if route[1] == "/ann/article" else {})], [])
+                    b = _gate_body(d) if d else ""
+                    if b:
+                        a["body"] = b
+                    time.sleep(0.3)
         if not ann:
             errs.append("ann: 항목 0")
         out += ann
@@ -1010,11 +1042,28 @@ def save_json(path: Path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-def title_sim(a: str, b: str) -> float:
-    tok = lambda t: {w for w in re.findall(r"[0-9a-z가-힣]{2,}", re.sub(r"(?<=\d),(?=\d)", "", t.lower()))}
-    x, y = tok(a), tok(b)
-    return len(x & y) / max(1, len(x | y))
+KO_EN = {"스테이킹": "staking", "런치풀": "launchpool", "캔디드롭": "candydrop", "예측시장": "prediction", "예측": "prediction",
+         "챌린지": "challenge", "신규": "new", "유저": "user", "퀴즈": "quiz", "토너먼트": "tournament", "트레이딩": "trading",
+         "현물": "spot", "시즌": "season", "에어드롭": "airdrop", "추천": "referral", "웰컴": "welcome", "위크": "week", "리더보드": "leaderboard"}
+PROGRAM = {"launchpool", "candydrop", "hodler", "staking", "prediction", "tournament", "quiz", "referral", "welcome", "airdrop", "megadrop"}
 
+
+def _tokens(t: str) -> set:
+    low = re.sub(r"(?<=\d),(?=\d)", "", t.lower())
+    for k, v in KO_EN.items():
+        low = low.replace(k, f" {v} ")
+    low = re.sub(r"(\d+)(?:st|nd|rd|th|기|회|차)\b", r"\1", low)
+    return set(re.findall(r"[0-9a-z가-힣]{2,}|\b\d+\b", low))
+
+
+def title_sim(a: str, b: str) -> float:
+    x, y = _tokens(a), _tokens(b)
+    j = len(x & y) / max(1, len(x | y))
+    tick = set(re.findall(r"\b[A-Z]{2,6}\b", a)) & set(re.findall(r"\b[A-Z]{2,6}\b", b))
+    num = {w for w in x & y if w.isdigit() and not w.startswith("20")}
+    if (x & y & PROGRAM) and (tick - {"USDT", "USDC", "USD", "APR", "NEW"} or num):
+        return max(j, 0.6)  # 같은 프로그램 + 같은 코인/회차
+    return j
 
 def url_key(u: str) -> str:
     """쿼리·언어 경로를 무시한 공지 식별키 (같은 공지의 다른 주소를 하나로)."""
@@ -1037,6 +1086,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     # 기존 자동 수집분도 현재 필터로 다시 거름 (수동 정리본은 유지)
     events = [e for e in events if e.get("curated") or (is_event(e["title"]) and not (
         not e.get("end") and e.get("posted", "9999") < (now_kst() - dt.timedelta(days=45)).strftime("%Y-%m-%d")))]
+    for e in events:  # 게이트 공지 상대주소 저장분 보정
+        if e.get("url", "").startswith("/"):
+            e["url"] = urllib.parse.urljoin("https://www.gate.com", e["url"])
     curated_keys = {url_key(e["url"]) for e in events if e.get("curated")}
     events = [e for e in events if e.get("curated") or url_key(e["url"]) not in curated_keys]
     by_url = {}
