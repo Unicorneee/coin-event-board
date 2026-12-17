@@ -1070,7 +1070,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T04:42:07+09:00",
+  "addedAt": "2026-12-18T05:12:46+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1091,7 +1091,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 04:42"
+   "at": "2026-12-18 05:12"
   }
  },
  {
@@ -2467,7 +2467,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 536명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 542명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2486,7 +2486,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T04:42:07+09:00",
+  "addedAt": "2026-12-18T05:12:46+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2507,7 +2507,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 04:42"
+   "at": "2026-12-18 05:12"
   }
  },
  {
@@ -3853,7 +3853,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2200명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2223명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3872,7 +3872,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T04:42:07+09:00",
+  "addedAt": "2026-12-18T05:12:46+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3893,7 +3893,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 04:42"
+   "at": "2026-12-18 05:12"
   }
  },
  {
@@ -6219,6 +6219,45 @@
   "period": "종료일 미정 (별도 공지 시까지)",
   "summary": "2026-12-16 16:38:34 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
   "excerpt": true
+ },
+ {
+  "summary": "CFD Copy Trading Season 10 offers three ways to earn rewards. Earn tiered rewards based on the amount of a single CFD copy trade.",
+  "reward": "Share 55,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate CFD Copy Trading Phase 10: Share 55,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103348",
+  "posted": "2026-12-16",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-40b14c87b3",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-18T05:12:46+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 11,
+   "at": "2026-12-18 05:12"
+  }
  },
  {
   "ex": "coinone",
