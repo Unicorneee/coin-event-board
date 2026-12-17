@@ -1190,7 +1190,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T19:29:11+09:00",
+  "addedAt": "2026-12-17T20:00:32+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1211,7 +1211,7 @@
    "auto": true,
    "rule": true,
    "v": 10,
-   "at": "2026-12-17 19:29"
+   "at": "2026-12-17 20:00"
   }
  },
  {
@@ -1311,6 +1311,70 @@
     ]
    }
   ]
+ },
+ {
+  "rules": [],
+  "ex": "bitget",
+  "title": "Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion",
+  "url": "https://www.bitget.com/support/articles/12560603902986",
+  "posted": "2026-12-13",
+  "src": "공식 공지",
+  "api_event": true,
+  "id": "bitget-e11e11b10a",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T13:18:05+09:00",
+  "strategy": {
+   "verdict": "추천",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 8%",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "예치금 × 8% × 일수/365 (공지 최대 이율 기준)",
+   "must": false,
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최대 연이율 8% (상한은 공지 확인)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 10,
+   "at": "2026-12-17 20:00"
+  },
+  "tries": 5,
+  "title_ko": "rSPCX 예치 연 8% — 기간 한정",
+  "period_kst": "2026-12-15 20:00 ~ 2026-12-21 20:00 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
+  "start": "2026-12-15",
+  "end": "2026-12-21",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "Earn 8% APR",
+  "summary": "2026-12-13 02:00 2 9340 Share Bitget Earn is launching a limited-time high-yield Simple Earn promotion for rSPCX. During the promotion period, all users who subscribe to Flexible Simple Earn for rSPCX can earn 8% APR .",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "19:00 on December 15, 2026",
+     "19:00 on December 21, 2026 (UTC+8) Promotion Details: Currency Product Type Term APR Per-User Subscription Limit rSPCX Simple Earn Flexible 8.0% 300 rSPCX Refer…",
+     "The promotional rate boost will end at 19:00 on Dec 21, 2026 (UTC+8).",
+     "How to Subscribe: Website: Navigation bar > Earn > Simple Earn."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "By participating in the promotion, you are deemed to have read and agreed to the Simple Earn Product Agreement .",
+     "All participants must strictly comply with Bitget's terms and conditions.",
+     "Bitget reserves the right to disqualify any user from participating in the promotion and confiscate their rewards if any fraudulent conduct, illegal activities…",
+     "Bitget will conduct a review of all users and promptly disqualify those who employ any technical means, including but not limited to electronic, robotic, repeti…"
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "id": "binance-word-of-day-quantum",
@@ -2395,7 +2459,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "title_ko": "현물 트레이딩 토너먼트 시즌17 — 최대 400 BNB 바우처"
  },
  {
   "rules": [],
@@ -2469,7 +2534,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 415명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 420명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2488,7 +2553,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T19:29:11+09:00",
+  "addedAt": "2026-12-17T20:00:32+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2509,7 +2574,7 @@
    "auto": true,
    "rule": true,
    "v": 10,
-   "at": "2026-12-17 19:29"
+   "at": "2026-12-17 20:00"
   }
  },
  {
@@ -2803,7 +2868,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "title_ko": "현물 트레이딩 토너먼트 시즌18 — 최대 200만 KITE 바우처"
  },
  {
   "summary": "Binance is launching the MU Bell Rush, exclusive to new TradFi traders, with a prize pool of up to 20,000 USDT in rewards.",
@@ -2894,7 +2960,8 @@
    "rule": true,
    "v": 10,
    "at": "2026-12-17 19:29"
-  }
+  },
+  "title_ko": "MU 실적 거래 이벤트 — 최대 2만 USDT 나눠 받기"
  },
  {
   "id": "okx-year-finale-3m",
@@ -3620,7 +3687,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1696명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1725명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3639,7 +3706,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T19:29:11+09:00",
+  "addedAt": "2026-12-17T20:00:32+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3660,7 +3727,7 @@
    "auto": true,
    "rule": true,
    "v": 10,
-   "at": "2026-12-17 19:29"
+   "at": "2026-12-17 20:00"
   }
  },
  {
@@ -5447,6 +5514,83 @@
   "excerpt": true
  },
  {
+  "summary": "Disclaimer: Binance is launching an airdrop campaign for Ripple USD (RLUSD). Eligible users who hold RLUSD on Binance automatically qualify for weekly RLUSD rewards from a 250,000 RLUSD prize pool.",
+  "reward": "Up to 10,000,000 RLUSD",
+  "eligibility": "",
+  "how": "All your eligible RLUSD earns the base APR. Hold RLUSD in Simple Earn or grow your holdings to earn a higher APR on part or all of your RLUSD.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-18 00:00 (UTC)",
+     "2027-01-15 00:00 (UTC)"
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "250,000 RLUSD Distribution: Rewards start accruing from 2026-12-18 00:00 (UTC).",
+     "Weekly rewards will be distributed directly to eligible users' Spot Accounts of their Binance master accounts in RLUSD within 3 working days after each weekly r…",
+     "Distribution records can be found in distribution history .",
+     "Distribution Frequency: Weekly airdrops during the Campaign Period."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "All your eligible RLUSD earns the base APR.",
+     "Hold RLUSD in Simple Earn or grow your holdings to earn a higher APR on part or all of your RLUSD.",
+     "Eligibility RLUSD Boost Details APR Base Hold RLUSD in any eligible account All your eligible RLUSD earns the base APR.",
+     "Eligible RLUSD is the RLUSD you own, after deducting any RLUSD you have borrowed and any RLUSD bought with borrowed stablecoins."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Promotion Terms”) govern users’ participation in the promotion above (“Promotion”).",
+     "By participating in this Promotion, users agree to these Promotion Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promoti…",
+     "In the case of any inconsistency or conflict between these Promotion Terms, and any other incorporated terms, the provisions of these Promotion Terms shall prev…"
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "Hold RLUSD in Any Binance Accounts to Earn Up to 1.3x the Base APR",
+  "url": "https://www.binance.com/en/support/announcement/detail/57cb3a4f4c2f43d6bf0641ec6c7f82e8",
+  "posted": "2026-12-17",
+  "start": "2026-12-18",
+  "end": "2027-01-15",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-1fc1edcaff",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T20:00:30+09:00",
+  "period_kst": "2026-12-18 09:00 ~ 2027-01-15 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "must": false,
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 10,
+   "at": "2026-12-17 20:00"
+  }
+ },
+ {
   "rules": [],
   "ex": "gate",
   "title": "Stock Lead Trading Welcome Rewards, Share 24,000 USDT in Stock Trading Bonuses",
@@ -5536,10 +5680,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 9,
-   "at": "2026-12-17 18:58"
+   "v": 10,
+   "at": "2026-12-17 20:00"
   },
-  "tries": 6,
+  "tries": 7,
   "period_kst": "2026-11-05 19:00 ~ 2027-03-31 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-05",
   "end": "2027-03-31",
@@ -5569,22 +5713,7 @@
   "excerpt": true
  },
  {
-  "summary": "Markets have changed. So have the tools.",
-  "reward": "Share 4,900 USDT Worth of Red Packet + Apple Pr",
-  "eligibility": "",
-  "how": "",
   "rules": [],
-  "detail": [
-   {
-    "h": "보상",
-    "items": [
-     "Your questions answered live, plus reward opportunities for eligible viewers What's in It for You?",
-     "Eligible viewers can participate in 3 reward activities during the livestream, with 2,500 USDT in red packets and iPhone 18 prizes available.",
-     "Red Packet Airdrops",
-     "Red packets will drop during the livestream, with 2,500 USDT in total rewards."
-    ]
-   }
-  ],
   "ex": "bybit",
   "title": "[WSOT 2026 Livestream] Trade the Future with Bybit AI: Share 4,900 USDT Worth of Red Packet + Apple Product Rewards",
   "url": "https://announcements.bybit.com/en-US/article/wsot-2026-livestream-trade-the-future-with-bybit-ai-share-4-900-usdt-worth-of-red-packet-apple-produ--artb659833dcbac/",
@@ -5593,7 +5722,6 @@
   "id": "bybit-7bc079f013",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-17T11:14:09+09:00",
-  "excerpt": true,
   "strategy": {
    "verdict": "선택",
    "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
@@ -5614,14 +5742,28 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 6,
-   "at": "2026-12-17 15:53"
+   "v": 10,
+   "at": "2026-12-17 20:00"
   },
-  "tries": 6,
+  "tries": 7,
+  "title_ko": "WSOT 2026 라이브 — 바이빗 AI, 4,900 USDT 레드패킷·애플 제품",
   "start": "",
   "end": "",
   "period": "",
-  "title_ko": "WSOT 2026 라이브 — 바이빗 AI, 4,900 USDT 레드패킷·애플 제품"
+  "reward": "Share 4,900 USDT Worth of Red Packet + Apple Pr",
+  "summary": "Markets have changed. So have the tools.",
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Your questions answered live, plus reward opportunities for eligible viewers What's in It for You?",
+     "Eligible viewers can participate in 3 reward activities during the livestream, with 2,500 USDT in red packets and iPhone 18 prizes available.",
+     "Red Packet Airdrops",
+     "Red packets will drop during the livestream, with 2,500 USDT in total rewards."
+    ]
+   }
+  ],
+  "excerpt": true
  },
  {
   "rules": [],
@@ -5728,12 +5870,47 @@
   "curated": true
  },
  {
-  "summary": "공지사항 - No.1 가상자산 플랫폼, 빗썸 공지사항 이벤트 NEW 이젠 '빠른체결'로 안심하고 거래하세요! 빗썸에서 비싸게 사거나 싸게 팔았다면 리워드도 함께 드립니다!",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
   "rules": [],
-  "detail": [],
+  "ex": "bitget",
+  "title": "2026 Streamer of the Year: Starting Leaderboard Revealed — The Final Sprint Starts Now!",
+  "url": "https://www.bitget.com/support/articles/12560603903433",
+  "posted": "2026-12-15",
+  "src": "공식 공지",
+  "api_event": true,
+  "id": "bitget-e89cd5bef0",
+  "cat": "거래대회(순위)",
+  "addedAt": "2026-12-17T13:17:55+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "글·방송 등 콘텐츠 활동형 — 해당 활동을 하는 사람만 의미 있음, 거래로 노릴 이벤트 아님",
+   "steps": [
+    "참여 등록",
+    "공지의 게시·방송 조건(팔로워·조회수 등) 확인",
+    "보상 지급 방식(바우처·현금) 확인"
+   ],
+   "capital": "거래 자본 불필요 (활동 시간)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "콘텐츠 활동형"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 10,
+   "at": "2026-12-17 20:00"
+  },
+  "tries": 5,
+  "title_ko": "2026 올해의 스트리머 — 최종 순위 경쟁",
+  "start": "",
+  "end": "",
+  "period": "",
+  "summary": "2026-12-15 16:00 5 2903 Share The Final Sprint to the Crown has begun! Here is where the Top 20 streamers stand as the race enters its last 16 days.",
+  "excerpt": true
+ },
+ {
+  "rules": [],
   "ex": "bithumb",
   "title": "이젠 '빠른체결'로 안심하고 거래하세요! 빗썸에서 비싸게 사거나 싸게 팔았다면 리워드도 함께 드립니다!",
   "url": "https://feed.bithumb.com/notice/1656232",
@@ -5742,7 +5919,6 @@
   "id": "bithumb-aa97397e40",
   "cat": "수수료",
   "addedAt": "2026-12-17T11:45:12+09:00",
-  "excerpt": true,
   "strategy": {
    "verdict": "선택",
    "summary": "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음",
@@ -5758,14 +5934,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 6,
-   "at": "2026-12-17 15:53"
+   "v": 10,
+   "at": "2026-12-17 20:00"
   },
-  "tries": 5,
+  "tries": 6,
   "ongoing": true,
   "start": "",
   "end": "",
-  "period": "종료일 미정 (별도 공지 시까지)"
+  "period": "종료일 미정 (별도 공지 시까지)",
+  "summary": "2026-12-16 16:38:34 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
+  "excerpt": true
  },
  {
   "ex": "coinone",
@@ -5776,16 +5954,10 @@
   "id": "coinone-d0e9d66258",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-17T10:13:09+09:00",
-  "summary": "코인원 공지사항 공지사항 이벤트 [12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요! 등록 2026-12-17 10:00 꼭 알아두세요 - 해외 납세의무 정보(CARF) 미제출 또는 심사 진행 등의 사유로 거래 및 입출금이 제한된 회원은 이벤트 실적 인정 및 리워드 지급 대상에서 제외됩니다.",
-  "reward": "총 상금 72,100 USDT",
-  "eligibility": "",
-  "how": "",
   "rules": [],
-  "detail": [],
-  "excerpt": true,
   "strategy": {
    "verdict": "소액만",
-   "summary": "최소 과제 5,000 원 거래만 채우고 순위 경쟁은 피하기",
+   "summary": "최소 과제 5,000 원 거래만 채우기 — 순위 경쟁은 피하기",
    "steps": [
     "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
     "최소 거래량 5,000 원만 채우기 (매수 후 즉시 매도, 지정가 위주)",
@@ -5803,11 +5975,13 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 6,
-   "at": "2026-12-17 15:53"
+   "v": 10,
+   "at": "2026-12-17 20:00"
   },
-  "tries": 7,
-  "start": "2026-07-29"
+  "tries": 8,
+  "start": "2026-07-29",
+  "summary": "등록 2026-12-17 10:00 꼭 알아두세요 - 해외 납세의무 정보(CARF) 미제출 또는 심사 진행 등의 사유로 거래 및 입출금이 제한된 회원은 이벤트 실적 인정 및 리워드 지급 대상에서 제외됩니다. 상세 내용은 [해외 납세 정보] 메뉴를 참고해 주시기 바랍니다.",
+  "excerpt": true
  },
  {
   "ex": "coinone",
@@ -5818,13 +5992,7 @@
   "id": "coinone-7714febb52",
   "cat": "신규·복귀",
   "addedAt": "2026-12-17T10:13:08+09:00",
-  "summary": "코인원 공지사항 공지사항 이벤트 코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요 등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다.",
-  "reward": "총 상금 72,100 USDT",
-  "eligibility": "",
-  "how": "",
   "rules": [],
-  "detail": [],
-  "excerpt": true,
   "strategy": {
    "verdict": "선택",
    "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
@@ -5843,140 +6011,15 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 6,
-   "at": "2026-12-17 15:53"
+   "v": 10,
+   "at": "2026-12-17 20:00"
   },
-  "tries": 7,
+  "tries": 8,
   "ongoing": true,
   "start": "2026-12-04",
-  "period": "종료일 미정 (별도 공지 시까지)"
- },
- {
-  "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more 2026 Streamer of the Year: Starting Leaderboard Revealed — The Final Sprint Starts Now!",
-  "reward": "share 2,000,000 GEN",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [
-   {
-    "h": "보상",
-    "items": [
-     "VIP campaigns KCGI Delisting information Security Institutional Services API trading Fiat Maintenance or system updates 2026 Streamer of the Year: Starting Lead…",
-     "2026-12-15 16:00 5 2263 Share The Final Sprint to the Crown has begun!",
-     "Here is where the Top 20 streamers stand as the race enters its last 16 days.",
-     "Past Scores (Jan 1 – Dec 15) are now locked."
-    ]
-   }
-  ],
-  "ex": "bitget",
-  "title": "2026 Streamer of the Year: Starting Leaderboard Revealed — The Final Sprint Starts Now!",
-  "url": "https://www.bitget.com/support/articles/12560603903433",
-  "posted": "2026-12-17",
-  "src": "공식 공지",
-  "api_event": true,
-  "id": "bitget-e89cd5bef0",
-  "cat": "거래대회(순위)",
-  "addedAt": "2026-12-17T13:17:55+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
-   "steps": [
-    "이벤트 등록",
-    "대상 가맹점·카테고리에서 결제"
-   ],
-   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
-   "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "캐시백형",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 6,
-   "at": "2026-12-17 16:24"
-  },
-  "tries": 4,
-  "start": "",
-  "end": "",
-  "period": "",
-  "title_ko": "2026 올해의 스트리머 — 최종 순위 경쟁",
-  "posted_approx": true
- },
- {
-  "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion Latest news New listings Product updates Competiti…",
-  "reward": "share 2,000,000 GEN",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [
-   {
-    "h": "보상",
-    "items": [
-     "VIP campaigns KCGI Delisting information Security Institutional Services API trading Fiat Maintenance or system updates Earn 8% APR on rSPCX: Limited-Time High-…",
-     "During the promotion period, all users who subscribe to Flexible Simple Earn for rSPCX can earn 8% APR .",
-     "Promotion details are as follows"
-    ]
-   },
-   {
-    "h": "기간",
-    "items": [
-     "19:00 on December 15, 2026",
-     "19:00 on December 21, 2026 (UTC+8) Promotion Details: Currency Product Type Term APR Per-User Subscription Limit rSPCX Simple Earn Flexible 8.0% 300 rSPCX Refer…",
-     "The promotional rate boost will end at 19:00 on Dec 21, 2026 (UTC+8).",
-     "How to Subscribe: Website: Navigation bar > Earn > Simple Earn."
-    ]
-   },
-   {
-    "h": "유의사항",
-    "items": [
-     "By participating in the promotion, you are deemed to have read and agreed to the Simple Earn Product Agreement .",
-     "All participants must strictly comply with Bitget's terms and conditions.",
-     "Bitget reserves the right to disqualify any user from participating in the promotion and confiscate their rewards if any fraudulent conduct, illegal activities…",
-     "Bitget will conduct a review of all users and promptly disqualify those who employ any technical means, including but not limited to electronic, robotic, repeti…"
-    ]
-   }
-  ],
-  "ex": "bitget",
-  "title": "Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion",
-  "url": "https://www.bitget.com/support/articles/12560603902986",
-  "posted": "2026-12-17",
-  "src": "공식 공지",
-  "api_event": true,
-  "id": "bitget-e11e11b10a",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-17T13:18:05+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
-   "steps": [
-    "이벤트 등록",
-    "대상 가맹점·카테고리에서 결제"
-   ],
-   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
-   "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "캐시백형",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 6,
-   "at": "2026-12-17 16:24"
-  },
-  "tries": 4,
-  "start": "",
-  "end": "",
-  "period": "",
-  "title_ko": "rSPCX 예치 연 8% — 기간 한정",
-  "posted_approx": true
+  "period": "종료일 미정 (별도 공지 시까지)",
+  "summary": "등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다. 이전 버전 앱을 사용 중이면 앱을 업데이트한 뒤 참여할 수 있습니다.",
+  "excerpt": true
  },
  {
   "summary": "During the event, users who experience designated Gate Web3 trading services for the first time and complete the corresponding trading tasks can unlock exclusive rewards.",
@@ -6013,8 +6056,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 6,
-   "at": "2026-12-17 15:53"
+   "v": 10,
+   "at": "2026-12-17 20:00"
   },
   "title_ko": "게이트 Web3 첫 거래 — 첫 온체인 거래로 5,000 USDT 나눠 받기"
  },
@@ -6053,8 +6096,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 6,
-   "at": "2026-12-17 16:24"
+   "v": 10,
+   "at": "2026-12-17 20:00"
   },
   "title_ko": "gStocks 거래 카니발 — 신규·기존 사용자 2.5만 달러 ANTG"
  },
@@ -6091,9 +6134,10 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 6,
-   "at": "2026-12-17 17:25"
-  }
+   "v": 10,
+   "at": "2026-12-17 20:00"
+  },
+  "title_ko": "게이트 컬렉터블 출시 — 첫 팩 구매 시 최대 1,000 USDT"
  },
  {
   "summary": "Gate Square is launching Earn Rate-Up Week, inviting you to share your earning strategies, asset allocation ideas, practical tips, and subscription experiences.",
@@ -6132,9 +6176,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 9,
-   "at": "2026-12-17 18:57"
-  }
+   "v": 10,
+   "at": "2026-12-17 20:00"
+  },
+  "title_ko": "게이트 스퀘어 Earn 이율 인상 주간 — 등록 시 10 USDT 바우처·글쓰기 1만 USDT"
  },
  {
   "summary": "Browse Gate Square, watch Gate Live, and earn rewards by commenting. The Gate Social Comment Challenge is now live, with a 10,000 USDT Futures Position Voucher prize pool up for grabs.",
@@ -6169,9 +6214,10 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 9,
-   "at": "2026-12-17 18:57"
-  }
+   "v": 10,
+   "at": "2026-12-17 20:00"
+  },
+  "title_ko": "게이트 소셜 댓글 챌린지 — 첫 댓글 10 USDT, 최대 100 USDT"
  },
  {
   "summary": "A new round of the Stock Triple Leaderboard Challenge is here. Register and compete on the trading, profit, and holdings leaderboards for a chance to win SPCX shares.",
@@ -6212,6 +6258,7 @@
    "rule": true,
    "v": 10,
    "at": "2026-12-17 19:29"
-  }
+  },
+  "title_ko": "주식 리더보드 3종 챌린지 — 최대 450 USDT"
  }
 ]
