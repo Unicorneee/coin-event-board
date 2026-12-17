@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T12:15:45+09:00",
+ "lastRun": "2026-12-17T12:46:27+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -18,13 +18,14 @@
    "events": 0
   },
   "bitget": {
-   "ok": false,
-   "error": "HTTPError: 400 Client Error: Bad Request for url: https://api.bitget.com/api/v2/public/annoucements?language=en_US&annType=latest_news&limit=100"
+   "ok": true,
+   "seen": 82,
+   "events": 0
   },
   "gate": {
    "ok": true,
-   "seen": 10,
-   "events": 10
+   "seen": 60,
+   "events": 38
   },
   "okx": {
    "ok": true,
@@ -65,6 +66,6 @@
   "gate": "있음"
  },
  "ollama": "없음: ConnectionError",
- "added": 8,
- "total": 48
+ "added": 36,
+ "total": 76
 }

@@ -56,8 +56,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -115,8 +115,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -160,8 +160,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -229,8 +229,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -258,8 +258,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
   "tries": 1,
   "reward": "Starting from 2026-12-08 23:59 (UTC) , standard maker and taker fees will apply to all users when they trade RWUSD spot and margin trading pairs.",
@@ -325,8 +325,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -360,8 +360,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -389,8 +389,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
   "tries": 1,
   "reward": "Share of 14 BNB",
@@ -448,8 +448,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
   "tries": 1,
   "reward": "share 25,000,000 BILL",
@@ -518,8 +518,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
   "tries": 1,
   "reward": "Up to 8,000,000 SENT",
@@ -623,8 +623,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
   "tries": 1,
   "period_kst": "2026-12-09 21:30 ~ 2026-12-16 21:30 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -657,8 +657,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
   "tries": 1,
   "reward": "up to 100,000 USDT in leaderboard rewards",
@@ -835,10 +835,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 1,
+  "tries": 2,
   "period_kst": "2026-12-11 15:00 ~ 2026-12-17 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-11",
   "end": "2026-12-17",
@@ -1058,10 +1058,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "총 80,000 LIT",
   "how": "1. 이벤트 페이지에서 '이벤트 참여하기' 버튼을 눌러 주세요. 이벤트 페이지 바로가기 한 번만 참여 신청하면 동일 [LIT MARKET WEEK] 이벤트 내 모든 미션에 자동으로 신청돼요.",
   "detail": [
@@ -1141,10 +1141,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "After the event ends, there will be a 5-day public review period for the results, followed by a 3-day internal review period.",
   "how": "Step 1: Log in to your Binance Wallet. Step 2: Click the [Join Now] button on the campaign page to sign up during the Registration Period.",
   "detail": [
@@ -1290,10 +1290,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "Up to 400 BNB",
   "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
   "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
@@ -1402,8 +1402,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -1744,27 +1744,26 @@
   "period_kst": "2026-11-20 ~ 2026-12-31 (공지에 시각 표기 없음)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청만으로 랜덤박스 등 수령, 아니면 패스",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "대상 조건(최근 거래 이력·가입 시점) 확인",
+    "대상이면 신청 후 지급된 보상의 오픈 조건·기한 확인"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "신청만 (오픈 조건에 거래가 붙으면 그 비용)",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
     "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
+    "휴면·복귀 고객 전용",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 12:16"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 2
+  "tries": 3
  },
  {
   "id": "bybit-stock-buzz-ai",
@@ -1863,14 +1862,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
+   "v": 4,
    "daily": {
     "amt": 0.684932,
     "unit": "USDC"
    },
-   "at": "2026-12-17 11:45"
+   "at": "2026-12-17 12:47"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "Up to 5% APR",
   "detail": [
    {
@@ -2008,10 +2007,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 12:16"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 4,
+  "tries": 5,
   "reward": "Up to 3,200,000 USDT Individual Showdown: Up to",
   "detail": [
    {
@@ -2087,10 +2086,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 1,
+  "tries": 2,
   "period_kst": "2026-11-27 09:00 ~ 2027-01-01 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-27",
   "end": "2027-01-01",
@@ -2216,8 +2215,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   }
  },
  {
@@ -2454,10 +2453,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "Up to 13% APR",
   "detail": [
    {
@@ -2579,10 +2578,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "거래 수수료 무료 (대상 거래쌍·기간 한정)",
   "how": "Once USDG/USDT goes live: Log in to your Bybit account and open Spot trading. Search for USDG/USDT .",
   "detail": [
@@ -2662,10 +2661,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 1,
+  "tries": 2,
   "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
   "end": "2027-01-14",
@@ -2706,10 +2705,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 11:45"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "Share of 80,000 USDT",
   "how": "Step 1: Create a new Bybit account and complete Identity Verification. Sign Up Now Step 2: Go to Rewards Hub and complete tasks to earn USDT bonuses and lucky d…",
   "detail": [
@@ -2735,90 +2734,6 @@
   "end": "2027-03-31",
   "period_basis": "공지 원문 (시각 포함)",
   "period": "2026-11-12 22:00 ~ 2027-03-28 19:00 (KST)"
- },
- {
-  "ex": "coinone",
-  "title": "[12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요!",
-  "url": "https://coinone.co.kr/info/notice/6058",
-  "posted": "2026-12-17",
-  "src": "공식 공지",
-  "id": "coinone-d0e9d66258",
-  "cat": "기타",
-  "addedAt": "2026-12-17T10:13:09+09:00",
-  "summary": "코인원 공지사항 공지사항 이벤트 [12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요! 등록 2026-12-17 10:00 꼭 알아두세요 - 해외 납세의무 정보(CARF) 미제출 또는 심사 진행 등의 사유로 거래 및 입출금이 제한된 회원은 이벤트 실적 인정 및 리워드 지급 대상에서 제외됩니다.",
-  "reward": "총 상금 72,100 USDT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "excerpt": true,
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 5,000 원 거래만 채우고 순위 경쟁은 피하기",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 5,000 원만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 5,000 원 × 내 수수료율 × 2(왕복)",
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
-   ],
-   "reasons": [
-    "공지 최소 거래량 5,000 원"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 3,
-   "at": "2026-12-17 12:16"
-  },
-  "tries": 4,
-  "start": "2026-07-29",
-  "end": "2027-07-28",
-  "period": "2026-07-29 ~ 2027-07-28"
- },
- {
-  "ex": "coinone",
-  "title": "코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요",
-  "url": "https://coinone.co.kr/info/notice/6055",
-  "posted": "2026-12-17",
-  "src": "공식 공지",
-  "id": "coinone-7714febb52",
-  "cat": "기타",
-  "addedAt": "2026-12-17T10:13:08+09:00",
-  "summary": "코인원 공지사항 공지사항 이벤트 코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요 등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다.",
-  "reward": "총 상금 72,100 USDT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
-   "steps": [
-    "대상(가입 시점·1인 1회) 확인",
-    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
-    "포인트·쿠폰 유효기간 안에 사용"
-   ],
-   "capital": "소액 입금·첫 거래 수수료",
-   "risks": [
-    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
-   ],
-   "reasons": [
-    "신규 회원 전용"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 3,
-   "at": "2026-12-17 12:16"
-  },
-  "tries": 4,
-  "start": "2026-12-04",
-  "end": "2027-12-03",
-  "period": "2026-12-04 ~ 2027-12-03"
  },
  {
   "summary": "Markets have changed. So have the tools.",
@@ -2865,13 +2780,222 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 12:16"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 2,
+  "tries": 3,
   "start": "",
   "end": "",
   "period": ""
+ },
+ {
+  "summary": "Gate will offer a limited-time increase to the tiered reference APRs for its BTC and ETH staking products, providing users with enhanced staking rewards. The maximum reference APR will rise to 5.50% f...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Raises BTC and ETH Staking APRs: Up to 5.50%",
+  "url": "/announcements/article/102942",
+  "posted": "2026-11-24",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-086e26d36f",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Post at least 1 original article to enter the Quality Content Leaderboard, or trade with up to 100 USDT of your own funds per product to enter the Profit Leaderboard. The two leaderboards offer a comb...",
+  "reward": "up to 100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Prediction Markets × Event Contracts: 100 USDT Challenge",
+  "url": "/announcements/article/103154",
+  "posted": "2026-12-04",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-3bbaf16896",
+  "cat": "예측",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "비추천",
+   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "steps": [
+    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+   ],
+   "capital": "순위권 거래량 × 수수료율 × 2",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "순위 보상 위주, 최소 과제 보상 확인 안 됨"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Enjoy exclusive rate-up rewards on USDT, BTC, ETH, and XAUT. Earn up to 10% total APR on 14-day fixed-term products.",
+  "reward": "Up to 10% APR",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Earn Limited-Time Rate-Up Fest: Meet the Net Deposit Threshold to Earn Up to 10% APR",
+  "url": "/announcements/article/103184",
+  "posted": "2026-12-07",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-46901f8b56",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "추천",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 10%",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "예치금 × 10% × 일수/365 (공지 최대 이율 기준)",
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최대 연이율 10% (상한은 공지 확인)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "The CFD Golden Season has begun, featuring popular global assets including gold, silver, crude oil, and stock indexes.",
+  "reward": "Up to 81,200 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "CFD Golden Season: Unlock 500,000 USDT, Earn Up to 81,200 USDT",
+  "url": "/announcements/article/103231",
+  "posted": "2026-12-09",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-2421374c7a",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Gate Launchpool is set to launch project #389: XAUT (Tether Gold). Users can stake BTC, ETH, or XAUT to share 20 XAUT tokens for free.",
+  "reward": "share 20 XAUT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
+  "url": "/announcements/article/103246",
+  "posted": "2026-12-10",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-e6644430bd",
+  "cat": "에어드롭",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음",
+   "steps": [
+    "풀별 연이율·1인 한도 확인 (상세 탭)",
+    "USDT 등 스테이블 풀 위주로 한도까지 예치",
+    "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"
+   ],
+   "capital": "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량",
+   "risks": [
+    "보상 토큰 가격 급락",
+    "풀 참여자 증가로 실제 연이율 하락",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
  },
  {
   "id": "binance-academy-btc-quiz",
@@ -2929,6 +3053,679 @@
   "curated": true
  },
  {
+  "summary": "The semiconductor sector brings new opportunities for trading in both directions. The SOXL & SOXS futures trading challenge is now live.",
+  "reward": "Share 65,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
+  "url": "/announcements/article/103271",
+  "posted": "2026-12-11",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-ffb998018d",
+  "cat": "거래대회",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "VIP Welcome Event, Round 11: Christmas Celebration Is Now Underway. Upgrade to VIP 5 for the first time to unlock trial funds, cash airdrop rewards, and premium gifts such as the DJI Pocket 4.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "VIP Welcome Program, Round 11: Reach VIP 5 for the First Time and Claim a DJI Pocket 4, Trial Funds,...",
+  "url": "/announcements/article/103317",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-4c1f64a306",
+  "cat": "신규가입",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Gate Social Growth Points Lucky Draw Carnival Round 28 is now live. Complete social tasks such as posting, engaging, and watching livestreams to earn Growth Points.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Social Growth Points Grand Draw Round 28: Draw 5,000 USDT and More",
+  "url": "/announcements/article/103333",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-d476a97278",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "A new round of the Stock Check-In Challenge is here. Register and trade eligible products in the Gate Stocks section during the campaign to take part in the trading milestone, daily check-in, and adva...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Stock Check-In Challenge: Semiconductor Edition",
+  "url": "/announcements/article/103332",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-8e2105432d",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Gate will initially list Genlayer (GEN) for Spot trading, Convert trading and launch Launchpool project #390. Users can stake USDT, GT, or GEN to share 3,780,000 GEN tokens for free.",
+  "reward": "share 3,780,000 GEN",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Initial Listing: Gate to List Genlayer (GEN) Spot Trading, Convert Trading and Launch Launchpool",
+  "url": "/announcements/article/103331",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-33f6304b6c",
+  "cat": "에어드롭",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음",
+   "steps": [
+    "풀별 연이율·1인 한도 확인 (상세 탭)",
+    "USDT 등 스테이블 풀 위주로 한도까지 예치",
+    "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"
+   ],
+   "capital": "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량",
+   "risks": [
+    "보상 토큰 가격 급락",
+    "풀 참여자 증가로 실제 연이율 하락",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "For a limited time, sign up and trade CFDs to unlock up to 0.112 XAUT across reward tiers, distributed automatically. Complete trading check-ins to earn up to an additional 1,200 USDx in CFD position...",
+  "reward": "Up to 1,611 US",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Trade CFDs for a Gold Airdrop: 610,000 USDx Equivalent in Rewards, Up to 1,611 USDx",
+  "url": "/announcements/article/103330",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-5a8c7be384",
+  "cat": "에어드롭",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "원금 변동이 작은 스테이블코인 풀 우선 — 보상 토큰은 수령 즉시 매도 여부 판단",
+   "steps": [
+    "풀별 조건(최근 거래량 요건 등) 확인",
+    "USDT 등 스테이블 풀에 예치",
+    "보상 토큰 가격 추이를 보며 분할 매도"
+   ],
+   "capital": "예치 원금 (대부분 언제든 해지 가능)",
+   "risks": [
+    "신규 토큰 급락",
+    "참여 조건 미충족 시 보상 없음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "예치·보유형 에어드롭: 원금은 유지되고 보상 토큰 가격이 변수"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "To help more users stand out in Copy Trading, the second phase of the \"Copy Trading Summit Plan\" is now underway. The event features two Leaderboards: Copy Trading Volume and Copy Trading Amount.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Copy Trading Top Trader Plan Phase 2: Compete on Two Leaderboards for Cash Rewards",
+  "url": "/announcements/article/103328",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-4e4837f108",
+  "cat": "거래대회",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "비추천",
+   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "steps": [
+    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+   ],
+   "capital": "순위권 거래량 × 수수료율 × 2",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "순위 보상 위주, 최소 과제 보상 확인 안 됨"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "CandyDrop is Gate’s token airdrop platform. Complete tasks to earn candies and share token airdrop rewards.",
+  "reward": "Share 354,426 XTEN",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
+  "url": "/announcements/article/103327",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-546ecd0f2a",
+  "cat": "에어드롭",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음",
+   "steps": [
+    "풀별 연이율·1인 한도 확인 (상세 탭)",
+    "USDT 등 스테이블 풀 위주로 한도까지 예치",
+    "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"
+   ],
+   "capital": "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량",
+   "risks": [
+    "보상 토큰 가격 급락",
+    "풀 참여자 증가로 실제 연이율 하락",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "During the event, users who participate in Gate Perp DEX Perpetual Futures Trading can unlock exclusive newcomer rewards, trading volume tiered rewards, and social media promotion rewards.",
+  "reward": "Share for a Share of 4,500 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Web3 Perp Trading Promotion Challenge: Trade and Share for a Share of 4,500 USDT",
+  "url": "/announcements/article/103326",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-45c86a6bb9",
+  "cat": "거래대회",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "Trade gStocks and win rewards. Get a welcome reward with your first-ever gStocks trade and qualifying holdings, share the prize pool by increasing your average daily holdings, and unlock tiered reward...",
+  "reward": "Share 43,000 USDT in Prizes",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "gStocks Triple Holding Rewards: Unlock Tiered Benefits, Share 43,000 USDT in Prizes",
+  "url": "/announcements/article/103325",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-9a27657bfc",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "Featuring five earnings-focused stocks — MU, ORCL, ACN, NKE, and CCL — across popular sectors including AI storage, cloud computing, enterprise services, consumer retail, and travel. Trade the des...",
+  "reward": "Share 60,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Earnings All-Stars Challenge #3: Trade Stock Futures, Enter the Draw to Share 60,000 USDT",
+  "url": "/announcements/article/103324",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-41819c56a2",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "The Gate USDT Staking new user promotion is now live! First-time users can earn up to 100% APR on USDT staking.",
+  "reward": "up to 100% APR",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Staking New User Rewards Phase 10: Enjoy 100% APR on USDT",
+  "url": "/announcements/article/103323",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-602d9d0e1c",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "Gate ETF Welcome Back Rewards are live. Register and trade at least 100 USDT on your first trade back to earn 10 USDT.",
+  "reward": "Up to 120 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate ETF Welcome Back Rewards: Trade Again to Earn Up to 120 USDT",
+  "url": "/announcements/article/103322",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-f8b14af267",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "You can earn all three rewards if you meet the requirements for each. The total prize pool is up to 42,000 USDT.",
+  "reward": "up to 42,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Prediction Markets × Events New User Challenge Week: Trading Leaderboard, Loss Compensation, a...",
+  "url": "/announcements/article/103321",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-ab7f980772",
+  "cat": "거래대회",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "BTCUSD (Bitcoin/USD) and ETHUSD (Ethereum/USD) CFDs are now available on Gate CFD. Trade seven days a week, including weekends.",
+  "reward": "Up to 1,005 US",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Launches BTC and ETH CFDs: Trade on Weekends for Rewards Up to 1,005 USDx",
+  "url": "/announcements/article/103319",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-1fafac110a",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "Start lead trading while you’re at it. Earn 50 USDT on your first lead trade, get 50% of your first-trade loss covered up to 100 USDT, and earn up to another 300 USDT through advanced tasks.",
+  "reward": "up to 100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Stock Lead Trading Welcome Rewards, Share 24,000 USDT in Stock Trading Bonuses",
+  "url": "/announcements/article/103318",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-bed087fbb1",
+  "cat": "신규가입",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
+  "summary": "The Gate Square New Creator Challenge is here. Publish your first post to claim a welcome red packet, then keep creating to unlock up to 50 USDT in cash rewards.",
+  "reward": "Up to 50 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Square New Creator Challenge: First Post, Earn Up to 50 USDT",
+  "url": "/announcements/article/103311",
+  "posted": "2026-12-15",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-96bc09949a",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  }
+ },
+ {
   "summary": "공지사항 - No.1 가상자산 플랫폼, 빗썸 공지사항 이벤트 NEW 이젠 '빠른체결'로 안심하고 거래하세요! 빗썸에서 비싸게 사거나 싸게 팔았다면 리워드도 함께 드립니다!",
   "reward": "",
   "eligibility": "",
@@ -2945,27 +3742,342 @@
   "addedAt": "2026-12-17T11:45:12+09:00",
   "excerpt": true,
   "strategy": {
-   "verdict": "추천",
-   "summary": "평소 하던 거래를 해당 거래쌍·기간으로 옮기면 비용 절감",
+   "verdict": "선택",
+   "summary": "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음",
    "steps": [
-    "대상 거래쌍·기간 확인",
-    "평소 매매를 대상 거래쌍에서 실행"
+    "대상 기능·종목으로 평소 거래",
+    "보상 지급일 확인"
    ],
-   "capital": "추가 비용 없음",
+   "capital": "추가 비용 없음 (평소 거래 기준)",
    "risks": [
     "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
    ],
    "reasons": [
-    "수수료 무료: 추가 비용 없이 혜택"
+    "자동 참여형: 별도 신청 불필요"
    ],
    "auto": true,
    "rule": true,
-   "v": 3,
-   "at": "2026-12-17 12:16"
+   "v": 4,
+   "at": "2026-12-17 12:47"
   },
-  "tries": 2,
+  "tries": 3,
   "start": "",
   "end": "",
-  "period": ""
+  "period": "종료일 미정 (별도 공지 시까지)",
+  "ongoing": true
+ },
+ {
+  "summary": "Participate in Gate Live's daily check-in tasks, watch live streams, and interact with streamers to win exciting rewards, including a Philips electric toothbrush, a Christmas wearable blanket, GT, and...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Live Carnival Phase 30: Complete Live Streaming Tasks and Enter the Lucky Draw",
+  "url": "/announcements/article/103356",
+  "posted": "2026-12-16",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-2af82892ff",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Celebrate Christmas and the New Year by completing the New P2P User Welcome Gift, P2P Safety Course, and Starry Trading Challenge tasks to unlock multiple lucky draw entries and win AirPods and genero...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate P2P Starry Winter Gala: Celebrate & Trade to Win AirPods & USDT Prizes",
+  "url": "/announcements/article/103354",
+  "posted": "2026-12-16",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-93d78020fc",
+  "cat": "거래대회",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Round 10 of Gate’s Lead Trader Recruitment Program is live with 37,000 USDT in rewards! Bring your Lead Trader tier over from another platform and earn up to 500 USDT in start-up funds.",
+  "reward": "up to 500 USDT in start-up funds",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Lead Trader Recruitment Round 10 – 37,000 USDT in Welcome Rewards and Promotion Across Gate",
+  "url": "/announcements/article/103350",
+  "posted": "2026-12-16",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-f087204fee",
+  "cat": "신규가입",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "During the event, users can trade perpetual futures on Gate Perp DEX, complete daily trading tasks, and unlock rewards by reaching consecutive trading milestones.",
+  "reward": "Share 5,000 USDT in Rewards",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Web3 Perp Trading Streak Challenge: Trade Daily and Share 5,000 USDT in Rewards",
+  "url": "/announcements/article/103346",
+  "posted": "2026-12-16",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-4ab8aef836",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "Test your judgment and build consecutive wins to claim up to 200 USDT when you meet the requirements; achieve 10 consecutive wins to share 10,000 USDT from the Elite Prize Pool; reach 30 consecutive w...",
+  "reward": "up to 200 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Event Contracts Consecutive Wins Challenge Phase 4, Super Consecutive Wins Champion to Receive...",
+  "url": "/announcements/article/103343",
+  "posted": "2026-12-16",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-0ba32ec37e",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "summary": "The Trenches Surprise Scratch Card Phase 3 is now live. During the campaign, register and trade BSC tokens in the Trenches zone.",
+  "reward": "Up to 100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Trenches Surprise Scratch Card Phase 3: Guaranteed Win, Win Up to 100 USDT",
+  "url": "/announcements/article/103336",
+  "posted": "2026-12-16",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-f87f8b0e68",
+  "cat": "기타",
+  "addedAt": "2026-12-17T12:46:52+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:46"
+  },
+  "tries": 1
+ },
+ {
+  "ex": "coinone",
+  "title": "[12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요!",
+  "url": "https://coinone.co.kr/info/notice/6058",
+  "posted": "2026-12-17",
+  "src": "공식 공지",
+  "id": "coinone-d0e9d66258",
+  "cat": "기타",
+  "addedAt": "2026-12-17T10:13:09+09:00",
+  "summary": "코인원 공지사항 공지사항 이벤트 [12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요! 등록 2026-12-17 10:00 꼭 알아두세요 - 해외 납세의무 정보(CARF) 미제출 또는 심사 진행 등의 사유로 거래 및 입출금이 제한된 회원은 이벤트 실적 인정 및 리워드 지급 대상에서 제외됩니다.",
+  "reward": "총 상금 72,100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 5,000 원 거래만 채우고 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 5,000 원만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 5,000 원 × 내 수수료율 × 2(왕복)",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [
+    "공지 최소 거래량 5,000 원"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:47"
+  },
+  "tries": 5,
+  "start": "2026-07-29"
+ },
+ {
+  "ex": "coinone",
+  "title": "코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요",
+  "url": "https://coinone.co.kr/info/notice/6055",
+  "posted": "2026-12-17",
+  "src": "공식 공지",
+  "id": "coinone-7714febb52",
+  "cat": "기타",
+  "addedAt": "2026-12-17T10:13:08+09:00",
+  "summary": "코인원 공지사항 공지사항 이벤트 코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요 등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다.",
+  "reward": "총 상금 72,100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 4,
+   "at": "2026-12-17 12:47"
+  },
+  "tries": 5,
+  "start": "2026-12-04",
+  "ongoing": true,
+  "period": "종료일 미정 (별도 공지 시까지)"
  }
 ]
