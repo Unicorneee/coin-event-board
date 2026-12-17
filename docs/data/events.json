@@ -1190,7 +1190,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T22:34:20+09:00",
+  "addedAt": "2026-12-17T23:04:57+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1211,7 +1211,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 22:34"
+   "at": "2026-12-17 23:04"
   }
  },
  {
@@ -2587,7 +2587,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 458명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 461명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2606,7 +2606,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T22:34:20+09:00",
+  "addedAt": "2026-12-17T23:04:57+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2627,7 +2627,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 22:34"
+   "at": "2026-12-17 23:04"
   }
  },
  {
@@ -3973,7 +3973,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1879명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1905명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3992,7 +3992,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T22:34:20+09:00",
+  "addedAt": "2026-12-17T23:04:57+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4013,7 +4013,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 22:34"
+   "at": "2026-12-17 23:04"
   }
  },
  {
