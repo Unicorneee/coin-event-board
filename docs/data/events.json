@@ -1163,7 +1163,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T17:56:23+09:00",
+  "addedAt": "2026-12-17T18:27:08+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -1187,7 +1187,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 17:56"
+   "at": "2026-12-17 18:27"
   }
  },
  {
@@ -2564,7 +2564,7 @@
   }
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 387명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 400명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -2608,7 +2608,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T17:56:21+09:00",
+  "addedAt": "2026-12-17T18:27:07+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -2632,7 +2632,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 17:56"
+   "at": "2026-12-17 18:27"
   }
  },
  {
@@ -2844,6 +2844,93 @@
    "rule": true,
    "v": 6,
    "at": "2026-12-17 15:22"
+  }
+ },
+ {
+  "summary": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 2,000,000 KITE ( Kite ) in token vouchers !",
+  "reward": "Up to 2,000,000 KITE",
+  "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
+  "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-17 10:00 (UTC) to 2026-12-24 10:00 (UTC) Join Now"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "All verified new, regular users and Binance VIP 1-3 users can participate.",
+     "Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Brokers are not eligible to participate.",
+     "Eligible Trading Pair(s) Trading pair(s): XRP/USDC, KITE/USDT"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click the [Join Now] button on the landing page to register.",
+     "Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair(s) on Binance Spot during the Promotion Period.",
+     "Users who do not meet this threshold will not qualify for any reward under this Trading Volume Tournament.",
+     "Main Reward Structure: Statistical Period: 2026-12-17 10:00 (UTC) to 2026-12-24 10:00 (UTC) Rankings Based on the Cumulative Trading Volume Reward per Eligible…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”).",
+     "By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotion…",
+     "In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevai…",
+     "Only verified users who complete the aforementioned criteria for the tournament by the end of the Promotion Period may receive rewards."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All token voucher rewards will be distributed to eligible, winning users by 2027-01-07.",
+     "Users will be able to login and redeem their token voucher rewards via Profile > Rewards Hub .",
+     "All token voucher rewards will expire within 21 days after distribution.",
+     "Winning users should claim their vouchers before the expiration date, and no replacement reward will be provided."
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
+  "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
+  "posted": "2026-12-17",
+  "start": "2026-12-17",
+  "end": "2026-12-24",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-66b1a739e9",
+  "cat": "거래대회(순위)",
+  "addedAt": "2026-12-17T18:27:05+09:00",
+  "period_kst": "2026-12-17 19:00 ~ 2026-12-24 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 500 USD 거래만 채우고 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 500 USD만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 500 USD × 내 수수료율 × 2(왕복) / 1인 최대 보상 600 KITE",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 500 USD"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 6,
+   "at": "2026-12-17 18:27"
   }
  },
  {
@@ -3457,7 +3544,7 @@
   "title_ko": "게이트 라이브 카니발 30회 — 방송 과제·추첨"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1628명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1651명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3475,7 +3562,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T17:56:24+09:00",
+  "addedAt": "2026-12-17T18:27:09+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -3498,7 +3585,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 17:56"
+   "at": "2026-12-17 18:27"
   },
   "tries": 1
  },
