@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 4  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 5  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -44,6 +44,8 @@ def _tz_of(seg: str) -> int:
 def extract_times(text: str):
     """(시작, 종료) datetime을 KST로 반환. 시각이 없는 날짜만 있으면 None."""
     t = re.sub(r"\s+", " ", text or "")[:20000]
+    t = re.sub(r"\s+,", ",", t)
+    t = re.sub(r"\b[A-Z](?=(?:January|February|March|April|May|June|July|August|September|October|November|December)\b)", "", t)  # 'NDecember' 같은 오타
 
     def _h24(m):  # 10AM / 11 PM / 8:30 p.m. → 24시간 표기
         h, mi, ap = int(m.group(1)), m.group(2) or "00", m.group(3).lower()
@@ -125,6 +127,8 @@ def signals(text: str, title: str = "") -> dict:
         r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|never (?:traded|deposited|subscribed|staked)|"
         r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객)(?:만| 대상| 전용)|"
         r"생애 최초|거래 이력이 없는", low))
+    if s["new_only"] and re.search(r"\(all users\)|all users can|open to all|모든 (?:회원|고객|사용자)|전체 (?:회원|고객)", low):
+        s["new_only"], s["new_bonus"] = False, True  # 신규 전용 풀이 일부만 있는 경우
     if s["new_only"]:
         m = re.search(r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|신규 (?:가입자|회원|고객)?\s?(?:만|대상|전용)|생애 최초|이용 이력이 없는", low)
         if m and re.search(r"추가|bonus|extra|additional|보너스", low[max(0, m.start() - 80): m.end() + 80]) \
@@ -135,6 +139,8 @@ def signals(text: str, title: str = "") -> dict:
     # 본문 각주의 '리더보드·순위' 언급 오판 방지: 2회 이상 나올 때만 순위형으로 봄
     s["leaderboard"] = len(re.findall(r"leaderboard|top \d[\d,]* (?:users|traders|participants)|ranked by|ranking|순위|랭킹|top \d+ 트레이딩", low)) >= 2
     s["dormant_only"] = bool(re.search(r"(?:최근|지난) \d+\s?(?:년|개월)간? 거래 ?이력(?:이)? 없는|휴면 (?:고객|회원)|다시 오신|comeback users?|returning users?", low))
+    s["pro_rata"] = bool(re.search(r"(?:trade|trading|stake|deposit) to share|pro[- ]rata|proportional(?:ly)?|based on (?:your )?(?:share of |proportion of )?(?:the )?(?:total )?(?:eligible )?(?:trading )?volume|비례 (?:배분|지급)", low))
+    s["cashback"] = bool(re.search(r"cashback|캐시백", low))
     s["auto_entry"] = bool(re.search(r"신청(?:이|을)? 없어도|자동으로 참여|자동 참여|no registration (?:is )?required|automatically (?:enrolled|entered|participate)", low))
     m = re.search(r"([\d,]+(?:\.\d+)?)\s?(천|만|억)?\s?원 이상 순입금", t)
     if m:
@@ -225,6 +231,19 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         capital = f"최소 {_fmt(md)}원어치 코인 입금" + (f" → 보상 약 {_fmt(md * pct / 100)}원 ({pct:g}%)" if pct else "") + " · 보유 기간 동안 가격 변동은 본인 부담"
         reasons.append(f"순입금형: 최소 {_fmt(md)}원" + (f", 입금액의 {pct:g}%" if pct else ""))
         risks = ["지급일까지 묶이는 동안 코인 가격 하락", "출금하면 보상 없음"]
+    elif sg.get("pro_rata") and not sg.get("min_volume") and re.search(r"trade|trading|거래|candybomb|candydrop", title, re.I):
+        verdict = "선택"
+        summary = "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기"
+        steps = ["이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)", "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인", "평소 거래를 대상 종목으로"]
+        capital = "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음"
+        reasons.append("거래량 비례 배분형 (순위 경쟁 아님)")
+        risks = ["수수료가 보상보다 클 수 있음"]
+    elif sg.get("cashback") and not sg.get("min_volume"):
+        verdict = "선택"
+        summary = "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백"
+        steps = ["이벤트 등록", "대상 가맹점·카테고리에서 결제"]
+        capital = "추가 비용 없음 (원래 쓰던 소비 기준)"
+        reasons.append("캐시백형")
     elif sg.get("dormant_only"):
         verdict = "선택"
         summary = "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청만으로 랜덤박스 등 수령, 아니면 패스"

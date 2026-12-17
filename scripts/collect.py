@@ -82,7 +82,7 @@ EVENT_WORDS = [
 ]
 EXCLUDE_WORDS = [
     "delist", "will list", "lists ", "listing:", "new listing", "maintenance", "upgrade notice",
-    "copy trade now supports", "copy trading now supports", "now support", "cash dividend", "trading pairs", "will support",
+    "copy trade now supports", "copy trading now supports", "launchpool project", "initial listing", "now support", "cash dividend", "trading pairs", "will support",
     "network upgrade", "hard fork", "suspension", "suspend", "risk warning", "adjustment",
     "점검", "상장 폐지", "거래지원 종료", "거래 지원 종료", "유의 종목", "투자유의", "입출금 일시",
     "신규 거래지원", "원화 마켓 추가", "마켓 추가", "상장 안내", "보안",
@@ -844,47 +844,12 @@ def src_gate():
             out.append(it)
     except Exception as e:  # noqa: BLE001
         errs.append(f"launchpool {type(e).__name__}: {str(e)[:90]}")
-    # 2) 캔디드롭·HODLer (필수 파라미터 탐색)
-    for kind, path in (("candydrop", "/launch/candydrop/activity-list"), ("hodler", "/launch/hodler-airdrop/project-list")):
-        data = _probe("GET", base + path, [{}], log, headers={"Timestamp": str(int(time.time()))})  # 키 없이 되는지 1회만 확인 (서명 필요 시 400/401)
-        if data is None:
-            errs.append(f"{kind}: 응답 없음")
-            continue
-        got, keys = _gate_items(data, kind)
-        for g in got:
-            g["src"] = f"공식 API (Gate {kind})"
-        if not got:
-            errs.append(f"{kind}: 항목 0 (키 {keys[:8]})")
-        out += got
+    # 캔디드롭·HODLer 목록 API는 API 키(KEY·SIGN) 필요 확인(2026-12-17) → 공지 목록으로 대신 수집
     # 3) 공지 목록 (POST /ann/list_article, 키 불필요) — 이벤트 키워드로 거름
     data = _probe("POST", base + "/ann/list_article", [{"page": 1, "size": 50, "lang": "en"}, {"page": 1, "size": 50},
                                                         {"page": 1, "limit": 50, "language": "en"}], log)
     if data is not None:
         ann = _gate_ann_items(data)
-        # 본문: 공지 상세 API 후보를 한 번 탐색해 성공한 경로로 이벤트 글만 채움
-        evs = [a for a in ann if is_event(a["title"])][:40]
-        if evs:
-            aid = evs[0]["url"].rstrip("/").rsplit("/", 1)[-1]
-            route = None
-            for m, path, body in (("POST", "/ann/article_detail", {"id": int(aid)}), ("POST", "/ann/get_article", {"id": int(aid)}),
-                                  ("POST", "/ann/detail", {"id": int(aid)}), ("GET", "/ann/article", {"id": aid}),
-                                  ("GET", f"/ann/article/{aid}", {}), ("POST", "/ann/article", {"id": int(aid)})):
-                d = _probe(m, base + path, [body], log)
-                if d and _gate_body(d):
-                    route = (m, path)
-                    break
-            if route:
-                for a in evs:
-                    i_ = a["url"].rstrip("/").rsplit("/", 1)[-1]
-                    d = _probe(route[0], base + (route[1] if "{" not in route[1] and not route[1].endswith(aid) else f"/ann/article/{i_}"),
-                               [{"id": int(i_)} if route[0] == "POST" else ({"id": i_} if route[1] == "/ann/article" else {})], [])
-                    b = _gate_body(d) if d else ""
-                    if b:
-                        a["body"] = b
-                    time.sleep(0.3)
-        if not ann:
-            errs.append("ann: 항목 0")
-        out += ann
     if dbg:
         Path(dbg).mkdir(parents=True, exist_ok=True)
         (Path(dbg) / "gate-errors.txt").write_text("\n".join(errs), encoding="utf-8")
@@ -1148,7 +1113,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             fill_period(ev, text)
             fill_fields(ev, text)
             debug_dump(ev, text)
-        elif detail_budget > 0 and not ev["src"].startswith("언론") and not ev.get("api_detail"):
+        elif detail_budget > 0 and not ev["src"].startswith("언론") and not ev.get("api_detail") and ev["src"] != "공식 API (Gate 공지)":
             detail_budget -= 1
             try:
                 text = fetch_detail(ev["url"], ev["ex"])
@@ -1188,7 +1153,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             break
         if ev.get("curated"):
             continue
-        if ev.get("api_detail") or ev.get("src", "").startswith("언론"):
+        if ev.get("api_detail") or ev.get("src", "").startswith("언론") or ev.get("src") == "공식 API (Gate 공지)":
             if not (ev.get("strategy") or {}).get("v") == AZ.VERSION:
                 ev["strategy"] = AZ.build_strategy(ev, "")
             continue

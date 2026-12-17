@@ -176,7 +176,7 @@ function render(){
   return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto&&!st.rule?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span></span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n,e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
 }
 const per=e=>e.period_kst||e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 · 개인별 참여기간 또는 종료일 미정":"");
-const basis=e=>e.curated?"직접 정리":e.period_basis||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
+const basis=e=>e.curated?"직접 정리":e.period_basis||(e.src==="공식 API (Gate 공지)"&&!e.end?"게이트 공지 본문은 자동 수집이 차단돼(403) 목록 요약만 있음 — 기간은 원문에서 확인":"")||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
 const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
