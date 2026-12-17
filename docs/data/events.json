@@ -1119,7 +1119,7 @@
   "title_ko": "게이트 예측시장·이벤트 계약 100 USDT 챌린지"
  },
  {
-  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1331명",
+  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1333명",
   "reward": "총 111000 OPG",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -1163,7 +1163,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T16:54:55+09:00",
+  "addedAt": "2026-12-17T17:25:39+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -1187,7 +1187,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:54"
+   "at": "2026-12-17 17:25"
   }
  },
  {
@@ -1302,9 +1302,9 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:55"
+   "at": "2026-12-17 17:25"
   },
-  "tries": 3
+  "tries": 4
  },
  {
   "id": "binance-word-of-day-quantum",
@@ -1339,6 +1339,7 @@
    "at": "2026-12-16",
    "must": true,
    "reasons": [
+    "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정",
     "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정",
     "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정",
     "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정"
@@ -2563,7 +2564,7 @@
   }
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 374명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 382명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -2607,7 +2608,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T16:54:54+09:00",
+  "addedAt": "2026-12-17T17:25:38+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -2631,7 +2632,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:54"
+   "at": "2026-12-17 17:25"
   }
  },
  {
@@ -3456,7 +3457,7 @@
   "title_ko": "게이트 라이브 카니발 30회 — 방송 과제·추첨"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1576명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1603명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3474,7 +3475,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T16:54:56+09:00",
+  "addedAt": "2026-12-17T17:25:41+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -3497,7 +3498,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:55"
+   "at": "2026-12-17 17:25"
   },
   "tries": 1
  },
@@ -6107,5 +6108,42 @@
    "at": "2026-12-17 16:24"
   },
   "title_ko": "gStocks 거래 카니발 — 신규·기존 사용자 2.5만 달러 ANTG"
+ },
+ {
+  "summary": "Gate Collectibles is live. Celebrate the launch with two ways to earn rewards.",
+  "reward": "Up to 1,000 USDT in Cash on Your First Pack",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Collectibles Launch Rewards, Get Up to 1,000 USDT in Cash on Your First Pack",
+  "url": "https://www.gate.com/announcements/article/103374",
+  "posted": "2026-12-17",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-49d619689c",
+  "cat": "기타",
+  "addedAt": "2026-12-17T17:25:43+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 6,
+   "at": "2026-12-17 17:25"
+  }
  }
 ]
