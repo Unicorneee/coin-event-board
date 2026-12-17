@@ -757,46 +757,96 @@ def _gate_launchpool_detail(it, raw):
     it["api_detail"] = True
 
 
-def src_gate():
-    """게이트: 공식 API(api.gateio.ws) — 런치풀·캔디드롭·HODLer 에어드롭·추천 활동. 실패 시 공지 페이지."""
-    out, errs = [], []
-    conv = lambda v: ms_to_date(int(v) * (1000 if int(v) < 10**11 else 1)) if str(v).isdigit() else str(v)[:10]
-    endpoints = (("launchpool", "https://api.gateio.ws/api/v4/launch/project-list"),
-                 ("candydrop", "https://api.gateio.ws/api/v4/launch/candydrop/activity-list"),
-                 ("hodler", "https://api.gateio.ws/api/v4/launch/hodler-airdrop/project-list"),
-                 ("activity", "https://api.gateio.ws/api/v4/rewards/activity/activity-list"))
-    dbg = os.environ.get("DEBUG_DIR")
-    for kind, url in endpoints:
+def _probe(method, url, variants, log):
+    """게이트 신규 API는 필수 파라미터 문서가 불완전 → 후보 조합을 차례로 시도하고 응답을 기록."""
+    for v in variants:
         try:
-            data = http_get(url, headers={"Accept": "application/json"}).json()
-            if dbg:
-                Path(dbg).mkdir(parents=True, exist_ok=True)
-                (Path(dbg) / f"gate-{kind}.json").write_text(json.dumps(data, ensure_ascii=False)[:30000], encoding="utf-8")
-            if kind == "launchpool":
-                for raw in (data if isinstance(data, list) else walk(data)):
-                    if not isinstance(raw, dict) or not raw.get("name") or "reward_pools" not in raw:
-                        continue
-                    s_, e_ = conv(raw.get("start_timest", "")), conv(raw.get("end_timest", ""))
-                    it = item("gate", f"Launchpool: {raw['name']} 예치하고 {raw['name']} 받기", f"https://www.gate.com/launchpool?pid={raw.get('pid')}",
-                              s_, s_, e_, src="공식 API (Gate Launchpool)", period=f"{s_} ~ {e_}")
-                    _gate_launchpool_detail(it, raw)
-                    it["api_event"] = True
-                    out.append(it)
+            if method == "GET":
+                r = requests.get(url, params=v, headers={**UA, "Accept": "application/json"}, timeout=TIMEOUT)
             else:
-                got, keys = _gate_items(data, kind)
-                for g in got:
-                    g["src"] = f"공식 API (Gate {kind})"
-                if not got and dbg:
-                    errs.append(f"{kind}: 항목 0 (키 {keys[:8]})")
-                out += got
+                r = requests.post(url, json=v, headers={**UA, "Accept": "application/json", "Content-Type": "application/json"}, timeout=TIMEOUT)
+            log.append(f"{method} {url.rsplit('/api/v4', 1)[-1]} {json.dumps(v)} → {r.status_code} {r.text[:300]}")
+            if r.ok:
+                return r.json()
         except Exception as e:  # noqa: BLE001
-            errs.append(f"{kind} {type(e).__name__}: {str(e)[:90]}")
-    if dbg and errs:
+            log.append(f"{method} {url} {v} → {type(e).__name__}: {str(e)[:120]}")
+    return None
+
+
+def _gate_ann_items(data):
+    out = []
+    for raw in walk(data):
+        if not isinstance(raw, dict):
+            continue
+        t = raw.get("title") or raw.get("name")
+        aid = raw.get("id") or raw.get("article_id")
+        url = raw.get("url") or raw.get("link") or (f"https://www.gate.com/announcements/article/{aid}" if aid else "")
+        if not t or not url or not isinstance(t, str):
+            continue
+        ts = raw.get("release_time") or raw.get("publish_time") or raw.get("created_at") or raw.get("time") or ""
+        posted = ms_to_date(int(ts) * (1000 if int(ts) < 10**11 else 1)) if str(ts).isdigit() else str(ts)[:10]
+        it = item("gate", t, url, posted, src="공식 API (Gate 공지)")
+        body = raw.get("content") or raw.get("body") or raw.get("brief") or raw.get("summary") or ""
+        if isinstance(body, str) and len(body) > 80:
+            it["body"] = BeautifulSoup(body, "html.parser").get_text(" ", strip=True)[:20000]
+        out.append(it)
+    return out
+
+
+def src_gate():
+    """게이트: 공식 API(api.gateio.ws) — 런치풀·캔디드롭·HODLer 에어드롭·공지 목록. 웹 공지 페이지는 봇 차단(403)."""
+    out, errs, log = [], [], []
+    dbg = os.environ.get("DEBUG_DIR")
+    base = "https://api.gateio.ws/api/v4"
+    # 1) 런치풀 (응답 구조 확인됨)
+    try:
+        data = http_get(base + "/launch/project-list", headers={"Accept": "application/json"}).json()
+        if dbg:
+            Path(dbg).mkdir(parents=True, exist_ok=True)
+            (Path(dbg) / "gate-launchpool.json").write_text(json.dumps(data, ensure_ascii=False)[:30000], encoding="utf-8")
+        for raw in (data if isinstance(data, list) else walk(data)):
+            if not isinstance(raw, dict) or not raw.get("name") or "reward_pools" not in raw:
+                continue
+            st, en = raw.get("start_timest", ""), raw.get("end_timest", "")
+            ms = lambda v: int(v) * (1000 if int(v) < 10**11 else 1) if str(v).isdigit() else None
+            s_, e_ = ms_to_date(ms(st)) if ms(st) else "", ms_to_date(ms(en)) if ms(en) else ""
+            it = item("gate", f"Launchpool: {raw['name']} 예치하고 {raw['name']} 받기", f"https://www.gate.com/launchpool?pid={raw.get('pid')}",
+                      s_, s_, e_, src="공식 API (Gate Launchpool)", period=f"{s_} ~ {e_}")
+            if ms(st) and ms(en):
+                it["period_kst"] = f"{ms_to_kst(ms(st))} ~ {ms_to_kst(ms(en))} (KST)"
+                it["period_basis"] = "공식 API (시각 포함)"
+            _gate_launchpool_detail(it, raw)
+            it["api_event"] = True
+            out.append(it)
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"launchpool {type(e).__name__}: {str(e)[:90]}")
+    # 2) 캔디드롭·HODLer (필수 파라미터 탐색)
+    for kind, path in (("candydrop", "/launch/candydrop/activity-list"), ("hodler", "/launch/hodler-airdrop/project-list")):
+        data = _probe("GET", base + path, [{}, {"status": "ongoing"}, {"status": 1}, {"status": "active"}, {"page": 1, "limit": 20}], log)
+        if data is None:
+            errs.append(f"{kind}: 응답 없음")
+            continue
+        got, keys = _gate_items(data, kind)
+        for g in got:
+            g["src"] = f"공식 API (Gate {kind})"
+        if not got:
+            errs.append(f"{kind}: 항목 0 (키 {keys[:8]})")
+        out += got
+    # 3) 공지 목록 (POST /ann/list_article, 키 불필요) — 이벤트 키워드로 거름
+    data = _probe("POST", base + "/ann/list_article", [{"page": 1, "size": 50, "lang": "en"}, {"page": 1, "size": 50},
+                                                        {"page": 1, "limit": 50, "language": "en"}], log)
+    if data is not None:
+        ann = _gate_ann_items(data)
+        if not ann:
+            errs.append("ann: 항목 0")
+        out += ann
+    if dbg:
+        Path(dbg).mkdir(parents=True, exist_ok=True)
         (Path(dbg) / "gate-errors.txt").write_text("\n".join(errs), encoding="utf-8")
+        (Path(dbg) / "gate-probe.txt").write_text("\n".join(log), encoding="utf-8")
     if out:
         return out
     raise RuntimeError("Gate 실패 — " + " | ".join(errs)[:300])
-
 
 def src_bithumb():
     """전체 공지 목록에서 분류가 '이벤트'·'수수료 이벤트'인 글만 (기존 category=2는 '신규서비스' 분류였음)."""
@@ -1028,8 +1078,12 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         cat = classify(i["title"])
         ev = {"summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": [],
               **i, "id": ev_id(i["ex"], i["url"]), "cat": i.get("cat") or cat, "addedAt": now_kst().isoformat(timespec="seconds")}
-        text = ""
-        if detail_budget > 0 and not ev["src"].startswith("언론") and not ev.get("api_detail"):
+        text = ev.pop("body", "")
+        if text:  # 목록 API가 본문까지 준 경우 (게이트 공지 등) — 웹 페이지를 다시 읽지 않음
+            fill_period(ev, text)
+            fill_fields(ev, text)
+            debug_dump(ev, text)
+        elif detail_budget > 0 and not ev["src"].startswith("언론") and not ev.get("api_detail"):
             detail_budget -= 1
             try:
                 text = fetch_detail(ev["url"], ev["ex"])
