@@ -43,6 +43,12 @@ def _tz_of(seg: str) -> int:
 def extract_times(text: str):
     """(시작, 종료) datetime을 KST로 반환. 시각이 없는 날짜만 있으면 None."""
     t = re.sub(r"\s+", " ", text or "")[:20000]
+
+    def _h24(m):  # 10AM / 11 PM / 8:30 p.m. → 24시간 표기
+        h, mi, ap = int(m.group(1)), m.group(2) or "00", m.group(3).lower()
+        h = (h % 12) + (12 if ap == "p" else 0)
+        return f"{h:02d}:{mi}"
+    t = re.sub(r"\b(\d{1,2})(?::(\d{2}))?\s?([AaPp])\.?[Mm]\.?(?![a-z])", _h24, t)
     pats = [
         _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+" + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+)?" + _T,
         _ENG + r",? " + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ENG + r",? )?" + _T,
@@ -113,7 +119,7 @@ def signals(text: str, title: str = "") -> dict:
     low = t.lower()
     s = {}
     s["new_only"] = bool(re.search(
-        r"(only|exclusive(?:ly)? for|open to) new users|new users? only|never (?:traded|deposited|subscribed|staked)|"
+        r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|never (?:traded|deposited|subscribed|staked)|"
         r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객)(?:만| 대상| 전용)|"
         r"생애 최초|거래 이력이 없는", low))
     s["first_come"] = bool(re.search(r"first[- ]come|선착순", low))
@@ -166,6 +172,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     cat = ev.get("cat", "기타")
     sg = signals(text or " ".join(" ".join(d.get("items", [])) for d in ev.get("detail") or []), title)
     reasons, steps, risks = [], [], []
+    daily_info = None
     verdict, summary, capital = "선택", "", ""
 
     days_left = None
@@ -217,8 +224,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         elif apr and capv:
             daily = capv[0] * apr / 100 / 365
             capital = f"상한 {_fmt(capv[0])} {capv[1]} 예치 시 하루 약 {_fmt(daily)} {capv[1]} (연 {apr:g}% 단순 계산, 실제는 변동)"
-            if days_left and days_left > 0:
-                capital += f" · 남은 {days_left}일 합계 약 {_fmt(daily * days_left)} {capv[1]}"
+            daily_info = {"amt": round(daily, 6), "unit": capv[1]}
             reasons.append(f"공지 연이율 {apr:g}%·상한 {_fmt(capv[0])} {capv[1]}로 계산")
         elif apr:
             capital = f"예치금 × {apr:g}% × 일수/365 (공지 최대 이율 기준)"
@@ -286,9 +292,6 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         reasons.append("추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우")
         if verdict == "추천" and not sg.get("quiz"):
             verdict = "선택"
-    if days_left is not None and 0 <= days_left <= 1:
-        reasons.append("마감 임박 (D-1 이내)")
-        summary = "[마감 임박] " + summary
     if ev.get("ex") in FOREIGN:
         risks.append("해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인")
     elif cat in ("거래대회", "신규가입", "기타"):
@@ -296,4 +299,5 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
 
     return {"verdict": verdict, "summary": summary, "steps": steps, "capital": capital,
             "risks": list(dict.fromkeys(risks)), "reasons": reasons, "auto": True, "rule": True,
+            **({"daily": daily_info} if daily_info else {}),
             "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}

@@ -189,7 +189,7 @@ function tabHtml(e){
  return `${st.summary?`<div class="blk"><h4><span class="tag" style="background:${VC[st.verdict]||"#666"}">${esc(st.verdict||"")}</span> ${esc(st.summary)}</h4></div>`:""}
   ${(st.steps||[]).length?`<div class="blk"><h4>실행 순서</h4><ol>${li(st.steps)}</ol></div>`:""}
   ${(st.reasons||[]).length?`<div class="blk"><h4>판단 근거 (공지에서 읽은 조건)</h4><ul>${li(st.reasons)}</ul></div>`:""}
-  ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}</div>`:""}
+  ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}${st.daily&&dleft(e)>0?`<br>남은 ${dleft(e)}일 합계 약 ${(st.daily.amt*dleft(e)).toLocaleString(undefined,{maximumFractionDigits:2})} ${esc(st.daily.unit)} (단순 계산)`:""}</div>`:""}
   ${(st.risks||[]).length?`<div class="blk"><h4>리스크</h4><ul>${li(st.risks)}</ul></div>`:""}
   <p class="src" style="margin-top:12px">${st.rule?"공지 본문의 조건(최소 거래량·이율·상한·신규 전용·선착순 등)을 규칙으로 읽어 만든 전략입니다. 추천/비추천은 의견입니다.":st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
 }

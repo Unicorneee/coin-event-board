@@ -518,11 +518,16 @@ def fill_period(ev: dict, text: str) -> None:
         if k:
             ev["period_kst"] = k
             r = AZ.extract_times(text)
-            if r and not ev.get("end"):
+            if r and not ev.get("curated"):  # 시각까지 읽혔으면 한국 날짜 기준으로 시작·종료 확정
                 ev["start"], ev["end"] = r[0].date().isoformat(), r[1].date().isoformat()
                 ev["period_basis"] = "공지 원문 (시각 포함)"
-    if ev.get("end") or not text:
-        return
+    if not ev.get("end") and text:
+        _fill_dates(ev, text)
+    if ev.get("end") and not ev.get("period_kst") and text:
+        ev["period_kst"] = f"{ev.get('start') or '시작일 미기재'} ~ {ev['end']} (공지에 시각 표기 없음)"
+
+
+def _fill_dates(ev: dict, text: str) -> None:
     s, e = extract_period(text)
     if not e:
         return
@@ -1015,6 +1020,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             ev["summary"] = "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요."
         events.append(ev)
 
+    today_kst = now_kst().strftime("%Y-%m-%d")
     # 기간이 비어 있는 기존 자동 수집 이벤트: 본문을 다시 읽어 기간 보강 (이벤트당 최대 3회 시도)
     for ev in events:
         if detail_budget <= 0:
@@ -1022,6 +1028,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         if ev.get("curated"):
             continue
         if ev.get("api_detail") or ev.get("src", "").startswith("언론"):
+            if not (ev.get("strategy") or {}).get("rule"):
+                ev["strategy"] = AZ.build_strategy(ev, "")
+            continue
+        if ev.get("end") and ev["end"] < today_kst:
             if not (ev.get("strategy") or {}).get("rule"):
                 ev["strategy"] = AZ.build_strategy(ev, "")
             continue
@@ -1033,7 +1043,11 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         ev["tries"] = ev.get("tries", 0) + 1
         try:
             text = fetch_detail(ev["url"], ev["ex"])
+            old = {k: ev.pop(k) for k in ("start", "end", "period") if k in ev} if not ev.get("period_basis") else {}
             fill_period(ev, text)
+            if not ev.get("end"):  # 다시 읽어도 못 찾으면 예전 값 유지
+                for k, v in old.items():
+                    ev.setdefault(k, v)
             fill_fields(ev, text)
             if not (ev.get("strategy") or {}).get("ai"):
                 ev["strategy"] = AZ.build_strategy(ev, text)
@@ -1092,12 +1106,17 @@ def notify(events, fresh, post=requests.post, site_url=None):
     if first_run:  # 처음 실행: 기존 목록으로 알림 폭탄이 가지 않도록 '이미 알림'으로 표시만
         sent_new.update(e["id"] for e in events)
     else:
-        new = [e for e in events if e["id"] not in sent_new]
+        today = now_kst().strftime("%Y-%m-%d")
+        new = [e for e in events if e["id"] not in sent_new and not (e.get("end") and e["end"] < today)]
+        sent_new.update(e["id"] for e in events if e.get("end") and e["end"] < today)
         if new:
             lines = [f"🆕 새 이벤트 {len(new)}건"]
             for e in new[:15]:
-                end = f" · ~{e['end'][5:]}" if e.get("end") else ""
-                lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}\n{e['url']}")
+                pk = re.search(r"~ (\d{4}-(\d\d-\d\d \d\d:\d\d))", e.get("period_kst") or "")
+                end = f" · ~{pk.group(2)} KST" if pk else (f" · ~{e['end'][5:]}" if e.get("end") else "")
+                st = e.get("strategy") or {}
+                vd = f"\n{st['verdict']}: {st.get('summary', '')[:60]}" if st.get("verdict") and st.get("verdict") != "종료" else ""
+                lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}{vd}\n{e['url']}")
             if len(new) > 15:
                 lines.append(f"\n외 {len(new) - 15}건")
             msgs.append("\n".join(lines))
