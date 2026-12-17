@@ -1227,7 +1227,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         ev["tries"] = ev.get("tries", 0) + 1
         try:
             text = fetch_detail(ev["url"], ev["ex"])
-            if len(text or "") < 200:
+            if len((text or "").strip()) < 40:
                 raise RuntimeError("본문이 비어 있음")  # 기존 값을 지우지 않도록 여기서 멈춤
             old = {k: ev.pop(k) for k in ("start", "end", "period") if k in ev} if not ev.get("period_basis") else {}
             if (ev.get("strategy") or {}).get("v") != AZ.VERSION and not ev.get("api_detail"):
