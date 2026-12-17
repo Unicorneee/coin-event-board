@@ -482,7 +482,7 @@ def extract_fields(text: str, title: str = "") -> dict:
     if detail:
         out["detail"] = detail
     lowt = t.lower()
-    if re.search(r"until further notice|별도 (?:공지|안내) 시까지|상시 진행|no end date|누른 시각부터 \d{1,2}일|가입 후 \d{1,2}일 (?:이내|안에)", lowt):
+    if re.search(r"until further notice|별도 (?:공지|안내) ?시 ?까지|상시 진행|no end date|누른 시각부터 \d{1,2}일|가입 후 \d{1,2}일 (?:이내|안에)", lowt):
         out["ongoing"] = True
     if re.search(r"본 이벤트는 종료|종료된 이벤트입니다|this (?:campaign|event|promotion) has (?:ended|concluded)", t, re.I):
         out["ended"] = True
@@ -648,15 +648,21 @@ def src_bybit_launchpool():  # 공식 API (인증 불필요)
     return out
 
 
-def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 이벤트 전용 분류는 2025-05 폐지 → 최신·상장 공지 100건에서 키워드로 거름
+def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 이벤트 전용 분류는 2025-05 폐지 → 최신·상장 공지를 페이지로 넘겨 키워드로 거름
     out, seen = [], set()
     for t in ("latest_news", "coin_listings"):
-        r = http_get("https://api.bitget.com/api/v2/public/annoucements",
-                     params={"language": "en_US", "annType": t, "limit": 100}).json()
-        for a in r.get("data") or []:
-            if a.get("annUrl") and a["annUrl"] not in seen:
-                seen.add(a["annUrl"])
-                out.append(item("bitget", a.get("annTitle"), a.get("annUrl"), ms_to_date(a.get("cTime"))))
+        cursor = None
+        for _ in range(5):  # 페이지당 10건 × 5
+            params = {"language": "en_US", "annType": t, **({"cursor": cursor} if cursor else {})}
+            data = http_get("https://api.bitget.com/api/v2/public/annoucements", params=params).json().get("data") or []
+            for a in data:
+                if a.get("annUrl") and a["annUrl"] not in seen:
+                    seen.add(a["annUrl"])
+                    out.append(item("bitget", a.get("annTitle"), a.get("annUrl"), ms_to_date(a.get("cTime"))))
+            if len(data) < 10 or not data[-1].get("annId"):
+                break
+            cursor = data[-1]["annId"]
+            time.sleep(0.3)
     return out
 
 def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구조 변경 시 실패할 수 있음
@@ -1131,6 +1137,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             if not (ev.get("strategy") or {}).get("v") == AZ.VERSION:
                 ev["strategy"] = AZ.build_strategy(ev, "")
             continue
+        if ev.get("end") and not ev.get("period_kst") and ev["end"] > (now_kst() + dt.timedelta(days=200)).strftime("%Y-%m-%d"):
+            ev.pop("end", None); ev.pop("period", None); ev.pop("period_basis", None)
         need = (not ev.get("ongoing") and not ev.get("end")) or not ev.get("detail") or not (ev.get("strategy") or {}).get("v") == AZ.VERSION \
             or not ev.get("period_kst")
         if not need or (ev.get("tries", 0) >= 4 and (ev.get("strategy") or {}).get("v") == AZ.VERSION):

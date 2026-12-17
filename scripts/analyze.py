@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 3  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 4  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -132,7 +132,16 @@ def signals(text: str, title: str = "") -> dict:
             s["new_only"], s["new_bonus"] = False, True
     s["first_come"] = bool(re.search(r"first[- ]come|선착순", low))
     s["lottery"] = bool(re.search(r"lucky draw|raffle|random(?:ly)? (?:selected|draw)|추첨|랜덤박스|mystery box", low))
-    s["leaderboard"] = bool(re.search(r"leaderboard|top \d[\d,]* (?:users|traders|participants)|ranked by|ranking|순위|랭킹", low))
+    # 본문 각주의 '리더보드·순위' 언급 오판 방지: 2회 이상 나올 때만 순위형으로 봄
+    s["leaderboard"] = len(re.findall(r"leaderboard|top \d[\d,]* (?:users|traders|participants)|ranked by|ranking|순위|랭킹|top \d+ 트레이딩", low)) >= 2
+    s["dormant_only"] = bool(re.search(r"(?:최근|지난) \d+\s?(?:년|개월)간? 거래 ?이력(?:이)? 없는|휴면 (?:고객|회원)|다시 오신|comeback users?|returning users?", low))
+    s["auto_entry"] = bool(re.search(r"신청(?:이|을)? 없어도|자동으로 참여|자동 참여|no registration (?:is )?required|automatically (?:enrolled|entered|participate)", low))
+    m = re.search(r"([\d,]+(?:\.\d+)?)\s?(천|만|억)?\s?원 이상 순입금", t)
+    if m:
+        s["min_deposit"] = _num(m.group(1)) * {"천": 1e3, "만": 1e4, "억": 1e8}.get(m.group(2) or "", 1)
+        m2 = re.search(r"(?:순입금액|인정 금액)의 ([\d.]+)\s?%", t)
+        if m2:
+            s["deposit_pct"] = float(m2.group(1))
     s["quiz"] = bool(re.search(r"\bquiz\b|word of the day|learn (?:&|and) earn|퀴즈", low))
     s["kyc"] = bool(re.search(r"identity verification|kyc|verified users|고객확인|본인인증", low))
     s["zero_fee"] = bool(re.search(r"zero[- ]fees?|0 fees?|fee[- ]free|수수료 (?:무료|0)", low))
@@ -208,6 +217,26 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         steps = ["공지의 참여 링크에서 퀴즈·게임 참여", "보상함(Rewards Hub 등)에서 기한 내 수령"]
         capital = "없음"
         reasons.append("퀴즈·학습형: 원금이 들지 않음")
+    elif sg.get("min_deposit"):
+        md, pct = sg["min_deposit"], sg.get("deposit_pct")
+        verdict = "선택"
+        summary = "다른 거래소·지갑에 이미 그 코인을 갖고 있을 때만 옮겨서 참여 — 보상 받으려고 새로 사면 가격 위험이 보상보다 큼"
+        steps = ["이벤트 신청 먼저", f"기간 안에 {_fmt(md)}원 이상 순입금 (입금 − 출금 기준)", "지급일 전까지 출금하지 않기 (출금 시 미지급)"]
+        capital = f"최소 {_fmt(md)}원어치 코인 입금" + (f" → 보상 약 {_fmt(md * pct / 100)}원 ({pct:g}%)" if pct else "") + " · 보유 기간 동안 가격 변동은 본인 부담"
+        reasons.append(f"순입금형: 최소 {_fmt(md)}원" + (f", 입금액의 {pct:g}%" if pct else ""))
+        risks = ["지급일까지 묶이는 동안 코인 가격 하락", "출금하면 보상 없음"]
+    elif sg.get("dormant_only"):
+        verdict = "선택"
+        summary = "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청만으로 랜덤박스 등 수령, 아니면 패스"
+        steps = ["대상 조건(최근 거래 이력·가입 시점) 확인", "대상이면 신청 후 지급된 보상의 오픈 조건·기한 확인"]
+        capital = "신청만 (오픈 조건에 거래가 붙으면 그 비용)"
+        reasons.append("휴면·복귀 고객 전용")
+    elif sg.get("auto_entry") and not sg.get("min_volume") and not sg.get("apr") and cat != "예치·Earn":
+        verdict = "선택"
+        summary = "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음"
+        steps = ["대상 기능·종목으로 평소 거래", "보상 지급일 확인"]
+        capital = "추가 비용 없음 (평소 거래 기준)"
+        reasons.append("자동 참여형: 별도 신청 불필요")
     elif re.search(r"launchpool|런치풀|candydrop|캔디드롭|hodler", title, re.I):
         apr = sg.get("apr")
         verdict = "선택"
@@ -291,7 +320,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         summary = "신규 대상이면 입금·첫 거래 같은 저비용 과제만"
         steps = ["대상 조건(가입일·거래 이력) 확인", "소액 과제부터 수행"]
         capital = "소액 입금 + 첫 거래 수수료"
-    elif sg.get("zero_fee") or cat == "수수료":
+    elif sg.get("zero_fee") or (cat == "수수료" and re.search(r"수수료|fee", title, re.I)):
         verdict = "추천"
         summary = "평소 하던 거래를 해당 거래쌍·기간으로 옮기면 비용 절감"
         steps = ["대상 거래쌍·기간 확인", "평소 매매를 대상 거래쌍에서 실행"]
