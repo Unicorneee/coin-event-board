@@ -56,8 +56,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -115,8 +115,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -160,8 +160,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -229,8 +229,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -258,8 +258,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1,
   "reward": "Starting from 2026-12-08 23:59 (UTC) , standard maker and taker fees will apply to all users when they trade RWUSD spot and margin trading pairs.",
@@ -325,8 +325,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -360,8 +360,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -389,8 +389,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1,
   "reward": "Share of 14 BNB",
@@ -448,8 +448,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1,
   "reward": "share 25,000,000 BILL",
@@ -518,8 +518,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1,
   "reward": "Up to 8,000,000 SENT",
@@ -623,8 +623,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1,
   "period_kst": "2026-12-09 21:30 ~ 2026-12-16 21:30 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -657,8 +657,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1,
   "reward": "up to 100,000 USDT in leaderboard rewards",
@@ -837,10 +837,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 2,
+  "tries": 3,
   "period_kst": "2026-12-11 15:00 ~ 2026-12-17 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-11",
   "end": "2026-12-17",
@@ -900,28 +900,29 @@
   "period_kst": "2026-12-10 ~ 2026-12-17 (공지에 시각 표기 없음)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "[신규 전용] 순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
+    "수수료가 보상보다 클 수 있음",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
-    "신규 사용자 전용 조건 있음",
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more CandyBomb x STRN: Trade to share 625,000 STRN Latest news New listings Product updates Competitions and pr…",
@@ -977,28 +978,29 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "[신규 전용] 순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
+    "수수료가 보상보다 클 수 있음",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
-    "신규 사용자 전용 조건 있음",
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "id": "binance-rlusd-xrp",
@@ -1107,27 +1109,25 @@
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
-   "summary": "원금 변동이 작은 스테이블코인 풀 우선 — 보상 토큰은 수령 즉시 매도 여부 판단",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "풀별 조건(최근 거래량 요건 등) 확인",
-    "USDT 등 스테이블 풀에 예치",
-    "보상 토큰 가격 추이를 보며 분할 매도"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "예치 원금 (대부분 언제든 해지 가능)",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "신규 토큰 급락",
-    "참여 조건 미충족 시 보상 없음",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "예치·보유형 에어드롭: 원금은 유지되고 보상 토큰 가격이 변수",
+    "캐시백형",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "id": "binance-word-of-day-quantum",
@@ -1296,28 +1296,30 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
+    "수수료가 보상보다 클 수 있음",
     "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
+    "거래량 비례 배분형 (순위 경쟁 아님)",
     "선착순 — 늦으면 보상 소진",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:17"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Candybomb Carnival (Episode 22): Trade to share 110,000 USDT Latest news New listings Product updates Comp…",
@@ -1373,28 +1375,29 @@
   "period_kst": "2026-12-14 ~ 2026-12-21 (공지에 시각 표기 없음)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "[신규 전용] 순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
+    "수수료가 보상보다 클 수 있음",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
-    "신규 사용자 전용 조건 있음",
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "ex": "upbit",
@@ -1427,10 +1430,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 4,
+  "tries": 5,
   "reward": "총 80,000 LIT",
   "how": "1. 이벤트 페이지에서 '이벤트 참여하기' 버튼을 눌러 주세요. 이벤트 페이지 바로가기 한 번만 참여 신청하면 동일 [LIT MARKET WEEK] 이벤트 내 모든 미션에 자동으로 신청돼요.",
   "detail": [
@@ -1533,28 +1536,30 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
+    "수수료가 보상보다 클 수 있음",
     "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
+    "거래량 비례 배분형 (순위 경쟁 아님)",
     "선착순 — 늦으면 보상 소진",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:17"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Live Streamer Rewards: Up to 20% Commission, Biweekly Leaderboard Prizes and a Guaranteed Reward Po…",
@@ -1641,9 +1646,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Insights Creator Incentive Program is now live!",
@@ -1703,28 +1709,27 @@
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
     "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
+    "캐시백형",
     "선착순 — 늦으면 보상 소진",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "ex": "binance",
@@ -1754,10 +1759,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 4,
+  "tries": 5,
   "reward": "After the event ends, there will be a 5-day public review period for the results, followed by a 3-day internal review period.",
   "how": "Step 1: Log in to your Binance Wallet. Step 2: Click the [Join Now] button on the campaign page to sign up during the Registration Period.",
   "detail": [
@@ -1874,6 +1879,83 @@
   "curated": true
  },
  {
+  "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more CandyBomb x GEN: Trade to share 2,000,000 GEN Latest news New listings Product updates Competitions and pr…",
+  "reward": "share 2,000,000 GEN",
+  "eligibility": "",
+  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "VIP campaigns KCGI Delisting information Security Institutional Services API trading Fiat Maintenance or system updates CandyBomb x GEN: Trade to share 2,000,00…"
+    ]
+   },
+   {
+    "h": "기간",
+    "items": [
+     "December 16, 2026, 10:00 – NDecember 23, 2026, 10:00 (UTC) Join Now Promotion details: Total rewards pool 2,000,000 GEN GEN spot trading campaign pool (new user…"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the CandyBomb page and use the Join button.",
+     "Bitget will start calculating your valid activity data upon successful join.",
+     "Spot trading volumes with zero transaction fees will not be calculated towards candy allocation.",
+     "Eligible spot trades: GEN/USDT Eligible futures trades: all futures pairs Base candy rewards corresponding to users' valid trading volume will be time-weighted…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Participants must complete identity verification to be eligible for the rewards.",
+     "All participants must strictly comply with Bitget's terms and conditions.",
+     "Users must complete identity verification to participate in the promotion.",
+     "Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
+  "url": "https://www.bitget.com/support/articles/12560603903359",
+  "posted": "2026-12-17",
+  "src": "공식 공지",
+  "api_event": true,
+  "id": "bitget-a1815d4a36",
+  "cat": "거래대회",
+  "addedAt": "2026-12-17T13:17:53+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1,
+  "period_kst": "2026-12-16 19:00 ~ 2026-12-23 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-16",
+  "end": "2026-12-23",
+  "period_basis": "공지 원문 (시각 포함)"
+ },
+ {
   "summary": "XAUT Launchpool — 14일간 예치하면 XAUT 보상을 시간 단위로 나눠 받는 이벤트.",
   "reward": "총 20 XAUT (예치 비례 배분)",
   "eligibility": "ETH 풀: 최근 거래량 6,000 USDT 이상이면 최대 300까지 예치 / BTC 풀: 최근 거래량 60,000 USDT 이상이면 최대 10까지 예치",
@@ -1929,8 +2011,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -2237,28 +2319,29 @@
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
    "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
    ],
-   "capital": "",
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
    "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
+    "수수료가 보상보다 클 수 있음",
     "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)",
     "선착순 — 늦으면 보상 소진",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more SpaceX launches on Bitget PoolX: Stake stocks to earn a share of a 20,000 USDT airdrop Latest news New lis…",
@@ -2316,26 +2399,25 @@
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
+    "캐시백형",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "id": "bybit-welcome-20",
@@ -2428,10 +2510,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 4
+  "tries": 5
  },
  {
   "id": "bybit-stock-buzz-ai",
@@ -2530,14 +2612,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
+   "v": 5,
    "daily": {
     "amt": 0.684932,
     "unit": "USDC"
    },
-   "at": "2026-12-17 12:47"
+   "at": "2026-12-17 13:49"
   },
-  "tries": 4,
+  "tries": 5,
   "reward": "Up to 5% APR",
   "detail": [
    {
@@ -2675,10 +2757,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 5,
+  "tries": 6,
   "reward": "Up to 3,200,000 USDT Individual Showdown: Up to",
   "detail": [
    {
@@ -2752,26 +2834,26 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
+    "캐시백형",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Super Earn Festival extended - hit net deposit targets for up to 6.8% APR Latest news New listings…",
@@ -2837,29 +2919,27 @@
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 6.8%",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "예치금 × 6.8% × 일수/365 (공지 최대 이율 기준)",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
     "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "공지 최대 연이율 6.8% (상한은 공지 확인)",
+    "캐시백형",
     "선착순 — 늦으면 보상 소진",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Slide Into Santa's Party: Grab Your Share of 500,000 USDT!",
@@ -2913,7 +2993,7 @@
   "excerpt": true,
   "strategy": {
    "verdict": "소액만",
-   "summary": "[신규 전용] 최소 과제 10,000 USDT 거래만 채우고 순위 경쟁은 피하기",
+   "summary": "최소 과제 10,000 USDT 거래만 채우고 순위 경쟁은 피하기",
    "steps": [
     "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
     "최소 거래량 10,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
@@ -2923,21 +3003,21 @@
    "risks": [
     "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
-    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
     "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
     "공지 최소 거래량 10,000 USDT",
-    "신규 사용자 전용 조건 있음",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)",
     "선착순 — 늦으면 보상 소진",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s USDT Spark (X Layer) reward campaign Published on Nov 27, 2026 7 min read Onchain Earn’s USDT Spark (X Layer) reward campaign will run from 00:00 UTC…",
@@ -3000,10 +3080,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 2,
+  "tries": 3,
   "period_kst": "2026-11-27 09:00 ~ 2027-01-01 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-27",
   "end": "2027-01-01",
@@ -3081,9 +3161,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget x Banxa: Win iPhone Duo, PS5 Pro & Up To $15,000!",
@@ -3154,9 +3235,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "id": "gate-gen-launchpool",
@@ -3271,26 +3353,26 @@
   "period_kst": "2026-12-15 ~ 2027-01-05 (공지에 시각 표기 없음)",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
    "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
+    "캐시백형",
     "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:17"
-  }
+   "v": 5,
+   "at": "2026-12-17 13:49"
+  },
+  "tries": 1
  },
  {
   "id": "bithumb-ikjeol-doubleup",
@@ -3526,10 +3608,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 4,
+  "tries": 5,
   "reward": "Up to 13% APR",
   "detail": [
    {
@@ -3651,10 +3733,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 4,
+  "tries": 5,
   "reward": "거래 수수료 무료 (대상 거래쌍·기간 한정)",
   "how": "Once USDG/USDT goes live: Log in to your Bybit account and open Spot trading. Search for USDG/USDT .",
   "detail": [
@@ -3734,10 +3816,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 2,
+  "tries": 3,
   "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
   "end": "2027-01-14",
@@ -3778,10 +3860,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "Share of 80,000 USDT",
   "how": "Step 1: Create a new Bybit account and complete Identity Verification. Sign Up Now Step 2: Go to Rewards Hub and complete tasks to earn USDT bonuses and lucky d…",
   "detail": [
@@ -3853,10 +3935,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:18"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 4,
+  "tries": 5,
   "start": "",
   "end": "",
   "period": ""
@@ -3897,8 +3979,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -3922,24 +4004,22 @@
   "addedAt": "2026-12-17T12:46:52+09:00",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "원문에서 과제별 보상 확인"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "거래대금 × 수수료율 × 2",
    "risks": [
     "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨"
-   ],
+   "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -3981,8 +4061,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -4022,8 +4102,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -4065,8 +4145,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -4159,8 +4239,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -4200,8 +4280,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -4234,13 +4314,11 @@
    "risks": [
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
+   "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -4276,8 +4354,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 2
  },
@@ -4319,8 +4397,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4344,24 +4422,22 @@
   "addedAt": "2026-12-17T12:46:52+09:00",
   "excerpt": true,
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
    "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+    "원문에서 과제별 보상 확인"
    ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
+   "capital": "거래대금 × 수수료율 × 2",
    "risks": [
     "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨"
-   ],
+   "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4399,8 +4475,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -4435,8 +4511,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -4475,8 +4551,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -4515,8 +4591,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -4551,8 +4627,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -4591,8 +4667,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -4631,8 +4707,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   }
  },
  {
@@ -4667,14 +4743,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 3,
+  "tries": 4,
+  "ongoing": true,
   "start": "",
   "end": "",
-  "period": "종료일 미정 (별도 공지 시까지)",
-  "ongoing": true
+  "period": "종료일 미정 (별도 공지 시까지)"
  },
  {
   "summary": "Participate in Gate Live's daily check-in tasks, watch live streams, and interact with streamers to win exciting rewards, including a Philips electric toothbrush, a Christmas wearable blanket, GT, and...",
@@ -4710,8 +4786,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4746,13 +4822,11 @@
     "가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
+   "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4792,8 +4866,8 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4829,8 +4903,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4866,8 +4940,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4903,8 +4977,8 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:46"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
   "tries": 1
  },
@@ -4943,10 +5017,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 5,
+  "tries": 6,
   "start": "2026-07-29"
  },
  {
@@ -4982,88 +5056,13 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 4,
-   "at": "2026-12-17 12:47"
+   "v": 5,
+   "at": "2026-12-17 13:49"
   },
-  "tries": 5,
-  "start": "2026-12-04",
+  "tries": 6,
   "ongoing": true,
+  "start": "2026-12-04",
   "period": "종료일 미정 (별도 공지 시까지)"
- },
- {
-  "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more CandyBomb x GEN: Trade to share 2,000,000 GEN Latest news New listings Product updates Competitions and pr…",
-  "reward": "share 2,000,000 GEN",
-  "eligibility": "",
-  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
-  "rules": [],
-  "detail": [
-   {
-    "h": "보상",
-    "items": [
-     "VIP campaigns KCGI Delisting information Security Institutional Services API trading Fiat Maintenance or system updates CandyBomb x GEN: Trade to share 2,000,00…"
-    ]
-   },
-   {
-    "h": "기간",
-    "items": [
-     "December 16, 2026, 10:00 – NDecember 23, 2026, 10:00 (UTC) Join Now Promotion details: Total rewards pool 2,000,000 GEN GEN spot trading campaign pool (new user…"
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "Go to the CandyBomb page and use the Join button.",
-     "Bitget will start calculating your valid activity data upon successful join.",
-     "Spot trading volumes with zero transaction fees will not be calculated towards candy allocation.",
-     "Eligible spot trades: GEN/USDT Eligible futures trades: all futures pairs Base candy rewards corresponding to users' valid trading volume will be time-weighted…"
-    ]
-   },
-   {
-    "h": "유의사항",
-    "items": [
-     "Participants must complete identity verification to be eligible for the rewards.",
-     "All participants must strictly comply with Bitget's terms and conditions.",
-     "Users must complete identity verification to participate in the promotion.",
-     "Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate."
-    ]
-   }
-  ],
-  "ex": "bitget",
-  "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
-  "url": "https://www.bitget.com/support/articles/12560603903359",
-  "posted": "2026-12-17",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "api_event": true,
-  "id": "bitget-a1815d4a36",
-  "cat": "거래대회",
-  "addedAt": "2026-12-17T13:17:53+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "비추천",
-   "summary": "[신규 전용] 순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
-   "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
-   ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
-    "신규 사용자 전용 조건 있음",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 4,
-   "at": "2026-12-17 13:17"
-  }
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more 2026 Streamer of the Year: Starting Leaderboard Revealed — The Final Sprint Starts Now!",
