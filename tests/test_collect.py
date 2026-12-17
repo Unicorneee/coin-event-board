@@ -80,3 +80,11 @@ b = next(e for e in events4 if e["id"] == "binance-x")
 assert b["end"] == "2026-12-24" and "08:59 (KST)" in b["period_kst"], b  # UTC 23:59 → KST 다음날 08:59
 shutil.rmtree(tmp)
 print("모든 테스트 통과")
+
+# 게이트 공지 목록 파서: 상대 주소 → 절대 주소, 런치풀·상장 공지 제외
+_g = C._gate_ann_items({"data": {"list": [
+    {"id": 1, "title": "CandyDrop 197th: Trade to share", "url": "/announcements/article/1", "brief": "x" * 100},
+    {"id": 2, "title": "Gate Launchpool Project #390: ABC"},
+    {"id": 3, "title": "Initial Listing: Gate to List XYZ"}]}})
+assert [g["url"] for g in _g] == ["https://www.gate.com/announcements/article/1"], _g
+print("게이트 공지 파서 통과")

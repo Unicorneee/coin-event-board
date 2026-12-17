@@ -850,6 +850,11 @@ def src_gate():
                                                         {"page": 1, "limit": 50, "language": "en"}], log)
     if data is not None:
         ann = _gate_ann_items(data)
+        if not ann:
+            errs.append("ann: 항목 0")
+        out += ann
+    else:
+        errs.append("ann: 응답 없음")
     if dbg:
         Path(dbg).mkdir(parents=True, exist_ok=True)
         (Path(dbg) / "gate-errors.txt").write_text("\n".join(errs), encoding="utf-8")
