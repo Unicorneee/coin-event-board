@@ -675,8 +675,9 @@ def _gate_items(data, kind):
             continue
         s_, e_ = (conv(st) if st else ""), (conv(en) if en else "")
         name = title if kind != "launchpool" or "launchpool" in title.lower() else f"Launchpool: {title}"
-        out.append(item("gate", name, link, s_ or today_str(), s_, e_,
-                        period=f"{s_} ~ {e_}" if s_ and e_ else ""))
+        it = item("gate", name, link, s_ or today_str(), s_, e_, period=f"{s_} ~ {e_}" if s_ and e_ else "")
+        it["api_event"] = True  # 거래소가 '활동'으로 분류한 항목: 제목 키워드 검사 생략
+        out.append(it)
     return out, keys
 
 
@@ -867,7 +868,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     for name, fn in sources.items():
         try:
             items = fn()
-            got = [i for i in items if i.get("url") and i.get("title") and is_event(i["title"])]
+            got = [i for i in items if i.get("url") and i.get("title") and (is_event(i["title"]) or (
+                i.pop("api_event", False) and not REGION_RE.search(" " + i["title"].lower() + " ")
+                and not any(w in i["title"].lower() for w in DONE_WORDS)))]
             status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got)}
         except Exception as e:  # noqa: BLE001
             status["sources"][name] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
