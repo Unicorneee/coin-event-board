@@ -844,7 +844,8 @@
   "period_kst": "2026-12-11 15:00 ~ 2026-12-17 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-11",
   "end": "2026-12-17",
-  "period_basis": "공지 원문 (시각 포함)"
+  "period_basis": "공지 원문 (시각 포함)",
+  "title_ko": "OKX × ZETA 거래하고 300만 ZETA 나눠 받기"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Candybomb Carnival (Episode 21): Trade to share 110,000 USDT Latest news New listings Product updates Comp…",
@@ -923,7 +924,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "캔디봄 카니발 21회 — 거래하고 11만 USDT 나눠 받기"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more CandyBomb x STRN: Trade to share 625,000 STRN Latest news New listings Product updates Competitions and pr…",
@@ -1001,7 +1003,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "캔디봄 × STRN — 거래하고 62.5만 STRN 나눠 받기"
  },
  {
   "id": "binance-rlusd-xrp",
@@ -1112,10 +1115,11 @@
   "start": "2026-12-04",
   "end": "2026-12-18",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "f2d9077b90"
+  "body_src": "f2d9077b90",
+  "title_ko": "게이트 예측시장·이벤트 계약 100 USDT 챌린지"
  },
  {
-  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1326명",
+  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1331명",
   "reward": "총 111000 OPG",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -1159,7 +1163,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T16:24:05+09:00",
+  "addedAt": "2026-12-17T16:54:55+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -1183,7 +1187,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:24"
+   "at": "2026-12-17 16:54"
   }
  },
  {
@@ -1254,7 +1258,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 PoolX ETH — ETH 예치하고 5만 USDT 에어드롭"
  },
  {
   "summary": "공지사항 - No.1 가상자산 플랫폼, 빗썸 공지사항 이벤트 NEW 총 1.9억원 상당, 젠레이어(GEN) 원화마켓 추가 기념 에어드랍 이벤트 2026-12-17 15:10:00 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
@@ -1297,9 +1302,9 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:24"
+   "at": "2026-12-17 16:55"
   },
-  "tries": 2
+  "tries": 3
  },
  {
   "id": "binance-word-of-day-quantum",
@@ -1334,6 +1339,7 @@
    "at": "2026-12-16",
    "must": true,
    "reasons": [
+    "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정",
     "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정",
     "강력추천 기준 충족: 무자본 퀴즈·출석, 보상 확정"
    ]
@@ -1420,7 +1426,8 @@
   "start": "2026-12-07",
   "end": "2026-12-21",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "539153f8ea"
+  "body_src": "539153f8ea",
+  "title_ko": "게이트 Earn 이율 인상 — 순입금 기준 충족 시 최대 연 10%"
  },
  {
   "id": "gate-staking-newuser-100apr",
@@ -1543,7 +1550,8 @@
   "start": "2026-12-15",
   "end": "2026-12-21",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "3da641676e"
+  "body_src": "3da641676e",
+  "title_ko": "게이트 ETF 복귀 보상 — 다시 거래하면 최대 120 USDT"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Onchain trading challenge round 141 (BSC)—check in and trade to share 50,000 USDT Latest news New listings…",
@@ -1611,7 +1619,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "온체인 거래 챌린지 141회(BSC) — 출석·거래로 5만 USDT 나눠 받기"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Candybomb Carnival (Episode 22): Trade to share 110,000 USDT Latest news New listings Product updates Comp…",
@@ -1690,7 +1699,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "캔디봄 카니발 22회 — 거래하고 11만 USDT 나눠 받기"
  },
  {
   "summary": "For a limited time, sign up and trade CFDs to unlock up to 0.112 XAUT across reward tiers, distributed automatically. Complete trading check-ins to earn up to an additional 1,200 USDx in CFD position...",
@@ -1745,7 +1755,8 @@
   "start": "2026-12-15",
   "end": "2026-12-22",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "7c57a3f9e1"
+  "body_src": "7c57a3f9e1",
+  "title_ko": "CFD 거래로 금(XAUT) 에어드롭 — 1인 최대 1,611 USDx"
  },
  {
   "summary": "During the event, users who participate in Gate Perp DEX Perpetual Futures Trading can unlock exclusive newcomer rewards, trading volume tiered rewards, and social media promotion rewards.",
@@ -1802,7 +1813,8 @@
   "start": "2026-12-15",
   "end": "2026-12-22",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "f557059054"
+  "body_src": "f557059054",
+  "title_ko": "게이트 Web3 무기한 선물 챌린지 — 4,500 USDT 나눠 받기"
  },
  {
   "ex": "upbit",
@@ -1942,7 +1954,8 @@
   "start": "2026-12-16",
   "end": "2026-12-22",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "4a74124619"
+  "body_src": "4a74124619",
+  "title_ko": "트렌치 스크래치 카드 3회 — 100% 당첨, 최대 100 USDT"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Onchain trading challenge round 142 (SOL)—Mystery Boxes and leaderboard rewards Latest news New listings P…",
@@ -2019,7 +2032,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "온체인 거래 챌린지 142회(SOL) — 미스터리 박스·순위 보상"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Live Streamer Rewards: Up to 20% Commission, Biweekly Leaderboard Prizes and a Guaranteed Reward Po…",
@@ -2110,7 +2124,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 라이브 스트리머 보상 — 최대 20% 수수료 환급·격주 순위 상금"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Insights Creator Incentive Program is now live!",
@@ -2191,7 +2206,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 인사이트 크리에이터 지원 — 글 올리면 1인 최대 200 USDT (선착순)"
  },
  {
   "ex": "binance",
@@ -2267,7 +2283,8 @@
   "period_kst": "2026-12-09 17:00 ~ 2026-12-23 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-09",
   "end": "2026-12-23",
-  "period_basis": "공지 원문 (시각 포함)"
+  "period_basis": "공지 원문 (시각 포함)",
+  "title_ko": "온체인 트레이드 & 윈 시즌8 — 바이낸스 지갑, 10만 달러 보상"
  },
  {
   "id": "binance-treats-futures",
@@ -2398,7 +2415,8 @@
   "start": "2026-12-16",
   "end": "2026-12-23",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "79f94573af"
+  "body_src": "79f94573af",
+  "title_ko": "게이트 Web3 무기한 선물 연속 거래 챌린지 — 5,000 USDT"
  },
  {
   "summary": "Test your judgment and build consecutive wins to claim up to 200 USDT when you meet the requirements; achieve 10 consecutive wins to share 10,000 USDT from the Elite Prize Pool; reach 30 consecutive w...",
@@ -2454,10 +2472,98 @@
   "start": "2026-12-16",
   "end": "2026-12-23",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "0955b63aea"
+  "body_src": "0955b63aea",
+  "title_ko": "게이트 이벤트 계약 연승 챌린지 4회"
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 360명",
+  "summary": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 400 BNB in token vouchers !",
+  "reward": "Up to 400 BNB",
+  "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
+  "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-16 10:00 (UTC) to 2026-12-23 10:00 (UTC) Join Now"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "All verified new, regular users and Binance VIP 1-3 users can participate.",
+     "Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Brokers are not eligible to participate.",
+     "Eligible Trading Pair(s) Trading pair(s): SOL/USDC, ALLO/USDT"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click the [Join Now] button on the landing page to register.",
+     "Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair(s) on Binance Spot during the Promotion Period.",
+     "Users who do not meet this threshold will not qualify for any reward under this Trading Volume Tournament.",
+     "Main Reward Structure: Statistical Period: 2026-12-16 10:00 (UTC) to 2026-12-23 10:00 (UTC) Rankings Based on the Cumulative Trading Volume Reward per Eligible…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”).",
+     "By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotion…",
+     "In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevai…",
+     "Only verified users who complete the aforementioned criteria for the tournament by the end of the Promotion Period may receive rewards."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All token voucher rewards will be distributed to eligible, winning users by 2027-01-06.",
+     "Users will be able to login and redeem their token voucher rewards via Profile > Rewards Hub .",
+     "All token voucher rewards will expire within 21 days after distribution.",
+     "Winning users should claim their vouchers before the expiration date, and no replacement reward will be provided."
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
+  "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
+  "posted": "2026-12-16",
+  "start": "2026-12-16",
+  "end": "2026-12-23",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-2800ac6bb0",
+  "cat": "거래대회(순위)",
+  "addedAt": "2026-12-17T16:54:52+09:00",
+  "period_kst": "2026-12-16 19:00 ~ 2026-12-23 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 500 USD 거래만 채우고 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 500 USD만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 500 USD × 내 수수료율 × 2(왕복) / 1인 최대 보상 0.1000 BNB",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 500 USD"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 6,
+   "at": "2026-12-17 16:54"
+  }
+ },
+ {
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 374명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "Deposit eligible tokens or hit the trading volume target — multiple ways to win! The more you trade, the more you earn Trade Alpha and win rewards Reward indivi…",
@@ -2501,7 +2607,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T16:24:04+09:00",
+  "addedAt": "2026-12-17T16:54:54+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -2525,7 +2631,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:24"
+   "at": "2026-12-17 16:54"
   }
  },
  {
@@ -2604,7 +2710,8 @@
   "period_kst": "2026-12-16 19:00 ~ 2026-12-23 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
   "end": "2026-12-23",
-  "period_basis": "공지 원문 (시각 포함)"
+  "period_basis": "공지 원문 (시각 포함)",
+  "title_ko": "캔디봄 × GEN — 거래하고 200만 GEN 나눠 받기"
  },
  {
   "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Lite (STRN) is Now Live! Subscribe BTC, OKB, RLUSD or STRN to share 4,000,000 STRN Published on Dec 17, 2026 7 min read Flash Earn Stake to Earn is an…",
@@ -2674,7 +2781,8 @@
    "rule": true,
    "v": 6,
    "at": "2026-12-17 16:24"
-  }
+  },
+  "title_ko": "OKX 플래시 Earn 라이트(STRN) — BTC·OKB·RLUSD·STRN 예치로 400만 STRN"
  },
  {
   "summary": "XAUT Launchpool — 14일간 예치하면 XAUT 보상을 시간 단위로 나눠 받는 이벤트.",
@@ -2844,7 +2952,8 @@
   "start": "2026-12-11",
   "end": "2026-12-25",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "4b27f01419"
+  "body_src": "4b27f01419",
+  "title_ko": "반도체 거래 챌린지 — SOXL·SOXS 거래로 6.5만 USDT"
  },
  {
   "id": "upbit-coin-moeugi-1jo",
@@ -3053,7 +3162,8 @@
   "start": "2026-12-15",
   "end": "2026-12-29",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "5b24428910"
+  "body_src": "5b24428910",
+  "title_ko": "카피 트레이딩 탑 트레이더 2회 — 리더보드 2종 상금"
  },
  {
   "summary": "Trade gStocks and win rewards. Get a welcome reward with your first-ever gStocks trade and qualifying holdings, share the prize pool by increasing your average daily holdings, and unlock tiered reward...",
@@ -3108,7 +3218,8 @@
   "start": "2026-12-15",
   "end": "2026-12-29",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "6ac25bc80b"
+  "body_src": "6ac25bc80b",
+  "title_ko": "gStocks 보유 보상 3종 — 4.3만 USDT"
  },
  {
   "summary": "Featuring five earnings-focused stocks — MU, ORCL, ACN, NKE, and CCL — across popular sectors including AI storage, cloud computing, enterprise services, consumer retail, and travel. Trade the des...",
@@ -3166,7 +3277,8 @@
   "start": "2026-12-15",
   "end": "2026-12-29",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "6869c34c48"
+  "body_src": "6869c34c48",
+  "title_ko": "실적 시즌 챌린지 3회 — 주식 선물 거래로 추첨, 6만 USDT"
  },
  {
   "summary": "BTCUSD (Bitcoin/USD) and ETHUSD (Ethereum/USD) CFDs are now available on Gate CFD. Trade seven days a week, including weekends.",
@@ -3221,7 +3333,8 @@
   "start": "2026-12-15",
   "end": "2026-12-29",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "0cb84c33f3"
+  "body_src": "0cb84c33f3",
+  "title_ko": "게이트 BTC·ETH CFD 출시 — 주말 거래 보상 최대 1,005 USDx"
  },
  {
   "id": "gate-candydrop-196-xten",
@@ -3339,10 +3452,11 @@
   "start": "2026-12-16",
   "end": "2026-12-30",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "57ec8d2ef9"
+  "body_src": "57ec8d2ef9",
+  "title_ko": "게이트 라이브 카니발 30회 — 방송 과제·추첨"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1563명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1576명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3360,7 +3474,7 @@
   "period_basis": "공식 API (시각 포함)",
   "cat": "거래량 이벤트",
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T16:24:07+09:00",
+  "addedAt": "2026-12-17T16:54:56+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -3383,7 +3497,7 @@
    "auto": true,
    "rule": true,
    "v": 6,
-   "at": "2026-12-17 16:24"
+   "at": "2026-12-17 16:55"
   },
   "tries": 1
  },
@@ -3451,7 +3565,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "선물 거래량 달성 시 Cash Plus 연이율 최대 9.5%"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more SpaceX launches on Bitget PoolX: Stake stocks to earn a share of a 20,000 USDT airdrop Latest news New lis…",
@@ -3528,7 +3643,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 PoolX SpaceX — 주식 토큰 예치로 2만 USDT 에어드롭"
  },
  {
   "id": "bybit-welcome-20",
@@ -3768,7 +3884,8 @@
   "period_kst": "2026-12-12 09:00 ~ 2026-12-31 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-12",
   "end": "2026-12-31",
-  "period_basis": "공지 원문 (시각 포함)"
+  "period_basis": "공지 원문 (시각 포함)",
+  "title_ko": "바이낸스 Earn — USDC 자유 예치 최대 연 5%"
  },
  {
   "id": "binance-baller-squad",
@@ -3890,7 +4007,8 @@
   "excerpt": true,
   "start": "2026-11-20",
   "end": "2026-12-31",
-  "period": "2026-11-20 09:00 ~ 2026-12-31 09:00 (KST)"
+  "period": "2026-11-20 09:00 ~ 2026-12-31 09:00 (KST)",
+  "title_ko": "WSOT 2026 — 거래량 기준 하향, 보상 확대"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget CFD Championship (phase 26): Four reward pools, 75,000 USDT to share Latest news New listings Produ…",
@@ -3971,7 +4089,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 CFD 챔피언십 26회 — 보상 풀 4개, 7.5만 USDT"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Super Earn Festival extended - hit net deposit targets for up to 6.8% APR Latest news New listings…",
@@ -4058,7 +4177,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 슈퍼 Earn 페스티벌 연장 — 순입금 달성 시 최대 연 6.8%"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Slide Into Santa's Party: Grab Your Share of 500,000 USDT!",
@@ -4137,7 +4257,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "산타 파티 — 50만 USDT 나눠 받기"
  },
  {
   "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s USDT Spark (X Layer) reward campaign Published on Nov 27, 2026 7 min read Onchain Earn’s USDT Spark (X Layer) reward campaign will run from 00:00 UTC…",
@@ -4208,7 +4329,8 @@
   "period_kst": "2026-11-27 09:00 ~ 2027-01-01 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-27",
   "end": "2027-01-01",
-  "period_basis": "공지 원문 (시각 포함)"
+  "period_basis": "공지 원문 (시각 포함)",
+  "title_ko": "OKX 온체인 Earn USDT Spark(X Layer) 보상"
  },
  {
   "summary": "VIP Welcome Event, Round 11: Christmas Celebration Is Now Underway. Upgrade to VIP 5 for the first time to unlock trial funds, cash airdrop rewards, and premium gifts such as the DJI Pocket 4.",
@@ -4263,7 +4385,8 @@
   "start": "2026-12-14",
   "end": "2027-01-01",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "473daa6244"
+  "body_src": "473daa6244",
+  "title_ko": "VIP 웰컴 11회 — 처음 VIP5 달성 시 DJI 포켓4 등"
  },
  {
   "summary": "Gate Social Growth Points Lucky Draw Carnival Round 28 is now live. Complete social tasks such as posting, engaging, and watching livestreams to earn Growth Points.",
@@ -4329,7 +4452,8 @@
   "start": "2026-12-15",
   "end": "2027-01-01",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "4142deabc8"
+  "body_src": "4142deabc8",
+  "title_ko": "게이트 소셜 포인트 추첨 28회 — 5,000 USDT 등"
  },
  {
   "summary": "The Gate Square New Creator Challenge is here. Publish your first post to claim a welcome red packet, then keep creating to unlock up to 50 USDT in cash rewards.",
@@ -4382,7 +4506,8 @@
   "start": "2026-12-15",
   "end": "2027-01-01",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "6262126682"
+  "body_src": "6262126682",
+  "title_ko": "게이트 스퀘어 신규 크리에이터 — 첫 글 작성 시 최대 50 USDT"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Dual Investment adds rANT—get up to 10,000 USDT in bonuses Latest news New listings Product updates…",
@@ -4460,7 +4585,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 이중 투자 rANT 추가 — 최대 1만 USDT 보너스"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget x Banxa: Win iPhone Duo, PS5 Pro & Up To $15,000!",
@@ -4535,7 +4661,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 × Banxa — 아이폰·PS5 프로·최대 1.5만 달러 (1주차)"
  },
  {
   "id": "gate-gen-launchpool",
@@ -4660,7 +4787,8 @@
   "start": "2026-12-15",
   "end": "2027-01-05",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "afbf6ef71f"
+  "body_src": "afbf6ef71f",
+  "title_ko": "주식 출석 챌린지 — 반도체 편"
  },
  {
   "summary": "Round 10 of Gate’s Lead Trader Recruitment Program is live with 37,000 USDT in rewards! Bring your Lead Trader tier over from another platform and earn up to 500 USDT in start-up funds.",
@@ -4716,7 +4844,8 @@
   "start": "2026-12-16",
   "end": "2027-01-05",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "47c9ded117"
+  "body_src": "47c9ded117",
+  "title_ko": "게이트 리드 트레이더 모집 10회 — 3.7만 USDT 환영 보상"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Wallet Card: Unwrap an Extra 10% Cashback Latest news New listings Product updates Competitions and…",
@@ -4786,7 +4915,8 @@
    "v": 6,
    "at": "2026-12-17 15:22"
   },
-  "tries": 2
+  "tries": 2,
+  "title_ko": "비트겟 월렛 카드 — 추가 10% 캐시백"
  },
  {
   "summary": "The CFD Golden Season has begun, featuring popular global assets including gold, silver, crude oil, and stock indexes.",
@@ -4843,7 +4973,8 @@
   "start": "2026-12-09",
   "end": "2027-01-06",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "e3f8bf675f"
+  "body_src": "e3f8bf675f",
+  "title_ko": "CFD 골든 시즌 — 50만 USDT, 최대 8.12만 USDT"
  },
  {
   "summary": "Celebrate Christmas and the New Year by completing the New P2P User Welcome Gift, P2P Safety Course, and Starry Trading Challenge tasks to unlock multiple lucky draw entries and win AirPods and genero...",
@@ -4900,7 +5031,8 @@
   "start": "2026-12-16",
   "end": "2027-01-08",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "4004b7f1b9"
+  "body_src": "4004b7f1b9",
+  "title_ko": "게이트 P2P 겨울 갈라 — 거래하고 에어팟·USDT 추첨"
  },
  {
   "id": "bithumb-ikjeol-doubleup",
@@ -5174,7 +5306,8 @@
   "period_kst": "2026-12-12 09:00 ~ 2027-01-11 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-12",
   "end": "2027-01-11",
-  "period_basis": "공지 원문 (시각 포함)"
+  "period_basis": "공지 원문 (시각 포함)",
+  "title_ko": "바이낸스 Earn — KGST 자유 예치 최대 연 13% (한도 10만 KGST)"
  },
  {
   "id": "binance-p2p-new-user",
@@ -5289,7 +5422,8 @@
   "end": "2027-01-14",
   "period_basis": "공지 원문 (기간 n개월·주 표기로 계산)",
   "period": "2026-12-14 ~ 2027-01-14",
-  "period_kst": "2026-12-14 ~ 2027-01-14 (공지에 시각 표기 없음)"
+  "period_kst": "2026-12-14 ~ 2027-01-14 (공지에 시각 표기 없음)",
+  "title_ko": "현물 출시 프로모션 — USDG/USDT 수수료 0"
  },
  {
   "ex": "okx",
@@ -5358,7 +5492,8 @@
   "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
   "end": "2027-01-14",
-  "period_basis": "공지 원문 (시각 포함)"
+  "period_basis": "공지 원문 (시각 포함)",
+  "title_ko": "OKX 플래시 Earn 보유 보상 — 지정 토큰 보유로 50만 USDT"
  },
  {
   "summary": "Start lead trading while you’re at it. Earn 50 USDT on your first lead trade, get 50% of your first-trade loss covered up to 100 USDT, and earn up to another 300 USDT through advanced tasks.",
@@ -5412,7 +5547,8 @@
   "start": "2026-12-15",
   "end": "2027-01-18",
   "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
-  "body_src": "38ebad55b0"
+  "body_src": "38ebad55b0",
+  "title_ko": "주식 리드 트레이딩 환영 보상 — 2.4만 USDT"
  },
  {
   "ex": "bybit",
@@ -5478,7 +5614,8 @@
   "start": "2026-11-05",
   "end": "2027-03-31",
   "period_basis": "공지 원문 (시각 포함)",
-  "period": "2026-11-12 22:00 ~ 2027-03-28 19:00 (KST)"
+  "period": "2026-11-12 22:00 ~ 2027-03-28 19:00 (KST)",
+  "title_ko": "원화·법정화폐 입금 이벤트 — 간단한 과제로 8만 USDT 추첨"
  },
  {
   "summary": "Markets have changed. So have the tools.",
@@ -5532,7 +5669,8 @@
   "tries": 6,
   "start": "",
   "end": "",
-  "period": ""
+  "period": "",
+  "title_ko": "WSOT 2026 라이브 — 바이빗 AI, 4,900 USDT 레드패킷·애플 제품"
  },
  {
   "summary": "Gate will offer a limited-time increase to the tiered reference APRs for its BTC and ETH staking products, providing users with enhanced staking rewards. The maximum reference APR will rise to 5.50% f...",
@@ -5582,7 +5720,8 @@
    "at": "2026-12-17 15:22"
   },
   "tries": 2,
-  "body_src": "502f3bec7b"
+  "body_src": "502f3bec7b",
+  "title_ko": "게이트 BTC·ETH 스테이킹 이율 인상 — 최대 연 5.50%"
  },
  {
   "id": "binance-academy-btc-quiz",
@@ -5815,7 +5954,8 @@
   "tries": 4,
   "start": "",
   "end": "",
-  "period": ""
+  "period": "",
+  "title_ko": "2026 올해의 스트리머 — 최종 순위 경쟁"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion Latest news New listings Product updates Competiti…",
@@ -5885,7 +6025,8 @@
   "tries": 4,
   "start": "",
   "end": "",
-  "period": ""
+  "period": "",
+  "title_ko": "rSPCX 예치 연 8% — 기간 한정"
  },
  {
   "summary": "During the event, users who experience designated Gate Web3 trading services for the first time and complete the corresponding trading tasks can unlock exclusive rewards.",
@@ -5924,7 +6065,8 @@
    "rule": true,
    "v": 6,
    "at": "2026-12-17 15:53"
-  }
+  },
+  "title_ko": "게이트 Web3 첫 거래 — 첫 온체인 거래로 5,000 USDT 나눠 받기"
  },
  {
   "summary": "Trade gStocks now to unlock exclusive new user rewards, cumulative trading rewards, and single-trade check-in bonuses. A total of $25,000 worth of ANTG rewards is up for grabs for a limited time, brin...",
@@ -5963,6 +6105,7 @@
    "rule": true,
    "v": 6,
    "at": "2026-12-17 16:24"
-  }
+  },
+  "title_ko": "gStocks 거래 카니발 — 신규·기존 사용자 2.5만 달러 ANTG"
  }
 ]
