@@ -124,14 +124,15 @@ def is_event(title: str) -> bool:
 CATS = [
     ("런치패드·청약", ["launchpad", "startup", "token sale", "token subscription", " ido ", " ieo ", "청약", "코인 판매", "token sale"]),
     ("런치풀", ["launchpool", "poolx", "megadrop", "런치풀", "lock to get", "stake to earn new", "stake to get"]),
-    ("에어드롭·보유", ["hodler", "hold to earn", "holding reward", "airdrop", "에어드랍", "에어드롭", "보유", "순입금"]),
-    ("퀴즈·출석", ["quiz", "word of the day", "wotd", "learn & earn", "learn and earn", "퀴즈", "check-in", "check in", "출석", "scratch card"]),
+    ("에어드롭·보유", ["hodler", " hold to earn", "holding reward", "airdrop", "에어드랍", "에어드롭", "보유", "순입금"]),
+    ("퀴즈·출석", ["quiz", "word of the day", "wotd", "learn & earn", "learn and earn", "퀴즈", "출석"]),
     ("거래량 이벤트", ["candybomb", "candydrop", "token splash", "puzzle hunt", "trade to share", "trade to earn", "trade and share",
-                   "share up to", "trading volume", "거래 미션", "거래하면", "거래량", "trade to win", "frenzy", "페스타"]),
+                   "share up to", "trading volume", "check-in challenge", "streak challenge", "거래 미션", "거래하면", "거래량", "trade to win", "frenzy", "페스타"]),
     ("거래대회(순위)", ["competition", "tournament", "leaderboard", "championship", "trading challenge", "랭킹전", "거래왕", "대회",
-                   "랭킹", "wsot", "streak challenge", "all-stars"]),
-    ("예치·Earn", ["earn", "apr", "apy", "staking", "savings", "flexible", "locked", "dual investment", "예치", "이자", "스테이킹"]),
-    ("신규·복귀", ["new user", "welcome", "first deposit", "first trade", "comeback", "welcome back", "신규", "웰컴", "가입", "다시 오신", "환영"]),
+                   "랭킹", "토너먼트", "리더보드", "거래대회", "wsot", "streak challenge", "all-stars"]),
+    ("예치·Earn", ["simple earn", "flash earn", "gate earn", "binance earn", "okx earn", "onchain earn", "earn:", "earn festival",
+                "super earn", " apr", " apy", "staking", "savings", "flexible", "locked", "dual investment", "예치", "이자", "스테이킹"]),
+    ("신규·복귀", ["new user", "welcome", "first deposit", "first trade", "comeback", "welcome back", "welcome program", "신규", "웰컴", "가입", "다시 오신", "환영"]),
     ("추천인", ["referral", "invite friends", "invite your friends", "친구 초대", "추천인"]),
     ("수수료", ["fee", "zero-fee", "수수료", "cashback", "캐시백", "빠른체결"]),
     ("예측", ["predict", "prediction", "예측", "event contract"]),
@@ -141,6 +142,19 @@ OLD_CAT = {"에어드롭": "에어드롭·보유", "퀴즈": "퀴즈·출석", "
 
 def classify(title: str) -> str:
     t = f" {title.lower()} "
+    pre = None
+    for cat, words in CATS[:2]:  # 런치패드·런치풀은 최우선
+        if any(w in t for w in words):
+            pre = cat
+            break
+    if pre:
+        return pre
+    if re.search(r"candy ?drop|candy ?bomb|token splash|puzzle hunt|캔디드롭", t):
+        return "거래량 이벤트"
+    if re.search(r"referral|invite friends|친구 초대|추천인", t):
+        return "추천인"
+    if re.search(r"\btrad(?:e|ing)\b.{0,40}\b(?:share|earn|win|airdrop|get|for|rewards?)\b", t) and not re.search(r"\bfees?\b", t):
+        return "거래량 이벤트" if not re.search(r"leaderboard|tournament|competition|championship", t) else "거래대회(순위)"
     for cat, words in CATS:
         if any(w in t for w in words):
             return cat
