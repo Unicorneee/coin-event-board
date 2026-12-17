@@ -1,125 +1,5 @@
 [
  {
-  "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold USDC to share 400,000 USDC, up to 8% Published on Nov 2, 2026 11 min read Hold to Earn is a promotional rewards programme under Fla…",
-  "reward": "share 400,000 USDC",
-  "eligibility": "",
-  "how": "Open the campaign page through Flash Earn > Hold to Earn and click \"Join Now\" on the selected campaign.",
-  "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "3 November 2026, 00:00 – 2 December 2026, 23:59 (UTC) Total"
-    ]
-   },
-   {
-    "h": "보상",
-    "items": [
-     "400,000 USDC Pool information Item Details Eligible asset USDC Eligible accounts Trading account Simple Earn Flexible Account Reward asset USDC Reward mode Shar…",
-     "Trading volume includes USDC spot and margin trading, as well as spot, margin, perpetual, futures trading on USDs order books where USDC is settlement currency.",
-     "Spot trades in both directions (USDT → USDC and USDC → USDT) count towards the campaign’s cumulative trading volume requirement.",
-     "Trades made through Convert are excluded."
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "Open the campaign page through Flash Earn > Hold to Earn and click \"Join Now\" on the selected campaign.",
-     "Enrollment must be successful before you can be considered for rewards; holding USDC alone does not enroll you automatically.",
-     "Rewards start from 00:00:00 UTC on the next UTC day after successful enrollment.",
-     "No rewards accrue for the UTC day on which you enroll."
-    ]
-   }
-  ],
-  "ex": "okx",
-  "title": "OKX Flash Earn Hold to Earn: Hold USDC to share 400,000 USDC, up to 8%",
-  "url": "https://www.okx.com/help/hold-to-earn-usdc-to-share-400000-usdc",
-  "posted": "2026-11-02",
-  "start": "2026-11-03",
-  "end": "2026-12-03",
-  "src": "공식 공지",
-  "period": "",
-  "id": "okx-e625020d67",
-  "cat": "에어드롭·보유",
-  "addedAt": "2026-12-17T11:14:20+09:00",
-  "period_kst": "2026-11-03 09:00 ~ 2026-12-03 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "종료",
-   "summary": "이미 종료된 이벤트",
-   "steps": [],
-   "capital": "",
-   "risks": [],
-   "reasons": [
-    "종료일 2026-12-03 경과"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 11,
-   "at": "2026-12-17 20:31"
-  }
- },
- {
-  "summary": "Bybit turns eight! Join Pieces of 8 and celebrate with up to 1,000,000 USDT in rewards across five weekly prize pools and the Lucky Draw.",
-  "reward": "Up to 1,000,000 USDT in Anniversary Rewards",
-  "eligibility": "",
-  "how": "Join the campaign. Complete the tasks shown on your campaign page to earn Campaign Points, Lucky Draw chances, or both.",
-  "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "Pre-registration period: Dec 1, 2026, 10AM UTC – Dec 3, 2026, 9:59AM UTC Event period: Dec 3, 2026, 10AM UTC – Jan 6, 2027, 11:59PM UTC"
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "Join the campaign.",
-     "Complete the tasks shown on your campaign page to earn Campaign Points, Lucky Draw chances, or both.",
-     "Reach 8 points during a campaign week to qualify for a share of that week’s unlocked prize pool.",
-     "Keep earning points."
-    ]
-   },
-   {
-    "h": "유의사항",
-    "items": [
-     "The full Terms and Conditions are available on the event page.",
-     "For assistance with the event, please contact Bybit Customer Support."
-    ]
-   }
-  ],
-  "ex": "bybit",
-  "title": "Bybit Turns 8: Up to 1,000,000 USDT in Anniversary Rewards",
-  "url": "https://announcements.bybit.com/en-US/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
-  "posted": "2026-12-01",
-  "start": "2026-12-01",
-  "end": "2026-12-03",
-  "src": "공식 공지",
-  "period": "2026-12-31 09:00 ~ 2026-12-31 09:00 (KST)",
-  "id": "bybit-f0f4975e47",
-  "cat": "기타",
-  "addedAt": "2026-12-17T11:14:08+09:00",
-  "period_kst": "2026-12-01 19:00 ~ 2026-12-03 18:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "종료",
-   "summary": "이미 종료된 이벤트",
-   "steps": [],
-   "capital": "",
-   "risks": [],
-   "reasons": [
-    "종료일 2026-12-03 경과"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 11,
-   "at": "2026-12-17 20:31"
-  }
- },
- {
   "summary": "KOR Launchpool — 30일간 예치하면 KOR 보상을 시간 단위로 나눠 받는 이벤트.",
   "reward": "총 36,000,000 KOR (예치 비례 배분)",
   "eligibility": "거래량 조건 없음 (공식 API 기준)",
@@ -1190,7 +1070,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T23:35:35+09:00",
+  "addedAt": "2026-12-18T00:06:13+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1211,7 +1091,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 23:35"
+   "at": "2026-12-18 00:06"
   }
  },
  {
@@ -2587,7 +2467,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 475명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 478명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2606,7 +2486,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-17T23:35:35+09:00",
+  "addedAt": "2026-12-18T00:06:13+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2627,7 +2507,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 23:35"
+   "at": "2026-12-18 00:06"
   }
  },
  {
@@ -3973,7 +3853,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1924명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 1957명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3992,7 +3872,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-17T23:35:35+09:00",
+  "addedAt": "2026-12-18T00:06:13+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4013,7 +3893,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-17 23:35"
+   "at": "2026-12-18 00:06"
   }
  },
  {
