@@ -116,7 +116,7 @@ main{padding:12px 0 60px}
 {
 const EX={upbit:["업비트","#093687","국내"],bithumb:["빗썸","#f37321","국내"],coinone:["코인원","#0062df","국내"],korbit:["코빗","#1b48d8","국내"],gopax:["고팍스","#2a2a2a","국내"],binance:["바이낸스","#c99400","해외"],bybit:["바이빗","#1e2329","해외"],okx:["OKX","#000","해외"],bitget:["비트겟","#00a3b4","해외"],gate:["게이트","#2354e6","해외"]};
 const SRC={binance:"바이낸스",bybit:"바이빗",bitget:"비트겟",gate:"게이트",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",news:"국내 언론(업비트·빗썸·코인원·코빗·고팍스)"};
-const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24"};
+const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24","종료":"#666"};
 const MS={join:"참여 중",done:"완료",skip:"관심 없음"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -173,13 +173,14 @@ function render(){
  document.querySelector("#kNew+span").textContent="새로 올라옴";
  const a=shown();
  $("#list").innerHTML=a.length?a.map(e=>{const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),st=e.strategy||{},m=mine[e.id];
-  return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span></span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n,e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
+  return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto&&!st.rule?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span></span><span class="dd${n!=null&&n>=0&&n<=3?" hot":""}">${ddTxt(n,e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`;
 }
-const per=e=>e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 (종료일 미정)":"");
+const per=e=>e.period_kst||e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 · 개인별 참여기간 또는 종료일 미정":"");
+const basis=e=>e.curated?"직접 정리":e.period_basis||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
 const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
- if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+ if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["기간 근거",basis(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
   ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
   ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
   ${e.summary?`<div class="blk"><h4>한눈에 보기</h4>${esc(e.summary)}</div>`:""}
@@ -187,9 +188,10 @@ function tabHtml(e){
  if(tab==="det")return ((e.detail||[]).length?e.detail.map(s=>`<div class="blk"><h4>${esc(s.h)}</h4><ul>${li(s.items)}</ul></div>`).join(""):`<p class="src">이 공지는 본문을 아직 읽지 못했습니다(다음 수집 때 재시도). 위 '원문 공지 열기'로 확인하세요.</p>`)+`<p class="src" style="margin-top:12px">${e.excerpt?(EX[e.ex]&&EX[e.ex][2]==="해외"?"원문(영문) 단락을 그대로 발췌했습니다. ":"원문 단락을 그대로 발췌했습니다. "):""}조건 해석이 갈리면 원문이 우선합니다. 출처: ${esc(e.src||"")}</p>`;
  return `${st.summary?`<div class="blk"><h4><span class="tag" style="background:${VC[st.verdict]||"#666"}">${esc(st.verdict||"")}</span> ${esc(st.summary)}</h4></div>`:""}
   ${(st.steps||[]).length?`<div class="blk"><h4>실행 순서</h4><ol>${li(st.steps)}</ol></div>`:""}
+  ${(st.reasons||[]).length?`<div class="blk"><h4>판단 근거 (공지에서 읽은 조건)</h4><ul>${li(st.reasons)}</ul></div>`:""}
   ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}</div>`:""}
   ${(st.risks||[]).length?`<div class="blk"><h4>리스크</h4><ul>${li(st.risks)}</ul></div>`:""}
-  <p class="src" style="margin-top:12px">${st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
+  <p class="src" style="margin-top:12px">${st.rule?"공지 본문의 조건(최소 거래량·이율·상한·신규 전용·선착순 등)을 규칙으로 읽어 만든 전략입니다. 추천/비추천은 의견입니다.":st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
 }
 function detail(id){
  const e=events.find(x=>x.id===id);if(!e)return;openId=id;

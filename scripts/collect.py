@@ -18,6 +18,7 @@ import urllib.parse
 from pathlib import Path
 
 import requests
+import analyze as AZ
 from bs4 import BeautifulSoup
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -36,7 +37,7 @@ TIMEOUT = 20
 MAX_DETAIL_FETCH = 25      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
 MAX_AI_ENRICH = 8          # 한 번 실행에 Claude API로 보강하는 이벤트 수 상한
 KEEP_ENDED_DAYS = 14       # 종료 후 이 일수가 지나면 목록에서 삭제
-NEW_WINDOW_DAYS = 10       # 공지일이 이보다 오래된 미등록 공지는 새로 추가하지 않음
+NEW_WINDOW_DAYS = 45       # 공지일이 이보다 오래된 미등록 공지는 새로 추가하지 않음 (진행 중 장기 이벤트 포함)
 
 
 def now_kst() -> dt.datetime:
@@ -480,7 +481,7 @@ def extract_fields(text: str, title: str = "") -> dict:
     if detail:
         out["detail"] = detail
     lowt = t.lower()
-    if re.search(r"until further notice|별도 (?:공지|안내) 시까지|상시 진행|no end date", lowt):
+    if re.search(r"until further notice|별도 (?:공지|안내) 시까지|상시 진행|no end date|누른 시각부터 \d{1,2}일|가입 후 \d{1,2}일 (?:이내|안에)", lowt):
         out["ongoing"] = True
     if re.search(r"본 이벤트는 종료|종료된 이벤트입니다|this (?:campaign|event|promotion) has (?:ended|concluded)", t, re.I):
         out["ended"] = True
@@ -511,6 +512,15 @@ def fill_fields(ev: dict, text: str) -> None:
 
 
 def fill_period(ev: dict, text: str) -> None:
+    text = AZ.clean_body(text)
+    if text and not ev.get("period_kst"):
+        k = AZ.kst_period(text)
+        if k:
+            ev["period_kst"] = k
+            r = AZ.extract_times(text)
+            if r and not ev.get("end"):
+                ev["start"], ev["end"] = r[0].date().isoformat(), r[1].date().isoformat()
+                ev["period_basis"] = "공지 원문 (시각 포함)"
     if ev.get("end") or not text:
         return
     s, e = extract_period(text)
@@ -518,6 +528,7 @@ def fill_period(ev: dict, text: str) -> None:
         return
     ev["start"] = ev.get("start") or s or ""
     ev["end"] = e
+    ev["period_basis"] = ev.get("period_basis") or ("공지 원문 (기간 n개월·주 표기로 계산)" if re.search(r"for (?:\d{1,2}|one|two|three) (?:month|week|day)", text, re.I) else "공지 원문")
     if not ev.get("period"):
         tz = " (공지 시간 UTC 기준 — 한국 시간은 +9시간)" if "UTC" in text[:6000] else ""
         ev["period"] = (f"{s} ~ {e}" if s else f"~ {e} 종료") + tz
@@ -598,6 +609,36 @@ def src_bybit():  # 공식 API → 실패 시 공지 사이트
         per = f"{ms_to_kst(s)} ~ {ms_to_kst(e)} (KST)" if s and e else ""
         out.append(item("bybit", a.get("title"), a.get("url"), ms_to_date(a.get("publishTime") or a.get("dateTimestamp")),
                         ms_to_date(s), ms_to_date(e), period=per))
+    return out
+
+
+def src_bybit_launchpool():  # 공식 API (인증 불필요)
+    r = http_get("https://api.bybit.com/v5/spot-x/launchpool/project/list", params={"status": 1, "limit": 10}).json()
+    d = os.environ.get("DEBUG_DIR")
+    if d:
+        Path(d).mkdir(parents=True, exist_ok=True)
+        (Path(d) / "bybit-launchpool.json").write_text(json.dumps(r, ensure_ascii=False)[:30000], encoding="utf-8")
+    out = []
+    for a in (r.get("result") or {}).get("list") or []:
+        coin = a.get("rewardCoin") or a.get("activityCoin") or ""
+        pid = a.get("projectId", "")
+        st = a.get("startTime") or a.get("stakeBeginTime") or a.get("startTimestamp")
+        en = a.get("endTime") or a.get("stakeEndTime") or a.get("endTimestamp")
+        s_, e_ = ms_to_date(st), ms_to_date(en)
+        it = item("bybit", f"Launchpool: {coin} 예치하고 {coin} 받기", f"https://www.bybit.com/en/trade/spot/launchpool?projectId={pid}",
+                  s_, s_, e_, src="공식 API (Bybit Launchpool)", period=f"{ms_to_kst(st)} ~ {ms_to_kst(en)} (KST)" if st and en else "")
+        pools = a.get("stakePoolList") or a.get("poolList") or a.get("pools") or []
+        lines = []
+        for p in pools if isinstance(pools, list) else []:
+            c = p.get("stakeCoin") or p.get("coin") or ""
+            apr = p.get("apr") or p.get("estimateApr") or p.get("aprE8")
+            mx = p.get("maxStakeLimit") or p.get("personalMaxStake") or p.get("maxStake")
+            lines.append(f"{c} 예치 풀" + (f" — 연 {apr}%" if apr else "") + (f" · 1인 최대 {mx} {c}" if mx else ""))
+        it.update(cat="에어드롭", api_detail=True, api_event=True, period_basis="공식 API",
+                  reward=f"{coin} 보상 (예치 비례 배분)", how="바이빗 Launchpool 페이지에서 원하는 풀에 예치",
+                  summary=f"{coin} Launchpool — 지정 코인을 예치하면 {coin}을 나눠 받는 이벤트.",
+                  detail=[{"h": "예치 풀 (공식 API)", "items": lines}] if lines else [])
+        out.append(it)
     return out
 
 
@@ -824,7 +865,7 @@ def src_news():
 
 
 SOURCES = {
-    "binance": src_binance, "bybit": src_bybit, "bitget": src_bitget, "gate": src_gate, "okx": src_okx,
+    "binance": src_binance, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bitget": src_bitget, "gate": src_gate, "okx": src_okx,
     "upbit": src_upbit, "bithumb": src_bithumb, "coinone": src_coinone, "news": src_news,
 }
 
@@ -879,8 +920,14 @@ def save_json(path: Path, obj):
 
 def url_key(u: str) -> str:
     """쿼리·언어 경로를 무시한 공지 식별키 (같은 공지의 다른 주소를 하나로)."""
-    path = urllib.parse.urlparse(u or "").path.rstrip("/")
-    return path.rsplit("/", 1)[-1].lower() if path else (u or "")
+    p = urllib.parse.urlparse(u or "")
+    path = p.path.rstrip("/")
+    key = path.rsplit("/", 1)[-1].lower() if path else (u or "")
+    q = urllib.parse.parse_qs(p.query)
+    for k in ("id", "pid", "noticeId"):
+        if q.get(k):
+            key += f"?{k}={q[k][0]}"
+    return p.netloc.split(".")[-2] + ":" + key if p.netloc.count(".") >= 1 else key
 
 
 def norm_title(t: str) -> str:
@@ -906,6 +953,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     for name, fn in sources.items():
         try:
             items = fn()
+            if os.environ.get("DEBUG_DIR"):
+                Path(os.environ["DEBUG_DIR"]).mkdir(parents=True, exist_ok=True)
+                (Path(os.environ["DEBUG_DIR"]) / f"list-{name}.json").write_text(
+                    json.dumps([{k: i.get(k) for k in ("title", "url", "posted", "end")} for i in items], ensure_ascii=False, indent=0), encoding="utf-8")
             got = [i for i in items if i.get("url") and i.get("title") and (is_event(i["title"]) or (
                 i.pop("api_event", False) and not REGION_RE.search(" " + i["title"].lower() + " ")
                 and not any(w in i["title"].lower() for w in DONE_WORDS)))]
@@ -943,7 +994,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 time.sleep(1)
             except Exception as e:  # noqa: BLE001
                 print(f"  본문 읽기 실패 {ev['url']}: {e}", file=sys.stderr)
-        ev["strategy"] = template_strategy(cat, ev["ex"])
+        if ev.get("api_detail") and not ev.get("period_basis"):
+            ev["period_basis"] = "공식 API"
+        ev["strategy"] = AZ.build_strategy(ev, text)
         if text and ai_budget > 0:
             ai = ai_enrich(ev, text)
             if ai:
@@ -966,8 +1019,15 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     for ev in events:
         if detail_budget <= 0:
             break
-        need = not ev.get("ongoing") and (not ev.get("end") or not ev.get("detail"))
-        if ev.get("curated") or ev.get("api_detail") or not need or ev.get("tries", 0) >= 4 or ev.get("src", "").startswith("언론"):
+        if ev.get("curated"):
+            continue
+        if ev.get("api_detail") or ev.get("src", "").startswith("언론"):
+            if not (ev.get("strategy") or {}).get("rule"):
+                ev["strategy"] = AZ.build_strategy(ev, "")
+            continue
+        need = (not ev.get("ongoing") and not ev.get("end")) or not ev.get("detail") or not (ev.get("strategy") or {}).get("rule") \
+            or not ev.get("period_kst")
+        if not need or ev.get("tries", 0) >= 4:
             continue
         detail_budget -= 1
         ev["tries"] = ev.get("tries", 0) + 1
@@ -975,6 +1035,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             text = fetch_detail(ev["url"], ev["ex"])
             fill_period(ev, text)
             fill_fields(ev, text)
+            if not (ev.get("strategy") or {}).get("ai"):
+                ev["strategy"] = AZ.build_strategy(ev, text)
             debug_dump(ev, text)
             time.sleep(1)
         except Exception as e:  # noqa: BLE001

@@ -77,6 +77,6 @@ evs = _j.loads(C.EVENTS_FILE.read_text()); evs.append({"id": "binance-x", "ex": 
 C.EVENTS_FILE.write_text(_j.dumps(evs))
 events4, _, _ = C.collect({}, fetch_detail=lambda u, ex="": "Promotion Period: 2026-12-10 08:00 (UTC) to 2026-12-23 23:59 (UTC)")
 b = next(e for e in events4 if e["id"] == "binance-x")
-assert b["end"] == "2026-12-23" and "UTC" in b["period"], b
+assert b["end"] == "2026-12-24" and "08:59 (KST)" in b["period_kst"], b  # UTC 23:59 → KST 다음날 08:59
 shutil.rmtree(tmp)
 print("모든 테스트 통과")
