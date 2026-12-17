@@ -1027,7 +1027,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             continue
         need = (not ev.get("ongoing") and not ev.get("end")) or not ev.get("detail") or not (ev.get("strategy") or {}).get("rule") \
             or not ev.get("period_kst")
-        if not need or ev.get("tries", 0) >= 4:
+        if not need or (ev.get("tries", 0) >= 4 and (ev.get("strategy") or {}).get("rule")):
             continue
         detail_budget -= 1
         ev["tries"] = ev.get("tries", 0) + 1
