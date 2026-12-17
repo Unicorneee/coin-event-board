@@ -125,7 +125,7 @@ def signals(text: str, title: str = "") -> dict:
     s = {}
     s["new_only"] = bool(re.search(
         r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|never (?:traded|deposited|subscribed|staked)|"
-        r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객)(?:만| 대상| 전용)|"
+        r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객|유저|사용자)(?:만| 대상| 전용)|"
         r"생애 최초|거래 이력이 없는", low))
     if s["new_only"] and re.search(r"\(all users\)|all users can|open to all|모든 (?:회원|고객|사용자)|전체 (?:회원|고객)", low):
         s["new_only"], s["new_bonus"] = False, True  # 신규 전용 풀이 일부만 있는 경우
@@ -392,14 +392,16 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
 
     # ── 강력추천: 원금 위험이 거의 없고, 기존 회원도 참여 가능하며, 보상이 확정(추첨·순위 아님)인 경우만 (의견)
     must, why = False, ""
-    open_all = not (sg.get("new_only") or sg.get("dormant_only") or reasons and "신규 회원 전용" in reasons)
+    open_all = not (sg.get("new_only") or sg.get("dormant_only") or "신규 회원 전용" in reasons
+                    or re.search(r"신규|new users?|welcome|웰컴|first[- ]time|newcomer|다시 오신|comeback", title, re.I))
     certain = not (sg.get("lottery") or sg.get("leaderboard") or sg.get("first_come"))
     stable_apr = sg.get("apr") and (sg.get("apr_cap") or ("", ""))[1] in ("USDT", "USDC", "FDUSD", "USD1") \
         or (sg.get("apr") and re.search(r"\b(?:USDT|USDC|FDUSD|USD1)\b", title))
     if open_all and verdict != "종료":
         if cat == "퀴즈" and certain:  # 제목이 퀴즈·출석인 것만 (본문에 퀴즈가 곁들여진 거래 이벤트 제외)
             must, why = True, "무자본 퀴즈·출석, 보상 확정"
-        elif stable_apr and sg.get("apr", 0) >= 8 and not sg.get("lock"):
+        elif stable_apr and sg.get("apr", 0) >= 8 and not sg.get("lock") and ev.get("cat") in ("예치·Earn", "런치풀", "에어드롭·보유") \
+                and not sg.get("min_deposit"):
             must, why = True, f"스테이블코인 연 {sg['apr']:g}% — 원금 변동 거의 없음"
     if must:
         verdict = "강력추천"

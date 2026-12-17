@@ -137,7 +137,7 @@ CATS = [
     ("수수료", ["fee", "zero-fee", "수수료", "cashback", "캐시백", "빠른체결"]),
     ("예측", ["predict", "prediction", "예측", "event contract"]),
 ]
-OLD_CAT = {"에어드롭": "에어드롭·보유", "퀴즈": "퀴즈·출석", "거래대회": "거래대회(순위)", "신규가입": "신규·복귀", "추천": "추천인"}
+OLD_CAT = {"적립식": "기타", "수익 리워드": "기타", "에어드롭": "에어드롭·보유", "퀴즈": "퀴즈·출석", "거래대회": "거래대회(순위)", "신규가입": "신규·복귀", "추천": "추천인"}
 
 
 def classify(title: str) -> str:
@@ -1253,6 +1253,19 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         fill_fields(e, b)
         e["strategy"] = AZ.build_strategy(e, b)
         e["body_src"] = hashlib.md5(b.encode()).hexdigest()[:10]
+
+    # 수동 정리본은 직접 쓴 전략을 유지하되, 강력추천 여부만 같은 규칙으로 판정
+    for e in events:
+        if e.get("curated") and e.get("strategy"):
+            txt = " ".join([e.get("summary", ""), e.get("reward", ""), e.get("eligibility", ""), e.get("how", "")] +
+                           [" ".join(d.get("items", [])) for d in e.get("detail") or []])
+            r = AZ.build_strategy(e, txt)
+            e["strategy"]["must"] = r.get("must", False)
+            if r.get("must"):
+                e["strategy"]["verdict"] = "강력추천"
+                e["strategy"]["reasons"] = r["reasons"][:1] + (e["strategy"].get("reasons") or [])[:3]
+        if e.get("src") == "공식 API (Gate 공지)" and re.search(r"launchpool project|to list |initial listing", e.get("title", ""), re.I):
+            e["excluded"] = "게이트 런치풀은 전용 API로 수집"
 
     # 수동 정리본과 같은 이벤트(제목 유사)는 자동 수집분을 지우고, 수동본에 없는 기간만 채움
     for c in [e for e in events if e.get("curated")]:
