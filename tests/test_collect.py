@@ -105,3 +105,12 @@ print("게이트 공지 파서 통과")
 assert C.title_sim("Spot Trading Tournament Season 17", "현물 트레이딩 토너먼트 시즌16") == 0
 assert C.title_sim("CandyDrop 196th: CandyDrop x Extended (XTEN)", "CandyDrop 196 — XTEN 거래로 분배") >= 0.5
 print("회차 번호 중복 판별 통과")
+# 규칙 버전이 바뀌면 이미 여러 번 시도한 자동 이벤트도 다시 분석
+import analyze as AZ2
+_ev = [{"id": "x1", "ex": "bybit", "title": "Old event Trade to share 100 USDT", "url": "https://x/bybit/old", "posted": today,
+        "cat": "기타", "src": "공식 공지", "tries": 9, "end": "2099-01-01", "detail": [{"h": "a", "items": ["b"]}],
+        "period_kst": "2099-01-01 00:00 ~ 2099-01-02 00:00 (KST)", "strategy": {"v": 1, "verdict": "선택"}}]
+C.save_json(C.EVENTS_FILE, {"events": _ev} if False else _ev)
+_e2, _, _ = C.collect({}, fetch_detail=lambda u, ex="": "Trade at least 100 USDT to share the pool.")
+assert [e for e in _e2 if e["id"] == "x1"][0]["strategy"].get("v") == AZ2.VERSION, "버전 재분석 안 됨"
+print("규칙 버전 재분석 통과")

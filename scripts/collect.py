@@ -1210,16 +1210,16 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         if ev.get("curated"):
             continue
         if ev.get("api_detail") or ev.get("src", "").startswith("언론") or ev.get("src") == "공식 API (Gate 공지)":
-            if not (ev.get("strategy") or {}).get("v") == AZ.VERSION:
+            if (ev.get("strategy") or {}).get("v") != AZ.VERSION:
                 ev["strategy"] = AZ.build_strategy(ev, "")
             continue
         if ev.get("end") and ev["end"] < today_kst:
-            if not (ev.get("strategy") or {}).get("v") == AZ.VERSION:
+            if (ev.get("strategy") or {}).get("v") != AZ.VERSION:
                 ev["strategy"] = AZ.build_strategy(ev, "")
             continue
         if ev.get("end") and not ev.get("period_kst") and ev["end"] > (now_kst() + dt.timedelta(days=200)).strftime("%Y-%m-%d"):
             ev.pop("end", None); ev.pop("period", None); ev.pop("period_basis", None)
-        need = (not ev.get("ongoing") and not ev.get("end")) or not ev.get("detail") or not (ev.get("strategy") or {}).get("v") == AZ.VERSION \
+        need = (not ev.get("ongoing") and not ev.get("end")) or not ev.get("detail") or (ev.get("strategy") or {}).get("v") != AZ.VERSION \
             or not ev.get("period_kst")
         if not need or (ev.get("tries", 0) >= 4 and (ev.get("strategy") or {}).get("v") == AZ.VERSION):
             continue
@@ -1227,6 +1227,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         ev["tries"] = ev.get("tries", 0) + 1
         try:
             text = fetch_detail(ev["url"], ev["ex"])
+            if len(text or "") < 200:
+                raise RuntimeError("본문이 비어 있음")  # 기존 값을 지우지 않도록 여기서 멈춤
             old = {k: ev.pop(k) for k in ("start", "end", "period") if k in ev} if not ev.get("period_basis") else {}
             if (ev.get("strategy") or {}).get("v") != AZ.VERSION and not ev.get("api_detail"):
                 for k in ("reward", "eligibility", "how", "detail", "summary", "excerpt"):  # 규칙이 바뀌면 본문 해석도 새로
@@ -1242,6 +1244,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             time.sleep(1)
         except Exception as e:  # noqa: BLE001
             print(f"  기간 보강 실패 {ev['url']}: {e}", file=sys.stderr)
+            if ev["tries"] >= 4 and (ev.get("strategy") or {}).get("v") != AZ.VERSION and not (ev.get("strategy") or {}).get("ai"):
+                ev["strategy"] = AZ.build_strategy(ev, "")  # 본문을 끝내 못 읽으면 남은 정보로 재분석 (매번 재시도하지 않도록)
 
     # 카테고리는 매 실행 제목으로 다시 매김 (분류 규칙이 바뀌어도 기존 이벤트에 반영). 수동본은 규칙이 '기타'면 기존 값 유지
     for e in events:
