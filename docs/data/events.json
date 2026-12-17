@@ -56,7 +56,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -114,7 +115,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -158,7 +160,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -226,7 +229,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -254,7 +258,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
   "tries": 1,
   "reward": "Starting from 2026-12-08 23:59 (UTC) , standard maker and taker fees will apply to all users when they trade RWUSD spot and margin trading pairs.",
@@ -320,7 +325,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -354,7 +360,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -382,7 +389,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
   "tries": 1,
   "reward": "Share of 14 BNB",
@@ -440,7 +448,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
   "tries": 1,
   "reward": "share 25,000,000 BILL",
@@ -509,7 +518,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
   "tries": 1,
   "reward": "Up to 8,000,000 SENT",
@@ -561,6 +571,68 @@
   "excerpt": true
  },
  {
+  "ex": "okx",
+  "title": "OKX × STRN Trade to Earn: Trade STRN to Share a 1,800,000 STRN Reward Pool",
+  "url": "https://www.okx.com/help/okx-strn-trade-to-earn-trade-strn-to-share-a-1-800-000-strn-reward-pool",
+  "posted": "2026-12-09",
+  "src": "공식 공지",
+  "id": "okx-c4d7114971",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T08:11:06+09:00",
+  "summary": "OKX Support center Announcements Latest events Article OKX × STRN Trade to Earn: Trade STRN to Share a 1,800,000 STRN",
+  "reward": "up to 13,000 STRN",
+  "eligibility": "",
+  "how": "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade STRN/USDT spot during…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Published on Dec 9, 2026 5 min read Dear OKX users, OKX is pleased to launch the STRN Trade to Earn campaign.",
+     "Enroll and trade STRN/USDT for a chance to share a total reward pool of 1,800,000 STRN!"
+    ]
+   },
+   {
+    "h": "기간",
+    "items": [
+     "December 9, 2026, 12:30 (UTC) — December 16, 2026, 12:30 (UTC) Join Now Campaign details Item Rule Total rewards 1,800,000 STRN Eligible Spot Trading Pair STRN/…",
+     "Effective volume = Σ (qualifying fill volume × pair multiplier × applicable early-bird multiplier) × cumulative trading-days multiplier.",
+     "Trading pair multiplier All eligible pairs use 1.00×.",
+     "Early-bird multiplier Earlier trades receive a higher multiplier."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade STRN/USDT spot during…",
+     "The minimum is 2,000 USDT equivalent in cumulative raw trading volume before multipliers.",
+     "Once you meet the minimum, your reward share is based on your effective trading volume.",
+     "Rewards will be distributed by December 19, 2026, 12:30 (UTC)."
+    ]
+   }
+  ],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "종료",
+   "summary": "이미 종료된 이벤트",
+   "steps": [],
+   "capital": "",
+   "risks": [],
+   "reasons": [
+    "종료일 2026-12-16 경과"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
+  },
+  "tries": 1,
+  "period_kst": "2026-12-09 21:30 ~ 2026-12-16 21:30 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-09",
+  "end": "2026-12-16",
+  "period_basis": "공지 원문 (시각 포함)"
+ },
+ {
   "ex": "bybit",
   "title": "Legends Trading Challenge",
   "url": "https://announcements.bybit.com/en/article/legends-trading-challenge--artb14828fa743f/?category=latest_activities",
@@ -585,7 +657,8 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
   "tries": 1,
   "reward": "up to 100,000 USDT in leaderboard rewards",
@@ -707,6 +780,69 @@
    }
   ],
   "curated": true
+ },
+ {
+  "ex": "okx",
+  "title": "OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA",
+  "url": "https://www.okx.com/help/okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
+  "posted": "2026-12-10",
+  "src": "공식 공지",
+  "id": "okx-392f5aaa64",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T08:11:05+09:00",
+  "summary": "OKX Support center Announcements Latest events Article OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA Published on Dec 10, 2026 5 min read Dear OKX users, OKX is pleased to launch the ZETA Trade to Earn campaign…",
+  "reward": "up to 22,500 ZETA",
+  "eligibility": "",
+  "how": "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade ZETA/USDT spot during…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 11, 2026, 06:00 (UTC) — December 17, 2026, 06:00 (UTC) Join Now Campaign details Item Rule Total rewards 3,000,000 ZETA Eligible Spot Trading Pair ZETA…",
+     "Effective volume = Σ (qualifying fill volume × pair multiplier × applicable early-bird multiplier) × cumulative trading-days multiplier.",
+     "Trading pair multiplier All eligible pairs use 1.00×.",
+     "Early-bird multiplier Earlier trades receive a higher multiplier."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade ZETA/USDT spot during…",
+     "The minimum is 1,000 USDT equivalent in cumulative raw trading volume before multipliers.",
+     "Once you meet the minimum, your reward share is based on your effective trading volume.",
+     "Rewards are expected by December 20, 2026, 06:00 (UTC)."
+    ]
+   }
+  ],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 1,000 USDT 거래만 채우고 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 1,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 1,000 USDT × 내 수수료율 × 2(왕복) / 1인 최대 보상 22,500 ZETA",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 1,000 USDT"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
+  },
+  "tries": 1,
+  "period_kst": "2026-12-11 15:00 ~ 2026-12-17 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-11",
+  "end": "2026-12-17",
+  "period_basis": "공지 원문 (시각 포함)"
  },
  {
   "id": "binance-rlusd-xrp",
@@ -922,9 +1058,10 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "총 80,000 LIT",
   "how": "1. 이벤트 페이지에서 '이벤트 참여하기' 버튼을 눌러 주세요. 이벤트 페이지 바로가기 한 번만 참여 신청하면 동일 [LIT MARKET WEEK] 이벤트 내 모든 미션에 자동으로 신청돼요.",
   "detail": [
@@ -1004,9 +1141,10 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "After the event ends, there will be a 5-day public review period for the results, followed by a 3-day internal review period.",
   "how": "Step 1: Log in to your Binance Wallet. Step 2: Click the [Join Now] button on the campaign page to sign up during the Registration Period.",
   "detail": [
@@ -1152,9 +1290,10 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "Up to 400 BNB",
   "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
   "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
@@ -1246,22 +1385,25 @@
   "period_basis": "공식 API",
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음 (공지 최고 연 4.52%)",
    "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
+    "풀별 연이율·1인 한도 확인 (상세 탭)",
+    "USDT 등 스테이블 풀 위주로 한도까지 예치",
+    "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"
    ],
-   "capital": "",
+   "capital": "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
+    "보상 토큰 가격 급락",
+    "풀 참여자 증가로 실제 연이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [],
+   "reasons": [
+    "런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수"
+   ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -1317,70 +1459,84 @@
   "curated": true
  },
  {
-  "summary": "회원님들의 꾸준한 관심과 참여에 힘입어 업비트 코인모으기 누적 투자액이 1조 원을 돌파했어요! 특별한 기록을 함께 만들어주신 회원님들께 감사의 마음을 전하고자 이벤트를 준비했어요.",
-  "reward": "",
-  "eligibility": "",
-  "how": "STEP1 참여 신청과 STEP 2, 3 코인모으기 미션 달성 간 순서는 무관해요. 코인모으기 주기를 '매주'가 아닌 '매일' 또는 '매월'로 신청하실 경우 미션 달성으로 인정되지 않아요.",
-  "rules": [],
+  "id": "upbit-coin-moeugi-1jo",
+  "ex": "upbit",
+  "cat": "적립식",
+  "title": "코인모으기 1조 돌파 기념 — 4주 코인모으기·어워즈 (최대 200만원 BTC)",
+  "start": "2026-11-19",
+  "end": "2026-12-29",
+  "posted": "2026-11-19",
+  "url": "https://www.tokenpost.kr/news/blockchain/440426",
+  "src": "언론 보도(토큰포스트) — 종료일은 업비트 공지 확인 필요",
+  "reward": "4주 랜덤박스 1,305명(100만원 BTC 5명·5천원 300명·1천원 1,000명) + 신규 전용 101명 + 어워즈 수상자 20만원 BTC",
+  "eligibility": "코인모으기 이용자 (신규 랜덤박스는 2026-11-18 이후 생애 최초 신청자)",
+  "how": "이벤트 페이지 참여 신청 → 주기 '매주', 금액 1만원 이상으로 4회차 완료",
+  "summary": "대상 자산 7종(BTC·ETH·XRP·SOL 등)으로 매주 1만원 이상 4회 모으기를 완료하면 추첨 응모. 신규 이용자는 랜덤박스 1개 추가.",
+  "rules": [
+   "종료일은 업비트 앱 공지에서 확인 (업비트가 해외 서버 접속을 차단)",
+   "5만원 초과 경품은 제세공과금 22%"
+  ],
+  "strategy": {
+   "verdict": "선택",
+   "summary": "비용이 사실상 '매주 1만원 매수'뿐 — BTC 적립 의향이 있으면 공짜 추첨권",
+   "steps": [
+    "업비트 이벤트 페이지에서 참여 신청",
+    "코인모으기: BTC, 매주, 1만원 설정 (최소 조건)",
+    "4회차 완료 확인 후 자동 응모",
+    "처음 이용이면 신규 랜덤박스까지 중복 노림"
+   ],
+   "capital": "총 4만원 매수(자산으로 보유) + 매수 수수료",
+   "risks": [
+    "당첨 확률 낮음 — 기대값은 작음",
+    "4주 동안 가격 변동",
+    "종료일 미확인"
+   ],
+   "at": "2026-12-16"
+  },
+  "addedAt": "2026-12-16T00:00:00Z",
+  "period": "2026-11-19 시작 · 종료일은 업비트 앱 공지에서 확인 (업비트가 해외 서버 접속을 차단해 자동 확인 불가)",
   "detail": [
    {
-    "h": "참여 방법",
+    "h": "4주 코인모으기",
     "items": [
-     "STEP1 참여 신청과 STEP 2, 3 코인모으기 미션 달성 간 순서는 무관해요.",
-     "코인모으기 주기를 '매주'가 아닌 '매일' 또는 '매월'로 신청하실 경우 미션 달성으로 인정되지 않아요.",
-     "반드시 하나의 코인모으기 신청으로 4회차 이상 주문 체결이 완료돼야 해요.",
-     "인정 예시) 매주 수요일 12시 모으기 신청으로 코인모으기 미션 달성 기간 이내 4회차 이상 체결을 완료한 회원"
+     "주기 '매주', 금액 1만원 이상으로 설정",
+     "이벤트 기간 내 4회차 매수 완료",
+     "대상 자산 7종(BTC·ETH·XRP·SOL 등)",
+     "이벤트 페이지에서 참여 신청 필수"
     ]
    },
    {
-    "h": "유의사항",
+    "h": "랜덤박스(추첨)",
     "items": [
-     "본 이벤트는 업비트 고객확인 절차 및 이벤트 조건의 (선택) 이용 동의 를 완료한 내국인 개인 회원 대상으로 합니다.",
-     "고객확인은 제출한 고객확인 정보가 승인된 시점을 기준으로 하며, 승인까지 일정 시간이 소요될 수 있습니다.",
-     "참여자는 언제든지 (선택) 이용 동의를 철회할 수 있습니다. 단, 지급 시점 기준 동의 상태가 유지되지 않은 경우 지급 대상에서 제외됩니다",
-     "‘② (코인모으기 첫 신청 회원 한정) 신규 전용 랜덤박스’는 2026년 11월 18일 00시 이후 코인모으기를 생애 최초로 신청한 회원 중 미션 달성 회원 대상으로 지급됩니다."
+     "100만원 상당 BTC 5명",
+     "5천원 상당 BTC 300명",
+     "1천원 상당 BTC 1,000명"
     ]
    },
    {
-    "h": "미션·경품 구성",
+    "h": "신규 전용 랜덤박스",
     "items": [
-     "(미션 달성 회원 전원) 4주 챌린지 달성 랜덤박스 1개 지급 경품 당첨 인원 100만 원 상당 BTC 5명 5,000원 상당 BTC 300명 1,000원 상당 BTC 1,000명 미당첨 그 외 참여자 ### ② (…"
+     "2026-11-18 이후 코인모으기 생애 최초 신청자가 4주 달성 시 1개 추가",
+     "100만원 BTC 1명 · 5천원 BTC 100명"
+    ]
+   },
+   {
+    "h": "코인모으기 어워즈",
+    "items": [
+     "누적 매수액 1위, 최초 신청·체결자 등 기록 기반 선정",
+     "각 20만원 상당 BTC"
+    ]
+   },
+   {
+    "h": "유의",
+    "items": [
+     "5만원 초과 경품은 제세공과금 22%"
     ]
    }
   ],
-  "ex": "upbit",
-  "title": "코인모으기 1조 원 돌파 기념! 코인모으기 어워즈 & 4주 챌린지",
-  "url": "https://upbit.com/service_center/notice?id=6793",
-  "posted": "2026-11-18",
-  "start": "2026-11-18",
-  "end": "2026-12-29",
-  "src": "공식 공지",
-  "period": "",
-  "id": "upbit-662cfc2482",
-  "cat": "기타",
-  "addedAt": "2026-12-17T11:14:27+09:00",
+  "curated": true,
   "period_kst": "2026-11-18 00:00 ~ 2026-12-29 23:59 (KST)",
-  "period_basis": "공지 원문 (시각 포함)",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "[신규 전용] 공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
-   "risks": [
-    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
-    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
-   ],
-   "reasons": [
-    "신규 사용자 전용 조건 있음",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
-   "auto": true,
-   "rule": true,
-   "at": "2026-12-17 11:14"
-  }
+  "period_basis": "공지 원문 (시각 포함)"
  },
  {
   "id": "gate-prediction-newuser",
@@ -1567,6 +1723,50 @@
   "curated": true
  },
  {
+  "summary": "공지사항 - No.1 가상자산 플랫폼, 빗썸 공지사항 이벤트 대한민국 거래 점유율 1위 기념 - 다시 오신 고객님께 드리는 100% 당첨 랜덤박스! 2026-11-20 19:05:16 공유하기 안녕하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "bithumb",
+  "title": "대한민국 거래 점유율 1위 기념 - 다시 오신 고객님께 드리는 100% 당첨 랜덤박스!",
+  "url": "https://feed.bithumb.com/notice/1655754",
+  "posted": "2026-11-20",
+  "start": "2026-11-20",
+  "end": "2026-12-31",
+  "src": "공식 공지",
+  "period": "2026-11-20 ~ 2026-12-31",
+  "id": "bithumb-5f88907a76",
+  "cat": "기타",
+  "addedAt": "2026-12-17T11:45:13+09:00",
+  "period_basis": "공지 원문",
+  "period_kst": "2026-11-20 ~ 2026-12-31 (공지에 시각 표기 없음)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "비추천",
+   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "steps": [
+    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+   ],
+   "capital": "순위권 거래량 × 수수료율 × 2",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [
+    "순위 보상 위주, 최소 과제 보상 확인 안 됨",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
+  },
+  "tries": 1
+ },
+ {
   "id": "bybit-stock-buzz-ai",
   "ex": "bybit",
   "cat": "거래대회",
@@ -1663,13 +1863,14 @@
    ],
    "auto": true,
    "rule": true,
+   "v": 3,
    "daily": {
     "amt": 0.684932,
     "unit": "USDC"
    },
-   "at": "2026-12-17 11:14"
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "Up to 5% APR",
   "detail": [
    {
@@ -1807,9 +2008,10 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "Up to 3,200,000 USDT Individual Showdown: Up to",
   "detail": [
    {
@@ -1823,6 +2025,76 @@
   "start": "2026-11-20",
   "end": "2026-12-31",
   "period": "2026-11-20 09:00 ~ 2026-12-31 09:00 (KST)"
+ },
+ {
+  "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s USDT Spark (X Layer) reward campaign Published on Nov 27, 2026 7 min read Onchain Earn’s USDT Spark (X Layer) reward campaign will run from 00:00 UTC…",
+  "reward": "up to 6% APR",
+  "eligibility": "",
+  "how": "During the campaign, subscribe a minimum of 1 USDT to the Spark (X Layer) in Onchain Earn to qualify for bonus rewards.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "(extended) Subscription crypto Prize pool 0: 00 am UTC on November 27 , 2026",
+     "0:00 am UTC on January 1, 2027 USDT 100,000 USDT Campaign rules"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "During the campaign, subscribe a minimum of 1 USDT to the Spark (X Layer) in Onchain Earn to qualify for bonus rewards.",
+     "Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards up to 6% APR Distribution method : Bonus USDT…",
+     "First reward will be paid on Nov 28, 2026.",
+     "Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "The USDT Spark (X Layer) bonus reward campaign starts on November 27, 2026, 00:00 UTC and ends on January 1, 2027, 00:00 UTC (the “ campaign period” ).",
+     "By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Condit…",
+     "Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to clause…",
+     "OKX reserves the right to apply risk control and reward adjustment mechanisms to ensure fair and sustainable distri"
+    ]
+   }
+  ],
+  "ex": "okx",
+  "title": "Onchain Earn’s USDT Spark (X Layer) reward campaign",
+  "url": "https://www.okx.com/help/onchain-earns-usdt-spark-x-layer-reward-campaign",
+  "posted": "2026-11-27",
+  "src": "공식 공지",
+  "id": "okx-547a67b66d",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T11:14:21+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "추천",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 6%",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "예치금 × 6% × 일수/365 (공지 최대 이율 기준)",
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최대 연이율 6% (상한은 공지 확인)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
+  },
+  "tries": 1,
+  "period_kst": "2026-11-27 09:00 ~ 2027-01-01 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-11-27",
+  "end": "2027-01-01",
+  "period_basis": "공지 원문 (시각 포함)"
  },
  {
   "id": "gate-gen-launchpool",
@@ -1927,22 +2199,25 @@
   "period_basis": "공식 API",
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음 (공지 최고 연 4.79%)",
    "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
+    "풀별 연이율·1인 한도 확인 (상세 탭)",
+    "USDT 등 스테이블 풀 위주로 한도까지 예치",
+    "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"
    ],
-   "capital": "",
+   "capital": "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
+    "보상 토큰 가격 급락",
+    "풀 참여자 증가로 실제 연이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [],
+   "reasons": [
+    "런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수"
+   ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   }
  },
  {
@@ -2179,9 +2454,10 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "Up to 13% APR",
   "detail": [
    {
@@ -2303,9 +2579,10 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2,
+  "tries": 3,
   "reward": "거래 수수료 무료 (대상 거래쌍·기간 한정)",
   "how": "Once USDG/USDT goes live: Log in to your Bybit account and open Spot trading. Search for USDG/USDT .",
   "detail": [
@@ -2327,14 +2604,79 @@
   "period_kst": "2026-12-14 ~ 2027-01-14 (공지에 시각 표기 없음)"
  },
  {
+  "ex": "okx",
+  "title": "OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT",
+  "url": "https://www.okx.com/help/okx-hold-to-earn-hold-select-tokenised-stocks-to-share-500000-usdt",
+  "posted": "2026-12-14",
+  "src": "공식 공지",
+  "id": "okx-6ef701874d",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-17T08:11:03+09:00",
+  "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT Published on Dec 15, 2026 9 min read Hold to Earn is a promotional rewards programme under Fl…",
+  "reward": "Share 500,000 USDT",
+  "eligibility": "",
+  "how": "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "15 December 2026, 00:00 – 14 January 2027, 00:00 (UTC) Total"
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "5 00,000 USDT Pool information Item Details Eligible assets xSPY xANT xSKHY xCRCL xMSTR xSPCX xSNDK xMU xQQQ xGOOGL xINTC xTSLA xNVDA xAMZN xAAPL xMETA Eligible…",
+     "Reward asset USDT Reward mode Share of a daily reward pool Minimum daily qualifying holding value USD 100 Maximum rewards per user per UTC day 650 USDT All elig…",
+     "They are not separate subscription pools."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
+     "Enrollment must be successful before you can be considered for rewards; holding an eligible asset alone does not enroll you automatically.",
+     "Rewards start from 00:00:00 UTC on the next UTC day after successful enrollment.",
+     "No rewards accrue for the UTC day on which you enroll."
+    ]
+   }
+  ],
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "대상 코인을 이미 보유 중이면 그대로 두고 참여 — 보상 받으려고 새로 사는 건 가격 위험이 더 큼",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "최소 보유 100 USD 이상 유지 · 1인 최대 650 USDT /일",
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "보유형: 최소 100 USD, 보상은 보유 비중으로 일별 분배"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
+  },
+  "tries": 1,
+  "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-15",
+  "end": "2027-01-14",
+  "period_basis": "공지 원문 (시각 포함)"
+ },
+ {
   "ex": "bybit",
   "title": "Fiat-to-Crypto Frenzy: Complete Simple Tasks for a Chance to Win a Share of 80,000 USDT",
   "url": "https://announcements.bybit.com/en/article/fiat-to-crypto-frenzy-complete-simple-tasks-for-a-chance-to-win-a-share-of-80-000-usdt--art9bfd4ee5f492/?category=latest_activities",
   "posted": "2026-12-16",
-  "start": "2026-11-05",
-  "end": "2027-03-30",
   "src": "공식 공지",
-  "period": "2026-11-05 ~ 2027-03-30 (공지 기준 시간대는 원문 확인)",
   "id": "bybit-99a50706ab",
   "cat": "거래대회",
   "addedAt": "2026-12-16T21:00:24+09:00",
@@ -2342,24 +2684,32 @@
   "rules": [],
   "strategy": {
    "verdict": "소액만",
-   "summary": "순위권은 대형 거래자 몫 — 최소 거래량 과제·참가자 균등 보상만 손익 계산 후 참여",
+   "summary": "[신규 전용] 최소 과제 20.00 USDT 거래만 채우고 순위 경쟁은 피하기",
    "steps": [
-    "공지에서 등록 버튼 클릭 (등록 전 거래는 대부분 무효)",
-    "최소 과제 거래량과 그 보상을 확인",
-    "예상 수수료(거래대금 × 수수료율 × 2) < 보상이면 최소 과제만 수행",
-    "레버리지 상품이면 1배로, 지정가(메이커) 주문 위주"
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 20.00 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
    ],
-   "capital": "거래대금 × 수수료율 × 2(왕복)가 곧 비용",
+   "capital": "비용 ≈ 20.00 USDT × 내 수수료율 × 2(왕복)",
    "risks": [
-    "순위 경쟁 시 수수료가 보상 초과",
-    "선착순 소진",
+    "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
+    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
+    "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
+   "reasons": [
+    "공지 최소 거래량 20.00 USDT",
+    "신규 사용자 전용 조건 있음",
+    "선착순 — 늦으면 보상 소진",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
    "auto": true,
-   "at": "2026-12-17 00:26"
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 1,
+  "tries": 2,
   "reward": "Share of 80,000 USDT",
   "how": "Step 1: Create a new Bybit account and complete Identity Verification. Sign Up Now Step 2: Go to Rewards Hub and complete tasks to earn USDT bonuses and lucky d…",
   "detail": [
@@ -2379,17 +2729,18 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "period_kst": "2026-11-05 19:00 ~ 2027-03-31 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-11-05",
+  "end": "2027-03-31",
+  "period_basis": "공지 원문 (시각 포함)"
  },
  {
   "ex": "coinone",
   "title": "[12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요!",
   "url": "https://coinone.co.kr/info/notice/6058",
   "posted": "2026-12-17",
-  "start": "2026-07-29",
-  "end": "2027-07-28",
   "src": "공식 공지",
-  "period": "2026-07-29 ~ 2027-07-28",
   "id": "coinone-d0e9d66258",
   "cat": "기타",
   "addedAt": "2026-12-17T10:13:09+09:00",
@@ -2401,27 +2752,38 @@
   "detail": [],
   "excerpt": true,
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "verdict": "소액만",
+   "summary": "최소 과제 5,000 원 거래만 채우고 순위 경쟁은 피하기",
    "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 5,000 원만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
    ],
-   "capital": "공지 확인 필요",
-   "risks": [],
+   "capital": "비용 ≈ 5,000 원 × 내 수수료율 × 2(왕복)",
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [
+    "공지 최소 거래량 5,000 원"
+   ],
    "auto": true,
-   "at": "2026-12-17 10:13"
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2
+  "tries": 3,
+  "start": "2026-07-29",
+  "end": "2027-07-28",
+  "period": "2026-07-29 ~ 2027-07-28"
  },
  {
   "ex": "coinone",
   "title": "코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요",
   "url": "https://coinone.co.kr/info/notice/6055",
   "posted": "2026-12-17",
-  "start": "2026-12-04",
-  "end": "2027-12-03",
   "src": "공식 공지",
-  "period": "2026-12-04 ~ 2027-12-03",
   "id": "coinone-7714febb52",
   "cat": "기타",
   "addedAt": "2026-12-17T10:13:08+09:00",
@@ -2434,16 +2796,28 @@
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
    "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
    ],
-   "capital": "공지 확인 필요",
-   "risks": [],
+   "capital": "소액 입금·첫 거래 수수료",
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
    "auto": true,
-   "at": "2026-12-17 10:13"
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 2
+  "tries": 3,
+  "start": "2026-12-04",
+  "end": "2027-12-03",
+  "period": "2026-12-04 ~ 2027-12-03"
  },
  {
   "summary": "Markets have changed. So have the tools.",
@@ -2466,10 +2840,7 @@
   "title": "[WSOT 2026 Livestream] Trade the Future with Bybit AI: Share 4,900 USDT Worth of Red Packet + Apple Product Rewards",
   "url": "https://announcements.bybit.com/en-US/article/wsot-2026-livestream-trade-the-future-with-bybit-ai-share-4-900-usdt-worth-of-red-packet-apple-produ--artb659833dcbac/",
   "posted": "2026-11-16",
-  "start": "",
-  "end": "",
   "src": "공식 공지",
-  "period": "",
   "id": "bybit-7bc079f013",
   "cat": "거래대회",
   "addedAt": "2026-12-17T11:14:09+09:00",
@@ -2493,332 +2864,13 @@
    ],
    "auto": true,
    "rule": true,
-   "at": "2026-12-17 11:14"
-  }
- },
- {
-  "id": "upbit-coin-moeugi-1jo",
-  "ex": "upbit",
-  "cat": "적립식",
-  "title": "코인모으기 1조 돌파 기념 — 4주 코인모으기·어워즈 (최대 200만원 BTC)",
-  "start": "2026-11-19",
-  "end": "",
-  "posted": "2026-11-19",
-  "url": "https://www.tokenpost.kr/news/blockchain/440426",
-  "src": "언론 보도(토큰포스트) — 종료일은 업비트 공지 확인 필요",
-  "reward": "4주 랜덤박스 1,305명(100만원 BTC 5명·5천원 300명·1천원 1,000명) + 신규 전용 101명 + 어워즈 수상자 20만원 BTC",
-  "eligibility": "코인모으기 이용자 (신규 랜덤박스는 2026-11-18 이후 생애 최초 신청자)",
-  "how": "이벤트 페이지 참여 신청 → 주기 '매주', 금액 1만원 이상으로 4회차 완료",
-  "summary": "대상 자산 7종(BTC·ETH·XRP·SOL 등)으로 매주 1만원 이상 4회 모으기를 완료하면 추첨 응모. 신규 이용자는 랜덤박스 1개 추가.",
-  "rules": [
-   "종료일은 업비트 앱 공지에서 확인 (업비트가 해외 서버 접속을 차단)",
-   "5만원 초과 경품은 제세공과금 22%"
-  ],
-  "strategy": {
-   "verdict": "선택",
-   "summary": "비용이 사실상 '매주 1만원 매수'뿐 — BTC 적립 의향이 있으면 공짜 추첨권",
-   "steps": [
-    "업비트 이벤트 페이지에서 참여 신청",
-    "코인모으기: BTC, 매주, 1만원 설정 (최소 조건)",
-    "4회차 완료 확인 후 자동 응모",
-    "처음 이용이면 신규 랜덤박스까지 중복 노림"
-   ],
-   "capital": "총 4만원 매수(자산으로 보유) + 매수 수수료",
-   "risks": [
-    "당첨 확률 낮음 — 기대값은 작음",
-    "4주 동안 가격 변동",
-    "종료일 미확인"
-   ],
-   "at": "2026-12-16"
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "addedAt": "2026-12-16T00:00:00Z",
-  "period": "2026-11-19 시작 · 종료일은 업비트 앱 공지에서 확인 (업비트가 해외 서버 접속을 차단해 자동 확인 불가)",
-  "detail": [
-   {
-    "h": "4주 코인모으기",
-    "items": [
-     "주기 '매주', 금액 1만원 이상으로 설정",
-     "이벤트 기간 내 4회차 매수 완료",
-     "대상 자산 7종(BTC·ETH·XRP·SOL 등)",
-     "이벤트 페이지에서 참여 신청 필수"
-    ]
-   },
-   {
-    "h": "랜덤박스(추첨)",
-    "items": [
-     "100만원 상당 BTC 5명",
-     "5천원 상당 BTC 300명",
-     "1천원 상당 BTC 1,000명"
-    ]
-   },
-   {
-    "h": "신규 전용 랜덤박스",
-    "items": [
-     "2026-11-18 이후 코인모으기 생애 최초 신청자가 4주 달성 시 1개 추가",
-     "100만원 BTC 1명 · 5천원 BTC 100명"
-    ]
-   },
-   {
-    "h": "코인모으기 어워즈",
-    "items": [
-     "누적 매수액 1위, 최초 신청·체결자 등 기록 기반 선정",
-     "각 20만원 상당 BTC"
-    ]
-   },
-   {
-    "h": "유의",
-    "items": [
-     "5만원 초과 경품은 제세공과금 22%"
-    ]
-   }
-  ],
-  "curated": true
- },
- {
-  "summary": "OKX Support center Announcements Earn and Loan Article Put your tokenized stocks to work: Simple Earn and Flexible Loan now supports tokenized stocks Published on Nov 19, 2026 4 min read Main takeaways Subscribe supporte…",
-  "reward": "",
-  "eligibility": "",
-  "how": "To earn interest under Simple Earn Go to Simple Earn . Choose a supported tokenized stock.",
-  "rules": [],
-  "detail": [
-   {
-    "h": "유의사항",
-    "items": [
-     "Balances used as collateral cannot also earn Simple Earn interest.",
-     "Redemptions, repayment, and other transactions involving tokenized stocks may be suspended or temporarily unavailable during certain corporate actions, as expla…"
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "To earn interest under Simple Earn Go to Simple Earn .",
-     "Choose a supported tokenized stock.",
-     "Review the rate and product terms, enter your subscription amount and confirm.",
-     "To borrow tokenized stocks under Flexible Loan Go to Loan ."
-    ]
-   }
-  ],
-  "ex": "okx",
-  "title": "Put your tokenized stocks to work: Simple Earn and Flexible Loan now supports tokenized stocks",
-  "url": "https://www.okx.com/help/put-your-tokenized-stocks-to-work-simple-earn-and-flexible-loan-now-supports-tokenized-stocks",
-  "posted": "2026-11-19",
+  "tries": 1,
   "start": "",
   "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "okx-2fc48a487c",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-17T11:14:22+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "",
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "at": "2026-12-17 11:14"
-  }
- },
- {
-  "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s USDT Spark (X Layer) reward campaign Published on Nov 27, 2026 7 min read Onchain Earn’s USDT Spark (X Layer) reward campaign will run from 00:00 UTC…",
-  "reward": "up to 6% APR",
-  "eligibility": "",
-  "how": "During the campaign, subscribe a minimum of 1 USDT to the Spark (X Layer) in Onchain Earn to qualify for bonus rewards.",
-  "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "(extended) Subscription crypto Prize pool 0: 00 am UTC on November 27 , 2026",
-     "0:00 am UTC on January 1, 2027 USDT 100,000 USDT Campaign rules"
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "During the campaign, subscribe a minimum of 1 USDT to the Spark (X Layer) in Onchain Earn to qualify for bonus rewards.",
-     "Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards up to 6% APR Distribution method : Bonus USDT…",
-     "First reward will be paid on Nov 28, 2026.",
-     "Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period."
-    ]
-   },
-   {
-    "h": "유의사항",
-    "items": [
-     "The USDT Spark (X Layer) bonus reward campaign starts on November 27, 2026, 00:00 UTC and ends on January 1, 2027, 00:00 UTC (the “ campaign period” ).",
-     "By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Condit…",
-     "Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to clause…",
-     "OKX reserves the right to apply risk control and reward adjustment mechanisms to ensure fair and sustainable distri"
-    ]
-   }
-  ],
-  "ex": "okx",
-  "title": "Onchain Earn’s USDT Spark (X Layer) reward campaign",
-  "url": "https://www.okx.com/help/onchain-earns-usdt-spark-x-layer-reward-campaign",
-  "posted": "2026-11-27",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "okx-547a67b66d",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-17T11:14:21+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "추천",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 6%",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "예치금 × 6% × 일수/365 (공지 최대 이율 기준)",
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "공지 최대 연이율 6% (상한은 공지 확인)"
-   ],
-   "auto": true,
-   "rule": true,
-   "at": "2026-12-17 11:14"
-  }
- },
- {
-  "ex": "okx",
-  "title": "OKX × STRN Trade to Earn: Trade STRN to Share a 1,800,000 STRN Reward Pool",
-  "url": "https://www.okx.com/help/okx-strn-trade-to-earn-trade-strn-to-share-a-1-800-000-strn-reward-pool",
-  "posted": "2026-12-09",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "okx-c4d7114971",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-17T08:11:06+09:00",
-  "summary": "OKX Support center Announcements Latest events Article OKX × STRN Trade to Earn: Trade STRN to Share a 1,800,000 STRN",
-  "reward": "up to 13,000 STRN",
-  "eligibility": "",
-  "how": "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade STRN/USDT spot during…",
-  "rules": [],
-  "detail": [
-   {
-    "h": "보상",
-    "items": [
-     "Published on Dec 9, 2026 5 min read Dear OKX users, OKX is pleased to launch the STRN Trade to Earn campaign.",
-     "Enroll and trade STRN/USDT for a chance to share a total reward pool of 1,800,000 STRN!"
-    ]
-   },
-   {
-    "h": "기간",
-    "items": [
-     "December 9, 2026, 12:30 (UTC) — December 16, 2026, 12:30 (UTC) Join Now Campaign details Item Rule Total rewards 1,800,000 STRN Eligible Spot Trading Pair STRN/…",
-     "Effective volume = Σ (qualifying fill volume × pair multiplier × applicable early-bird multiplier) × cumulative trading-days multiplier.",
-     "Trading pair multiplier All eligible pairs use 1.00×.",
-     "Early-bird multiplier Earlier trades receive a higher multiplier."
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade STRN/USDT spot during…",
-     "The minimum is 2,000 USDT equivalent in cumulative raw trading volume before multipliers.",
-     "Once you meet the minimum, your reward share is based on your effective trading volume.",
-     "Rewards will be distributed by December 19, 2026, 12:30 (UTC)."
-    ]
-   }
-  ],
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
-   "steps": [
-    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료 후 해지·환매 일정 확인"
-   ],
-   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
-   "risks": [
-    "락업 기간 중 출금 불가",
-    "보상 토큰 가격 하락",
-    "거래소 리스크",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 08:11"
-  },
-  "tries": 0
- },
- {
-  "ex": "okx",
-  "title": "OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA",
-  "url": "https://www.okx.com/help/okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
-  "posted": "2026-12-10",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "okx-392f5aaa64",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-17T08:11:05+09:00",
-  "summary": "OKX Support center Announcements Latest events Article OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA Published on Dec 10, 2026 5 min read Dear OKX users, OKX is pleased to launch the ZETA Trade to Earn campaign…",
-  "reward": "up to 22,500 ZETA",
-  "eligibility": "",
-  "how": "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade ZETA/USDT spot during…",
-  "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "December 11, 2026, 06:00 (UTC) — December 17, 2026, 06:00 (UTC) Join Now Campaign details Item Rule Total rewards 3,000,000 ZETA Eligible Spot Trading Pair ZETA…",
-     "Effective volume = Σ (qualifying fill volume × pair multiplier × applicable early-bird multiplier) × cumulative trading-days multiplier.",
-     "Trading pair multiplier All eligible pairs use 1.00×.",
-     "Early-bird multiplier Earlier trades receive a higher multiplier."
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "Go to the campaign page and click “Join Now.” Your enrollment is valid only after the button changes to “Enrolled.” After enrolling, trade ZETA/USDT spot during…",
-     "The minimum is 1,000 USDT equivalent in cumulative raw trading volume before multipliers.",
-     "Once you meet the minimum, your reward share is based on your effective trading volume.",
-     "Rewards are expected by December 20, 2026, 06:00 (UTC)."
-    ]
-   }
-  ],
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
-   "steps": [
-    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료 후 해지·환매 일정 확인"
-   ],
-   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
-   "risks": [
-    "락업 기간 중 출금 불가",
-    "보상 토큰 가격 하락",
-    "거래소 리스크",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "auto": true,
-   "at": "2026-12-17 08:11"
-  },
-  "tries": 0
+  "period": ""
  },
  {
   "id": "binance-academy-btc-quiz",
@@ -2876,66 +2928,43 @@
   "curated": true
  },
  {
-  "ex": "okx",
-  "title": "OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT",
-  "url": "https://www.okx.com/help/okx-hold-to-earn-hold-select-tokenised-stocks-to-share-500000-usdt",
-  "posted": "2026-12-14",
-  "start": "",
-  "end": "",
-  "src": "공식 공지",
-  "period": "",
-  "id": "okx-6ef701874d",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-17T08:11:03+09:00",
-  "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT Published on Dec 15, 2026 9 min read Hold to Earn is a promotional rewards programme under Fl…",
-  "reward": "Share 500,000 USDT",
+  "summary": "공지사항 - No.1 가상자산 플랫폼, 빗썸 공지사항 이벤트 NEW 이젠 '빠른체결'로 안심하고 거래하세요! 빗썸에서 비싸게 사거나 싸게 팔았다면 리워드도 함께 드립니다!",
+  "reward": "",
   "eligibility": "",
-  "how": "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
+  "how": "",
   "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "15 December 2026, 00:00 – 14 January 2027, 00:00 (UTC) Total"
-    ]
-   },
-   {
-    "h": "보상",
-    "items": [
-     "5 00,000 USDT Pool information Item Details Eligible assets xSPY xANT xSKHY xCRCL xMSTR xSPCX xSNDK xMU xQQQ xGOOGL xINTC xTSLA xNVDA xAMZN xAAPL xMETA Eligible…",
-     "Reward asset USDT Reward mode Share of a daily reward pool Minimum daily qualifying holding value USD 100 Maximum rewards per user per UTC day 650 USDT All elig…",
-     "They are not separate subscription pools."
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
-     "Enrollment must be successful before you can be considered for rewards; holding an eligible asset alone does not enroll you automatically.",
-     "Rewards start from 00:00:00 UTC on the next UTC day after successful enrollment.",
-     "No rewards accrue for the UTC day on which you enroll."
-    ]
-   }
-  ],
+  "detail": [],
+  "ex": "bithumb",
+  "title": "이젠 '빠른체결'로 안심하고 거래하세요! 빗썸에서 비싸게 사거나 싸게 팔았다면 리워드도 함께 드립니다!",
+  "url": "https://feed.bithumb.com/notice/1656232",
+  "posted": "2026-12-16",
+  "src": "공식 공지",
+  "id": "bithumb-aa97397e40",
+  "cat": "기타",
+  "addedAt": "2026-12-17T11:45:12+09:00",
   "excerpt": true,
   "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율이 적용되는 구간 상한까지만, 기간 내 단기 예치",
+   "verdict": "추천",
+   "summary": "평소 하던 거래를 해당 거래쌍·기간으로 옮기면 비용 절감",
    "steps": [
-    "보너스 이율 적용 구간(예치 상한)과 기간 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료 후 해지·환매 일정 확인"
+    "대상 거래쌍·기간 확인",
+    "평소 매매를 대상 거래쌍에서 실행"
    ],
-   "capital": "예치 원금 × 연이율 × 일수/365 로 기대 수익 계산",
+   "capital": "추가 비용 없음",
    "risks": [
-    "락업 기간 중 출금 불가",
-    "보상 토큰 가격 하락",
-    "거래소 리스크",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [
+    "수수료 무료: 추가 비용 없이 혜택"
    ],
    "auto": true,
-   "at": "2026-12-17 08:11"
+   "rule": true,
+   "v": 3,
+   "at": "2026-12-17 11:45"
   },
-  "tries": 0
+  "tries": 1,
+  "start": "",
+  "end": "",
+  "period": ""
  }
 ]
