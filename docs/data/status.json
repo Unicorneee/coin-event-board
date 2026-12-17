@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-17T12:46:27+09:00",
+ "lastRun": "2026-12-17T13:17:28+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
@@ -22,10 +22,15 @@
    "seen": 82,
    "events": 0
   },
+  "bitget_promo": {
+   "ok": true,
+   "seen": 20,
+   "events": 19
+  },
   "gate": {
    "ok": true,
-   "seen": 60,
-   "events": 38
+   "seen": 58,
+   "events": 35
   },
   "okx": {
    "ok": true,
@@ -66,6 +71,6 @@
   "gate": "있음"
  },
  "ollama": "없음: ConnectionError",
- "added": 36,
- "total": 76
+ "added": 27,
+ "total": 89
 }
