@@ -1097,7 +1097,7 @@ def write_fetch_queue(events: list) -> None:
     fails = load_json(DATA / "fetch_failed.json", {})  # Claude가 읽기에 실패한 횟수 (2회 넘으면 제외)
     live = [e for e in events if not e.get("curated") and not (e.get("end") and e["end"] < today)]
     need_body = [e for e in live if not e.get("end") and not e.get("ongoing") and e.get("url") not in bodies
-                 and _fail_n(fails.get(e["url"])) < 2 and not e.get("api_detail")
+                 and _fail_n(fails.get(e["url"])) < 6 and not e.get("api_detail")
                  and (e.get("src") == "공식 API (Gate 공지)" or e.get("tries", 0) >= 2)]
     need_body.sort(key=lambda e: e.get("posted", ""), reverse=True)
     need_title = [e for e in live if not re.search(r"[가-힣]", e.get("title", "")) and e.get("url") not in tko]
@@ -1343,8 +1343,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             skip[url_key(e["url"])] = f"{now_kst():%Y-%m-%d} {e.get('excluded') if isinstance(e.get('excluded'), str) else '중복/종료'}"
     skip = {k: v for k, v in skip.items() if v[:10] >= (now_kst() - dt.timedelta(days=90)).strftime("%Y-%m-%d")}
     save_json(SKIP_FILE, skip)
-    write_fetch_queue(events)
     events = [e for e in events if (not e.get("end") or e["end"] >= drop_before) and not e.get("excluded")]
+    write_fetch_queue(events)  # 제외 처리 뒤에 만들어야 제외된 공지가 대기열에 안 들어감
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:
         status["logos"] = ensure_logos()
@@ -1357,6 +1357,12 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         status["ollama"] = f"없음: {type(e).__name__}"
     status["added"] = len(fresh)
     status["total"] = len(events)
+    try:  # 자동 점검: 겉으로 성공했지만 내용이 틀린 경우를 잡아 상태에 남김
+        import audit
+        status["audit"] = audit.run(events, status, load_json(QUEUE_FILE, {}), load_json(DATA / "fetch_failed.json", {}),
+                                    now_kst().strftime("%Y-%m-%d"))
+    except Exception as e:  # noqa: BLE001
+        status["audit"] = {"ok": False, "issues": [f"점검 오류: {type(e).__name__}: {str(e)[:100]}"]}
     save_json(EVENTS_FILE, events)
     save_json(STATUS_FILE, status)
     return events, fresh, status

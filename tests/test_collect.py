@@ -114,3 +114,8 @@ C.save_json(C.EVENTS_FILE, {"events": _ev} if False else _ev)
 _e2, _, _ = C.collect({}, fetch_detail=lambda u, ex="": "Trade at least 100 USDT to share the pool.")
 assert [e for e in _e2 if e["id"] == "x1"][0]["strategy"].get("v") == AZ2.VERSION, "버전 재분석 안 됨"
 print("규칙 버전 재분석 통과")
+import audit
+_a = audit.run([{"id": "a", "ex": "x", "url": "u1", "title": "Earn Up to 5 USDT", "end": "2099-01-02", "period_kst": "2099-01-01 00:00 ~ 2099-01-03 00:00 (KST)",
+                 "strategy": {"summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백", "verdict": "선택"}}], {"sources": {}}, {}, {}, "2026-12-18")
+assert not _a["ok"] and any("불일치" in i for i in _a["issues"]) and any("캐시백" in i for i in _a["issues"]), _a
+print("자동 점검 통과")

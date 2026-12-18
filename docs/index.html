@@ -272,6 +272,10 @@ function health(){
  const rows=Array.from(new Set([...Object.keys(SRC),...Object.keys(src)])).map(k=>{const s=src[k];return `<li><b>${SRC[k]||k}</b> — ${!s?"아직 실행 전":s.ok?`정상 (공지 ${s.seen}건 중 이벤트 ${s.events}건)`:`실패: ${esc(s.error)}`}</li>`}).join("");
  p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button><h2>수집 상태</h2>
  <p class="per">${status&&status.lastRun?"마지막 실행 "+esc(new Date(status.lastRun).toLocaleString("ko-KR")):"실행 기록 없음"} · 전체 ${events.length}건</p>
+ ${(()=>{const a=(status||{}).audit;if(!a)return "";const ok=a.ok;return `<div class="blk"><h4>${ok?"✅ 자동 점검 통과":"⚠️ 자동 점검 — 확인 필요 "+(a.issues||[]).length+"건"}</h4>
+  <p class="src">기간 확인 ${a.period_ok}/${a.auto}건 · 읽기 대기열 본문 ${a.queue_bodies}건·제목 ${a.queue_titles}건</p>
+  ${(a.issues||[]).length?`<ul>${li(a.issues)}</ul>`:""}${(a.notes||[]).length?`<p class="src">참고: ${esc(a.notes.join(" / "))}</p>`:""}
+  ${(a.no_period||[]).length?`<p class="src">기간 미확인: ${esc(a.no_period.join(" / "))}</p>`:""}</div>`})()}
  <div class="blk"><h4>거래소별 검토 상태 (진행 중 이벤트)</h4><table class="qtab"><tr><th>거래소</th><th>건수</th><th>기간</th><th>본문</th><th>분석</th><th>완료</th></tr>${qtab()}</table>
  <p class="src" style="margin-top:6px">카드 표시 — 기간: 시각(시각까지 확인)·날짜(날짜만)·상시 / 본문: 읽음·요약(목록 요약만) / 분석: 조건(공지 조건을 규칙으로 읽음)·직접(직접 정리)·템플릿. 초록=확인, 노랑=부분, 빨강=없음.<br>표 기준 — 기간: 시각까지 확인·날짜만·상시를 확인으로 셈 · 본문: 공지 본문을 읽어 상세를 만든 건 · 분석: 공지 조건을 규칙으로 읽은 전략(직접 정리 포함) · 완료: 셋 모두 충족</p></div>
  <div class="blk"><h4>수집 경로</h4><ul>${rows}</ul></div>
