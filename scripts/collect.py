@@ -1082,6 +1082,26 @@ def _tokens(t: str) -> set:
     return set(re.findall(r"[0-9a-z가-힣]{2,}|\b\d+\b", low))
 
 
+QUEUE_FILE = DATA / "fetch_queue.json"  # Claude 예약 작업이 처리할 목록 (수집기가 매번 다시 만듦)
+
+
+def write_fetch_queue(events: list) -> None:
+    """자동 수집으로 기간을 못 채운 공지(본문)와 한글 제목이 없는 공지(제목)를 정확한 목록으로 남긴다."""
+    today = now_kst().strftime("%Y-%m-%d")
+    bodies = load_json(BODIES_FILE, {})
+    tko = load_json(DATA / "titles_ko.json", {})
+    fails = load_json(DATA / "fetch_failed.json", {})  # Claude가 읽기에 실패한 횟수 (2회 넘으면 제외)
+    live = [e for e in events if not e.get("curated") and not (e.get("end") and e["end"] < today)]
+    need_body = [e for e in live if not e.get("end") and not e.get("ongoing") and e.get("url") not in bodies
+                 and fails.get(e["url"], 0) < 2 and not e.get("api_detail")
+                 and (e.get("src") == "공식 API (Gate 공지)" or e.get("tries", 0) >= 2)]
+    need_body.sort(key=lambda e: e.get("posted", ""), reverse=True)
+    need_title = [e for e in live if not re.search(r"[가-힣]", e.get("title", "")) and e.get("url") not in tko]
+    save_json(QUEUE_FILE, {"at": now_kst().isoformat(timespec="seconds"),
+                           "bodies": [{"url": e["url"], "title": e["title"]} for e in need_body[:12]],
+                           "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]]})
+
+
 def title_sim(a: str, b: str) -> float:
     x, y = _tokens(a), _tokens(b)
     # 회차·시즌 번호가 서로 다르면 다른 이벤트 (예: 시즌16 vs 시즌17, Episode 21 vs 22)
@@ -1132,7 +1152,13 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     fresh = []
     cutoff = (now_kst() - dt.timedelta(days=NEW_WINDOW_DAYS)).strftime("%Y-%m-%d")
 
+    prev_status = load_json(STATUS_FILE, {})
     for name, fn in sources.items():
+        if name == "news" and os.environ.get("RUNNER") == "imac":
+            last = (prev_status.get("sources", {}).get("news") or {}).get("at", "")
+            if last and last > (now_kst() - dt.timedelta(hours=3)).isoformat(timespec="seconds"):
+                status["sources"][name] = {**prev_status["sources"]["news"], "skipped": "3시간마다 조회(429 방지)"}
+                continue
         try:
             items = fn()
             if os.environ.get("DEBUG_DIR"):
@@ -1142,7 +1168,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             got = [i for i in items if i.get("url") and i.get("title") and (is_event(i["title"]) or (
                 i.pop("api_event", False) and not REGION_RE.search(" " + i["title"].lower() + " ")
                 and not any(w in i["title"].lower() for w in DONE_WORDS)))]
-            status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got)}
+            status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got), "at": now_kst().isoformat(timespec="seconds")}
         except Exception as e:  # noqa: BLE001
             status["sources"][name] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
             print(f"[{name}] 실패: {e}", file=sys.stderr)
@@ -1313,6 +1339,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             skip[url_key(e["url"])] = f"{now_kst():%Y-%m-%d} {e.get('excluded') if isinstance(e.get('excluded'), str) else '중복/종료'}"
     skip = {k: v for k, v in skip.items() if v[:10] >= (now_kst() - dt.timedelta(days=90)).strftime("%Y-%m-%d")}
     save_json(SKIP_FILE, skip)
+    write_fetch_queue(events)
     events = [e for e in events if (not e.get("end") or e["end"] >= drop_before) and not e.get("excluded")]
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:
