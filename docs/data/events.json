@@ -1043,7 +1043,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T15:54:23+09:00",
+  "addedAt": "2026-12-18T16:24:43+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1064,7 +1064,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 15:54"
+   "at": "2026-12-18 16:24"
   }
  },
  {
@@ -2514,7 +2514,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 627명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 632명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2533,7 +2533,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T15:54:23+09:00",
+  "addedAt": "2026-12-18T16:24:43+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2554,7 +2554,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 15:54"
+   "at": "2026-12-18 16:24"
   }
  },
  {
@@ -3900,7 +3900,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2542명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2553명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3919,7 +3919,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T15:54:23+09:00",
+  "addedAt": "2026-12-18T16:24:43+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3940,7 +3940,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 15:54"
+   "at": "2026-12-18 16:24"
   }
  },
  {
@@ -6706,6 +6706,49 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 14:53"
+  }
+ },
+ {
+  "summary": "Exclusive stock futures comeback rewards are here for a limited time. Complete your first trade to claim 10 USDT, and unlock even more rewards through daily check-ins and cumulative trading volume, wi...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Stock Futures Comeback Rewards: Return to Trading and Unlock NVDA Position Airdrops",
+  "url": "https://www.gate.com/announcements/article/103390",
+  "posted": "2026-12-18",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-0b05d48e06",
+  "cat": "에어드롭·보유",
+  "addedAt": "2026-12-18T16:24:43+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "원금 변동이 작은 스테이블코인 풀 우선 — 보상 토큰은 수령 즉시 매도 여부 판단",
+   "steps": [
+    "풀별 조건(최근 거래량 요건 등) 확인",
+    "USDT 등 스테이블 풀에 예치",
+    "보상 토큰 가격 추이를 보며 분할 매도"
+   ],
+   "capital": "예치 원금 (대부분 언제든 해지 가능)",
+   "must": false,
+   "risks": [
+    "신규 토큰 급락",
+    "참여 조건 미충족 시 보상 없음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "예치·보유형 에어드롭: 원금은 유지되고 보상 토큰 가격이 변수"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-18 16:24"
   }
  }
 ]
