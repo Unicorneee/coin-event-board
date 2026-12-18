@@ -1,50 +1,5 @@
 [
  {
-  "summary": "KOR Launchpool — 30일간 예치하면 KOR 보상을 시간 단위로 나눠 받는 이벤트.",
-  "reward": "총 36,000,000 KOR (예치 비례 배분)",
-  "eligibility": "거래량 조건 없음 (공식 API 기준)",
-  "how": "게이트 Launchpool 페이지에서 원하는 풀에 예치",
-  "rules": [],
-  "detail": [
-   {
-    "h": "예치 풀 (공식 API 실시간)",
-    "items": [
-     "USDT 예치 풀 — 연 1.38% · 1인 최대 1,500,000 USDT",
-     "GT 예치 풀 — 연 0.31% · 1인 최대 6,800 GT",
-     "KOR 예치 풀 — 연 133.17% · 1인 최대 500,000 KOR"
-    ]
-   }
-  ],
-  "ex": "gate",
-  "title": "Launchpool: KOR 예치하고 KOR 받기",
-  "url": "https://www.gate.com/launchpool?pid=556",
-  "posted": "2026-11-04",
-  "start": "2026-11-04",
-  "end": "2026-12-04",
-  "src": "공식 API (Gate Launchpool)",
-  "period": "2026-11-04 ~ 2026-12-04",
-  "cat": "런치풀",
-  "api_detail": true,
-  "api_event": true,
-  "id": "gate-26e5a04977",
-  "addedAt": "2026-12-17T11:14:15+09:00",
-  "period_basis": "공식 API",
-  "strategy": {
-   "verdict": "종료",
-   "summary": "이미 종료된 이벤트",
-   "steps": [],
-   "capital": "",
-   "risks": [],
-   "reasons": [
-    "종료일 2026-12-04 경과"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 12,
-   "at": "2026-12-18 11:20"
-  }
- },
- {
   "summary": "OKX Support center Announcements Latest events Article OKX × NVDA Perpetual Trade-to-Earn: Trade to Share 100,000 USDT Published on Nov 27, 2026 5 min read Dear OKX users, The NVDAUSDT Trade-to-Earn campaign is coming so…",
   "reward": "up to 1,500 USDT",
   "eligibility": "",
@@ -2470,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 722명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 728명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2489,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T23:30:49+09:00",
+  "addedAt": "2026-12-19T00:01:12+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2510,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 23:30"
+   "at": "2026-12-19 00:01"
   }
  },
  {
@@ -3974,7 +3929,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2850명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2867명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3993,7 +3948,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T23:30:49+09:00",
+  "addedAt": "2026-12-19T00:01:12+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4014,7 +3969,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 23:30"
+   "at": "2026-12-19 00:01"
   }
  },
  {
