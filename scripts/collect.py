@@ -1085,6 +1085,10 @@ def _tokens(t: str) -> set:
 QUEUE_FILE = DATA / "fetch_queue.json"  # Claude 예약 작업이 처리할 목록 (수집기가 매번 다시 만듦)
 
 
+def _fail_n(v) -> int:
+    return v.get("n", 0) if isinstance(v, dict) else int(v or 0)
+
+
 def write_fetch_queue(events: list) -> None:
     """자동 수집으로 기간을 못 채운 공지(본문)와 한글 제목이 없는 공지(제목)를 정확한 목록으로 남긴다."""
     today = now_kst().strftime("%Y-%m-%d")
@@ -1093,7 +1097,7 @@ def write_fetch_queue(events: list) -> None:
     fails = load_json(DATA / "fetch_failed.json", {})  # Claude가 읽기에 실패한 횟수 (2회 넘으면 제외)
     live = [e for e in events if not e.get("curated") and not (e.get("end") and e["end"] < today)]
     need_body = [e for e in live if not e.get("end") and not e.get("ongoing") and e.get("url") not in bodies
-                 and fails.get(e["url"], 0) < 2 and not e.get("api_detail")
+                 and _fail_n(fails.get(e["url"])) < 2 and not e.get("api_detail")
                  and (e.get("src") == "공식 API (Gate 공지)" or e.get("tries", 0) >= 2)]
     need_body.sort(key=lambda e: e.get("posted", ""), reverse=True)
     need_title = [e for e in live if not re.search(r"[가-힣]", e.get("title", "")) and e.get("url") not in tko]
