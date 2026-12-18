@@ -1024,50 +1024,6 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — OPG 총 111000개 배분. 참여자 1336명",
-  "reward": "총 111000 OPG",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "bybit",
-  "title": "Token Splash: OPG 거래하고 OPG 나눠 받기",
-  "url": "https://www.bybit.com/en/trade/spot/token-splash",
-  "posted": "2026-12-11",
-  "start": "2026-12-11",
-  "end": "2026-12-18",
-  "src": "공식 API (Bybit Token Splash)",
-  "period": "",
-  "period_kst": "2026-12-11 19:00 ~ 2026-12-18 19:00 (KST)",
-  "period_basis": "공식 API (시각 포함)",
-  "cat": "거래량 이벤트",
-  "api_detail": true,
-  "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T18:56:43+09:00",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
-   "steps": [
-    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
-    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
-    "평소 거래를 대상 종목으로"
-   ],
-   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
-   "must": false,
-   "risks": [
-    "수수료가 보상보다 클 수 있음",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "거래량 비례 배분형 (순위 경쟁 아님)"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 12,
-   "at": "2026-12-18 18:56"
-  }
- },
- {
   "rules": [],
   "ex": "bithumb",
   "title": "총 1.9억원 상당, 젠레이어(GEN) 원화마켓 추가 기념 에어드랍 이벤트",
@@ -2514,7 +2470,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 655명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 664명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2533,7 +2489,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T18:56:43+09:00",
+  "addedAt": "2026-12-18T19:27:03+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2554,7 +2510,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 18:56"
+   "at": "2026-12-18 19:27"
   }
  },
  {
@@ -3900,7 +3856,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2632명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2652명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3919,7 +3875,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T18:56:43+09:00",
+  "addedAt": "2026-12-18T19:27:03+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3940,7 +3896,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 18:56"
+   "at": "2026-12-18 19:27"
   }
  },
  {
