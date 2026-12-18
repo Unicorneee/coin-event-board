@@ -1070,7 +1070,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T10:19:12+09:00",
+  "addedAt": "2026-12-18T10:49:50+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1091,7 +1091,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 10:19"
+   "at": "2026-12-18 10:49"
   }
  },
  {
@@ -2467,7 +2467,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 587명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 592명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2486,7 +2486,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T10:19:12+09:00",
+  "addedAt": "2026-12-18T10:49:50+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2507,7 +2507,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 10:19"
+   "at": "2026-12-18 10:49"
   }
  },
  {
@@ -3853,7 +3853,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2404명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2416명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3872,7 +3872,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T10:19:12+09:00",
+  "addedAt": "2026-12-18T10:49:50+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3893,7 +3893,7 @@
    "auto": true,
    "rule": true,
    "v": 11,
-   "at": "2026-12-18 10:19"
+   "at": "2026-12-18 10:49"
   }
  },
  {
@@ -4550,6 +4550,61 @@
    }
   ],
   "body_src": "d4543244e8"
+ },
+ {
+  "rules": [],
+  "ex": "gate",
+  "title": "Gate ETF Christmas Trading Challenge: Climb the Leaderboard, Draw Daily & Share Up to 80,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103379",
+  "posted": "2026-12-17",
+  "src": "공식 API (Gate 공지)",
+  "id": "gate-38c20b112c",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-17T21:33:05+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 10,000 USDT 거래만 채우기 — 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 10,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 10,000 USDT × 내 수수료율 × 2(왕복)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 10,000 USDT",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 11,
+   "at": "2026-12-18 10:49"
+  },
+  "title_ko": "게이트 ETF 크리스마스 트레이딩 챌린지 — 순위 경쟁·매일 추첨, 최대 8만 USDT",
+  "period_kst": "2026-12-17 20:30 ~ 2026-12-31 20:30 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-17",
+  "end": "2026-12-31",
+  "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
+  "reward": "Up to 80,000 USDT",
+  "summary": "Period: December 17, 2026, 11:30 UTC to December 31, 2026, 11:30 UTC. KYC, Join Now.",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 17, 2026, 11:30 UTC to December 31, 2026, 11:30 UTC.",
+     "KYC, Join Now.",
+     "ETF pairs only.",
+     "Leaderboard: minimum 10,000 USDT cumulative ETF volume, top 100 share 30,000 USDT."
+    ]
+   }
+  ],
+  "body_src": "7b414f37f6"
  },
  {
   "rules": [],
@@ -5217,6 +5272,60 @@
     ]
    }
   ]
+ },
+ {
+  "rules": [],
+  "ex": "gate",
+  "title": "Gate CFD Copy Trading Phase 10: Share 55,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103348",
+  "posted": "2026-12-16",
+  "src": "공식 API (Gate 공지)",
+  "id": "gate-40b14c87b3",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-18T05:12:46+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 200 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 200 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 200 USDT × 내 수수료율 × 2(왕복) / 1인 최대 보상 500 USDT",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 200 USDT"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 11,
+   "at": "2026-12-18 10:49"
+  },
+  "title_ko": "게이트 CFD 카피트레이딩 10기 — 5만 5천 USDT 나눠 받기",
+  "period_kst": "2026-12-16 17:00 ~ 2027-01-06 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-16",
+  "end": "2027-01-06",
+  "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
+  "reward": "up to 500 USDT",
+  "summary": "Period: December 16, 2026, 08:00 (UTC) to January 6, 2027, 08:00 (UTC). KYC, Join Now.",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 16, 2026, 08:00 (UTC) to January 6, 2027, 08:00 (UTC).",
+     "KYC, Join Now.",
+     "CFD copy trading.",
+     "Event 1: single copy trade at least 200 USDT pays 100 USDT (500 slots), 500 USDT pays 200 USDT, 1,000 USDT pays 500 USDT, limited slots."
+    ]
+   }
+  ],
+  "body_src": "b65bf60408"
  },
  {
   "rules": [],
@@ -6055,7 +6164,8 @@
    "rule": true,
    "v": 11,
    "at": "2026-12-18 10:19"
-  }
+  },
+  "title_ko": "모나드(MON) 고정 예치 — 이자 보상 3억 4,980만 MON 나눠 받기"
  },
  {
   "rules": [],
@@ -6291,46 +6401,6 @@
   "excerpt": true
  },
  {
-  "summary": "CFD Copy Trading Season 10 offers three ways to earn rewards. Earn tiered rewards based on the amount of a single CFD copy trade.",
-  "reward": "Share 55,000 USDT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Gate CFD Copy Trading Phase 10: Share 55,000 USDT",
-  "url": "https://www.gate.com/announcements/article/103348",
-  "posted": "2026-12-16",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-40b14c87b3",
-  "cat": "거래량 이벤트",
-  "addedAt": "2026-12-18T05:12:46+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 11,
-   "at": "2026-12-18 05:12"
-  },
-  "title_ko": "게이트 CFD 카피트레이딩 10기 — 5만 5천 USDT 나눠 받기"
- },
- {
   "ex": "coinone",
   "title": "[12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요!",
   "url": "https://coinone.co.kr/info/notice/6058",
@@ -6405,51 +6475,6 @@
   "period": "종료일 미정 (별도 공지 시까지)",
   "summary": "등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다. 이전 버전 앱을 사용 중이면 앱을 업데이트한 뒤 참여할 수 있습니다.",
   "excerpt": true
- },
- {
-  "summary": "The Gate ETF Christmas Trading Challenge is live for a limited time. Register and trade any Gate ETF for up to 2,400 USDT in leaderboard rewards.",
-  "reward": "Up to 80,000 USDT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Gate ETF Christmas Trading Challenge: Climb the Leaderboard, Draw Daily & Share Up to 80,000 USDT",
-  "url": "https://www.gate.com/announcements/article/103379",
-  "posted": "2026-12-17",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-38c20b112c",
-  "cat": "거래량 이벤트",
-  "addedAt": "2026-12-17T21:33:05+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 1,000 USDT 거래만 채우기 — 순위 경쟁은 피하기",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 1,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 1,000 USDT × 내 수수료율 × 2(왕복)",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "공지 최소 거래량 1,000 USDT",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 11,
-   "at": "2026-12-17 21:33"
-  },
-  "title_ko": "게이트 ETF 크리스마스 트레이딩 챌린지 — 순위 경쟁·매일 추첨, 최대 8만 USDT"
  },
  {
   "summary": "2026-12-17 16:00 0 0 Share Strike Gold with Tether Gold (XAUT)! 🪙 Buy XAUT with Banxa this December to unlock Mystery Boxes and a chance to win cash vouchers worth up to 50 USDT .",
