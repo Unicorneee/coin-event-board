@@ -2470,7 +2470,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 664명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 676명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2489,7 +2489,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T19:27:03+09:00",
+  "addedAt": "2026-12-18T19:57:41+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2510,7 +2510,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 19:27"
+   "at": "2026-12-18 19:57"
   }
  },
  {
@@ -3856,7 +3856,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2652명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2679명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3875,7 +3875,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T19:27:03+09:00",
+  "addedAt": "2026-12-18T19:57:41+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3896,7 +3896,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 19:27"
+   "at": "2026-12-18 19:57"
   }
  },
  {
@@ -6578,7 +6578,8 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 12:21"
-  }
+  },
+  "title_ko": "ETH 선물×옵션 리워드 2차: 크리스마스 3배 보상, 옵션 체험권 수령"
  },
  {
   "summary": "Exclusive to website users, futures cash rewards are available for a limited time and automatically credited.",
@@ -6615,7 +6616,8 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 13:22"
-  }
+  },
+  "title_ko": "선물 듀얼 상금풀 챌린지: 10,000 USDT 자동 지급, 최대 1,256 USDT 토큰"
  },
  {
   "summary": "n tokens in the Trenches zone to unlock three",
@@ -6662,7 +6664,8 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 14:53"
-  }
+  },
+  "title_ko": "트렌치 7일 출석 스프린트 7기: 로빈후드 체인 출석 지속, 20,000 USDT 분배"
  },
  {
   "summary": "Exclusive stock futures comeback rewards are here for a limited time. Complete your first trade to claim 10 USDT, and unlock even more rewards through daily check-ins and cumulative trading volume, wi...",
@@ -6705,7 +6708,8 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 16:24"
-  }
+  },
+  "title_ko": "주식 선물 컴백 리워드: 복귀 거래하고 NVDA 포지션 에어드롭 받기"
  },
  {
   "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
@@ -6743,7 +6747,8 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 17:25"
-  }
+  },
+  "title_ko": "CFD 거래 재시작: 200 USDx로 복귀, 최대 612 USDT 에어드롭"
  },
  {
   "summary": "The Gate Bots Returning User Campaign Is Live. The more you trade during the campaign, the more rewards you can earn.",
@@ -6783,7 +6788,8 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 18:56"
-  }
+  },
+  "title_ko": "복귀 유저 리워드 16: 상위 그리드 봇으로 거래 재시작"
  },
  {
   "summary": "Gate ETF Chip Boost Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT.",
@@ -6826,6 +6832,7 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 18:56"
-  }
+  },
+  "title_ko": "Gate ETF 칩 부스트 보너스: ETF 신규·선물 포인트·주식·VIP5+ 대상"
  }
 ]
