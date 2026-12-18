@@ -1043,7 +1043,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T14:23:22+09:00",
+  "addedAt": "2026-12-18T14:53:42+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1064,7 +1064,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 14:23"
+   "at": "2026-12-18 14:53"
   }
  },
  {
@@ -2514,7 +2514,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 615명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 616명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2533,7 +2533,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T14:23:22+09:00",
+  "addedAt": "2026-12-18T14:53:42+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2554,7 +2554,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 14:23"
+   "at": "2026-12-18 14:53"
   }
  },
  {
@@ -3900,7 +3900,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2510명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2519명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3919,7 +3919,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T14:23:22+09:00",
+  "addedAt": "2026-12-18T14:53:42+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3940,7 +3940,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 14:23"
+   "at": "2026-12-18 14:53"
   }
  },
  {
@@ -6659,6 +6659,53 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 13:22"
+  }
+ },
+ {
+  "summary": "n tokens in the Trenches zone to unlock three",
+  "reward": "Share 20,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Returning User Exclusive, Daily Check-in, and Tradin..."
+    ]
+   }
+  ],
+  "ex": "gate",
+  "title": "Trenches 7-Day Check-in Sprint Phase 7: Robinhood Chain Check-ins Continue, Share 20,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103387",
+  "posted": "2026-12-18",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-6efda39adf",
+  "cat": "기타",
+  "addedAt": "2026-12-18T14:53:42+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청만으로 랜덤박스 등 수령, 아니면 패스",
+   "steps": [
+    "대상 조건(최근 거래 이력·가입 시점) 확인",
+    "대상이면 신청 후 지급된 보상의 오픈 조건·기한 확인"
+   ],
+   "capital": "신청만 (오픈 조건에 거래가 붙으면 그 비용)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "휴면·복귀 고객 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-18 14:53"
   }
  }
 ]
