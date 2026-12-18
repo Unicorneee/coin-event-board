@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 11  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 12  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -55,11 +55,28 @@ def extract_times(text: str):
     # "00:00 UTC on Nov 27, 2026" → "Nov 27, 2026 00:00 UTC"
     t = re.sub(r"(\d{1,2}:\d{2}) (UTC(?:[+-]\d{1,2})?|KST) on ([A-Z][a-z]{2,8}\.? \d{1,2}),? (20\d\d)", r"\3, \4 \1 \2", t)
     t = re.sub(r"(\d{1,2}:\d{2}) on ([A-Z][a-z]{2,8}\.? \d{1,2}),? (20\d\d)", r"\2, \3 \1", t)  # "19:00 on December 15, 2026"
+
+    def _dmy(m):  # "17 Dec (16:00 UTC)" — 연도 없음 → 올해(6개월 넘게 앞선 달이면 다음 해)
+        mo = MON.get(m.group(2)[:3].lower())
+        if not mo:
+            return m.group(0)
+        now = dt.datetime.now(KST)
+        y = now.year + (1 if mo < now.month - 6 else 0) - (1 if mo > now.month + 6 else 0)
+        return f"{m.group(2)} {m.group(1)}, {y} {m.group(3)} {m.group(4)}"
+    t = re.sub(r"\b(\d{1,2}) ([A-Z][a-z]{2,8})\.? \((\d{1,2}:\d{2}) (UTC(?:[+-]\d{1,2})?|KST)\)", _dmy, t)
     pats = [
         _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+" + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+)?" + _T,
         _ENG + r",? " + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ENG + r",? )?" + _T,
         r"(\d{1,2}) ([A-Z][a-z]{2,8}) (20\d\d),? " + _T + _SEP + r"(?:(\d{1,2}) ([A-Z][a-z]{2,8}) (20\d\d),? )?" + _T,
     ]
+    m1 = re.search(r"(?:streaming on|live on|airs on|stream time|ama time)[:\s]+" + _ENG + r",? " + _T, t, re.I)
+    if m1:
+        g = m1.groups()
+        mo = MON.get(g[0][:3].lower())
+        d0 = _mk(g[2], mo, g[1], g[3], g[4]) if mo else None
+        if d0:
+            off = dt.timedelta(hours=9 - _tz_of(t[m1.start(): m1.end() + 15]))
+            return d0 + off, d0 + off + dt.timedelta(hours=1), _tz_of(t[m1.start(): m1.end() + 15])
     for i, p in enumerate(pats):
         m = re.search(p, t)
         if not m:
