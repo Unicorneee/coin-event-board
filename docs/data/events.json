@@ -1043,7 +1043,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T18:26:22+09:00",
+  "addedAt": "2026-12-18T18:56:43+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1064,7 +1064,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 18:26"
+   "at": "2026-12-18 18:56"
   }
  },
  {
@@ -2514,7 +2514,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 648명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 655명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2533,7 +2533,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T18:26:22+09:00",
+  "addedAt": "2026-12-18T18:56:43+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2554,7 +2554,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 18:26"
+   "at": "2026-12-18 18:56"
   }
  },
  {
@@ -3900,7 +3900,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2614명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2632명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3919,7 +3919,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T18:26:22+09:00",
+  "addedAt": "2026-12-18T18:56:43+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3940,7 +3940,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 18:26"
+   "at": "2026-12-18 18:56"
   }
  },
  {
@@ -6787,6 +6787,89 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 17:25"
+  }
+ },
+ {
+  "summary": "The Gate Bots Returning User Campaign Is Live. The more you trade during the campaign, the more rewards you can earn.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Returning User Rewards 16, Restart Trading With Top Grid Bots",
+  "url": "https://www.gate.com/announcements/article/103394",
+  "posted": "2026-12-18",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-42953932b4",
+  "cat": "기타",
+  "addedAt": "2026-12-18T18:56:43+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청만으로 랜덤박스 등 수령, 아니면 패스",
+   "steps": [
+    "대상 조건(최근 거래 이력·가입 시점) 확인",
+    "대상이면 신청 후 지급된 보상의 오픈 조건·기한 확인"
+   ],
+   "capital": "신청만 (오픈 조건에 거래가 붙으면 그 비용)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "휴면·복귀 고객 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-18 18:56"
+  }
+ },
+ {
+  "summary": "Gate ETF Chip Boost Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT.",
+  "reward": "earn 10 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate ETF Chip Boost Bonuses: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
+  "url": "https://www.gate.com/announcements/article/103393",
+  "posted": "2026-12-18",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-9d6024baba",
+  "cat": "기타",
+  "addedAt": "2026-12-18T18:56:43+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 100 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 100 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 100 USDT × 내 수수료율 × 2(왕복)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 100 USDT"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-18 18:56"
   }
  }
 ]
