@@ -1043,7 +1043,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T12:52:01+09:00",
+  "addedAt": "2026-12-18T13:22:23+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -1064,7 +1064,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 12:52"
+   "at": "2026-12-18 13:22"
   }
  },
  {
@@ -2514,7 +2514,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 604명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 609명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2533,7 +2533,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-18T12:52:01+09:00",
+  "addedAt": "2026-12-18T13:22:23+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2554,7 +2554,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 12:52"
+   "at": "2026-12-18 13:22"
   }
  },
  {
@@ -3900,7 +3900,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2474명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 2489명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3919,7 +3919,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-18T12:52:01+09:00",
+  "addedAt": "2026-12-18T13:22:23+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3940,7 +3940,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-18 12:52"
+   "at": "2026-12-18 13:22"
   }
  },
  {
@@ -6622,6 +6622,43 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-18 12:21"
+  }
+ },
+ {
+  "summary": "Exclusive to website users, futures cash rewards are available for a limited time and automatically credited.",
+  "reward": "Up to 1,256 USDT in Tokens pe",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Futures Dual Prize Pool Challenge: 10,000 USDT Automatically Credited, Up to 1,256 USDT in Tokens pe...",
+  "url": "https://www.gate.com/announcements/article/103384",
+  "posted": "2026-12-18",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-90668515ae",
+  "cat": "기타",
+  "addedAt": "2026-12-18T13:22:23+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-18 13:22"
   }
  }
 ]
