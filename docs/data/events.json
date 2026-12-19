@@ -2425,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 960명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 968명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-19T22:43:20+09:00",
+  "addedAt": "2026-12-19T23:13:40+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-19 22:43"
+   "at": "2026-12-19 23:13"
   }
  },
  {
@@ -3929,7 +3929,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 3526명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 3539명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3948,7 +3948,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-19T22:43:20+09:00",
+  "addedAt": "2026-12-19T23:13:40+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3969,7 +3969,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-19 22:43"
+   "at": "2026-12-19 23:13"
   }
  },
  {
@@ -5227,6 +5227,65 @@
    }
   ],
   "body_src": "08d914ef24"
+ },
+ {
+  "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Playbook AI Just Leveled Up!",
+  "reward": "Get 100% back in vouchers through the on-ramp To celebrate the playbook AI strategy upgrade, Bitget is offering a limited-time on-ramp voucher promotion.",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Get 100% back in vouchers through the on-ramp To celebrate the playbook AI strategy upgrade, Bitget is offering a limited-time on-ramp voucher promotion.",
+     "Start an AI strategy to earn a matching position voucher for a futures grid trading bot and try two types of automated trading.",
+     "Get back what you put in!",
+     "Promotion information Promotion details"
+    ]
+   },
+   {
+    "h": "기간",
+    "items": [
+     "December 17, 2026, 16:00 – December 31, 2026, 15:59 (UTC) Total reward pool 1,000,000 USDT Voucher rebate rate 100% Reward type Position voucher for a futures g…",
+     "On-ramp amount allocated to playbook AI strategies Eligible position voucher for a futures grid trading bot 100 USDT 100 USDT 500 USDT 500 USDT 1,000 USDT 1,000…"
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "Bitget Playbook AI Just Leveled Up! 1M USDT Up for Grabs + 100% Deposit Cashback in Vouchers",
+  "url": "https://www.bitget.com/en/support/articles/12560603903766",
+  "posted": "2026-12-19",
+  "start": "2026-12-18",
+  "end": "2027-01-01",
+  "src": "공식 공지",
+  "period": "",
+  "id": "bitget-a45b70eee8",
+  "cat": "수수료",
+  "addedAt": "2026-12-19T23:13:40+09:00",
+  "period_kst": "2026-12-18 01:00 ~ 2027-01-01 00:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백",
+   "steps": [
+    "이벤트 등록",
+    "대상 가맹점·카테고리에서 결제"
+   ],
+   "capital": "추가 비용 없음 (원래 쓰던 소비 기준)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "캐시백형"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-19 23:13"
+  }
  },
  {
   "rules": [],
