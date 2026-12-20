@@ -1,82 +1,82 @@
 {
- "lastRun": "2026-12-20T21:30:46+09:00",
+ "lastRun": "2026-12-20T22:01:09+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
    "events": 14,
-   "at": "2026-12-20T21:30:46+09:00"
+   "at": "2026-12-20T22:01:09+09:00"
   },
   "bybit": {
    "ok": true,
    "seen": 50,
    "events": 30,
-   "at": "2026-12-20T21:30:46+09:00"
+   "at": "2026-12-20T22:01:09+09:00"
   },
   "bybit_launchpool": {
    "ok": true,
    "seen": 0,
    "events": 0,
-   "at": "2026-12-20T21:30:47+09:00"
+   "at": "2026-12-20T22:01:10+09:00"
   },
   "bybit_splash": {
    "ok": true,
    "seen": 1,
    "events": 1,
-   "at": "2026-12-20T21:30:47+09:00"
+   "at": "2026-12-20T22:01:10+09:00"
   },
   "bybit_puzzle": {
    "ok": true,
    "seen": 1,
    "events": 1,
-   "at": "2026-12-20T21:30:47+09:00"
+   "at": "2026-12-20T22:01:10+09:00"
   },
   "bitget": {
    "ok": true,
    "seen": 82,
    "events": 1,
-   "at": "2026-12-20T21:30:50+09:00"
+   "at": "2026-12-20T22:01:13+09:00"
   },
   "bitget_promo": {
    "ok": true,
    "seen": 20,
    "events": 19,
-   "at": "2026-12-20T21:30:50+09:00"
+   "at": "2026-12-20T22:01:13+09:00"
   },
   "gate": {
    "ok": true,
    "seen": 59,
    "events": 31,
-   "at": "2026-12-20T21:30:51+09:00"
+   "at": "2026-12-20T22:01:14+09:00"
   },
   "okx": {
    "ok": true,
    "seen": 50,
    "events": 27,
-   "at": "2026-12-20T21:30:51+09:00"
+   "at": "2026-12-20T22:01:14+09:00"
   },
   "upbit": {
    "ok": true,
    "seen": 20,
    "events": 6,
-   "at": "2026-12-20T21:30:51+09:00"
+   "at": "2026-12-20T22:01:14+09:00"
   },
   "bithumb": {
    "ok": true,
    "seen": 6,
    "events": 5,
-   "at": "2026-12-20T21:30:51+09:00"
+   "at": "2026-12-20T22:01:14+09:00"
   },
   "coinone": {
    "ok": true,
    "seen": 23,
    "events": 3,
-   "at": "2026-12-20T21:30:51+09:00"
+   "at": "2026-12-20T22:01:14+09:00"
   },
   "news": {
    "ok": false,
-   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%97%85%EB%B9%84%ED%8A%B8%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20when%3A7"
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EA%B3%A0%ED%8C%8D%EC%8A%A4%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20when%3A7"
   }
  },
  "logos": {
