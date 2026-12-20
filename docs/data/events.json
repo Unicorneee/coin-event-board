@@ -2425,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1277명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1281명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-21T07:08:37+09:00",
+  "addedAt": "2026-12-21T07:39:16+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 07:08"
+   "at": "2026-12-21 07:39"
   }
  },
  {
@@ -3929,7 +3929,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4395명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4412명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3948,7 +3948,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-21T07:08:37+09:00",
+  "addedAt": "2026-12-21T07:39:16+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3969,7 +3969,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 07:08"
+   "at": "2026-12-21 07:39"
   }
  },
  {
@@ -4083,7 +4083,7 @@
   "curated": true
  },
  {
-  "summary": "2026-11-02 08:15 6 61874 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
+  "summary": "2026-11-02 08:15 6 61895 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
   "reward": "",
   "eligibility": "",
   "how": "Join Bitget Wealth Radar using your Bitget UID. Participate in strategy sessions, AMAs, and community discussions.",
@@ -4118,7 +4118,7 @@
   "period": "2026-11-02 ~ 2026-12-31",
   "id": "bitget-4c6f779f64",
   "cat": "기타",
-  "addedAt": "2026-12-21T07:08:39+09:00",
+  "addedAt": "2026-12-21T07:39:17+09:00",
   "period_basis": "공지 원문",
   "period_kst": "2026-11-02 ~ 2026-12-31 (공지에 시각 표기 없음)",
   "excerpt": true,
@@ -4137,7 +4137,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 07:08"
+   "at": "2026-12-21 07:39"
   }
  },
  {
@@ -7038,6 +7038,42 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-20 18:29"
+  }
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "bithumb",
+  "title": "빗썸, '익절 더블업' 이벤트…하루 최대 2만원 적립",
+  "url": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQWFNQRk50RXJvbzFLNWZEZTJUcGt1dW1YY0FRQ1NhQVE2ZnF6Q3pqLWh0Wkc2cWRVelJTclBnNF9xQ2Q2Z05UWHA5NE1FOFU1UjMwU05RbHluakdOYnRPUlZPYXhjN0x1LVlrUms0RjJlUmlLcU5uZThrRW5SVW1Ec3dKbGktWlU5a0dpYzhPbThUcUpsakpMaGRBSGNGU3YtZGJKRTBRWHBQSEFoQ19jaGdJaUxOcm5mRl9sZ2RNeGxOczNSNWRrbl85T056d0hPaWlvMGRkWXR3RUdsV0ZzYlpyaWRfTVlmMFROUVRQU3VueFN3Ymo0YUZQb3dtWGUwaHFmRXlFVFZqV1kzaXNZSUtMZEdMdDJvbGxBVG5NblhlVmFqTUpuWEU5cENGWFpyM0hHSmhtX3NUamZqQmFLQUJvcjlRVnNXU2RnUXBZVmdxZ2pRdEtxZENzY0J0NEE2MjFCczJaTTZaYzNmOTRUOUlfcDdKSW95Y0x0VDBaV3A1M29wM202NzJTaHNkRDVkUmlfbGN4ZnM3SThfdEtrMFFLTGtUWDE5NEYwUXdEZjBKNFloT2J5TUE1YXlXbnlOWEY5TWppcHRpNGxfUThTU0JGQl91dVJaRWlXSjNnei1QMjdCTVlMb21ObXdSb2NzOWFoOFVDTm1XTUFnRTlZb2l1MC1ILTNLb2pCVkppbFprdDlrMHp4algzQ2M4ck81ekJjUFE5bTFKRjlPMFpQOFh5TzladzdCbGt6dFg3eE5qZFk4SjFBX3BET1M4WGgzNF9YZnVFMjNHWE5KMUN3eXpQWTB6bjktaW55Q1gyS2k2alZoNTMtV0N5SXB0bmhpdHhnZkdjbnVRdC1peEZWWmpiNjNBV0xlUW4xWlBkNWF4QzJsYkR3cVIybjhRQWhTVkRHUzVPYlN4WmVWbHNMTElSTmhCcDdqQkctemNGZy1sYTA2NU5jM0h4Wnh2X0ZHdzQ5SA?oc=5",
+  "posted": "2026-12-21",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(전자신문)",
+  "period": "",
+  "id": "bithumb-49fb8dd96f",
+  "cat": "기타",
+  "addedAt": "2026-12-21T07:39:26+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-21 07:39"
   }
  }
 ]
