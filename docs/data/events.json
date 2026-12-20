@@ -2425,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1220명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1223명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-21T01:34:28+09:00",
+  "addedAt": "2026-12-21T02:04:48+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 01:34"
+   "at": "2026-12-21 02:04"
   }
  },
  {
@@ -3929,7 +3929,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4224명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4248명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3948,7 +3948,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-21T01:34:28+09:00",
+  "addedAt": "2026-12-21T02:04:48+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3969,7 +3969,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 01:34"
+   "at": "2026-12-21 02:04"
   }
  },
  {
@@ -4081,6 +4081,64 @@
    }
   ],
   "curated": true
+ },
+ {
+  "summary": "2026-11-02 08:15 6 61675 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
+  "reward": "",
+  "eligibility": "",
+  "how": "Join Bitget Wealth Radar using your Bitget UID. Participate in strategy sessions, AMAs, and community discussions.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "Nov 2 – Dec 31, 2026 Five Featured Series Market Radar – Trending assets, market trends, and trading opportunities.",
+     "Trading Strategies – Practical strategies, chart analysis, and risk management.",
+     "Portfolio Strategies (NEW) – Asset allocation, position management, and portfolio optimization.",
+     "Analyst & Trader Spotlight – Live AMAs with analysts and real trading experiences shared by community traders."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Join Bitget Wealth Radar using your Bitget UID.",
+     "Participate in strategy sessions, AMAs, and community discussions.",
+     "Share trading screenshots, strategies, or trade reviews to win rewards.",
+     "Trader Recruitment: Fill out the Google Form for a chance to become a featured guest speaker and share your trading experience and strategies."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series",
+  "url": "https://www.bitget.com/support/articles/12560603899382",
+  "posted": "2026-11-02",
+  "start": "2026-11-02",
+  "end": "2026-12-31",
+  "src": "공식 공지",
+  "period": "2026-11-02 ~ 2026-12-31",
+  "id": "bitget-4c6f779f64",
+  "cat": "기타",
+  "addedAt": "2026-12-21T02:04:49+09:00",
+  "period_basis": "공지 원문",
+  "period_kst": "2026-11-02 ~ 2026-12-31 (공지에 시각 표기 없음)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-21 02:04"
+  }
  },
  {
   "rules": [],
