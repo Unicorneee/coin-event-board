@@ -2425,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1225명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1232명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-21T02:35:09+09:00",
+  "addedAt": "2026-12-21T03:05:30+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 02:35"
+   "at": "2026-12-21 03:05"
   }
  },
  {
@@ -3929,7 +3929,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4260명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4276명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -3948,7 +3948,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-21T02:35:09+09:00",
+  "addedAt": "2026-12-21T03:05:30+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3969,7 +3969,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 02:35"
+   "at": "2026-12-21 03:05"
   }
  },
  {
@@ -4083,7 +4083,7 @@
   "curated": true
  },
  {
-  "summary": "2026-11-02 08:15 6 61694 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
+  "summary": "2026-11-02 08:15 6 61714 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
   "reward": "",
   "eligibility": "",
   "how": "Join Bitget Wealth Radar using your Bitget UID. Participate in strategy sessions, AMAs, and community discussions.",
@@ -4118,7 +4118,7 @@
   "period": "2026-11-02 ~ 2026-12-31",
   "id": "bitget-4c6f779f64",
   "cat": "기타",
-  "addedAt": "2026-12-21T02:35:10+09:00",
+  "addedAt": "2026-12-21T03:05:32+09:00",
   "period_basis": "공지 원문",
   "period_kst": "2026-11-02 ~ 2026-12-31 (공지에 시각 표기 없음)",
   "excerpt": true,
@@ -4137,7 +4137,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 02:35"
+   "at": "2026-12-21 03:05"
   }
  },
  {
