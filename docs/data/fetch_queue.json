@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T21:20:30+09:00",
+ "at": "2026-12-21T21:50:48+09:00",
  "bodies": [
   {
    "url": "https://www.gate.com/announcements/article/103405",
@@ -36,6 +36,10 @@
    "title": "Candybomb Carnival (Episode 24): Trade to share 110,000 USDT"
   },
   {
+   "url": "https://www.binance.com/en/support/announcement/detail/b4cf18c4900e4b1ea5f7c5d24e0ee0a3",
+   "title": "USDT-to-USDC 1:1 (up to 15bps) Conversion, with 4% APR Locked Earn Rewards"
+  },
+  {
    "url": "https://www.binance.com/en/support/announcement/detail/1e96f4bf4800475ba895f6d497be9f2e",
    "title": "Sub-Affiliate Campaign: More Invites, More Mystery Boxes — Stack Up to 1,000 USDC worth of Trading Rewards!"
   },
@@ -66,10 +70,6 @@
   {
    "url": "https://www.gate.com/announcements/article/103415",
    "title": "Gate Convert Lucky Draw: Trade For Streak Draws, Max 888 USDT Each"
-  },
-  {
-   "url": "https://www.binance.com/en/support/announcement/detail/b4cf18c4900e4b1ea5f7c5d24e0ee0a3",
-   "title": "USDT-to-USDC 1:1 (up to 15bps) Conversion, with 4% APR Locked Earn Rewards"
   }
  ]
 }
