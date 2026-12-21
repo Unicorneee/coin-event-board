@@ -1,6 +1,11 @@
 {
- "at": "2026-12-21T13:13:59+09:00",
- "bodies": [],
+ "at": "2026-12-21T13:44:37+09:00",
+ "bodies": [
+  {
+   "url": "https://www.gate.com/announcements/article/103405",
+   "title": "CandyDrop 197th: CandyDrop x Genlayer (GEN), Trade and Invite Friends to Share 2,520,000 GEN"
+  }
+ ],
  "titles": [
   {
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
@@ -9,6 +14,10 @@
   {
    "url": "https://www.bitget.com/support/articles/12560603899382",
    "title": "Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series"
+  },
+  {
+   "url": "https://www.gate.com/announcements/article/103405",
+   "title": "CandyDrop 197th: CandyDrop x Genlayer (GEN), Trade and Invite Friends to Share 2,520,000 GEN"
   }
  ]
 }
