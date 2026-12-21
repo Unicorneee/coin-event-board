@@ -2425,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1376명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1381명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-21T20:19:42+09:00",
+  "addedAt": "2026-12-21T20:50:03+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 20:19"
+   "at": "2026-12-21 20:50"
   }
  },
  {
@@ -3755,50 +3755,6 @@
   ]
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 78명",
-  "reward": "총 1000000 FIGHT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "bybit",
-  "title": "Token Splash: FIGHT 거래하고 FIGHT 나눠 받기",
-  "url": "https://www.bybit.com/en/trade/spot/token-splash",
-  "posted": "2026-12-21",
-  "start": "2026-12-21",
-  "end": "2026-12-29",
-  "src": "공식 API (Bybit Token Splash)",
-  "period": "",
-  "period_kst": "2026-12-21 19:00 ~ 2026-12-29 20:00 (KST)",
-  "period_basis": "공식 API (시각 포함)",
-  "cat": "거래량 이벤트",
-  "api_detail": true,
-  "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-21T20:19:42+09:00",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
-   "steps": [
-    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
-    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
-    "평소 거래를 대상 종목으로"
-   ],
-   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
-   "must": false,
-   "risks": [
-    "수수료가 보상보다 클 수 있음",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "거래량 비례 배분형 (순위 경쟁 아님)"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 12,
-   "at": "2026-12-21 20:19"
-  }
- },
- {
   "summary": "2026-12-21 11:00 0 57 Share Activity : Candybomb Carnival — Trade to Share 110,000 USDT!",
   "reward": "share 110,000 USDT",
   "eligibility": "",
@@ -3867,6 +3823,50 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-21 20:19"
+  }
+ },
+ {
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 98명",
+  "reward": "총 1000000 FIGHT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "bybit",
+  "title": "Token Splash: FIGHT 거래하고 FIGHT 나눠 받기",
+  "url": "https://www.bybit.com/en/trade/spot/token-splash",
+  "posted": "2026-12-21",
+  "start": "2026-12-21",
+  "end": "2026-12-29",
+  "src": "공식 API (Bybit Token Splash)",
+  "period": "",
+  "period_kst": "2026-12-21 19:00 ~ 2026-12-29 20:00 (KST)",
+  "period_basis": "공식 API (시각 포함)",
+  "cat": "거래량 이벤트",
+  "api_detail": true,
+  "id": "bybit-a1475ba12f",
+  "addedAt": "2026-12-21T20:50:03+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "must": false,
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-21 20:50"
   }
  },
  {
@@ -4112,7 +4112,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4644명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4654명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -4131,7 +4131,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-21T20:19:42+09:00",
+  "addedAt": "2026-12-21T20:50:03+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4152,7 +4152,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 20:19"
+   "at": "2026-12-21 20:50"
   }
  },
  {
