@@ -2425,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1381명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1382명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-21T20:50:03+09:00",
+  "addedAt": "2026-12-21T21:20:22+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 20:50"
+   "at": "2026-12-21 21:20"
   }
  },
  {
@@ -3826,7 +3826,7 @@
   }
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 98명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 111명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -3845,7 +3845,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-21T20:50:03+09:00",
+  "addedAt": "2026-12-21T21:20:22+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3866,7 +3866,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 20:50"
+   "at": "2026-12-21 21:20"
   }
  },
  {
@@ -4112,7 +4112,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4654명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 4667명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -4131,7 +4131,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-21T20:50:03+09:00",
+  "addedAt": "2026-12-21T21:20:22+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4152,7 +4152,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-21 20:50"
+   "at": "2026-12-21 21:20"
   }
  },
  {
@@ -6697,6 +6697,87 @@
     ]
    }
   ]
+ },
+ {
+  "summary": "Disclaimer: Binance is introducing a USDT-to-USDC Conversion and 4% APR Program , designed for eligible users holding idle USDT.",
+  "reward": "up to 15bps) Conversion, with 4% APR",
+  "eligibility": "Minimum conversion size: 1,000,000 USDT of net balance per user Maximum size: 50,000,000 USDT per user per month Source of USDT funds: USDT sourced from Binance…",
+  "how": "Step 1 Enroll: Submit the enrollment form with your Binance UID.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "Enrollment opens: 2026-12-21 00:00 (UTC) Enrollment is weekly, in batches : 4 batches in total.",
+     "Each batch's enrollment window runs from Monday 00:00 (UTC) to the following Monday 00:00 (UTC)",
+     "a full 7-day window.",
+     "Enrollment ends and total program quota: 2027-01-18 00:00 (UTC) or when the 1 billion USDT total quota is fully allocated, whichever occurs first A note on the…"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "Minimum conversion size: 1,000,000 USDT of net balance per user Maximum size: 50,000,000 USDT per user per month Source of USDT funds: USDT sourced from Binance…",
+     "Borrowed BTC then converted USDT will be disqualified).",
+     "USDT that originated from USDC, USD1, U, RLUSD, or FDUSD on or after the announcement date (e.g., USDT acquired by selling or converting those assets on the Spo…",
+     "Holding requirement: Participants are expected to maintain the converted USDC on Binance for the full 120-day term."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Step 1",
+     "Enroll: Submit the enrollment form with your Binance UID.",
+     "Step 2",
+     "Notify Qualification Result: You will be notified about your qualification via application push and email within 7 business days of your batch's enrollment wind…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Promotion Terms”) govern users’ participation in the promotion above (“Promotion”).",
+     "By participating in this Promotion, users agree to these Promotion Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promoti…",
+     "In the case of any inconsistency or conflict between these Promotion Terms, and any other incorporated terms, the provisions of these Promotion Terms shall prev…"
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "USDT-to-USDC 1:1 (up to 15bps) Conversion, with 4% APR Locked Earn Rewards",
+  "url": "https://www.binance.com/en/support/announcement/detail/b4cf18c4900e4b1ea5f7c5d24e0ee0a3",
+  "posted": "2026-12-21",
+  "start": "",
+  "end": "2027-01-18",
+  "src": "공식 공지",
+  "period": "~ 2027-01-18 종료 (공지 시간 UTC 기준 — 한국 시간은 +9시간)",
+  "id": "binance-8f8bdfe772",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-21T21:20:21+09:00",
+  "period_basis": "공지 원문",
+  "period_kst": "시작일 미기재 ~ 2027-01-18 (공지에 시각 표기 없음)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 4%",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "예치금 × 4% × 일수/365 (공지 최대 이율 기준)",
+   "must": false,
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최대 연이율 4% (상한은 공지 확인)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-21 21:20"
+  }
  },
  {
   "summary": "Terms and conditions apply. Binance is launching the Sub-Affiliate Campaign !",
