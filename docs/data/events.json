@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-22T18:39:21+09:00",
+  "addedAt": "2026-12-22T19:09:44+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 18:39"
+   "at": "2026-12-22 19:09"
   }
  },
  {
@@ -3826,7 +3826,7 @@
   }
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 1148명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 1217명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -3845,7 +3845,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-22T18:39:21+09:00",
+  "addedAt": "2026-12-22T19:09:44+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3866,7 +3866,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 18:39"
+   "at": "2026-12-22 19:09"
   }
  },
  {
@@ -4170,7 +4170,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 5615명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 5681명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -4189,7 +4189,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-22T18:39:21+09:00",
+  "addedAt": "2026-12-22T19:09:44+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4210,7 +4210,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 18:39"
+   "at": "2026-12-22 19:09"
   }
  },
  {
@@ -4324,7 +4324,7 @@
   "curated": true
  },
  {
-  "summary": "2026-11-02 08:15 6 63433 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
+  "summary": "2026-11-02 08:15 6 63453 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
   "reward": "",
   "eligibility": "",
   "how": "Join Bitget Wealth Radar using your Bitget UID. Participate in strategy sessions, AMAs, and community discussions.",
@@ -4359,7 +4359,7 @@
   "period": "2026-11-02 ~ 2026-12-31",
   "id": "bitget-4c6f779f64",
   "cat": "기타",
-  "addedAt": "2026-12-22T18:39:22+09:00",
+  "addedAt": "2026-12-22T19:09:45+09:00",
   "period_basis": "공지 원문",
   "period_kst": "2026-11-02 ~ 2026-12-31 (공지에 시각 표기 없음)",
   "excerpt": true,
@@ -4378,7 +4378,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 18:39"
+   "at": "2026-12-22 19:09"
   }
  },
  {
@@ -7317,7 +7317,7 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-14 02:00 4 67270 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-14 02:00 4 67294 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -7345,7 +7345,7 @@
   "src": "공식 공지",
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-22T18:39:24+09:00",
+  "addedAt": "2026-12-22T19:09:47+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -7362,7 +7362,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 18:39"
+   "at": "2026-12-22 19:09"
   },
   "tries": 1,
   "start": "",
@@ -8111,6 +8111,85 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-22 18:09"
+  }
+ },
+ {
+  "summary": "For a limited time, new users can earn 2 USDT for their first qualifying futures trade and up to 10 USDT more for referrals. Both rewards are credited automatically.",
+  "reward": "Up to 312 USDT in Total",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "New User Rewards: 2 USDT for Your First Futures Trade, Up to 312 USDT in Total",
+  "url": "https://www.gate.com/announcements/article/103435",
+  "posted": "2026-12-22",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-8cd64151ba",
+  "cat": "신규·복귀",
+  "addedAt": "2026-12-22T19:09:48+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-22 19:09"
+  }
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Copy Trading Launch Gift: Complete Your First Trade and Share in a 100,000 USDT Prize Pool",
+  "url": "https://www.gate.com/announcements/article/103434",
+  "posted": "2026-12-22",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-7a0cd1e0b7",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-22T19:09:48+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-22 19:09"
   }
  }
 ]
