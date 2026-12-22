@@ -1,9 +1,13 @@
 {
- "at": "2026-12-22T15:36:57+09:00",
+ "at": "2026-12-22T16:07:21+09:00",
  "bodies": [
   {
    "url": "https://www.gate.com/announcements/article/103425",
    "title": "Announcement on Share Consolidation for 10 ETFs, Including ZEC5L and SNXX3S"
+  },
+  {
+   "url": "https://www.gate.com/announcements/article/103427",
+   "title": "Perp Hot Tuesday Round 11: Trade popular coins to Unlock Up to 100 USDT in Rewards"
   },
   {
    "url": "https://www.gate.com/announcements/article/103405",
@@ -84,6 +88,10 @@
    "title": "Announcement on Share Consolidation for 10 ETFs, Including ZEC5L and SNXX3S"
   },
   {
+   "url": "https://www.bitget.com/support/articles/12560603903854",
+   "title": "Onchain trading challenge round 143 (BSC)—register and trade to share 50,000 USDT"
+  },
+  {
    "url": "https://www.bitget.com/support/articles/12560603899382",
    "title": "Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series"
   },
@@ -92,8 +100,8 @@
    "title": "Bitget to launch USDGO holdings interest-free loan program for UTA"
   },
   {
-   "url": "https://www.bitget.com/support/articles/12560603896813",
-   "title": "USDGO HodlerYield holding rewards promotion extended through December 31"
+   "url": "https://www.gate.com/announcements/article/103427",
+   "title": "Perp Hot Tuesday Round 11: Trade popular coins to Unlock Up to 100 USDT in Rewards"
   }
  ]
 }

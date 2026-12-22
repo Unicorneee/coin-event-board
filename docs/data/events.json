@@ -2425,7 +2425,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1884명",
+  "summary": "바이빗 Token Splash — INIT 총 125000개 배분. 참여자 1917명",
   "reward": "총 125000 INIT",
   "eligibility": "",
   "how": "",
@@ -2444,7 +2444,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-22T15:36:41+09:00",
+  "addedAt": "2026-12-22T16:07:06+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2465,7 +2465,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 15:36"
+   "at": "2026-12-22 16:07"
   }
  },
  {
@@ -3826,7 +3826,7 @@
   }
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 809명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 862명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -3845,7 +3845,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-a1475ba12f",
-  "addedAt": "2026-12-22T15:36:41+09:00",
+  "addedAt": "2026-12-22T16:07:06+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3866,7 +3866,65 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 15:36"
+   "at": "2026-12-22 16:07"
+  }
+ },
+ {
+  "summary": "2026-12-22 06:00 1 310 Share Bitget Onchain trading challenge round 143 (BSC promotion) is now live! Trade any coin on the BSC during the promotion to unlock Mystery Boxes.",
+  "reward": "up to 100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 22, 2026, 2:00 PM – December 29, 2026, 12:00 AM (UTC+8) Eligible coins: all coins on BSC Join now",
+     "Register to get rewards During the promotion period, users who register will receive a 5 USDT fee rebate voucher, issued after the promotion ends.",
+     "Trade to open Mystery Boxes During the promotion, every Mystery Box giveaway comes with a USDT crypto voucher worth up to 100 USDT.",
+     "Rewards are limited and available on a first-come, first-served basis until they run out."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "Onchain trading challenge round 143 (BSC)—register and trade to share 50,000 USDT",
+  "url": "https://www.bitget.com/support/articles/12560603903854",
+  "posted": "2026-12-22",
+  "start": "2026-12-22",
+  "end": "2026-12-29",
+  "src": "공식 공지",
+  "period": "",
+  "api_event": true,
+  "id": "bitget-a56f471904",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-22T16:07:06+09:00",
+  "period_kst": "2026-12-22 15:00 ~ 2026-12-29 01:00 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "must": false,
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "선착순 소진",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "선착순 — 늦으면 보상 소진",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-22 16:07"
   }
  },
  {
@@ -4112,7 +4170,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 5318명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 5363명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -4131,7 +4189,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-2a27d527e8",
-  "addedAt": "2026-12-22T15:36:41+09:00",
+  "addedAt": "2026-12-22T16:07:06+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4152,7 +4210,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 15:36"
+   "at": "2026-12-22 16:07"
   }
  },
  {
@@ -4266,7 +4324,7 @@
   "curated": true
  },
  {
-  "summary": "2026-11-02 08:15 6 63284 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
+  "summary": "2026-11-02 08:15 6 63309 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
   "reward": "",
   "eligibility": "",
   "how": "Join Bitget Wealth Radar using your Bitget UID. Participate in strategy sessions, AMAs, and community discussions.",
@@ -4301,7 +4359,7 @@
   "period": "2026-11-02 ~ 2026-12-31",
   "id": "bitget-4c6f779f64",
   "cat": "기타",
-  "addedAt": "2026-12-22T15:36:42+09:00",
+  "addedAt": "2026-12-22T16:07:09+09:00",
   "period_basis": "공지 원문",
   "period_kst": "2026-11-02 ~ 2026-12-31 (공지에 시각 표기 없음)",
   "excerpt": true,
@@ -4320,7 +4378,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 15:36"
+   "at": "2026-12-22 16:07"
   }
  },
  {
@@ -7259,76 +7317,7 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-09 10:00 5 57263 Share To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users.",
-  "reward": "",
-  "eligibility": "",
-  "how": "no registration required. Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and future…",
-  "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "Holdings calculation starts: October 10, 2026, 12:00 AM (UTC+8) Holdings calculation ends: December 31, 2026, 11:59 PM (UTC+8) USDGO HodlerYield holding reward…",
-     "Refer to the product page for the latest rates.",
-     "Notes"
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "no registration required.",
-     "Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and futures), UTA accounts (funding…",
-     "Supported account types Classic accounts: spot, margin, and futures accounts UTA accounts: funding account, unified trading account, and Crypto Loans account Sn…",
-     "This means if your balance drops at any hourly snapshot, the whole day's rewards are based on that lower balance."
-    ]
-   },
-   {
-    "h": "유의사항",
-    "items": [
-     "Minimum holding requirement: Your account must hold USDGO worth at least 1 USDT.",
-     "Maximum eligible holding: 20,000,000 USDGO.",
-     "If the promotion pool is fully distributed ahead of schedule, the promotion will end automatically.",
-     "Users must complete identity verification to participate in the promotion."
-    ]
-   }
-  ],
-  "ex": "bitget",
-  "title": "USDGO HodlerYield holding rewards promotion extended through December 31",
-  "url": "https://www.bitget.com/support/articles/12560603896813",
-  "posted": "2026-10-09",
-  "src": "공식 공지",
-  "api_event": true,
-  "id": "bitget-8ef1379948",
-  "cat": "에어드롭·보유",
-  "addedAt": "2026-12-22T15:36:45+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음",
-   "steps": [
-    "대상 기능·종목으로 평소 거래",
-    "보상 지급일 확인"
-   ],
-   "capital": "추가 비용 없음 (평소 거래 기준)",
-   "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "자동 참여형: 별도 신청 불필요"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 12,
-   "at": "2026-12-22 15:36"
-  },
-  "tries": 1,
-  "start": "",
-  "end": "",
-  "period": ""
- },
- {
-  "summary": "2026-10-14 02:00 4 67094 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-14 02:00 4 67124 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -7356,7 +7345,7 @@
   "src": "공식 공지",
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-22T15:36:43+09:00",
+  "addedAt": "2026-12-22T16:07:10+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -7373,7 +7362,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-22 15:36"
+   "at": "2026-12-22 16:07"
   },
   "tries": 1,
   "start": "",
@@ -7964,6 +7953,42 @@
    "rule": true,
    "v": 12,
    "at": "2026-12-22 13:04"
+  }
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Perp Hot Tuesday Round 11: Trade popular coins to Unlock Up to 100 USDT in Rewards",
+  "url": "https://www.gate.com/announcements/article/103427",
+  "posted": "2026-12-22",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-195abb70ad",
+  "cat": "기타",
+  "addedAt": "2026-12-22T16:07:12+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-22 16:07"
   }
  }
 ]

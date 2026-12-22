@@ -1,78 +1,78 @@
 {
- "lastRun": "2026-12-22T15:36:36+09:00",
+ "lastRun": "2026-12-22T16:07:01+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
    "events": 14,
-   "at": "2026-12-22T15:36:36+09:00"
+   "at": "2026-12-22T16:07:02+09:00"
   },
   "bybit": {
    "ok": true,
    "seen": 50,
    "events": 30,
-   "at": "2026-12-22T15:36:36+09:00"
+   "at": "2026-12-22T16:07:02+09:00"
   },
   "bybit_launchpool": {
    "ok": true,
    "seen": 0,
    "events": 0,
-   "at": "2026-12-22T15:36:36+09:00"
+   "at": "2026-12-22T16:07:02+09:00"
   },
   "bybit_splash": {
    "ok": true,
    "seen": 2,
    "events": 2,
-   "at": "2026-12-22T15:36:36+09:00"
+   "at": "2026-12-22T16:07:02+09:00"
   },
   "bybit_puzzle": {
    "ok": true,
    "seen": 1,
    "events": 1,
-   "at": "2026-12-22T15:36:37+09:00"
+   "at": "2026-12-22T16:07:02+09:00"
   },
   "bitget": {
    "ok": true,
    "seen": 66,
    "events": 1,
-   "at": "2026-12-22T15:36:39+09:00"
+   "at": "2026-12-22T16:07:05+09:00"
   },
   "bitget_promo": {
    "ok": true,
    "seen": 20,
    "events": 19,
-   "at": "2026-12-22T15:36:39+09:00"
+   "at": "2026-12-22T16:07:05+09:00"
   },
   "gate": {
    "ok": true,
    "seen": 59,
-   "events": 29,
-   "at": "2026-12-22T15:36:40+09:00"
+   "events": 30,
+   "at": "2026-12-22T16:07:06+09:00"
   },
   "okx": {
    "ok": true,
    "seen": 50,
    "events": 27,
-   "at": "2026-12-22T15:36:40+09:00"
+   "at": "2026-12-22T16:07:06+09:00"
   },
   "upbit": {
    "ok": true,
    "seen": 20,
    "events": 6,
-   "at": "2026-12-22T15:36:40+09:00"
+   "at": "2026-12-22T16:07:06+09:00"
   },
   "bithumb": {
    "ok": true,
    "seen": 5,
    "events": 4,
-   "at": "2026-12-22T15:36:40+09:00"
+   "at": "2026-12-22T16:07:06+09:00"
   },
   "coinone": {
    "ok": true,
    "seen": 23,
    "events": 3,
-   "at": "2026-12-22T15:36:41+09:00"
+   "at": "2026-12-22T16:07:06+09:00"
   },
   "news": {
    "ok": true,
@@ -95,15 +95,14 @@
   "gate": "있음"
  },
  "ollama": "없음: ConnectionError",
- "added": 14,
- "total": 131,
+ "added": 16,
+ "total": 132,
  "audit": {
   "ok": false,
-  "live": 105,
-  "auto": 91,
-  "period_ok": 78,
+  "live": 106,
+  "auto": 92,
+  "period_ok": 79,
   "no_period": [
-   "USDGO HodlerYield holding rewards promot",
    "Bitget to launch USDGO holdings interest",
    "게이트 BTC·ETH 스테이킹 이율 인상 — 최대 연 5.50%",
    "2026 올해의 스트리머 — 최종 순위 경쟁",
@@ -112,10 +111,11 @@
    "CandyDrop 197th: CandyDrop x Genlayer (G",
    "Gate Prediction Markets NBA Trading Chal",
    "Trenches Solana Lucky Mystery Box Phase ",
-   "Gate Earn Rate-Up Fest Round 2, Earn Up "
+   "Gate Earn Rate-Up Fest Round 2, Earn Up ",
+   "Year-End Stock Rewards: Invite Friends t"
   ],
-  "queue_bodies": 7,
-  "queue_titles": 16,
+  "queue_bodies": 8,
+  "queue_titles": 17,
   "issues": [
    "중복: bybit-a1475ba12f = bybit-a1475ba12f"
   ],
