@@ -648,6 +648,11 @@ def src_bybit():  # 공식 API → 실패 시 공지 사이트
     return out
 
 
+def spotx_url(page: str, coin: str, start: str) -> str:
+    """바이빗은 코인이 달라도 안내 페이지 주소가 같다 → 코인·시작일을 붙여 이벤트마다 다른 주소로 (페이지는 그대로 열림)."""
+    return f"{page}?ev={urllib.parse.quote(coin)}-{start.replace('-', '')}"
+
+
 def _bybit_spotx(kind: str, path: str, title_fmt: str, page: str, cat: str):
     """바이빗 공식 spot-x API (인증 불필요): 진행 중(status=1)·예정(status=0) 프로젝트."""
     out, dumps = [], []
@@ -660,7 +665,7 @@ def _bybit_spotx(kind: str, path: str, title_fmt: str, page: str, cat: str):
             st = next((a[k] for k in tkeys if "start" in k.lower() or "begin" in k.lower()), None)
             en = next((a[k] for k in tkeys if "end" in k.lower()), None)
             s_, e_ = ms_to_date(st) if st else "", ms_to_date(en) if en else ""
-            it = item("bybit", title_fmt.format(coin=coin) + (" (예정)" if status == 0 else ""), page.format(pid=a.get("projectId", "")),
+            it = item("bybit", title_fmt.format(coin=coin) + (" (예정)" if status == 0 else ""), spotx_url(page, coin, s_),
                       s_, s_, e_, src=f"공식 API (Bybit {kind})")
             if st and en:
                 it["period_kst"] = f"{ms_to_kst(st)} ~ {ms_to_kst(en)} (KST)"
@@ -1106,7 +1111,13 @@ def write_fetch_queue(events: list) -> None:
                            "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]]})
 
 
+COIN_PROGRAM = re.compile(r"^(launchpool|token splash|puzzle hunt):\s*(\S+)", re.I)
+
+
 def title_sim(a: str, b: str) -> float:
+    ca, cb = COIN_PROGRAM.match(a or ""), COIN_PROGRAM.match(b or "")
+    if ca and cb and (ca[1].lower(), ca[2]) != (cb[1].lower(), cb[2]):
+        return 0.0  # 같은 프로그램이라도 코인이 다르면 다른 이벤트
     x, y = _tokens(a), _tokens(b)
     # 회차·시즌 번호가 서로 다르면 다른 이벤트 (예: 시즌16 vs 시즌17, Episode 21 vs 22)
     nx = {w for w in x if w.isdigit() and len(w) <= 4 and not w.startswith("20")}
@@ -1126,7 +1137,7 @@ def url_key(u: str) -> str:
     path = p.path.rstrip("/")
     key = path.rsplit("/", 1)[-1].lower() if path else (u or "")
     q = urllib.parse.parse_qs(p.query)
-    for k in ("id", "pid", "noticeId"):
+    for k in ("id", "pid", "noticeId", "ev"):
         if q.get(k):
             key += f"?{k}={q[k][0]}"
     return p.netloc.split(".")[-2] + ":" + key if p.netloc.count(".") >= 1 else key
@@ -1144,6 +1155,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     for e in events:  # 게이트 공지 상대주소 저장분 보정
         if e.get("url", "").startswith("/"):
             e["url"] = urllib.parse.urljoin("https://www.gate.com", e["url"])
+        m = COIN_PROGRAM.match(e["title"])
+        if m and e["ex"] == "bybit" and not e.get("curated") and "/trade/spot/" in e["url"] and "?ev=" not in e["url"]:
+            e["url"] = spotx_url(e["url"], m[2], e.get("start") or "")  # 옛 저장분: 코인별 주소·번호로 전환
+            e["id"] = ev_id(e["ex"], e["url"])
     curated_keys = {url_key(e["url"]) for e in events if e.get("curated")}
     events = [e for e in events if e.get("curated") or url_key(e["url"]) not in curated_keys]
     by_url = {}

@@ -119,3 +119,18 @@ _a = audit.run([{"id": "a", "ex": "x", "url": "u1", "title": "Earn Up to 5 USDT"
                  "strategy": {"summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백", "verdict": "선택"}}], {"sources": {}}, {}, {}, "2026-12-18")
 assert not _a["ok"] and any("불일치" in i for i in _a["issues"]) and any("캐시백" in i for i in _a["issues"]), _a
 print("자동 점검 통과")
+# 바이빗 런치풀·스플래시: 코인마다 주소가 같아도 서로 다른 이벤트로 (번호 충돌·누락 회귀 방지)
+_p = "https://www.bybit.com/en/trade/spot/token-splash"
+def _splash(c, s):
+    i = C.item("bybit", f"Token Splash: {c} 거래하고 {c} 나눠 받기", C.spotx_url(_p, c, s), today, s, "2099-01-01", src="공식 API (Bybit Token Splash)")
+    i.update(api_event=True, api_detail=True, cat="거래량 이벤트")
+    return i
+_old = {"id": "bybit-old", "ex": "bybit", "title": "Token Splash: AAA 거래하고 AAA 나눠 받기", "url": _p, "posted": today, "start": today,
+        "end": "2099-01-01", "cat": "거래량 이벤트", "src": "공식 API (Bybit Token Splash)", "api_detail": True}
+C.save_json(C.EVENTS_FILE, [_old])
+for _ in range(2):  # 두 번 돌려도 중복이 생기지 않아야 함
+    _e3, _, _ = C.collect({"b": lambda: [_splash("AAA", today), _splash("BBB", today), _splash("CCC", today)]}, fetch_detail=lambda u, ex="": "")
+    _s = [e for e in _e3 if "Token Splash" in e["title"]]
+    assert len(_s) == 3 and len({e["id"] for e in _s}) == 3 and len({e["url"] for e in _s}) == 3, [(e["id"], e["title"], e["url"]) for e in _s]
+    C.save_json(C.EVENTS_FILE, _e3)
+print("바이빗 코인별 구분 통과")
