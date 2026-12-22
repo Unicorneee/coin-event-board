@@ -1,78 +1,78 @@
 {
- "lastRun": "2026-12-22T17:38:30+09:00",
+ "lastRun": "2026-12-22T18:08:54+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
-   "events": 14,
-   "at": "2026-12-22T17:38:30+09:00"
+   "events": 13,
+   "at": "2026-12-22T18:08:54+09:00"
   },
   "bybit": {
    "ok": true,
    "seen": 50,
    "events": 30,
-   "at": "2026-12-22T17:38:30+09:00"
+   "at": "2026-12-22T18:08:54+09:00"
   },
   "bybit_launchpool": {
    "ok": true,
    "seen": 0,
    "events": 0,
-   "at": "2026-12-22T17:38:31+09:00"
+   "at": "2026-12-22T18:08:54+09:00"
   },
   "bybit_splash": {
    "ok": true,
    "seen": 2,
    "events": 2,
-   "at": "2026-12-22T17:38:31+09:00"
+   "at": "2026-12-22T18:08:54+09:00"
   },
   "bybit_puzzle": {
    "ok": true,
    "seen": 1,
    "events": 1,
-   "at": "2026-12-22T17:38:31+09:00"
+   "at": "2026-12-22T18:08:54+09:00"
   },
   "bitget": {
    "ok": true,
-   "seen": 66,
+   "seen": 67,
    "events": 1,
-   "at": "2026-12-22T17:38:34+09:00"
+   "at": "2026-12-22T18:08:57+09:00"
   },
   "bitget_promo": {
    "ok": true,
    "seen": 20,
    "events": 19,
-   "at": "2026-12-22T17:38:34+09:00"
+   "at": "2026-12-22T18:08:57+09:00"
   },
   "gate": {
    "ok": true,
    "seen": 57,
    "events": 31,
-   "at": "2026-12-22T17:38:34+09:00"
+   "at": "2026-12-22T18:08:58+09:00"
   },
   "okx": {
    "ok": true,
    "seen": 50,
    "events": 27,
-   "at": "2026-12-22T17:38:35+09:00"
+   "at": "2026-12-22T18:08:58+09:00"
   },
   "upbit": {
    "ok": true,
    "seen": 20,
    "events": 5,
-   "at": "2026-12-22T17:38:35+09:00"
+   "at": "2026-12-22T18:08:58+09:00"
   },
   "bithumb": {
    "ok": true,
    "seen": 5,
    "events": 4,
-   "at": "2026-12-22T17:38:35+09:00"
+   "at": "2026-12-22T18:08:58+09:00"
   },
   "coinone": {
    "ok": true,
    "seen": 24,
    "events": 3,
-   "at": "2026-12-22T17:38:35+09:00"
+   "at": "2026-12-22T18:08:58+09:00"
   },
   "news": {
    "ok": true,
@@ -95,12 +95,12 @@
   "gate": "있음"
  },
  "ollama": "없음: ConnectionError",
- "added": 13,
- "total": 134,
+ "added": 14,
+ "total": 135,
  "audit": {
   "ok": false,
-  "live": 108,
-  "auto": 94,
+  "live": 109,
+  "auto": 95,
   "period_ok": 79,
   "no_period": [
    "Bitget to launch USDGO holdings interest",
@@ -114,8 +114,8 @@
    "Gate Earn Rate-Up Fest Round 2, Earn Up ",
    "Year-End Stock Rewards: Invite Friends t"
   ],
-  "queue_bodies": 10,
-  "queue_titles": 19,
+  "queue_bodies": 11,
+  "queue_titles": 20,
   "issues": [
    "중복: bybit-a1475ba12f = bybit-a1475ba12f"
   ],
