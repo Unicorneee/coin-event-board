@@ -1,78 +1,78 @@
 {
- "lastRun": "2026-12-22T22:12:12+09:00",
+ "lastRun": "2026-12-22T22:42:36+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
    "events": 13,
-   "at": "2026-12-22T22:12:12+09:00"
+   "at": "2026-12-22T22:42:36+09:00"
   },
   "bybit": {
    "ok": true,
    "seen": 50,
    "events": 30,
-   "at": "2026-12-22T22:12:12+09:00"
+   "at": "2026-12-22T22:42:36+09:00"
   },
   "bybit_launchpool": {
    "ok": true,
    "seen": 0,
    "events": 0,
-   "at": "2026-12-22T22:12:13+09:00"
+   "at": "2026-12-22T22:42:36+09:00"
   },
   "bybit_splash": {
    "ok": true,
    "seen": 2,
    "events": 2,
-   "at": "2026-12-22T22:12:13+09:00"
+   "at": "2026-12-22T22:42:37+09:00"
   },
   "bybit_puzzle": {
    "ok": true,
    "seen": 1,
    "events": 1,
-   "at": "2026-12-22T22:12:13+09:00"
+   "at": "2026-12-22T22:42:37+09:00"
   },
   "bitget": {
    "ok": true,
    "seen": 74,
    "events": 1,
-   "at": "2026-12-22T22:12:16+09:00"
+   "at": "2026-12-22T22:42:40+09:00"
   },
   "bitget_promo": {
    "ok": true,
    "seen": 20,
    "events": 20,
-   "at": "2026-12-22T22:12:16+09:00"
+   "at": "2026-12-22T22:42:40+09:00"
   },
   "gate": {
    "ok": true,
    "seen": 57,
-   "events": 32,
-   "at": "2026-12-22T22:12:17+09:00"
+   "events": 31,
+   "at": "2026-12-22T22:42:40+09:00"
   },
   "okx": {
    "ok": true,
    "seen": 50,
    "events": 27,
-   "at": "2026-12-22T22:12:17+09:00"
+   "at": "2026-12-22T22:42:41+09:00"
   },
   "upbit": {
    "ok": true,
    "seen": 20,
    "events": 5,
-   "at": "2026-12-22T22:12:17+09:00"
+   "at": "2026-12-22T22:42:41+09:00"
   },
   "bithumb": {
    "ok": true,
    "seen": 5,
    "events": 4,
-   "at": "2026-12-22T22:12:17+09:00"
+   "at": "2026-12-22T22:42:41+09:00"
   },
   "coinone": {
    "ok": true,
    "seen": 24,
    "events": 3,
-   "at": "2026-12-22T22:12:17+09:00"
+   "at": "2026-12-22T22:42:41+09:00"
   },
   "news": {
    "ok": true,
@@ -96,11 +96,11 @@
  },
  "ollama": "없음: ConnectionError",
  "added": 14,
- "total": 139,
+ "total": 140,
  "audit": {
   "ok": false,
-  "live": 113,
-  "auto": 99,
+  "live": 114,
+  "auto": 100,
   "period_ok": 92,
   "no_period": [
    "비트겟, UTA용 USDGO 보유 무이자 대출 프로그램 출시",
@@ -109,10 +109,11 @@
    "빗썸, 월 3조원 미체결 잡는 '빠른체결' 오픈…24시간 최고·최저가 리",
    "빗썸, '익절 더블업' 이벤트…하루 최대 2만원 적립",
    "게이트 컨버트 럭키드로: 연속 거래 추첨, 회당 최대 888 USDT",
-   "ZEC5L·SNXX3S 등 ETF 10종 주식 병합 공지"
+   "ZEC5L·SNXX3S 등 ETF 10종 주식 병합 공지",
+   "VIP Holiday Upgrade Rewards: Complete De"
   ],
-  "queue_bodies": 1,
-  "queue_titles": 2,
+  "queue_bodies": 2,
+  "queue_titles": 3,
   "issues": [
    "중복: bybit-a1475ba12f = bybit-a1475ba12f"
   ],
