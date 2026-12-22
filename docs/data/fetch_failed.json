@@ -5,10 +5,5 @@
   "n": 1,
   "why": "WebFetch PROVENANCE_REQUIRED: The permission request for this URL was not answered in time and was withdrawn. / search: official page not in results",
   "at": "2026-12-23 07:56 KST"
- },
- "https://www.gate.com/announcements/article/103415": {
-  "n": 1,
-  "why": "WebFetch PROVENANCE_REQUIRED: The permission request for this URL was not answered in time and was withdrawn. / search: official page not in results",
-  "at": "2026-12-23 07:56 KST"
  }
 }
