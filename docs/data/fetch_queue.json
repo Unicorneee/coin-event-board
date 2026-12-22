@@ -1,6 +1,10 @@
 {
- "at": "2026-12-22T12:34:01+09:00",
+ "at": "2026-12-22T13:04:29+09:00",
  "bodies": [
+  {
+   "url": "https://www.gate.com/announcements/article/103425",
+   "title": "Announcement on Share Consolidation for 10 ETFs, Including ZEC5L and SNXX3S"
+  },
   {
    "url": "https://www.gate.com/announcements/article/103405",
    "title": "CandyDrop 197th: CandyDrop x Genlayer (GEN), Trade and Invite Friends to Share 2,520,000 GEN"
@@ -72,6 +76,10 @@
    "title": "Gate Convert Lucky Draw: Trade For Streak Draws, Max 888 USDT Each"
   },
   {
+   "url": "https://www.binance.com/en/support/announcement/detail/0592fa193d8741afba2c38d85c754955",
+   "title": "Binance Lifestyle Christmas & New Year Campaign: Collect Gift Boxes and Share 20,000 USDT Worth of Rewards!"
+  },
+  {
    "url": "https://www.bitget.com/support/articles/12560603899382",
    "title": "Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series"
   },
@@ -82,6 +90,10 @@
   {
    "url": "https://www.bitget.com/support/articles/12560603896813",
    "title": "USDGO HodlerYield holding rewards promotion extended through December 31"
+  },
+  {
+   "url": "https://www.gate.com/announcements/article/103425",
+   "title": "Announcement on Share Consolidation for 10 ETFs, Including ZEC5L and SNXX3S"
   }
  ]
 }
