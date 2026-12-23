@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T17:30:47+09:00",
+ "at": "2026-12-23T18:01:28+09:00",
  "bodies": [
   {
    "url": "https://coinone.co.kr/info/notice/6071",
@@ -38,6 +38,10 @@
    "title": "Anthropic (ANT) 48-Hour Trading Challenge :Trade ANT, Draw Stock Trial Funds"
   },
   {
+   "url": "https://www.gate.com/announcements/article/103457",
+   "title": "Gate ETF AI Stock Trading Challenge: Unlock 3x Points & Win Up to 500 USDT"
+  },
+  {
    "url": "https://www.gate.com/announcements/article/103439",
    "title": "VIP Holiday Upgrade Rewards: Complete Deposit and Trading Tasks to Unlock Luxury New Year Gifts, Inc..."
   }
@@ -46,6 +50,10 @@
   {
    "url": "https://www.bitget.com/support/articles/12560603904072",
    "title": "CandyBomb x XAUT: Trade spot & stocks to share 20,000 USDT"
+  },
+  {
+   "url": "https://www.binance.com/en/support/announcement/detail/c79d1adac88846b9b9c01f90d6288127",
+   "title": "Hold U in Any Binance Accounts to Earn Up to 2.0x the Base APR"
   },
   {
    "url": "https://www.gate.com/announcements/article/103443",
@@ -76,12 +84,12 @@
    "title": "Futures Check-In Rewards Hub: Year-End Trading Season, Unlock Extra AAPLG Rewards in the New Year"
   },
   {
-   "url": "https://www.binance.com/en/support/announcement/detail/c79d1adac88846b9b9c01f90d6288127",
-   "title": "Hold U in Any Binance Accounts to Earn Up to 2.0x the Base APR"
-  },
-  {
    "url": "https://www.gate.com/announcements/article/103455",
    "title": "Anthropic (ANT) 48-Hour Trading Challenge :Trade ANT, Draw Stock Trial Funds"
+  },
+  {
+   "url": "https://www.gate.com/announcements/article/103457",
+   "title": "Gate ETF AI Stock Trading Challenge: Unlock 3x Points & Win Up to 500 USDT"
   }
  ]
 }
