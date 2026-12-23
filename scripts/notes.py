@@ -8,7 +8,8 @@
   python3 scripts/notes.py save 파일.json  검사 후 docs/data/notes.json 에 저장 (문제 있는 항목은 이유를 출력하고 저장하지 않음)
 
 파일.json 형식: {"<id>": {"title": 한글 제목, "reward": 보상, "who": 대상, "how": 할 일, "summary": 한 줄 결론,
-  "capital": 비용 대 보상, "why": [근거], "risks": [위험], "verdict": "추천|선택|소액만|비추천", "must": false}}
+  "capital": 비용 대 보상, "why": [근거], "risks": [위험], "verdict": "추천|선택|소액만|비추천", "must": false,
+  "period": "2026-12-16 09:00 ~ 2026-12-31 23:59"}}   ← period는 기간이 '원문에 없음'으로 나왔지만 발췌에 적혀 있을 때만 (한국 시간)
 """
 from __future__ import annotations
 
@@ -74,6 +75,27 @@ def unknown_numbers(note_text: str, source: str) -> list:
     return bad
 
 
+PERIOD = re.compile(r"(20\d\d)-(\d\d)-(\d\d)(?: (\d\d):(\d\d))? ~ (20\d\d)-(\d\d)-(\d\d)(?: (\d\d):(\d\d))?$")
+
+
+def check_period(v: str, src: str) -> str:
+    """정리본의 기간이 형식에 맞고, 날짜가 원문에 있는지(한국 시간 환산으로 하루 밀리는 것까지) 확인."""
+    m = PERIOD.match(v or "")
+    if not m:
+        return "period 형식: '2026-12-16 09:00 ~ 2026-12-31 23:59' (시각을 모르면 날짜만)"
+    try:
+        a, b = dt.date(*map(int, m.group(1, 2, 3))), dt.date(*map(int, m.group(6, 7, 8)))
+    except ValueError:
+        return "period에 없는 날짜가 있음"
+    if not dt.timedelta(0) <= b - a <= dt.timedelta(days=800):
+        return "period의 시작·종료 순서 확인"
+    have = numbers(src)
+    for d in (a, b):
+        if not any(float(x.day) in have and float(x.month) in have for x in (d, d - dt.timedelta(days=1))):
+            return f"period: 원문에 없는 날짜 {d}"
+    return ""
+
+
 def check(item: dict, n: dict) -> list:
     """정리본 1건 검사 → 문제 목록 (비어 있으면 통과)."""
     src = " ".join(str(item.get(k) or "") for k in ("title", "period", "facts", "text"))
@@ -103,6 +125,10 @@ def check(item: dict, n: dict) -> list:
         p.append(f"why: 원문에 없는 숫자 {', '.join(bad[:5])}")
     if unknown_numbers(n["capital"], src) and not re.search(r"가정|약|≈", n["capital"]):
         p.append("capital: 직접 계산한 숫자에는 '약'·'≈'·'가정' 표시 필요")
+    if n.get("period"):
+        bad = check_period(n["period"], src)
+        if bad:
+            p.append(bad)
     if KOREA_OUT.search(src) and (n["verdict"] != "비추천" or "한국" not in n["who"] + n["summary"]):
         p.append("원문이 한국 이용자를 제외함 → verdict 비추천, who에 '한국 이용자 제외' 명시")
     if n.get("must") and (n["verdict"] != "추천" or VETO.search(src)):
@@ -128,7 +154,7 @@ def save(new: dict, items: list | None = None, now: str = "") -> tuple[dict, dic
             bad[i] = p
             continue
         ok[i] = {"key": items[i]["key"], **{k: (n[k].strip() if isinstance(n[k], str) else n[k]) for k in ("title", "verdict", "summary", "reward", "who", "how", "capital", "why", "risks")},
-                 **({"must": True} if n.get("must") else {}), "at": now}
+                 **({"must": True} if n.get("must") else {}), **({"period": n["period"]} if n.get("period") else {}), "at": now}
     if ok:
         notes.update(ok)
         (DATA / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

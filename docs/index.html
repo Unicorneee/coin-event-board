@@ -167,7 +167,8 @@ function qa(e){
  const st=e.strategy||{};
  const pk=e.period_kst||"";
  const period=e.ongoing?["ok","상시"]:pk&&/\(KST\)/.test(pk)?["ok","시각"]:e.end?["mid","날짜"]:["bad","미확인"];
- const body=e.curated||(e.detail||[]).length?["ok","읽음"]:(e.summary&&!/^자동 수집된 공지/.test(e.summary))?["mid","요약"]:["bad","없음"];
+ const brief=e.src==="공식 API (Gate 공지)"&&!(e.detail||[]).length;  // 게이트는 본문이 막혀 목록 요약만 있는 경우
+ const body=e.curated||(e.detail||[]).length||(st.note==="ok"&&!brief)?["ok","읽음"]:st.api?["ok","공식값"]:(e.summary&&!/^자동 수집된 공지/.test(e.summary))?["mid","요약"]:["bad","없음"];
  const ana=e.curated?["ok","직접"]:st.note==="ok"?["ok","원문 정리"]:st.api?["ok","공식값"]:st.summary?["mid","자동 초안"]:["bad","없음"];
  return {period,body,ana,done:period[0]!=="bad"&&body[0]!=="bad"&&ana[0]==="ok"};
 }

@@ -393,6 +393,15 @@ def signals(text: str, title: str = "") -> dict:
 
 
 # ─────────────── 전략·판정 ───────────────
+def reg_deadline(text: str):
+    """참여 신청 마감일 (이벤트 종료일과 다를 때가 많음). 없으면 None."""
+    m = re.search(r"(?:신청|등록|응모|registration)\s?(?:기간|마감|deadline|period)?\s?[:：]?[^~\n]{0,40}~\s?(20\d\d)-(\d\d)-(\d\d)", re.sub(r"\s+", " ", clean_body(text)), re.I)
+    try:
+        return dt.date(*map(int, m.groups())) if m else None
+    except ValueError:
+        return None
+
+
 FOREIGN = {"binance", "bybit", "okx", "bitget", "gate"}
 
 
@@ -726,9 +735,8 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
             risks.append("기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인")
     if sg.get("selected"):
         reasons.append("거래소가 고른 계정만 참여 가능 — 등록 버튼이 안 뜨면 대상 아님")
-    reg = re.search(r"(?:신청|등록|응모|registration)\s?(?:기간|마감|deadline|period)?\s?[:：]?[^~\n]{0,40}~\s?(20\d\d)-(\d\d)-(\d\d)", re.sub(r"\s+", " ", clean_body(text)), re.I)
-    if reg:
-        rd = dt.date(*map(int, reg.groups()))
+    rd = reg_deadline(text)
+    if rd:
         if rd < today and (days_left is None or days_left >= 0):
             return {"verdict": "신청 마감", "summary": f"참여 신청이 {rd:%m-%d}에 마감됨 — 이미 신청했다면 미션만 진행",
                     "steps": ["이미 신청한 경우에만 남은 미션 수행"], "capital": "", "risks": [],

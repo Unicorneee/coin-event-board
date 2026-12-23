@@ -194,11 +194,23 @@ for _ in range(2):  # 매 실행 반복돼도 결과가 같아야 함
     assert _ev["strategy"]["note"] == "ok" and _ev["strategy"]["must"] and _ev["strategy"]["steps"] == ["퀴즈 풀기", "바우처 받기"] and C.alert_ready(_ev), _ev
 C.write_fetch_queue([_ev]); assert not C.load_json(C.QUEUE_FILE, {})["notes"]
 _ev["strategy"] = C.analyze(_ev, _t + " Only new users can join and the first 100 users."); C.apply_notes([_ev]); assert _ev["strategy"]["note"] == "wait"  # 원문이 바뀌면 다시 정리
+assert N.check_period("2026-12-16 ~ 2026-12-31", "sprint (Dec 16–31)") == "" and N.check_period("2026-12-17 01:00 ~ 2027-01-01 00:59", "Dec 16, 16:00 – Dec 31, 15:59 (UTC)") == "" and N.check_period("2026-12-10 ~ 2026-12-31", "Dec 16–31")
+_pv = {"id": "p1", "ex": "gate", "title": "Streamer", "url": "u", "cat": "기타", "nkey": "k1", "strategy": {"verdict": "선택", "v": 1}}
+C.save_json(C.DATA / "notes.json", {"p1": {**{k: _good[k] for k in _good if k != "must"}, "key": "k1", "period": "2099-12-16 ~ 2099-12-31", "at": "x"}}); C.apply_notes([_pv])
+assert _pv["end"] == "2099-12-31" and "시각 표기 없음" in _pv["period_kst"], _pv
 _i = {"id": "a", "title": "Lucky draw: share 2.5M USDT", "period": "", "text": "Trade at least 25,000 USDT. first-come. Users from Belgium and South Korea are ineligible."}
 assert N.unknown_numbers("총 250만 USDT, 2.5만 USDT 거래, 3단계", _i["title"] + _i["text"]) == [] and N.unknown_numbers("26,000 USDT", _i["text"]) == ["26,000"]
 _p = N.check(_i, {**_good, "reward": "총 250만 USDT"}); assert any("한국" in x for x in _p) and any("must" in x for x in _p), _p
 assert Z.build_strategy({"title": "Lucky Card Draw", "cat": "기타", "ex": "gate", "end": "2099-01-01"}, _i["text"])["verdict"] == "비추천"
 assert not Z.KOREA_OUT.search("not available in Cuba, Democratic People's Republic of Korea, Iran.")
+_c = [{"id": "c1", "ex": "upbit", "title": "4주 챌린지", "url": "https://upbit.com/service_center/notice?id=1", "curated": True, "end": "2099-12-29", "strategy": {"verdict": "선택", "summary": "x"}},
+      {"id": "c2", "ex": "binance", "title": "T", "url": "https://www.binance.com/en/support/announcement/detail/a", "curated": True, "end": "2099-12-29", "strategy": {"verdict": "선택"}}]
+C.check_curated(_c, lambda u, ex="": "이벤트 일정 신청 기간 : 2026-11-18(수) 공지사항 게시 이후 ~ 2026-12-01(화) 23:59:59 미션 달성 기간 : 2099-11-18(수) 00:00:00 ~ 2099-12-29(화) 23:59:59 안내드립니다." if "upbit" in u
+                else "Promotion Period: 2099-12-10 08:00 (UTC) to 2099-12-20 23:59 (UTC). Trade to share the prize pool of USDT with everyone.")
+assert _c[0]["strategy"]["verdict"] == "신청 마감" and _c[0]["check"] == "ok" and "다름" in _c[1]["check"], _c
+_rg = [{"id": "r", "reg_end": "2026-01-01", "end": "2099-01-01", "strategy": {"verdict": "소액만", "must": True}}, {"id": "s", "reg_end": "2099-01-01", "end": "2099-01-01", "strategy": {"verdict": "소액만"}}]
+C.close_registration(_rg); assert _rg[0]["strategy"]["verdict"] == "신청 마감" and not _rg[0]["strategy"]["must"] and _rg[1]["strategy"]["verdict"] == "소액만"
+C.check_curated(_c, lambda u, ex="": 1 / 0)  # 하루에 한 번만 다시 읽음
 print("원문 정리본 검사·반영 통과")
 # ── 전체 대조(12/24)에서 나온 오류의 회귀 방지
 assert Z.reward_of("CFD Gold Airdrop: Rewards Worth 640,000 USDx, Up to 3,435 USDx per Trader") == "총 640,000 USDx · 1인 최대 3,435 USDx"

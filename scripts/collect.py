@@ -1173,6 +1173,9 @@ def note_text(title: str, text: str, n: int = 3000) -> str:
 def set_note_source(ev: dict, text: str) -> None:
     """이 이벤트를 정리할 때 쓸 원문 발췌와 그 지문(key)을 남긴다. 정리본이 이미 있으면 발췌는 저장하지 않는다."""
     t = note_text(ev.get("title", ""), text) if text else ""
+    rd = AZ.reg_deadline(text) if text else None
+    if rd:
+        ev["reg_end"] = rd.isoformat()
     if len(t) >= 60:
         ev["nkey"] = hashlib.md5(re.sub(r"[\W_]+", "", t.lower()).encode()).hexdigest()[:10]
         ev["ntext"] = t
@@ -1192,6 +1195,43 @@ def needs_note(e: dict) -> bool:
     return not (e.get("curated") or e.get("api_strategy") or (e.get("strategy") or {}).get("ai")) and bool(e.get("nkey"))
 
 
+OFFICIAL = re.compile(r"^https://(?:www\.)?(?:upbit\.com|binance\.com|announcements\.bybit\.com|coinone\.co\.kr|feed\.bithumb\.com|bitget\.com|okx\.com)/")
+
+
+def check_curated(events: list, fetch_detail, limit: int = 6) -> None:
+    """직접 정리한 이벤트도 하루 한 번 원문을 다시 읽어, 종료일이 바뀌었거나 신청이 마감됐는지 확인한다."""
+    now, today = now_kst(), now_kst().date()
+    old = (now - dt.timedelta(hours=20)).isoformat(timespec="seconds")
+    for e in events:
+        if limit <= 0:
+            break
+        if not e.get("curated") or not OFFICIAL.match(e.get("url") or "") or (e.get("end") and e["end"] < today_str()) or (e.get("checked") or "") > old:
+            continue
+        limit -= 1
+        try:
+            text = fetch_detail(e["url"], e["ex"])
+            if len((text or "").strip()) < 80:
+                raise RuntimeError("본문이 비어 있음")
+        except Exception as x:  # noqa: BLE001
+            print(f"  직접 정리본 대조 실패 {e['url']}: {x}", file=sys.stderr)
+            continue
+        debug_dump(e, text)
+        e["checked"], msg = now.isoformat(timespec="seconds"), []
+        t = AZ.extract_times(AZ.clean_body(text, ""))
+        end = t[1].date() if t else None
+        if not end:
+            x = extract_period(AZ.clean_body(text, ""))[1]
+            end = dt.date.fromisoformat(x) if x else None
+        if end and e.get("end") and abs((end - dt.date.fromisoformat(e["end"])).days) > 1:
+            msg.append(f"종료일이 원문({end})과 다름")
+        rd = AZ.reg_deadline(text)
+        if rd and rd < today and (e.get("strategy") or {}).get("verdict") != "신청 마감":
+            e["strategy"] = {**(e.get("strategy") or {}), "verdict": "신청 마감", "must": False, "summary": f"참여 신청이 {rd:%m-%d}에 마감됨 — 이미 신청한 사람만 남은 과제 진행"}
+        if AZ.KOREA_OUT.search(re.sub(r"\s+", " ", text)) and (e.get("strategy") or {}).get("verdict") != "비추천":
+            msg.append("원문이 한국 이용자를 제외함")
+        e["check"] = " / ".join(msg) or "ok"
+
+
 def apply_notes(events: list) -> None:
     """원문을 읽고 쓴 정리본을 반영. 원문이 바뀌면(nkey 불일치) 초안으로 돌아가고 다시 정리 대기열에 들어간다."""
     notes = load_json(DATA / "notes.json", {})
@@ -1208,12 +1248,24 @@ def apply_notes(events: list) -> None:
             continue
         e.pop("ntext", None)
         e["title_ko"], e["reward"], e["eligibility"], e["how"] = n["title"], n["reward"], n["who"], n["how"]
+        if n.get("period") and not e.get("end"):  # 규칙이 못 읽은 기간을 원문을 읽고 채움
+            a, b = n["period"].split(" ~ ")
+            e.update(start=a[:10], end=b[:10], period_kst=n["period"] + (" (KST)" if ":" in b else " (공지에 시각 표기 없음)"), period_basis="공지 원문 (읽고 확인)")
+            e.pop("ongoing", None)
         if st.get("verdict") in ("종료", "신청 마감"):
             continue  # 끝난 이벤트는 종료 표시를 유지
         must = bool(n.get("must"))
         e["strategy"] = {"verdict": "강력추천" if must else n["verdict"], "must": must, "summary": n["summary"], "steps": [x.strip() for x in re.split(r"\s*→\s*|\s*\|\s*", n["how"]) if x.strip()],
                          "capital": n["capital"], "risks": n["risks"], "reasons": n["why"], "auto": False, "rule": False, "note": "ok",
                          "v": st.get("v"), "at": n.get("at", "")}
+
+
+def close_registration(events: list) -> None:
+    """신청 마감일이 지나면 이벤트가 진행 중이어도 '신청 마감'으로 바꾼다 (매 실행 확인)."""
+    for e in events:
+        st = e.get("strategy") or {}
+        if e.get("reg_end") and e["reg_end"] < today_str() and st.get("verdict") not in ("종료", "신청 마감", "비추천") and not (e.get("end") and e["end"] <= e["reg_end"]):
+            e["strategy"] = {**st, "verdict": "신청 마감", "must": False, "summary": f"참여 신청이 {e['reg_end'][5:]}에 마감됨 — 이미 신청한 사람만 남은 과제 진행"}
 
 
 def over_soon(e: dict, hours: int = 3) -> bool:
@@ -1512,6 +1564,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         e["strategy"] = analyze(e, b)
         e["body_src"] = hashlib.md5((b + str(AZ.VERSION)).encode()).hexdigest()[:10]
 
+    check_curated(events, fetch_detail)
+
     # 수동 정리본은 직접 쓴 전략을 유지하되, 강력추천 여부만 같은 규칙으로 판정
     for e in events:
         if e.get("curated") and e.get("strategy"):
@@ -1548,6 +1602,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     save_json(SKIP_FILE, skip)
     events = [e for e in events if (not e.get("end") or e["end"] >= drop_before) and not e.get("excluded")]
     apply_notes(events)
+    close_registration(events)  # 정리본을 반영한 뒤에도 신청 마감이 우선
     write_fetch_queue(events)  # 제외 처리 뒤에 만들어야 제외된 공지가 대기열에 안 들어감
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:

@@ -87,6 +87,9 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     if late:
         issues.append(f"원문 정리가 하루 넘게 밀림 {len(late)}건: {(late[0].get('title_ko') or late[0]['title'])[:30]} 등")
 
+    # 5-1) 직접 정리한 이벤트가 원문과 달라졌는지
+    issues += [f"직접 정리본 확인 필요 — {e['check']}: {(e.get('title_ko') or e['title'])[:30]}" for e in live if e.get("curated") and e.get("check") not in (None, "", "ok")]
+
     # 6) 한국 이용자 제외 공지가 참여 권유로 표시되는지
     for e in auto:
         st = e.get("strategy") or {}
