@@ -46,8 +46,22 @@ def run(events: list, status: dict, queue: dict, failed: dict, today: str) -> di
             issues.append(f"전략 오판(캐시백): {e['id']}")
         if s.startswith("보너스 이율") and not re.search(r"earn|apr|apy|예치|스테이킹|staking|savings", t, re.I):
             issues.append(f"전략 오판(예치): {e['id']}")
+        body = " ".join([s] + [str(x) for d in e.get("detail") or [] for x in d.get("items", [])] + [str(e.get(k) or "") for k in ("eligibility", "how", "summary")])
+        if st.get("must") and re.search(r"net deposit|순입금|lock-?up|fixed term|early redemption|락업|VIP \d|new users? only", body, re.I):
+            issues.append(f"강력추천 재확인 필요(입금·락업·대상 조건): {(e.get('title_ko') or t)[:40]}")
         if not st.get("verdict"):
             issues.append(f"판정 없음: {e['id']}")
+
+    # 4-1) 이벤트가 아닌 공지, 같은 소식의 기사 중복
+    for e in auto:
+        if re.search(r"share consolidation|reverse split|delist|maintenance|상장 폐지|점검 안내", e.get("title", ""), re.I):
+            issues.append(f"이벤트 아님 의심: {e['title'][:50]}")
+    news = {}
+    for e in auto:
+        if str(e.get("src", "")).startswith("언론"):
+            for q in re.findall(r"['‘“\"]([^'’”\"]{3,20})['’”\"]", e.get("title", "")):
+                news.setdefault((e["ex"], re.sub(r"\s", "", q)), []).append(e["id"])
+    issues += [f"언론 기사 중복 {len(v)}건: {k[1]}" for k, v in news.items() if len(v) > 1]
 
     # 5) 대기열: 2회 이상 실패한 공지
     for url, v in (failed or {}).items():

@@ -134,3 +134,28 @@ for _ in range(2):  # 두 번 돌려도 중복이 생기지 않아야 함
     assert len(_s) == 3 and len({e["id"] for e in _s}) == 3 and len({e["url"] for e in _s}) == 3, [(e["id"], e["title"], e["url"]) for e in _s]
     C.save_json(C.EVENTS_FILE, _e3)
 print("바이빗 코인별 구분 통과")
+# ── 전수조사(12/23)에서 나온 오류의 회귀 방지
+import analyze as Z
+_b = lambda title, cat, text, ex="gate": Z.build_strategy({"title": title, "cat": cat, "ex": ex, "end": "2099-01-01"}, text)
+r = _b("Gate Earn Rate-Up Fest Round 2, Earn Up to 10% APR on USDT, BTC, ETH, and XAUT", "예치·Earn",
+       "Rate-up requires a net deposit threshold. Rate-up thresholds (cumulative net deposits): USDT 100,000 / 1,000,000. Total APR: USDT 10% APR. Lock-up: 14-day term. Early redemption forfeits rate-up reward.")
+assert not r["must"] and r["verdict"] == "비추천", r
+r = _b("CFD Gold Airdrop: Rewards", C.classify("CFD Gold Airdrop: Rewards Worth 640,000 USDx"), "0.001 XAUT for 1,500,000 USDx volume. check-in if you trade at least 200,000 USDx that day")
+assert r["verdict"] == "비추천", r
+assert Z.min_volume("Every $3,000 volume 1 lucky draw chance. Minimum $20,000 volume enters bonus")[0] == 3000
+assert Z.min_volume("1 draw chance each at 300, 2,000, and 5,000 USDT in cumulative convert volume.")[0] == 300
+assert Z.min_volume("Deposit at least 100 USDT. hold at least 500 USDT") is None
+assert _b("MTX Simple Earn - Earn Up to 30% APR", "예치·Earn", "MTX Flexible Up to 30% APR")["verdict"] == "선택"
+assert _b("Trenches 7-Day Check-in Sprint Phase 7", "거래량 이벤트", "Reward 1 returning users only: 100 USDT cumulative volume. Reward 2: 400 USDT volume in a day")["summary"].startswith("최소 과제")
+for _t, _v in (("Year-End Exclusive: Deposit Fiat or Buy Crypto to Share $20,000 in USDC Token Vouchers!", True), ("VIP Exclusive CFD Winter Rewards: Daily Gift Box Draws", True),
+               ("Region-Exclusive: Referral Quest: Invite Friends and Unlock Rewards", False), ("Announcement on Share Consolidation for 10 ETFs", False)):
+    assert C.is_event(_t) is _v, _t
+_n = [{"id": f"n{i}", "ex": "bithumb", "title": t, "src": "언론 보도(x)", "posted": "2026-12-23"} for i, t in enumerate(
+    ["빗썸, 'AI 트레이드 킷' 1조 돌파…수수료 무료 이벤트", "빗썸 AI 트레이드 킷 1조…API 수수료 무료 이벤트", "빗썸, API 거래 수수료 무료 이벤트", "빗썸, '다른 행사' 경품 이벤트"])]
+C.dedupe_news(_n)
+assert [e["id"] for e in _n if not e.get("excluded")] == ["n0", "n3"], _n
+assert C.extract_period("이벤트 기간 내(2026. 12. 31. (목) 23:59까지)에 인증")[1] == "2026-12-31"
+_e = {"title": "T", "url": "u"}; C.fill_fields(_e, "■ 이벤트 기간 : 2026. 12. 16(수) 14:00 ~ 별도 공지 시 까지"); assert _e.get("ongoing") and _e["start"] == "2026-12-16", _e
+C.http_get, _hg = (lambda *a, **k: type("R", (), {"json": lambda self: {"data": {"list": [{"annUrl": "u1", "annTitle": "t", "cTime": "1790000000000", "annId": "1"}], "x": "s"}}})()), C.http_get
+assert len(C.src_bitget()) == 1; C.http_get = _hg
+print("전수조사 회귀 통과")

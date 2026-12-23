@@ -76,7 +76,7 @@ EVENT_WORDS = [
     "campaign", "promotion", "competition", "tournament", "challenge", "airdrop", "reward", "rewards",
     "prize", "share", "giveaway", "bonus", "earn", "apr", "launchpool", "launchpad", "candydrop",
     "hodler", "quiz", "referral", "invite", "cashback", "voucher", "trading fest", "carnival",
-    "leaderboard", "lucky", "draw", "mystery box", "welcome", "new user", "win ",
+    "leaderboard", "lucky", "draw", "starter pack", "less in fees", "zero fee", "zero-fee", "0 fee", "usdt to support", "year-end exclusive", "mystery box", "welcome", "new user", "win ",
     # 한국어
     "이벤트", "에어드랍", "에어드롭", "리워드", "경품", "혜택", "증정", "대회", "랭킹전", "페이백",
     "캐시백", "드립니다", "추첨", "미션", "받아가세요", "챌린지", "프로모션", "랜덤박스",
@@ -89,7 +89,7 @@ EXCLUDE_WORDS = [
     "신규 거래지원", "원화 마켓 추가", "마켓 추가", "상장 안내", "보안",
     "이벤트 종료", "종료 및 결과", "결과 안내", "당첨자", "지급 완료", "지급완료", "오지급", "연임", "징계",
     "winners", "winner announcement", "results announcement", "has concluded", "has ended", "rewards distribution",
-    "impact notice", "service impact", "kol introduction", "verified advertiser", "p2p school", "steam top-up",
+    "share consolidation", "reverse split", "stock split", "wealth radar", "affiliate exclusive", "institutional weekly", "impact notice", "service impact", "kol introduction", "verified advertiser", "p2p school", "steam top-up",
 ]
 REGION_WORDS = [
     "mena", "south asia", "sea ", "sea]", "southeast asia", "latam", "latin america", "eea", "europe",
@@ -97,7 +97,7 @@ REGION_WORDS = [
     "argentina", "mexico", "colombia", "vietnam", "indonesia", "philippines", "thailand", "pakistan",
     "india", "bangladesh", "cis", "ukraine", "kazakhstan", "uzbekistan", "georgia", "poland", "france",
     "italy", "spain", "germany", "japan", "australia", "balkan", "georgian", "arab", "egypt", "morocco",
-    "kenya", "ghana", "exclusive for", "exclusive]", "only for users in",
+    "kenya", "ghana", "region-exclusive", "region exclusive", "only for users in",
 ]
 
 
@@ -105,6 +105,9 @@ DONE_WORDS = ["이벤트 종료", "종료 및 결과", "결과 안내", "당첨�
               "rewards distribution", "delist"]
 ALWAYS_WORDS = ["launchpool", "launchpad", "candydrop", "hodler", "megadrop", "airdrop", "에어드랍", "에어드롭"]
 REGION_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.strip(" ()]")) for w in REGION_WORDS) + r")(?![a-z])")
+
+
+HARD_EXCLUDE = ["wealth radar", "share consolidation", "strategy series"]  # 프로모션 목록에 있어도 이벤트가 아닌 것
 
 
 def is_event(title: str) -> bool:
@@ -152,6 +155,10 @@ def classify(title: str) -> str:
     if re.search(r"\b(?:subscribe|stake|lock)\b.{0,50}\bto (?:share|get|earn)\b", t):
         return "런치풀"
     if re.search(r"candy ?drop|candy ?bomb|token splash|puzzle hunt|캔디드롭", t):
+        return "거래량 이벤트"
+    if re.search(r"welcome back|comeback|returning user|trading restart|다시 오신", t):
+        return "신규·복귀"
+    if re.search(r"perp hot|dual prize pool|golden season|futures\W+options|chip boost|trenches|(?:lead|copy) trading|cfd", t) and not re.search(r"leaderboard|tournament|competition|championship", t):
         return "거래량 이벤트"
     if re.search(r"referral|invite friends|친구 초대|추천인", t):
         return "추천인"
@@ -271,7 +278,7 @@ def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
         e = _d(*m.groups())
         if e:
             return "", e
-    m = re.search(r"(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})일?\s?(?:\([^)]{1,3}\))?\s?(?:\d{1,2}:\d{2}\s?)?까지", t)
+    m = re.search(r"(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})일?\.?\s?(?:\([^)]{1,3}\))?\s?(?:\d{1,2}:\d{2}\s?)?까지", t)
     if m:
         e = _d(*m.groups())
         if e:
@@ -506,7 +513,7 @@ def extract_fields(text: str, title: str = "") -> dict:
     if detail:
         out["detail"] = detail
     lowt = t.lower()
-    if re.search(r"until further notice|별도 (?:공지|안내) ?시 ?까지|상시 진행|no end date|누른 시각부터 \d{1,2}일|가입 후 \d{1,2}일 (?:이내|안에)", lowt):
+    if re.search(r"until further notice|end time: ?(?:to be confirmed|tbc|tba)|to not stated|별도 (?:종료 )?(?:공지|안내) ?(?:시 ?|전 ?)까지|상시 진행|no end date|누른 시각부터 \d{1,2}일|가입 후 \d{1,2}일 (?:이내|안에)", lowt):
         out["ongoing"] = True
     if re.search(r"본 이벤트는 종료|종료된 이벤트입니다|this (?:campaign|event|promotion) has (?:ended|concluded)", t, re.I):
         out["ended"] = True
@@ -514,6 +521,12 @@ def extract_fields(text: str, title: str = "") -> dict:
     if m and REGION_RE.search(" " + m.group(2).lower() + " "):
         out["region_only"] = m.group(2).strip()
     return out
+
+
+def good_reward(r: str) -> str:
+    """보상 문구에서 뒤따라 붙은 다른 항목을 자르고, 금액·혜택이 없는 문장은 버린다."""
+    r = re.split(r"\s(?:Distribution|Rewards? (?:start|Distribution)|How to|Weekly rewards|USDT Prize Pool)\b", r or "")[0].strip(" :,-")
+    return r if re.search(r"\d|무료|free|zero", r, re.I) and not re.match(r"(?:after the event|on a daily|rewards? will)", r, re.I) else ""
 
 
 def fill_fields(ev: dict, text: str) -> None:
@@ -524,6 +537,13 @@ def fill_fields(ev: dict, text: str) -> None:
             ev.pop("posted_approx", None)
     text = AZ.clean_body(text, ev.get("title", ""))  # 본문 앞 메뉴·뒤 관련 공지 목록·푸터가 보상·조건으로 잘못 읽히지 않게
     f = extract_fields(text, ev.get("title", ""))
+    pool = re.search(r"(?:total |prize |reward |rewards )+pool:?\s([\d,]{3,}\s?[A-Z][A-Za-z0-9]{0,7})\b", text or "", re.I)
+    if f.get("reward"):
+        f["reward"] = good_reward(f["reward"])
+        if re.search(r"\b(?:x|times)\b|1\.\d+x", ev.get("title", "")) and pool:
+            f["reward"] = f"총 {pool.group(1)}"
+    if not f.get("reward") and pool:
+        f["reward"] = f"총 {pool.group(1)}"
     for k in ("reward", "eligibility", "how"):
         if f.get(k) and not ev.get(k):
             ev[k] = f[k]
@@ -533,9 +553,17 @@ def fill_fields(ev: dict, text: str) -> None:
         ev["detail"] = f["detail"]
     if f.get("ongoing") and not ev.get("end"):
         ev["ongoing"] = True
-        ev["period"] = ev.get("period") or "종료일 미정 (별도 공지 시까지)"
+        m = re.search(r"(?:기간|period|start time)[^0-9A-Z]{0,12}(?:(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})|([A-Z][a-z]{2,8}) (\d{1,2}), (20\d\d))", text or "", re.I)
+        if m and not ev.get("start"):
+            g = m.groups()
+            ev["start"] = _d(*g[:3]) if g[0] else _d(g[5], MONTHS.get(g[3][:3].lower(), 0), g[4])
+        ev["period"] = ev.get("period") or (f"{ev['start']} ~ " if ev.get("start") else "") + "종료일 미정 (별도 공지 시까지)"
+        ev["period_basis"] = ev.get("period_basis") or "공지 원문 (종료일 미정)"
     if f.get("ended"):
         ev["excluded"] = "종료된 이벤트"
+    m = re.search(r"(?:eligibility|eligible users?)[:\s]{1,3}users in (?:listed |selected )?(EEA|EU|European|US states)", text or "", re.I)
+    if m and not f.get("region_only"):
+        f["region_only"] = m.group(1)
     if f.get("region_only"):
         ev["excluded"] = f"지역 전용: {f['region_only']}"
     if f.get("detail") or f.get("summary"):
@@ -707,7 +735,10 @@ def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 
         cursor = None
         for _ in range(5):  # 페이지당 10건 × 5
             params = {"language": "en_US", "annType": t, **({"cursor": cursor} if cursor else {})}
-            data = http_get("https://api.bitget.com/api/v2/public/annoucements", params=params).json().get("data") or []
+            data = http_get("https://api.bitget.com/api/v2/public/annoucements", params=params).json()
+            data = [a for a in walk(data) if a.get("annUrl")]  # data가 목록이든 {list:[…]}든 모두 처리
+            if not data and cursor is None:
+                raise RuntimeError("비트겟 공지 API가 비어 있음")
             for a in data:
                 if a.get("annUrl") and a["annUrl"] not in seen:
                     seen.add(a["annUrl"])
@@ -717,6 +748,7 @@ def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 
             cursor = data[-1]["annId"]
             time.sleep(0.3)
     return out
+
 
 def src_bitget_promo():  # 공지센터 '진행 중 대회·프로모션' 섹션 (API에서 이벤트 분류가 폐지되어 웹 섹션으로 보완)
     items = anchors("https://www.bitget.com/en/support/sections/4413154768537", r"/support/articles/\d+", "bitget", "https://www.bitget.com")
@@ -1111,6 +1143,35 @@ def write_fetch_queue(events: list) -> None:
                            "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]]})
 
 
+def dedupe_news(events: list) -> None:
+    """같은 이벤트를 다룬 언론 기사는 1건만 남긴다. 공식 공지·직접 정리본이 있으면 기사는 모두 뺀다."""
+    flat = lambda x: re.sub(r"[\s'\"‘’“”]", "", x or "").lower()
+    for ex in {e["ex"] for e in events}:
+        mine = [e for e in events if e["ex"] == ex and not e.get("excluded")]
+        names = {flat(q) for e in mine for q in re.findall(r"['‘“\"]([^'’”\"]{3,20})['’”\"]", e["title"])}
+        def feats(e):
+            t = flat(e["title"])
+            f = {n for n in names if n in t}
+            if re.search(r"api.{0,6}수수료무료|수수료무료.{0,6}api|ai에맡긴", t):
+                f.add("api수수료무료")
+            return f
+        groups = []  # 이름이 하나라도 겹치면 같은 묶음 (AI 트레이드 킷 ↔ API 수수료 무료)
+        for e in mine:
+            f = feats(e)
+            if not f:
+                continue
+            hit = [g for g in groups if g[0] & f]
+            merged = (set(f).union(*[g[0] for g in hit]), [x for g in hit for x in g[1]] + [e])
+            groups = [g for g in groups if g not in hit] + [merged]
+        for _, g in groups:
+            news = [e for e in g if e.get("src", "").startswith("언론") and not e.get("curated")]
+            if not news or len(g) < 2:
+                continue
+            news.sort(key=lambda e: (e.get("posted") or "", e["id"]))
+            for e in (news if len(news) < len(g) else news[1:]):
+                e["excluded"] = "같은 이벤트의 언론 기사 중복"
+
+
 COIN_PROGRAM = re.compile(r"^(launchpool|token splash|puzzle hunt):\s*(\S+)", re.I)
 
 
@@ -1150,7 +1211,7 @@ def norm_title(t: str) -> str:
 def collect(sources=SOURCES, fetch_detail=detail_text):
     events = load_json(EVENTS_FILE, [])
     # 기존 자동 수집분도 현재 필터로 다시 거름 (수동 정리본은 유지)
-    events = [e for e in events if e.get("curated") or (is_event(e["title"]) and not (
+    events = [e for e in events if e.get("curated") or ((is_event(e["title"]) or (e.get("api_ok") and not any(w in e["title"].lower() for w in HARD_EXCLUDE))) and not (
         not e.get("end") and e.get("posted", "9999") < (now_kst() - dt.timedelta(days=45)).strftime("%Y-%m-%d")))]
     for e in events:  # 게이트 공지 상대주소 저장분 보정
         if e.get("url", "").startswith("/"):
@@ -1184,6 +1245,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 Path(os.environ["DEBUG_DIR"]).mkdir(parents=True, exist_ok=True)
                 (Path(os.environ["DEBUG_DIR"]) / f"list-{name}.json").write_text(
                     json.dumps([{k: i.get(k) for k in ("title", "url", "posted", "end")} for i in items], ensure_ascii=False, indent=0), encoding="utf-8")
+            for i in items:
+                if i.get("api_event") or i.get("api_detail"):
+                    i["api_ok"] = True
+            items = [i for i in items if not any(w in (i.get("title") or "").lower() for w in HARD_EXCLUDE)]
             got = [i for i in items if i.get("url") and i.get("title") and (is_event(i["title"]) or (
                 i.pop("api_event", False) and not REGION_RE.search(" " + i["title"].lower() + " ")
                 and not any(w in i["title"].lower() for w in DONE_WORDS)))]
@@ -1199,6 +1264,12 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 for k in ("start", "end", "period"):
                     if i.get(k) and not old.get(k):
                         old[k] = i[k]
+                if i.get("api_ok"):
+                    old["api_ok"] = True
+                if i.get("api_detail") and not old.get("curated"):  # 공식 API 값은 매번 최신으로 (연장·시각·풀 현황)
+                    for k in ("title", "start", "end", "period_kst", "period_basis", "reward", "eligibility", "summary", "detail"):
+                        if i.get(k):
+                            old[k] = i[k]
                 continue
             if url_key(i["url"]) in skip:
                 continue
@@ -1350,6 +1421,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 if a.get(k) and not c.get(k):
                     c[k] = a[k]
             a["excluded"] = True
+
+    dedupe_news(events)
 
     # 종료 후 오래된 항목 정리
     drop_before = (now_kst() - dt.timedelta(days=KEEP_ENDED_DAYS)).strftime("%Y-%m-%d")

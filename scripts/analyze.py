@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 12  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 13  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -45,6 +45,7 @@ def extract_times(text: str):
     """(시작, 종료) datetime을 KST로 반환. 시각이 없는 날짜만 있으면 None."""
     t = re.sub(r"\s+", " ", text or "")[:20000]
     t = re.sub(r"\s+,", ",", t)
+    t = re.sub(r"(20\d\d),? at (?=\d{1,2}:\d{2}|\d{1,2}\s?[AaPp][Mm])", r"\1 ", t)  # "December 15, 2026, at 18:00"
     t = re.sub(r"\b[A-Z](?=(?:January|February|March|April|May|June|July|August|September|October|November|December)\b)", "", t)  # 'NDecember' 같은 오타
 
     def _h24(m):  # 10AM / 11 PM / 8:30 p.m. → 24시간 표기
@@ -144,6 +145,33 @@ def clean_body(text: str, title: str = "") -> str:
     return re.sub(r"(준법감시인 )?심사필[^)\n]{0,40}\([^)]*\)", "", t)
 
 
+DORMANT_TITLE = r"welcome back|comeback|returning|return for|restart|다시 오신|휴면"
+STABLE = r"USDT|USDC|FDUSD|USD1|USDe|USDS|USDG|USDGO|RLUSD|KGST|GUSD|\bU\b"
+
+
+def min_volume(t: str):
+    """공지에서 '가장 작은 거래 과제'의 금액. 입금·보유·예치 조건과 보상 금액은 제외."""
+    n, u = r"\$?([\d,]+(?:\.\d+)?)", r"\s?(USDT|USDC|USDx|USD)\b"
+    found = []
+    m = re.search(n + r", (?:[\d,]+,? )?(?:and|or) [\d,]+\s?(USDT|USDC|USD) in (?:\w+ ){0,3}volume", t, re.I)  # "300, 2,000, and 5,000 USDT in … volume"
+    if m and _num(m.group(1)) >= 10:
+        found.append((_num(m.group(1)), m.group(2).upper()))
+    for pat in (r"(?:minimum|min\.?|at least)\s(?:cumulative |total |eligible |net |daily |single )*(?:trading |trade |spot |futures |purchase )*(?:volume|amount)?(?: of| requirement)?[:\s]*" + n + "(?:" + u + ")?",
+                r"(?:trades?|trading volume of|volume of|volume|each|every)\s(?:at least\s)?" + n + u,
+                n + u + r" (?:in |of )?(?:\w+ ){0,3}?volume\b",
+                r"(?:trade|every|each) " + n + r"() (?:in |of )?(?:\w+ ){0,2}?volume\b"):
+        for m in re.finditer(pat, t, re.I):
+            v, unit = _num(m.group(1)), (m.group(2) or "USDT")
+            before, after = t[max(0, m.start() - 45):m.start()].lower(), t[m.end():m.end() + 30].lower()
+            if v < 10 or (not m.group(2) and "$" not in m.group(0) and not re.search(r"volume", m.group(0), re.I)):
+                continue
+            if re.search(r"(?:deposit|hold(?:ing)?s?|subscri\w+|stake|premium|balance|invest\w*|순입금|purchase|(?:card|point|ticket)s? per)\W*(?:\w+\W+){0,3}$", before) or \
+                    re.match(r"\W*(?:in |of )?(?:holdings?|net deposit|deposit|worth of rewards|position|voucher|prize|pool|bonus|stable)", after):
+                continue
+            found.append((v, unit.upper().replace("USDX", "USDx")))
+    return min(found) if found else None
+
+
 def signals(text: str, title: str = "") -> dict:
     t = re.sub(r"\s+", " ", re.sub(r"(\*\*|~~|__)", "", f"{title} {clean_body(text, title)}"))[:25000]
     low = t.lower()
@@ -158,19 +186,21 @@ def signals(text: str, title: str = "") -> dict:
         m0 = re.search(r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) (?:new |first-time )?users|never traded|new users? only|신규 (?:가입자|회원|고객|유저|사용자)", low)
         if m0 and re.search(r"(?:event|task|pool|reward) ?[1-9]|이벤트 ?[1-9]", low[max(0, m0.start() - 50):m0.start()]) and re.search(r"(?:event|task|이벤트) ?[2-9]", low):
             s["new_only"], s["new_bonus"] = False, True
+    if s["new_only"] and re.search(r"only new users?[^.]{0,140}(?:claim|join|get|eligible for) (?:event|task|reward) ?[1-9]", low):
+        s["new_only"], s["new_bonus"] = False, True
     if s["new_only"]:
         m = re.search(r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|신규 (?:가입자|회원|고객)?\s?(?:만|대상|전용)|생애 최초|이용 이력이 없는", low)
         if m and re.search(r"추가|bonus|extra|additional|보너스", low[max(0, m.start() - 80): m.end() + 80]) \
                 and not re.search(r"신규|new user|welcome|웰컴|환영", (title or "").lower()):
             s["new_only"], s["new_bonus"] = False, True
-    s["lock"] = bool(re.search(r"locked (?:product|staking|savings)|lock(?:-up)? period|락업|중도 해지 불가", low))
+    s["lock"] = bool(re.search(r"locked (?:product|staking|savings|earn)|lock(?:-up)? period|lock-?up: ?\d|fixed[- ]term|early redemption|락업|중도 해지 불가", low))
     s["first_come"] = bool(re.search(r"first[- ]come|선착순", low))
     s["lottery"] = bool(re.search(r"lucky draw|raffle|random(?:ly)? (?:selected|draw)|추첨|랜덤박스|mystery box", low))
     # 본문 각주의 '리더보드·순위' 언급 오판 방지: 2회 이상 나올 때만 순위형으로 봄
     s["leaderboard"] = len(re.findall(r"leaderboard|top \d[\d,]* (?:users|traders|participants)|ranked by|ranking|순위|랭킹|top \d+ 트레이딩", low)) >= 2
-    s["dormant_only"] = bool(re.search(r"(?:최근|지난) \d+\s?(?:년|개월)간? 거래 ?이력(?:이)? 없는|휴면 (?:고객|회원)|다시 오신|comeback users?|returning users?|welcome back|last \w+ trade was more than \d+ days|haven't traded (?:in|for)", low))
+    s["dormant_only"] = bool(re.search(r"(?:최근|지난) \d+\s?(?:년|개월)간? 거래 ?이력(?:이)? 없는|휴면 (?:고객|회원)|다시 오신|comeback users?|returning users?|welcome back|last \w+ trade was more than \d+ days|haven't traded (?:in|for)|(?:no|made no) [\w ]{0,20}(?:trades?|trading) (?:for|in)(?: the past)? \d+ (?:consecutive )?days", low))
     s["pro_rata"] = bool(re.search(r"(?:trade|trading|stake|deposit) to share|pro[- ]rata|proportional(?:ly)?|based on (?:your )?(?:share of |proportion of )?(?:the )?(?:total )?(?:eligible )?(?:trading )?volume|비례 (?:배분|지급)", low))
-    s["cashback"] = bool(re.search(r"cashback|캐시백", low))
+    s["cashback"] = bool(re.search(r"cashback|캐시백", (title or "").lower()))
     s["auto_entry"] = bool(re.search(r"신청(?:이|을)? 없어도|자동으로 참여|자동 참여|no registration (?:is )?required|automatically (?:enrolled|entered|participate)", low))
     m = re.search(r"([\d,]+(?:\.\d+)?)\s?(천|만|억)?\s?원 이상 순입금", t)
     if m:
@@ -181,17 +211,27 @@ def signals(text: str, title: str = "") -> dict:
     s["quiz"] = bool(re.search(r"\bquiz\b|word of the day|learn (?:&|and) earn|퀴즈", low))
     s["kyc"] = bool(re.search(r"identity verification|kyc|verified users|고객확인|본인인증", low))
     s["zero_fee"] = bool(re.search(r"zero[- ]fees?|0 fees?|fee[- ]free|수수료 (?:무료|0)", low))
-    m = re.search(r"(?:minimum|min\.?|at least)\s(?:cumulative |total |eligible |net )?(?:trading |trade |spot |futures |purchase )?(?:volume|amount)?"
-                  r"(?: of| requirement)?[:\s]*\$?([\d,]+(?:\.\d+)?)\s?(USDT|USDC|USD|BNB)?", t, re.I)
-    if not (m and _num(m.group(1)) >= 10):
-        m = re.search(r"(?:trade|trading volume of|volume of|each|every)\s(?:at least\s)?\$?([\d,]+(?:\.\d+)?)\s?(USDT|USDC|USDx|USD)\b", t, re.I) \
-            or re.search(r"([\d,]+(?:\.\d+)?)\s?(USDT|USDC|USDx|USD) (?:cumulative |daily |trading )*volume (?:earns|to earn|gets|=)", t, re.I)
-    if m and _num(m.group(1)) >= 10:
-        s["min_volume"] = (_num(m.group(1)), (m.group(2) or "USDT").upper().replace("USDX", "USDx"))
+    vol = min_volume(t)
+    if vol:
+        s["min_volume"] = vol
     m = re.search(r"([\d,]+(?:\.\d+)?)\s?(천|만|억)?\s?원 이상 (?:거래|매수)", t)
     if m:
         base = _num(m.group(1)) * {"천": 1e3, "만": 1e4, "억": 1e8}.get(m.group(2) or "", 1)
         s["min_volume"] = (base, "KRW")
+    # '이벤트 3은 복귀 이용자만'처럼 일부 과제에만 걸린 조건은 전체 조건으로 보지 않음
+    if s["dormant_only"] and not re.search(DORMANT_TITLE, (title or "").lower()):
+        m = re.search(r"comeback users?|returning users?|welcome back|last \w+ trade was more than|휴면|거래 ?이력(?:이)? 없는", low)
+        if m and re.search(r"(?:event|task|pool|reward|이벤트) ?[1-9]", low[max(0, m.start() - 45):m.start()]) and re.search(r"(?:event|task|reward|이벤트) ?[2-9]", low):
+            s["dormant_only"], s["dormant_bonus"] = False, True
+    # 거래소 신규가 아니라 '그 상품을 처음 쓰는 사람' (기존 회원도 대상이 될 수 있음)
+    s["first_product"] = bool(re.search(r"never (?:traded|used|staked|subscribed)|have not (?:previously )?(?:traded|used)|first[- ]time (?:users|traders|lead)", low))
+    # 큰손 전용: 예치·전환 최소 금액이 큰 경우
+    big = [_num(x) for x in re.findall(r"minimum (?:conversion|subscription|investment|deposit) (?:size|amount)[:\s]*\$?([\d,]+)\s?(?:USDT|USDC|USD)", t, re.I)]
+    big += [_num(x) for x in re.findall(r"net deposits?\)?[^.]{0,40}?USDT ([\d,]+)", t, re.I)]
+    big += [_num(x) for x in re.findall(r"net deposit.{0,300}?≥ ?([\d,]+) USDT", t, re.I)]
+    if big and min(big) >= 10_000:
+        s["whale"] = min(big)
+    s["selected"] = bool(re.search(r"only selected (?:eligible )?users|open only to specific user groups|invited users only|초대받은 (?:고객|회원)만", low))
     m = re.search(r"min(?:imum)?\.? (?:daily )?(?:qualifying )?hold(?:ing)? (?:value|amount)[:\s]*(?:USD|USDT)?\s?([\d,]+)", t, re.I)
     if m:
         s["min_hold"] = _num(m.group(1))
@@ -243,7 +283,49 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         return {"verdict": "종료", "summary": "이미 종료된 이벤트", "steps": [], "capital": "", "risks": [],
                 "reasons": [f"종료일 {ev['end']} 경과"], "auto": True, "rule": True, "v": VERSION,
                 "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
-    if (sg.get("quiz") or cat == "퀴즈") and sg.get("min_volume"):
+    vip = re.search(r"\bVIP\b", title) and not re.search(r"non-VIP|all users", title, re.I)
+    if re.search(r"affiliate", title, re.I):
+        verdict = "비추천"
+        summary = "제휴사(어필리에이트) 전용 — 일반 이용자는 대상이 아님"
+        steps = ["제휴사로 등록된 계정일 때만 원문 조건 확인"]
+        capital = "해당 없음"
+        reasons.append("제휴사 전용")
+    elif sg.get("whale"):
+        w = sg["whale"]
+        verdict = "비추천" if w >= 100_000 else "선택"
+        summary = f"최소 {_fmt(w)} USDT 규모(순입금·예치)가 필요한 혜택" + (" + 기간 묶임(락업)" if sg.get("lock") else "") + " — 소액이면 표시된 최고 이율을 받을 수 없음"
+        steps = [f"{_fmt(w)} USDT 이상을 원래 예치할 계획일 때만 원문의 등급별 이율·한도 확인", "소액이면 같은 거래소의 일반 예치(상시 이율)와 비교"]
+        capital = f"최소 {_fmt(w)} USDT"
+        reasons.append(f"최소 금액 {_fmt(w)} USDT" + (" — 개인 소액 기준으로 과도" if w >= 100_000 else ""))
+        risks = ["중도 해지 시 우대 이율 상실"] if sg.get("lock") else []
+    elif cat == "추천" and not re.search(r"candy", title, re.I):
+        verdict = "소액만"
+        summary = "친구가 가입·거래까지 해야 보상 — 실제로 초대할 사람이 있을 때만 의미 있음"
+        steps = ["이벤트 등록 후 내 추천 코드로 초대", "친구의 인정 조건(본인확인·최소 거래액) 확인"]
+        capital = "내 비용 없음 (친구 쪽 거래 필요)"
+        reasons.append("친구 초대형")
+        risks = ["친구가 조건을 못 채우면 보상 없음"]
+    elif re.search(r"lead (?:trader|trading)", title, re.I):
+        verdict = "선택"
+        summary = "리드 트레이더(내 매매를 남이 복사하게 하는 사람) 전용 — 활동하지 않으면 패스"
+        steps = ["리드 트레이더 등록 여부 확인", "등록자라면 공지의 거래일·팔로워 조건 확인"]
+        capital = "본인 매매 자본 (손실 가능)"
+        reasons.append("리드 트레이더 전용")
+        risks = ["본인 매매 손실"]
+    elif vip:
+        verdict = "비추천"
+        summary = "VIP 등급(대량 거래·예치 고객) 대상 — 이미 VIP가 아니면 등급을 맞추려고 거래를 늘릴 가치가 없음"
+        steps = ["내 VIP 등급 확인 — 이미 해당되면 원문 조건 확인", "아니면 패스"]
+        capital = "VIP 등급 조건(거래량·예치금)"
+        reasons.append("VIP 대상")
+    elif re.search(r"lifestyle|collectibles|lucky card", title, re.I):
+        verdict = "소액만"
+        summary = "상품·카드팩을 실제로 사야 하는 이벤트 — 원래 살 계획이 있을 때만"
+        steps = ["대상 상품·최소 구매액 확인", "살 계획이 있던 것만 구매"]
+        capital = "구매 금액 (되팔 때 손실 가능)"
+        reasons.append("구매 조건형")
+        risks = ["구매 금액 대비 보상 불확실"]
+    elif (sg.get("quiz") or cat == "퀴즈") and sg.get("min_volume"):
         mv = sg["min_volume"]
         unit = "원" if mv[1] == "KRW" else mv[1]
         verdict = "추천"
@@ -275,15 +357,22 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         risks = ["수수료가 보상보다 클 수 있음"]
     elif sg.get("cashback") and not sg.get("min_volume"):
         verdict = "선택"
-        summary = "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백"
-        steps = ["이벤트 등록", "대상 가맹점·카테고리에서 결제"]
+        summary = "대상 결제·입금 수단을 원래 쓸 계획일 때만 의미 있는 캐시백" + (" (바우처로 지급)" if re.search(r"voucher|바우처", text or "", re.I) else "")
+        steps = ["이벤트 등록", "대상 결제·입금 조건과 지급 방식(현금/바우처) 확인"]
         capital = "추가 비용 없음 (원래 쓰던 소비 기준)"
         reasons.append("캐시백형")
     elif sg.get("dormant_only"):
         verdict = "선택"
-        summary = "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청만으로 랜덤박스 등 수령, 아니면 패스"
-        steps = ["대상 조건(최근 거래 이력·가입 시점) 확인", "대상이면 신청 후 지급된 보상의 오픈 조건·기한 확인"]
-        capital = "신청만 (오픈 조건에 거래가 붙으면 그 비용)"
+        mv = sg.get("min_volume")
+        if mv:
+            unit = "원" if mv[1] == "KRW" else mv[1]
+            summary = f"한동안 이 상품을 거래하지 않은 고객 전용 — 대상이면 가장 작은 과제({_fmt(mv[0])} {unit} 거래)만, 아니면 패스"
+            steps = ["대상 조건(최근 거래 이력·가입 시점) 확인", "등록(Join) 먼저", f"가장 작은 과제 {_fmt(mv[0])} {unit}까지만 거래"]
+            capital = f"비용 ≈ {_fmt(mv[0])} {unit} × 내 수수료율"
+        else:
+            summary = "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청 후 보상 수령, 아니면 패스"
+            steps = ["대상 조건(최근 거래 이력·가입 시점) 확인", "대상이면 신청 후 지급된 보상의 오픈 조건·기한 확인"]
+            capital = "신청만 (오픈 조건에 거래가 붙으면 그 비용)"
         reasons.append("휴면·복귀 고객 전용")
     elif sg.get("auto_entry") and not sg.get("min_volume") and not sg.get("apr") and cat != "예치·Earn":
         verdict = "선택"
@@ -334,7 +423,8 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     if verdict == "선택" and not summary and cat != "거래대회" and (cat == "예치·Earn" or re.search(r"hold to earn|simple earn|flash earn|earn:|staking|savings|예치|스테이킹|\bAPR\b|\bAPY\b", title, re.I) or (sg.get("apr") and not sg.get("min_volume"))):
         apr = sg.get("apr")
         capv = sg.get("apr_cap")
-        verdict = "추천" if apr and apr >= 5 else "선택"
+        stable = bool(re.search(STABLE, title)) or (capv and re.fullmatch(STABLE, capv[1] or ""))
+        verdict = "추천" if apr and apr >= 5 and stable and not sg.get("lock") else "선택"
         summary = f"보너스 이율 구간 상한까지만 단기 예치" + (f" — 공지 최대 연 {apr:g}%" if apr else "")
         steps = ["공지의 보너스 이율 적용 구간(예치 상한)·대상 확인", "상한까지만 예치 — 초과분은 기본 이율", "종료일에 해지·환매 일정 확인"]
         if sg.get("min_hold") and not apr:
@@ -351,9 +441,21 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
             capital = f"예치금 × {apr:g}% × 일수/365 (공지 최대 이율 기준)"
             reasons.append(f"공지 최대 연이율 {apr:g}% (상한은 공지 확인)")
         risks = ["보너스 이율은 한도 소진 시 종료될 수 있음", "보상 코인 가격 변동"]
+        if apr and not stable:
+            summary += " · 가격이 변하는 코인이라 이자보다 시세 손실이 클 수 있음"
+            risks.insert(0, "예치 코인 자체의 가격 하락")
+        if sg.get("lock"):
+            risks.append("기간 묶임(락업) 또는 중도 해지 시 우대 이율 상실")
     if summary:
         pass
-    elif cat == "에어드롭":
+    elif cat == "에어드롭" and re.search(r"hold", title, re.I):
+        verdict = "선택"
+        summary = "대상 자산을 이미 보유 중이면 그대로 두고 참여 — 보상 받으려고 새로 사는 건 가격 위험이 더 큼"
+        steps = ["대상 자산·최소 보유액·보유 기간 확인", "등록(Join) 후 기간 끝까지 유지"]
+        capital = "보유 자산 (가격 변동은 본인 부담)"
+        reasons.append("보유형")
+        risks = ["보유 자산 가격 하락"]
+    elif cat == "에어드롭" and not sg.get("min_volume"):
         verdict = "선택"
         summary = "원금 변동이 작은 스테이블코인 풀 우선 — 보상 토큰은 수령 즉시 매도 여부 판단"
         steps = ["풀별 조건(최근 거래량 요건 등) 확인", "USDT 등 스테이블 풀에 예치", "보상 토큰 가격 추이를 보며 분할 매도"]
@@ -365,7 +467,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         if mv:
             verdict = "소액만"
             unit = "원" if mv[1] == "KRW" else mv[1]
-            huge = mv[0] >= (1e9 if mv[1] == "KRW" else 1_000_000)
+            huge = mv[0] >= (1e8 if mv[1] == "KRW" else 100_000)
             if huge:
                 verdict = "비추천"
                 summary = f"가장 작은 과제부터 {_fmt(mv[0])} {unit} 거래 — 개인에게는 수수료 부담이 보상보다 큼"
@@ -374,7 +476,7 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
             steps = ["공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
                      f"최소 거래량 {_fmt(mv[0])} {unit}만 채우기 (매수 후 즉시 매도, 지정가 위주)",
                      "선물·레버리지 상품이면 1배로"]
-            capital = f"비용 ≈ {_fmt(mv[0])} {unit} × 내 수수료율 × 2(왕복)"
+            capital = f"비용 ≈ {_fmt(mv[0])} {unit} × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)"
             if sg.get("cap_reward"):
                 capital += f" / 1인 최대 보상 {_fmt(sg['cap_reward'][0])} {sg['cap_reward'][1]}"
             reasons.append(f"공지 최소 거래량 {_fmt(mv[0])} {unit}" + (" (개인 기준 과도)" if huge else ""))
@@ -409,8 +511,15 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     # 공통 보정
     if sg.get("new_only"):
         reasons.append("신규 사용자 전용 조건 있음")
-        summary = "[신규 전용] " + summary
-        risks.append("기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인")
+        if sg.get("first_product") and not re.search(r"new users? only|registered (?:on or )?after|sign(?:s|ed)? up for|신규 (?:가입자|회원)", re.sub(r"\s+", " ", text or "").lower()):
+            reasons[-1] = "해당 상품을 처음 쓰는 사람만 (기존 회원도 안 써 봤으면 가능)"
+            summary = "[첫 이용자 전용] " + summary
+            risks.append("해당 상품을 이미 써 봤다면 대상 아님")
+        else:
+            summary = "[신규 전용] " + summary
+            risks.append("기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인")
+    if sg.get("selected"):
+        reasons.append("거래소가 고른 계정만 참여 가능 — 등록 버튼이 안 뜨면 대상 아님")
     reg = re.search(r"(?:신청|등록|응모|registration)\s?(?:기간|마감|deadline|period)?\s?[:：]?[^~\n]{0,40}~\s?(20\d\d)-(\d\d)-(\d\d)", re.sub(r"\s+", " ", clean_body(text)), re.I)
     if reg:
         rd = dt.date(*map(int, reg.groups()))
@@ -442,11 +551,12 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     certain = not (sg.get("lottery") or sg.get("leaderboard") or sg.get("first_come"))
     stable_apr = sg.get("apr") and (sg.get("apr_cap") or ("", ""))[1] in ("USDT", "USDC", "FDUSD", "USD1") \
         or (sg.get("apr") and re.search(r"\b(?:USDT|USDC|FDUSD|USD1)\b", title))
-    if open_all and verdict != "종료":
+    if open_all and verdict not in ("종료", "비추천"):
         if cat == "퀴즈" and certain:  # 제목이 퀴즈·출석인 것만 (본문에 퀴즈가 곁들여진 거래 이벤트 제외)
             must, why = True, "무자본 퀴즈·출석, 보상 확정"
         elif stable_apr and sg.get("apr", 0) >= 8 and not sg.get("lock") and ev.get("cat") in ("예치·Earn", "런치풀", "에어드롭·보유") \
-                and not sg.get("min_deposit"):
+                and not sg.get("min_deposit") and not sg.get("whale") and not sg.get("selected") \
+                and not re.search(r"net deposit|순입금", text or "", re.I):
             must, why = True, f"스테이블코인 연 {sg['apr']:g}% — 원금 변동 거의 없음"
     if must:
         verdict = "강력추천"

@@ -5370,54 +5370,6 @@
   "excerpt": true
  },
  {
-  "ex": "bybit",
-  "title": "WSOT 2026 Update: Lower Volume Thresholds, More Rewards Within Reach",
-  "url": "https://announcements.bybit.com/en/article/wsot-2026-update-lower-volume-thresholds-more-rewards-within-reach--art0ee3504ec96b/?category=latest_activities",
-  "posted": "2026-12-16",
-  "src": "공식 공지",
-  "id": "bybit-17bc76ea19",
-  "cat": "거래대회(순위)",
-  "addedAt": "2026-12-16T21:00:23+09:00",
-  "rules": [],
-  "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
-   "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
-   ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 12,
-   "at": "2026-12-18 11:20"
-  },
-  "tries": 11,
-  "title_ko": "WSOT 2026 — 거래량 기준 하향, 보상 확대",
-  "start": "2026-11-20",
-  "end": "2026-12-31",
-  "period": "2026-11-20 09:00 ~ 2026-12-31 09:00 (KST)",
-  "reward": "Up to 3,200,000 USDT Individual Showdown: Up to",
-  "summary": "To better reflect current market conditions and make WSOT 2026 rewards more accessible, Bybit is lowering the cumulative trading volume thresholds required to unlock prize pools in the Squad Showdown and Individual Showd…",
-  "detail": [
-   {
-    "h": "보상",
-    "items": [
-     "(USDT) 1 0 0 170,000 2 10B 5B 340,000 3 30B 10B 530,000 4 60B 17B 670,000 5 100B 25B 820,000 6 150B 32B 1,000,000 7 200B 40B 1,250,000 8 250B 60B 1,500,000 9 35…"
-    ]
-   }
-  ],
-  "excerpt": true
- },
- {
   "rules": [],
   "ex": "gate",
   "title": "gStocks Trading Carnival: $25,000 in ANTG Rewards for New and Existing Users",
@@ -8551,7 +8503,8 @@
     ]
    }
   ],
-  "curated": true
+  "curated": true,
+  "ongoing": true
  },
  {
   "rules": [],
@@ -9602,5 +9555,61 @@
    "v": 12,
    "at": "2026-12-23 18:01"
   }
+ },
+ {
+  "id": "bithumb-ai-trade-kit",
+  "ex": "bithumb",
+  "cat": "수수료",
+  "title": "'AI 트레이드 킷' 1조 돌파 — API 거래 수수료 무료 (90일)",
+  "start": "2026-12-23",
+  "ongoing": true,
+  "posted": "2026-12-23",
+  "url": "https://view.asiae.co.kr/article/2026122308102623174",
+  "src": "언론 보도(아시아경제 등) — 빗썸 공지 원문은 앱에서 확인",
+  "period": "2026-12-23 ~ 별도 종료 공지 시까지 (수수료 혜택은 신청일부터 90일)",
+  "reward": "API 거래 수수료 전액 원화 환급 (거래대금 1,000억원 한도)",
+  "eligibility": "2026-01-01부터 신청일까지 빗썸 API 거래 이력이 없는 회원",
+  "how": "이벤트 신청 후 API로 거래 — 다음 달 3영업일에 환급",
+  "summary": "빗썸 API 자동매매를 처음 쓰는 회원에게 신청일부터 90일간 API 거래 수수료를 원화로 돌려준다. 기존 API 이용자는 신규 회원을 추천하면 수수료 무료 쿠폰을 받는다.",
+  "rules": [
+   "추천인 없이도 신청 가능",
+   "추천 보상은 초대받은 회원이 30일 안에 AI 트레이드 킷으로 100억원을 거래해야 지급 — 개인에게는 사실상 어려움"
+  ],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "자동매매를 쓸 계획이 있고 올해 빗썸 API를 쓴 적이 없다면 신청부터 — 수수료가 환급됨. 수수료 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "올해 빗썸 API 거래 이력이 없는지 확인",
+    "거래 전에 이벤트 신청",
+    "평소 매매를 API로 실행하고 다음 달 환급액 확인"
+   ],
+   "capital": "추가 비용 없음 (수수료를 먼저 내고 다음 달 환급)",
+   "risks": [
+    "자동매매 자체의 손실은 본인 부담",
+    "종료 공지가 나오면 신규 신청 마감"
+   ],
+   "reasons": [
+    "수수료 환급형, 종료일 미정"
+   ],
+   "at": "2026-12-23",
+   "must": false
+  },
+  "detail": [
+   {
+    "h": "대상",
+    "items": [
+     "2026-01-01~신청일 사이 빗썸 API 거래 이력이 없는 회원"
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "신청일부터 90일, 누적 API 거래대금 1,000억원까지 수수료 전액 환급",
+     "다음 달 3영업일 원화 지급"
+    ]
+   }
+  ],
+  "addedAt": "2026-12-23T18:30:00+09:00",
+  "curated": true
  }
 ]
