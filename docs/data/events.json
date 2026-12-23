@@ -2239,7 +2239,7 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 6.08% · 1인 최대 300 ETH",
+     "ETH 예치 풀 — 연 6.07% · 1인 최대 300 ETH",
      "BTC 예치 풀 — 연 3.03% · 1인 최대 10 BTC",
      "XAUT 예치 풀 — 연 5.21% · 1인 최대 500 XAUT"
     ]
@@ -3788,7 +3788,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4757명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4785명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -4171,6 +4171,78 @@
  },
  {
   "rules": [],
+  "ex": "gate",
+  "title": "Trenches Surprise Scratch Card Phase 4: Trade BSC Tokens, Scratch to Win Big",
+  "url": "https://www.gate.com/announcements/article/103444",
+  "posted": "2026-12-23",
+  "src": "공식 API (Gate 공지)",
+  "id": "gate-1d33e947b3",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-23T13:27:05+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "[신규 전용] 최소 과제 500 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 500 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 500 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 500 USDT",
+    "신규 사용자 전용 조건 있음"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 17,
+   "at": "2026-12-24 08:11",
+   "rule_verdict": "소액만"
+  },
+  "title_ko": "트렌치 서프라이즈 스크래치 카드 4기 — BSC 토큰 거래하고 긁어서 당첨",
+  "period_kst": "2026-12-23 15:00 ~ 2026-12-29 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-23",
+  "end": "2026-12-29",
+  "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
+  "eligibility": "Users must register via \"Join Now\" and complete identity verification. UK and other restricted regions are excluded.",
+  "how": "Register, then trade eligible BSC tokens in the Trenches zone. Buy and sell volume both count.",
+  "summary": "Period: December 23, 2026, 06:00 UTC to December 29, 2026, 06:00 UTC Eligibility: Users must register via \"Join Now\" and complete identity verification. UK and other restricted regions are excluded.",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 23, 2026, 06:00 UTC to December 29, 2026, 06:00 UTC"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "Users must register via \"Join Now\" and complete identity verification.",
+     "UK and other restricted regions are excluded.",
+     "The page does not say whether new users only."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Register, then trade eligible BSC tokens in the Trenches zone.",
+     "Buy and sell volume both count.",
+     "First-time Trenches users must complete the innovation trading disclaimer questions and sign the user agreement.",
+     "Qualifying: Every 500 USDT of trading volume on eligible tokens earns 1 scratch card chance."
+    ]
+   }
+  ],
+  "body_src": "4f811ab78e"
+ },
+ {
+  "rules": [],
   "ex": "bitget",
   "title": "SpaceX launches on Bitget PoolX: Stake stocks to earn a share of a 20,000 USDT airdrop",
   "url": "https://www.bitget.com/support/articles/12560603903274",
@@ -4419,7 +4491,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 9307명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 9353명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -4826,7 +4898,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "title_ko": "캔디봄 x STRATO — 거래하고 7만 5천 STRATO 나눠 받기"
  },
  {
   "id": "bybit-welcome-20",
@@ -7621,9 +7694,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 6.53% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.07% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 1651.06% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 6.71% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.14% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 1636.23% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8942,7 +9015,7 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-14 02:00 4 69078 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-14 02:00 4 69109 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -8974,7 +9047,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T07:40:32+09:00",
+  "addedAt": "2026-12-24T08:10:55+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -8998,7 +9071,7 @@
    "auto": true,
    "rule": true,
    "v": 17,
-   "at": "2026-12-24 07:40",
+   "at": "2026-12-24 08:11",
    "rule_verdict": "선택"
   },
   "tries": 1,
@@ -9335,47 +9408,6 @@
    "rule_verdict": "비추천"
   },
   "title_ko": "VIP 홀리데이 업그레이드 — 입금·거래 과제로 신년 선물 받기"
- },
- {
-  "summary": "The Trenches Surprise Scratch Card Phase 4 is now live. During the campaign, register and trade BSC tokens in the Trenches zone.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Trenches Surprise Scratch Card Phase 4: Trade BSC Tokens, Scratch to Win Big",
-  "url": "https://www.gate.com/announcements/article/103444",
-  "posted": "2026-12-23",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-1d33e947b3",
-  "cat": "거래량 이벤트",
-  "addedAt": "2026-12-23T13:27:05+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 00:33",
-   "rule_verdict": "선택"
-  },
-  "title_ko": "트렌치 서프라이즈 스크래치 카드 4기 — BSC 토큰 거래하고 긁어서 당첨"
  },
  {
   "summary": "Earn up to 1,140 USDT when your copiers meet trading volume targets. Your own lead trading volume also determines your share of the 4,000 USDT pool in your market.",
