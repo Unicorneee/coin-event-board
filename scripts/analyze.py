@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 13  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 14  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -177,7 +177,7 @@ def signals(text: str, title: str = "") -> dict:
     low = t.lower()
     s = {}
     s["new_only"] = bool(re.search(
-        r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|never (?:traded|deposited|subscribed|staked)|"
+        r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|new users who (?:have )?(?:registered|signed up)|never (?:traded|deposited|subscribed|staked)|"
         r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객|유저|사용자)(?:만| 대상| 전용)|"
         r"생애 최초|거래 이력이 없는", low))
     if s["new_only"] and re.search(r"\(all users\)|all users can|open to all|모든 (?:회원|고객|사용자)|전체 (?:회원|고객)", low):
@@ -318,6 +318,13 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         steps = ["내 VIP 등급 확인 — 이미 해당되면 원문 조건 확인", "아니면 패스"]
         capital = "VIP 등급 조건(거래량·예치금)"
         reasons.append("VIP 대상")
+    elif re.search(r"\bloan\b|\bborrow|대출", title, re.I):
+        verdict = "선택"
+        summary = "대출 이자·수수료 할인 — 원래 코인 담보대출을 쓸 계획이 있는 사람에게만 의미 있음"
+        steps = ["할인율·대상 담보·대출 한도 확인", "이벤트 때문에 새로 빌리지 않기"]
+        capital = "대출 이자·수수료 + 담보 코인"
+        reasons.append("대출 할인형")
+        risks = ["담보 가격 하락 시 청산·추가 담보", "상환 지연 비용"]
     elif re.search(r"lifestyle|collectibles|lucky card", title, re.I):
         verdict = "소액만"
         summary = "상품·카드팩을 실제로 사야 하는 이벤트 — 원래 살 계획이 있을 때만"

@@ -159,3 +159,6 @@ _e = {"title": "T", "url": "u"}; C.fill_fields(_e, "■ 이벤트 기간 : 2026.
 C.http_get, _hg = (lambda *a, **k: type("R", (), {"json": lambda self: {"data": {"list": [{"annUrl": "u1", "annTitle": "t", "cTime": "1790000000000", "annId": "1"}], "x": "s"}}})()), C.http_get
 assert len(C.src_bitget()) == 1; C.http_get = _hg
 print("전수조사 회귀 통과")
+assert _b("Binance Lite Loan Christmas Special: Borrow Simply and Pay 50% Less in Fees", "수수료", "Lite Loan service fee", "binance")["verdict"] == "선택"
+assert _b("Binance Starter Pack: New Year Edition", "기타", "Eligibility: New users who registered on Binance during the Promotion Period.", "binance")["summary"].startswith("[신규 전용]")
+print("대출·신규 가입 판정 통과")
