@@ -2324,7 +2324,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-968f6f3de1",
-  "addedAt": "2026-12-23T09:53:28+09:00",
+  "addedAt": "2026-12-23T10:23:54+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -2345,7 +2345,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-23 09:53"
+   "at": "2026-12-23 10:23"
   }
  },
  {
@@ -3901,7 +3901,7 @@
   "title_ko": "캔디봄 카니발 24회 — 거래하고 11만 USDT 나눠 받기"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 2938명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 2970명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -3920,7 +3920,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-d8c2e1f55d",
-  "addedAt": "2026-12-23T09:53:28+09:00",
+  "addedAt": "2026-12-23T10:23:54+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -3941,7 +3941,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-23 09:53"
+   "at": "2026-12-23 10:23"
   }
  },
  {
@@ -4431,7 +4431,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 7320명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 7350명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -4450,7 +4450,7 @@
   "cat": "거래량 이벤트",
   "api_detail": true,
   "id": "bybit-cf63a11004",
-  "addedAt": "2026-12-23T09:53:28+09:00",
+  "addedAt": "2026-12-23T10:23:54+09:00",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -4471,7 +4471,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-23 09:53"
+   "at": "2026-12-23 10:23"
   }
  },
  {
@@ -4652,7 +4652,7 @@
   "curated": true
  },
  {
-  "summary": "2026-11-02 08:15 6 64036 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
+  "summary": "2026-11-02 08:15 6 64059 Share Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series More Assets. More Strategies.",
   "reward": "",
   "eligibility": "",
   "how": "Join Bitget Wealth Radar using your Bitget UID. Participate in strategy sessions, AMAs, and community discussions.",
@@ -4687,7 +4687,7 @@
   "period": "2026-11-02 ~ 2026-12-31",
   "id": "bitget-4c6f779f64",
   "cat": "기타",
-  "addedAt": "2026-12-23T09:53:30+09:00",
+  "addedAt": "2026-12-23T10:23:56+09:00",
   "period_basis": "공지 원문",
   "period_kst": "2026-11-02 ~ 2026-12-31 (공지에 시각 표기 없음)",
   "excerpt": true,
@@ -4706,7 +4706,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-23 09:53"
+   "at": "2026-12-23 10:23"
   },
   "title_ko": "비트겟 웰스 레이더 | 4분기 멀티에셋 트레이딩 전략 시리즈"
  },
@@ -8097,7 +8097,7 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-09 10:00 5 57930 Share To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users.",
+  "summary": "2026-10-09 10:00 5 57963 Share To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users.",
   "reward": "",
   "eligibility": "",
   "how": "no registration required. Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and future…",
@@ -8138,7 +8138,7 @@
   "api_event": true,
   "id": "bitget-8ef1379948",
   "cat": "에어드롭·보유",
-  "addedAt": "2026-12-23T09:53:32+09:00",
+  "addedAt": "2026-12-23T10:23:59+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -8158,7 +8158,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-23 09:53"
+   "at": "2026-12-23 10:24"
   },
   "tries": 1,
   "start": "",
@@ -8167,7 +8167,7 @@
   "title_ko": "USDGO 보유 수익 프로모션 12월 31일까지 연장"
  },
  {
-  "summary": "2026-10-14 02:00 4 67959 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-14 02:00 4 67987 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -8195,7 +8195,7 @@
   "src": "공식 공지",
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-23T09:53:31+09:00",
+  "addedAt": "2026-12-23T10:23:57+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -8212,7 +8212,7 @@
    "auto": true,
    "rule": true,
    "v": 12,
-   "at": "2026-12-23 09:53"
+   "at": "2026-12-23 10:24"
   },
   "tries": 1,
   "start": "",
@@ -8722,5 +8722,49 @@
    "v": 12,
    "at": "2026-12-23 08:52"
   }
+ },
+ {
+  "summary": "등록 2026-12-23 10:00 꼭 알아두세요 - 10만 원 이상 매수 체결된 거래는 거래 인증 화면에 99,999원으로 표시되어 인증하더라도 참여 대상으로 인정됩니다. - 이벤트 코드 등록과 거래 인증 글 작성을 모두 완료해야 혜택이 지급되며, 이벤트 코드 등록 시점과 매수·거래 인증 순서는 무관합니다.",
+  "reward": "총 25,000 USDC",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "coinone",
+  "title": "[거래 인증 이벤트] USDC 거래 인증하면 100% 혜택 드려요!",
+  "url": "https://coinone.co.kr/info/notice/6071",
+  "posted": "2026-12-23",
+  "src": "공식 공지",
+  "id": "coinone-7f129ab20b",
+  "cat": "기타",
+  "addedAt": "2026-12-23T10:24:07+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 100,000 원 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 100,000 원만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 100,000 원 × 내 수수료율 × 2(왕복) / 1인 최대 보상 1.71 USDC",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [
+    "공지 최소 거래량 100,000 원"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 12,
+   "at": "2026-12-23 10:24"
+  },
+  "tries": 1,
+  "start": "",
+  "end": "",
+  "period": ""
  }
 ]
