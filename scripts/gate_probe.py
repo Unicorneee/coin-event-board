@@ -36,36 +36,30 @@ def mcp(url, calls, out, tag):
 def run(debug_dir):
     out = []
 
-    def call(method, path, **kw):
+    def call(method, path, headers=None, **kw):
         try:
-            r = requests.request(method, B + path, headers=UA, timeout=25, **kw)
-            out.append([method, path, json.dumps(kw), r.status_code, r.text[:60000]])
-            return r.json() if r.ok else None
+            r = requests.request(method, B + path, headers={**UA, **(headers or {})}, timeout=25, **kw)
+            out.append([method, path, json.dumps(kw, ensure_ascii=False), r.status_code, r.text[:60000]])
         except Exception as e:  # noqa: BLE001
-            out.append([method, path, json.dumps(kw), 0, f"{type(e).__name__}: {str(e)[:200]}"])
+            out.append([method, path, json.dumps(kw, ensure_ascii=False), 0, f"{type(e).__name__}: {str(e)[:200]}"])
 
-    d = call("GET", "/launch/candydrop/activity-list")
-    call("GET", "/launch/candydrop/activity-list", params={"status": "ongoing"})
-    rows = d if isinstance(d, list) else (d or {}).get("data") or (d or {}).get("list") or []
-    rows = rows if isinstance(rows, list) else rows.get("list", [])
-    for r in rows[:2]:
-        call("GET", "/launch/candydrop/activity-rules", params={"activity_id": r.get("id")})
-    call("GET", "/launch/hodler-airdrop/project-list")
-    call("GET", "/rewards/activity/activity-type")
-    call("GET", "/rewards/activity/activity-list", params={"page": 1, "page_size": 20})
-    for lang in ("kr", "ko", "cn"):
-        call("POST", "/ann/list_article", json={"page": "1", "size": "3", "lang": lang})
-    call("POST", "/ann/list_article", json={"page": "1", "size": "3", "lang": "en", "title_query": "Dual Investment Phase 13"})
-    news = [("tools/list", {}),
-            ("tools/call", {"name": "news_feed_get_exchange_announcements", "arguments": {"exchange": "gate", "announcement_type": "all", "limit": 20}}),
-            ("tools/call", {"name": "news_feed_get_exchange_announcements", "arguments": {"exchange": "gate", "query": "Dual Investment Phase 13", "limit": 5}}),
-            ("tools/call", {"name": "news_feed_get_exchange_announcements", "arguments": {"platform": "gate", "limit": 5}})]
-    for url, calls, tag in (("https://api.gatemcp.ai/mcp/news", news, "news"), ("https://api.gatemcp.ai/mcp", [("tools/list", {})], "public")):
-        try:
-            mcp(url, calls, out, tag)
-        except Exception as e:  # noqa: BLE001
-            out.append([tag, url, "", 0, f"{type(e).__name__}: {str(e)[:200]}"])
-    Path(debug_dir, "gate-official.json").write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
+    import time
+    ts = {"Timestamp": str(int(time.time()))}  # 문서상 '로그인 불필요'인데 이 헤더만 요구해서 확인
+    call("GET", "/launch/candydrop/activity-list", headers=ts, params={"status": "ongoing"})
+    call("GET", "/launch/hodler-airdrop/project-list", headers=ts)
+    call("POST", "/ann/list_article", json={"page": "1", "size": "40", "lang": "cn", "pinned": 0})
+    s = lambda name, **a: ("tools/call", {"name": name, "arguments": a})
+    news = [s("news_feed_search_news", query="Gate Dual Investment Phase 13 Earn $100 Daily", time_range="7d", limit=10),
+            s("news_feed_search_news", query="Gate ETF AI Stock Trading Challenge 3x points", time_range="7d", limit=10),
+            s("news_feed_search_news", query="Gate 双币投资 第13期 活动 每日 100 美元", time_range="7d", limit=10),
+            s("news_feed_search_news", query="Gate campaign trading challenge USDT prize pool register", platform="gate", time_range="7d", limit=20),
+            s("news_feed_web_search", query="Gate.com announcement 'Dual Investment Phase 13: Earn $100 Daily' event period, tasks and rewards", lang="en", time_range="7d", limit=5),
+            s("news_feed_web_search", query="Gate.com announcement 'Gate ETF AI Stock Trading Challenge: Unlock 3x Points & Win Up to 500 USDT' event period, tasks and rewards", lang="en", time_range="7d", limit=5)]
+    try:
+        mcp("https://api.gatemcp.ai/mcp/news", news, out, "news")
+    except Exception as e:  # noqa: BLE001
+        out.append(["news", "", "", 0, f"{type(e).__name__}: {str(e)[:200]}"])
+    Path(debug_dir, "gate-official2.json").write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
 
 
 if __name__ == "__main__":
