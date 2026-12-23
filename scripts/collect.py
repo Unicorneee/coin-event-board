@@ -1327,8 +1327,6 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     today_kst = now_kst().strftime("%Y-%m-%d")
     # 기간이 비어 있는 기존 자동 수집 이벤트: 본문을 다시 읽어 기간 보강 (이벤트당 최대 3회 시도)
     for ev in events:
-        if detail_budget <= 0:
-            break
         if ev.get("curated"):
             continue
         if ev.get("api_detail") or ev.get("src", "").startswith("언론") or ev.get("src") == "공식 API (Gate 공지)":
@@ -1345,6 +1343,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             or not ev.get("period_kst")
         if not need or (ev.get("tries", 0) >= 4 and (ev.get("strategy") or {}).get("v") == AZ.VERSION):
             continue
+        if detail_budget <= 0:
+            continue  # 본문 읽기 한도 — 접속이 필요 없는 재분석(위쪽)은 계속 진행
         detail_budget -= 1
         ev["tries"] = ev.get("tries", 0) + 1
         try:
