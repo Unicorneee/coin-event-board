@@ -3832,7 +3832,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 3772명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 3811명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -4454,7 +4454,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8154명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8204명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -8834,7 +8834,7 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-09 10:00 5 58297 Share To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users.",
+  "summary": "2026-10-09 10:00 5 58331 Share To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users.",
   "reward": "",
   "eligibility": "",
   "how": "no registration required. Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and future…",
@@ -8876,7 +8876,7 @@
   "api_ok": true,
   "id": "bitget-8ef1379948",
   "cat": "에어드롭·보유",
-  "addedAt": "2026-12-23T20:35:35+09:00",
+  "addedAt": "2026-12-23T21:06:35+09:00",
   "excerpt": true,
   "strategy": {
    "verdict": "선택",
@@ -8896,7 +8896,7 @@
    "auto": true,
    "rule": true,
    "v": 16,
-   "at": "2026-12-23 20:36"
+   "at": "2026-12-23 21:06"
   },
   "tries": 1,
   "start": "",
@@ -8905,7 +8905,7 @@
   "title_ko": "USDGO 보유 수익 프로모션 12월 31일까지 연장"
  },
  {
-  "summary": "2026-10-14 02:00 4 68510 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-14 02:00 4 68541 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -8937,7 +8937,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-23T20:35:34+09:00",
+  "addedAt": "2026-12-23T21:06:34+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -8961,7 +8961,7 @@
    "auto": true,
    "rule": true,
    "v": 16,
-   "at": "2026-12-23 20:35"
+   "at": "2026-12-23 21:06"
   },
   "tries": 1,
   "title_ko": "비트겟, UTA용 USDGO 보유 무이자 대출 프로그램 출시"
