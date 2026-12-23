@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 14  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 15  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -100,6 +100,8 @@ def extract_times(text: str):
                 continue
             s = _mk(g[2], mo1, g[1], g[3], g[4])
             e = _mk(g[7] or g[2], mo2, g[6] or g[1], g[8], g[9])
+        if s and e and e < s and s.month >= 10 and e.month <= 3 and e.year == s.year:
+            e = e.replace(year=e.year + 1)  # 연말 공지의 흔한 오타: "Dec 23, 2026 to Jan 6, 2026"
         if s and e and e > s:
             off = dt.timedelta(hours=9 - tz)
             return s + off, e + off, tz
@@ -113,6 +115,9 @@ def kst_period(text: str) -> str:
     s, e, tz = r
     src = {0: "UTC", 8: "UTC+8", 9: "KST"}[tz]
     note = "" if tz == 9 else f" · 공지 {src} 기준을 한국 시간으로 환산"
+    m = re.search(_ENG + r"[^~]{0,30}?" + _SEP + _ENG, re.sub(r"\s+", " ", text or ""))
+    if m and m.group(3) == m.group(6) and MON.get(m.group(1)[:3].lower(), 0) >= 10 and 0 < MON.get(m.group(4)[:3].lower(), 0) <= 3:
+        note += " · 원문의 종료 연도는 오타로 보고 다음 해로 계산"
     return f"{s:%Y-%m-%d %H:%M} ~ {e:%Y-%m-%d %H:%M} (KST){note}"
 
 

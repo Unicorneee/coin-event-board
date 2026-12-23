@@ -162,3 +162,7 @@ print("전수조사 회귀 통과")
 assert _b("Binance Lite Loan Christmas Special: Borrow Simply and Pay 50% Less in Fees", "수수료", "Lite Loan service fee", "binance")["verdict"] == "선택"
 assert _b("Binance Starter Pack: New Year Edition", "기타", "Eligibility: New users who registered on Binance during the Promotion Period.", "binance")["summary"].startswith("[신규 전용]")
 print("대출·신규 가입 판정 통과")
+_k = Z.kst_period("Period: December 23, 2026, 04:00 UTC to January 6, 2026, 04:00 UTC")
+assert "2027-01-06 13:00" in _k and "오타" in _k, _k
+assert "오타" not in Z.kst_period("Period: December 23, 2026, 04:00 UTC to January 6, 2027, 04:00 UTC")
+print("종료 연도 오타 보정 통과")
