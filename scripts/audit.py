@@ -66,7 +66,8 @@ def run(events: list, status: dict, queue: dict, failed: dict, today: str) -> di
     # 5) 대기열: 2회 이상 실패한 공지
     for url, v in (failed or {}).items():
         n = v.get("n", 0) if isinstance(v, dict) else int(v or 0)
-        if n >= 2:
+        waiting = isinstance(v, dict) and "안 나옴" in str(v.get("why", ""))  # 막 올라와 검색에 아직 없는 공지는 정상 대기
+        if n >= (4 if waiting else 2):
             issues.append(f"본문 읽기 {n}회 실패: {url[-40:]}")
 
     no_period = [e for e in auto if not (e.get("end") or e.get("ongoing"))]

@@ -166,3 +166,8 @@ _k = Z.kst_period("Period: December 23, 2026, 04:00 UTC to January 6, 2026, 04:0
 assert "2027-01-06 13:00" in _k and "오타" in _k, _k
 assert "오타" not in Z.kst_period("Period: December 23, 2026, 04:00 UTC to January 6, 2027, 04:00 UTC")
 print("종료 연도 오타 보정 통과")
+_t = "Who: Sub-accounts are not eligible. Identity verification is required. What: a first futures trade of at least 500 USDT. Simple Earn: USDT 3-day at 100% APR, max 500 USDT, new users only."
+assert not Z.signals(_t, "Crazy Wednesday Gift Giveaway")["new_only"]
+assert Z.signals("Who: Only new users who sign up. What: trade at least 100 USDT.", "Futures Bonus")["new_only"]
+assert Z.min_volume("daily futures trading volume of at least $5,000 (any pair). a referee must reach at least 1,000 USDT in futures trading volume")[0] == 5000
+print("부분 신규 조건·친구 과제 구분 통과")

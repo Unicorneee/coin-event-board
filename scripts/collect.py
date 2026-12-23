@@ -525,6 +525,8 @@ def extract_fields(text: str, title: str = "") -> dict:
 
 def good_reward(r: str) -> str:
     """보상 문구에서 뒤따라 붙은 다른 항목을 자르고, 금액·혜택이 없는 문장은 버린다."""
+    if (r or "").count("(") > (r or "").count(")"):
+        r = r[:r.rfind("(")]
     r = re.split(r"\s(?:Distribution|Rewards? (?:start|Distribution)|How to|Weekly rewards|USDT Prize Pool)\b", r or "")[0].strip(" :,-")
     return r if re.search(r"\d|무료|free|zero", r, re.I) and not re.match(r"(?:after the event|on a daily|rewards? will)", r, re.I) else ""
 

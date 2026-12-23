@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 15  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 16  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -170,7 +170,7 @@ def min_volume(t: str):
             before, after = t[max(0, m.start() - 45):m.start()].lower(), t[m.end():m.end() + 30].lower()
             if v < 10 or (not m.group(2) and "$" not in m.group(0) and not re.search(r"volume", m.group(0), re.I)):
                 continue
-            if re.search(r"(?:deposit|hold(?:ing)?s?|subscri\w+|stake|premium|balance|invest\w*|순입금|purchase|(?:card|point|ticket)s? per)\W*(?:\w+\W+){0,3}$", before) or \
+            if re.search(r"\b(?:referees?|friends?|invitees?|referrals?)\b", before) or re.search(r"(?:deposit|hold(?:ing)?s?|subscri\w+|stake|premium|balance|invest\w*|순입금|purchase|(?:card|point|ticket)s? per)\W*(?:\w+\W+){0,3}$", before) or \
                     re.match(r"\W*(?:in |of )?(?:holdings?|net deposit|deposit|worth of rewards|position|voucher|prize|pool|bonus|stable)", after):
                 continue
             found.append((v, unit.upper().replace("USDX", "USDx")))
@@ -182,7 +182,7 @@ def signals(text: str, title: str = "") -> dict:
     low = t.lower()
     s = {}
     s["new_only"] = bool(re.search(
-        r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|new users who (?:have )?(?:registered|signed up)|never (?:traded|deposited|subscribed|staked)|"
+        r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|only new users|new users who (?:have )?(?:registered|signed up|sign up)|never (?:traded|deposited|subscribed|staked)|"
         r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객|유저|사용자)(?:만| 대상| 전용)|"
         r"생애 최초|거래 이력이 없는", low))
     if s["new_only"] and re.search(r"\(all users\)|all users can|open to all|모든 (?:회원|고객|사용자)|전체 (?:회원|고객)", low):
@@ -190,6 +190,12 @@ def signals(text: str, title: str = "") -> dict:
     if s["new_only"]:  # '이벤트 1만 신규 전용'처럼 일부 과제에만 걸린 경우는 신규 추가 혜택으로
         m0 = re.search(r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) (?:new |first-time )?users|never traded|new users? only|신규 (?:가입자|회원|고객|유저|사용자)", low)
         if m0 and re.search(r"(?:event|task|pool|reward) ?[1-9]|이벤트 ?[1-9]", low[max(0, m0.start() - 50):m0.start()]) and re.search(r"(?:event|task|이벤트) ?[2-9]", low):
+            s["new_only"], s["new_bonus"] = False, True
+    if s["new_only"] and not re.search(r"new user|newcomer|welcome|first|신규|웰컴|환영", (title or "").lower()):
+        # 공지 요약에 '참여 대상' 줄이 따로 있고 거기에 신규 조건이 없으면, 본문의 신규 전용은 일부 상품에만 해당
+        m = re.search(r"\b(?:who|eligibility):\s?(.{20,400}?)(?:\s[A-Z][a-z]+(?: \d)?(?: \w+)?:|$)", t)
+        m = m or re.search(r"\b(?:Who|Eligibility):\s?(.{20,400}?)(?:\s[A-Z][a-z]+(?: \d)?(?: \w+)?:|$)", t)
+        if m and not re.search(r"new|first|never|not (?:previously )?(?:traded|used)|registered", m.group(1).lower()):
             s["new_only"], s["new_bonus"] = False, True
     if s["new_only"] and re.search(r"only new users?[^.]{0,140}(?:claim|join|get|eligible for) (?:event|task|reward) ?[1-9]", low):
         s["new_only"], s["new_bonus"] = False, True
