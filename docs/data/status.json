@@ -1,78 +1,76 @@
 {
- "lastRun": "2026-12-23T15:59:18+09:00",
+ "lastRun": "2026-12-23T16:29:43+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
    "events": 13,
-   "at": "2026-12-23T15:59:18+09:00"
+   "at": "2026-12-23T16:29:43+09:00"
   },
   "bybit": {
    "ok": true,
    "seen": 50,
    "events": 30,
-   "at": "2026-12-23T15:59:18+09:00"
+   "at": "2026-12-23T16:29:44+09:00"
   },
   "bybit_launchpool": {
    "ok": true,
    "seen": 0,
    "events": 0,
-   "at": "2026-12-23T15:59:18+09:00"
+   "at": "2026-12-23T16:29:44+09:00"
   },
   "bybit_splash": {
    "ok": true,
    "seen": 2,
    "events": 2,
-   "at": "2026-12-23T15:59:19+09:00"
+   "at": "2026-12-23T16:29:44+09:00"
   },
   "bybit_puzzle": {
    "ok": true,
    "seen": 1,
    "events": 1,
-   "at": "2026-12-23T15:59:19+09:00"
+   "at": "2026-12-23T16:29:44+09:00"
   },
   "bitget": {
-   "ok": true,
-   "seen": 77,
-   "events": 1,
-   "at": "2026-12-23T15:59:22+09:00"
+   "ok": false,
+   "error": "AttributeError: 'str' object has no attribute 'get'"
   },
   "bitget_promo": {
    "ok": true,
    "seen": 20,
    "events": 20,
-   "at": "2026-12-23T15:59:23+09:00"
+   "at": "2026-12-23T16:29:47+09:00"
   },
   "gate": {
    "ok": true,
    "seen": 56,
    "events": 32,
-   "at": "2026-12-23T15:59:23+09:00"
+   "at": "2026-12-23T16:29:47+09:00"
   },
   "okx": {
    "ok": true,
    "seen": 50,
    "events": 27,
-   "at": "2026-12-23T15:59:23+09:00"
+   "at": "2026-12-23T16:29:48+09:00"
   },
   "upbit": {
    "ok": true,
    "seen": 20,
    "events": 5,
-   "at": "2026-12-23T15:59:23+09:00"
+   "at": "2026-12-23T16:29:48+09:00"
   },
   "bithumb": {
    "ok": true,
    "seen": 5,
    "events": 4,
-   "at": "2026-12-23T15:59:24+09:00"
+   "at": "2026-12-23T16:29:48+09:00"
   },
   "coinone": {
    "ok": true,
    "seen": 24,
    "events": 3,
-   "at": "2026-12-23T15:59:24+09:00"
+   "at": "2026-12-23T16:29:48+09:00"
   },
   "news": {
    "ok": true,
@@ -95,10 +93,10 @@
   "gate": "있음"
  },
  "ollama": "없음: ConnectionError",
- "added": 13,
+ "added": 12,
  "total": 156,
  "audit": {
-  "ok": true,
+  "ok": false,
   "live": 125,
   "auto": 111,
   "period_ok": 89,
@@ -116,7 +114,9 @@
   ],
   "queue_bodies": 7,
   "queue_titles": 6,
-  "issues": [],
+  "issues": [
+   "수집 실패: bitget"
+  ],
   "notes": [
    "종료일 1년 넘음(공지 확인됨이면 정상): 모나드(MON) 고정 예치 — 이자 보상 3억 4,98 2028-07-03"
   ]
