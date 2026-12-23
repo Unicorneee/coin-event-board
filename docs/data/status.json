@@ -1,78 +1,78 @@
 {
- "lastRun": "2026-12-23T19:02:39+09:00",
+ "lastRun": "2026-12-23T19:33:44+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
    "events": 16,
-   "at": "2026-12-23T19:02:39+09:00"
+   "at": "2026-12-23T19:33:45+09:00"
   },
   "bybit": {
    "ok": true,
    "seen": 50,
    "events": 31,
-   "at": "2026-12-23T19:02:39+09:00"
+   "at": "2026-12-23T19:33:45+09:00"
   },
   "bybit_launchpool": {
    "ok": true,
    "seen": 0,
    "events": 0,
-   "at": "2026-12-23T19:02:39+09:00"
+   "at": "2026-12-23T19:33:46+09:00"
   },
   "bybit_splash": {
    "ok": true,
    "seen": 2,
    "events": 2,
-   "at": "2026-12-23T19:02:39+09:00"
+   "at": "2026-12-23T19:33:46+09:00"
   },
   "bybit_puzzle": {
    "ok": true,
    "seen": 1,
    "events": 1,
-   "at": "2026-12-23T19:02:40+09:00"
+   "at": "2026-12-23T19:33:46+09:00"
   },
   "bitget": {
    "ok": true,
    "seen": 100,
    "events": 1,
-   "at": "2026-12-23T19:02:45+09:00"
+   "at": "2026-12-23T19:33:51+09:00"
   },
   "bitget_promo": {
    "ok": true,
    "seen": 19,
    "events": 19,
-   "at": "2026-12-23T19:02:45+09:00"
+   "at": "2026-12-23T19:33:52+09:00"
   },
   "gate": {
    "ok": true,
    "seen": 54,
    "events": 35,
-   "at": "2026-12-23T19:02:45+09:00"
+   "at": "2026-12-23T19:33:52+09:00"
   },
   "okx": {
    "ok": true,
    "seen": 50,
    "events": 28,
-   "at": "2026-12-23T19:02:46+09:00"
+   "at": "2026-12-23T19:33:52+09:00"
   },
   "upbit": {
    "ok": true,
    "seen": 20,
    "events": 5,
-   "at": "2026-12-23T19:02:46+09:00"
+   "at": "2026-12-23T19:33:53+09:00"
   },
   "bithumb": {
    "ok": true,
    "seen": 4,
    "events": 3,
-   "at": "2026-12-23T19:02:46+09:00"
+   "at": "2026-12-23T19:33:53+09:00"
   },
   "coinone": {
    "ok": true,
    "seen": 24,
    "events": 3,
-   "at": "2026-12-23T19:02:46+09:00"
+   "at": "2026-12-23T19:33:54+09:00"
   },
   "news": {
    "ok": true,
@@ -101,18 +101,18 @@
   "ok": true,
   "live": 124,
   "auto": 109,
-  "period_ok": 94,
+  "period_ok": 95,
   "no_period": [
    "2026 올해의 스트리머 — 최종 순위 경쟁",
    "Copy Trading Advanced Plan Phase 7: 200,",
    "VIP 홀리데이 업그레이드 — 입금·거래 과제로 신년 선물 받기",
-   "[거래 인증 이벤트] USDC 거래 인증하면 100% 혜택 드려요!",
    "Holiday Referral Rewards: Open Gift Boxe",
    "Crazy Wednesday Reindeer Gift Giveaway: ",
    "Trenches Surprise Scratch Card Phase 4: ",
    "New Year Lead Trading Challenge",
    "Gate Lucky Card Draw, 1 Winner, 21 Get C",
-   "Dual Investment Phase 13: Earn $100 Dail"
+   "Dual Investment Phase 13: Earn $100 Dail",
+   "Futures Check-In Rewards Hub: Year-End T"
   ],
   "queue_bodies": 12,
   "queue_titles": 19,
