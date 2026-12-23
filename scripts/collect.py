@@ -1583,3 +1583,9 @@ if __name__ == "__main__":
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)
+    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR"):  # 임시: 게이트 공식 무인증 경로 확인 (확인 뒤 제거)
+        try:
+            import gate_probe
+            gate_probe.run(os.environ["DEBUG_DIR"])
+        except Exception as e:  # noqa: BLE001
+            print(f"[gate_probe] {type(e).__name__}: {e}", file=sys.stderr)
