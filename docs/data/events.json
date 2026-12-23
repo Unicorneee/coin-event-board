@@ -2306,8 +2306,8 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 5.97% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.91% · 1인 최대 10 BTC",
+     "ETH 예치 풀 — 연 5.95% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.88% · 1인 최대 10 BTC",
      "XAUT 예치 풀 — 연 5.19% · 1인 최대 500 XAUT"
     ]
    },
@@ -3832,7 +3832,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 3868명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 3912명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -4454,7 +4454,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8267명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8313명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -4784,6 +4784,78 @@
   ],
   "excerpt": true,
   "title_ko": "현물 트레이딩 토너먼트 시즌 19 — 최대 20만 USDC 토큰 바우처"
+ },
+ {
+  "summary": "2026-12-23 12:00 0 149 Share Activity: CandyBomb — trade to share 75,000 STRATO",
+  "reward": "share 75,000 STRATO",
+  "eligibility": "",
+  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 23, 2026, 12:00 – December 30, 2026, 12:00 (UTC) Join Now Promotion details: Total STRATO campaign pool 75,000 STRATO STRATO spot tra ding campaign poo…"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the CandyBomb page and use the Join button.",
+     "Bitget will start calculating your valid activity data upon successful join.",
+     "Spot trading volumes with zero transaction fees will not be calculated towards candy allocation.",
+     "Eligible spot trades: STRATO/USDT Eligible futures trades: all futures pairs Base Candy rewards from eligible trading volume are weighted by trade timing and cu…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Participants must complete identity verification to be eligible for the rewards.",
+     "All participants must strictly comply with Bitget's terms and conditions.",
+     "Users must complete identity verification to participate in the promotion.",
+     "Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "CandyBomb x STRATO: Trade to share 75,000 STRATO",
+  "url": "https://www.bitget.com/support/articles/12560603904077",
+  "posted": "2026-12-23",
+  "start": "2026-12-23",
+  "end": "2026-12-30",
+  "src": "공식 공지",
+  "period": "",
+  "api_event": true,
+  "api_ok": true,
+  "id": "bitget-e907527d00",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-23T22:07:21+09:00",
+  "period_kst": "2026-12-23 21:00 ~ 2026-12-30 21:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "must": false,
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 16,
+   "at": "2026-12-23 22:07"
+  }
  },
  {
   "id": "bybit-welcome-20",
@@ -7533,9 +7605,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 7.19% · 1인 최대 300 ETH",
+     "ETH 예치 풀 — 연 7.23% · 1인 최대 300 ETH",
      "BTC 예치 풀 — 연 3.06% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 2232.93% · 1인 최대 500,000 STRATO"
+     "STRATO 예치 풀 — 연 2228.79% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8834,78 +8906,7 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-09 10:00 5 58360 Share To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users.",
-  "reward": "",
-  "eligibility": "",
-  "how": "no registration required. Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and future…",
-  "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "Holdings calculation starts: October 10, 2026, 12:00 AM (UTC+8) Holdings calculation ends: December 31, 2026, 11:59 PM (UTC+8) USDGO HodlerYield holding reward…",
-     "Refer to the product page for the latest rates.",
-     "Notes"
-    ]
-   },
-   {
-    "h": "참여 방법",
-    "items": [
-     "no registration required.",
-     "Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and futures), UTA accounts (funding…",
-     "Supported account types Classic accounts: spot, margin, and futures accounts UTA accounts: funding account, unified trading account, and Crypto Loans account Sn…",
-     "This means if your balance drops at any hourly snapshot, the whole day's rewards are based on that lower balance."
-    ]
-   },
-   {
-    "h": "유의사항",
-    "items": [
-     "Minimum holding requirement: Your account must hold USDGO worth at least 1 USDT.",
-     "Maximum eligible holding: 20,000,000 USDGO.",
-     "If the promotion pool is fully distributed ahead of schedule, the promotion will end automatically.",
-     "Users must complete identity verification to participate in the promotion."
-    ]
-   }
-  ],
-  "ex": "bitget",
-  "title": "USDGO HodlerYield holding rewards promotion extended through December 31",
-  "url": "https://www.bitget.com/support/articles/12560603896813",
-  "posted": "2026-10-09",
-  "src": "공식 공지",
-  "api_event": true,
-  "api_ok": true,
-  "id": "bitget-8ef1379948",
-  "cat": "에어드롭·보유",
-  "addedAt": "2026-12-23T21:36:59+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음",
-   "steps": [
-    "대상 기능·종목으로 평소 거래",
-    "보상 지급일 확인"
-   ],
-   "capital": "추가 비용 없음 (평소 거래 기준)",
-   "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "자동 참여형: 별도 신청 불필요"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 16,
-   "at": "2026-12-23 21:37"
-  },
-  "tries": 1,
-  "start": "",
-  "end": "",
-  "period": "",
-  "title_ko": "USDGO 보유 수익 프로모션 12월 31일까지 연장"
- },
- {
-  "summary": "2026-10-14 02:00 4 68566 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-14 02:00 4 68596 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -8937,7 +8938,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-23T21:36:58+09:00",
+  "addedAt": "2026-12-23T22:07:23+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -8961,7 +8962,7 @@
    "auto": true,
    "rule": true,
    "v": 16,
-   "at": "2026-12-23 21:37"
+   "at": "2026-12-23 22:07"
   },
   "tries": 1,
   "title_ko": "비트겟, UTA용 USDGO 보유 무이자 대출 프로그램 출시"
