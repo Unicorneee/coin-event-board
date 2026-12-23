@@ -9,10 +9,11 @@
 from __future__ import annotations
 
 import datetime as dt
+import html
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 17  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 18  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -130,12 +131,13 @@ def _num(s: str) -> float:
 
 
 def _fmt(x: float) -> str:
-    return f"{x:,.0f}" if x >= 100 else (f"{x:,.2f}" if x >= 1 else f"{x:.4f}")
+    r = f"{x:,.0f}" if x >= 100 else (f"{x:,.2f}" if x >= 1 else f"{x:.4f}")
+    return re.sub(r"(\.\d*?)0+$", r"\1", r).rstrip(".") if "." in r else r
 
 
 def clean_body(text: str, title: str = "") -> str:
     """본문 앞 메뉴·뒤 관련 공지 목록·심의필 문구를 잘라 오판(보상·순위·기간)을 막는다."""
-    t = text or ""
+    t = html.unescape(html.unescape(text or "")).replace("\xa0", " ")  # '&nbsp;'가 글자로 남아 날짜를 못 읽던 문제
     if title and len(title) >= 12:  # 본문 시작 = 제목 바로 뒤에 게시일이 붙은 곳 (메뉴·탭의 제목 반복은 건너뜀)
         key = re.escape(re.sub(r"\s+", " ", title)[:30])
         flat = re.sub(r"\s+", " ", t)
@@ -147,15 +149,27 @@ def clean_body(text: str, title: str = "") -> str:
         i = t.find(cut)
         if i > 200:
             t = t[:i]  # 앞에서 자른 뒤에도 다음 컷을 계속 적용 → 결과적으로 가장 이른 지점
+    t = re.sub(r"(20\d\d-\d\d-\d\d \d\d:\d\d) \d+ \d+ Share\b", r"\1", t)  # 비트겟 댓글·조회수
     return re.sub(r"(준법감시인 )?심사필[^)\n]{0,40}\([^)]*\)", "", t)
 
 
-DORMANT_TITLE = r"welcome back|comeback|returning|return for|restart|다시 오신|휴면"
 STABLE = r"USDT|USDC|FDUSD|USD1|USDe|USDS|USDG|USDGO|RLUSD|GUSD|\bU\b"
 
 
-def min_volume(t: str):
-    """공지에서 '가장 작은 거래 과제'의 금액. 입금·보유·예치 조건과 보상 금액은 제외."""
+def _segments(t: str) -> list:
+    """문장·과제 단위로 나눔. 과제마다 대상(친구·복귀·신규)과 조건이 달라서 한꺼번에 읽으면 남의 조건을 내 조건으로 오해한다."""
+    t = re.sub(r"\b(min|max|approx|vs|e\.g|i\.e|No)\.\s", r"\1 ", t)
+    return [x.strip() for x in re.split(r"(?<=[.;!?])\s+|\s(?=(?:Event|Task|Reward|Activity|Campaign|Promotion|Reward pool)\s?\d\b)", t) if x.strip()]
+
+
+RANK = re.compile(r"leaderboard|\brank(?:s|ed|ing|ings)?\b|\btop \d+|순위|랭킹", re.I)
+FRIEND = re.compile(r"\b(?:referr\w+|referees?|friends?|invit\w+)\b|추천인|친구", re.I)
+BACK = re.compile(r"returning (?:users?|traders?)(?: only)?|복귀 (?:고객|회원)", re.I)
+NEWBIE = re.compile(r"\bnew (?:\w+ ){0,2}(?:users?|traders?)\b|first[- ]time|never (?:traded|used)|신규", re.I)
+DORMANT_TITLE = r"welcome back|comeback|returning|return for|restart|다시 오신|휴면"
+
+
+def _volumes(t: str) -> list:
     n, u = r"\$?([\d,]+(?:\.\d+)?)", r"\s?(USDT|USDC|USDx|USD)\b"
     found = []
     m = re.search(n + r", (?:[\d,]+,? )?(?:and|or) [\d,]+\s?(USDT|USDC|USD) in (?:\w+ ){0,3}volume", t, re.I)  # "300, 2,000, and 5,000 USDT in … volume"
@@ -170,17 +184,126 @@ def min_volume(t: str):
             before, after = t[max(0, m.start() - 45):m.start()].lower(), t[m.end():m.end() + 30].lower()
             if v < 10 or (not m.group(2) and "$" not in m.group(0) and not re.search(r"volume", m.group(0), re.I)):
                 continue
-            if re.search(r"\b(?:referees?|friends?|invitees?|referrals?)\b", before) or re.search(r"(?:deposit|hold(?:ing)?s?|subscri\w+|stake|premium|balance|invest\w*|순입금|purchase|(?:card|point|ticket)s? per)\W*(?:\w+\W+){0,3}$", before) or \
+            if re.search(r"(?:deposit|hold(?:ing)?s?|subscri\w+|stake|premium|balance|invest\w*|순입금|purchase|(?:card|point|ticket)s? per)\W*(?:\w+\W+){0,3}$", before) or \
                     re.match(r"\W*(?:in |of )?(?:holdings?|net deposit|deposit|worth of rewards|position|voucher|prize|pool|bonus|stable)", after):
                 continue
             found.append((v, unit.upper().replace("USDX", "USDx")))
-    return min(found) if found else None
+    return found
+
+
+def min_volume(t: str, title: str = ""):
+    """내가 할 '가장 작은 거래 과제'의 금액. 친구·복귀 이용자·순위 경쟁에만 걸린 조건, 입금·보유 금액, 보상 금액은 제외."""
+    # "first trade 50 USDT, cumulative 2,000 USDT" → 둘 다 채워야 하므로 누적 금액이 실제 조건
+    t = re.sub(r"first (?:\w+ ){0,3}?(?:trade|swap) (?:of |at least )*\$?[\d,]+(?:\.\d+)?\s?(?:USDT|USDC|USD)?,? (?:and )?(?:a )?cumulative (?:volume |total )?(?:of )?(?:at least )?\$?([\d,]+)\s?(?:USDT|USDC|USD)?",
+               r"cumulative volume of \1 USDT", t, flags=re.I)
+    own, newbie = [], []
+    for seg in _segments(t):
+        if FRIEND.search(seg) or RANK.search(seg) or (BACK.search(seg) and not re.search(DORMANT_TITLE, title, re.I)):
+            continue
+        only_new = NEWBIE.search(seg) and not re.search(r"new and existing|existing and new|all users|open to new", seg, re.I)
+        (newbie if only_new else own).extend(_volumes(seg))
+    return min(own) if own else (min(newbie) if newbie else None)
+
+
+def min_volume_krw(t: str):
+    won = [_num(a) * {"천": 1e3, "만": 1e4, "억": 1e8}.get(b, 1) for seg in _segments(t) if not RANK.search(seg)
+           for a, b in re.findall(r"([\d,]+(?:\.\d+)?)\s?(천|만|억)?\s?원 이상 (?:거래|매수)", seg)]
+    return (min(won), "KRW") if won else None
+
+
+def buy_min(t: str) -> float:
+    """카드·환전·P2P로 '코인 사기'가 과제인 경우의 최소 금액(달러)."""
+    v = [_num(x) for p in (r"(?:buy|purchase)(?: at least)? \$?([\d,]+)(?:\s?USDT?)? (?:worth )?of crypto",
+                           r"(?:crypto purchase|fiat deposit|fiat conversion|buy crypto|p2p (?:buy|purchase|deposit))s? of (?:at least )?\$?([\d,]+)")
+         for seg in _segments(t) if not RANK.search(seg) for x in re.findall(p, seg, re.I)]
+    v = [x for x in v if x >= 5]
+    return min(v) if v else 0
+
+
+# 한국 이용자를 명시적으로 제외한 공지 (북한 '…People's Republic of Korea'는 제외)
+_KR = r"(?:South Korea|Korea \(South\)|Korea, Republic of|(?<!People’s )(?<!People's )(?<!Peoples )Republic of Korea)"
+KOREA_OUT = re.compile(r"(?:ineligible|not eligible|exclud\w+|restricted|prohibited|not available|unavailable|cannot (?:join|participate)|not open|unable to)[^.]{0,900}?" + _KR
+                       + r"|" + _KR + r"[^.]{0,200}?(?:ineligible|not eligible|excluded|restricted|cannot (?:join|participate)|not available)"
+                       r"|한국 (?:거주자|이용자|사용자)[^.]{0,30}(?:제외|불가|참여할 수 없)", re.I)
+
+
+# ─────────────── 보상 문구 (한국어로 통일) ───────────────
+_NOT_COIN = r"(?!(?:UTC|KST|VIP|API|APR|APY|AM|PM|ETF|CFD|AI|KYC|FAQ|TV|NEW|TO|ON|IN|OF|OR|AND|PRO|II|III)\b)"
+_AMT = (r"(?:\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:K|M|Million)\b)?(?: (?:worth of|in) " + _NOT_COIN + r"(?-i:[A-Z][A-Za-z0-9]{1,9})\b)?"
+        r"|\d[\d,]*(?:\.\d+)?\s?(?:K |M |Million |만 ?|억 ?)?(?:USDx\b|" + _NOT_COIN + r"(?-i:[A-Z][A-Z0-9]{0,9})\b|만원|억원|원|포인트))")
+
+
+def _amt(x: str) -> str:
+    x = re.sub(r"\s+", " ", x.strip())
+    m = re.match(r"\$\s?([\d,.]+)(\s?(?:K|M|Million))?(?: (?:worth of|in) (\w+))?$", x)
+    if m:
+        k = {"k": 1e3, "m": 1e6, "million": 1e6}.get((m[2] or "").strip().lower(), 1)
+        return f"${_num(m[1]) * k:,.10g}".replace(".0", "") + (f" 상당 {m[3]}" if m[3] else "")
+    m = re.match(r"([\d,.]+)\s?(K|M|Million) (\w+)$", x)
+    if m:
+        return f"{_num(m[1]) * {'k': 1e3, 'm': 1e6, 'million': 1e6}[m[2].lower()]:,.0f} {m[3]}"
+    m = re.match(r"([\d,.]+)\s?([A-Za-z]\w*)$", x)
+    return f"{m[1]} {m[2]}" if m and m[2] != "P" else x
+
+
+def reward_of(title: str, text: str = "") -> str:
+    """제목 → 본문 순으로 보상을 읽어 '총 …', '1인 최대 …', '최대 연 …%' 형태로 통일. 못 읽으면 빈 문자열."""
+    tt = re.sub(r"\s+", " ", re.sub(r"\S*\.\.\.$|…$", "", title or "")).strip()
+    body = re.sub(r"\s+", " ", text or "")[:6000]
+    out = []
+    m = re.search(r"(\d+(?:\.\d+)?)\s?% (?:APR|APY)|(?:APRs?|APYs?|yield|이율)[^\d%]{0,24}(\d+(?:\.\d+)?)\s?%|연\s?(\d+(?:\.\d+)?)\s?%", tt, re.I)
+    if m:
+        out.append(f"최대 연 {float(next(g for g in m.groups() if g)):g}%")
+    m = re.search(r"(extra |추가 )?(\d+(?:\.\d+)?)\s?%\s?(?:\w+ )?(?:cashback|캐시백)", tt, re.I)
+    if m:
+        out.append(f"{'추가 ' if m[1] else ''}{float(m[2]):g}% 캐시백")
+    m = re.search(r"(\d+)\s?% (?:less in fees|off (?:on )?(?:trading )?fees|fee (?:discount|reduction))", tt, re.I)
+    if m:
+        out.append(f"수수료 {m[1]}% 할인")
+    ko = bool(re.search(r"[가-힣]", tt))
+    share = re.search(r"(?:share(?: of| in| a| the| up to)*|pool of|worth|win from a|총)\s(" + _AMT + r")", tt, 0 if ko else re.I)
+    each = re.search(r"(?:up to|max\.?|maximum of|최대)\s(?:an extra )?(" + _AMT + r")", tt, re.I)
+    if share and each and share.start(1) == each.start(1) and re.match(r"\s(?:per|each)\b", tt[each.end():], re.I):
+        share = None
+    pool = share or re.search(r"(" + _AMT + r")\s(?:prize pool|reward pool|rewards?\b|to share|up for grabs|airdrop|in (?:\w+ )?(?:rewards|prizes)|경품)", tt, re.I) or \
+        re.search(r"get (?!up to)(" + _AMT + r") (?:airdrop|to share)", tt, re.I)
+    if pool and not share and each and pool.start(1) == each.start(1):
+        pool = None  # 'Unlock Up to 100 USDT in Rewards' = 총액이 아니라 최대 보상
+    if pool:
+        more = re.match(r"\s?(?:&|\+|및|and)\s?(" + _AMT + r")", tt[pool.end(1):])
+        out.append("총 " + _amt(pool[1]) + (" + " + _amt(more[1]) if more else ""))
+    if each and not (pool and pool.start(1) == each.start(1)):
+        per = re.match(r"\s(?:per|each)\b", tt[each.end():], re.I)
+        out.append(("1인 " if per else "") + "최대 " + _amt(each[1]))
+    if not out:
+        m = re.search(r"(?:up to|as high as)\s(\d+(?:\.\d+)?)\s?% (?:APR|APY)", body, re.I)
+        if m:
+            out.append(f"최대 연 {float(m[1]):g}%")
+        m = re.search(r"\bshare (?:of |a |the |a total of )?(" + _AMT + r")", body, re.I) or re.search(r"(?:shared|total|combined) (" + _AMT + r") pool", body, re.I)
+        pools = re.findall(r"(?:total |prize |reward |rewards |campaign |airdrop )+pool(?: of|:| up to| is)?\s(" + _AMT + r")", body, re.I) + re.findall(r"(" + _AMT + r")\s(?:prize|reward) pool", body, re.I)
+        if m or (len(set(pools)) == 1 and (len(pools) < 3 or re.search(r"from (?:a|the) " + re.escape(pools[0]), body))):  # 과제별 풀이 여러 개면 총액으로 쓰지 않음
+            out.append("총 " + _amt(m[1] if m else pools[0]))
+        for m in re.finditer(r"(?:up to|max(?:imum)?(?: of)?(?: up to)?|capped at|1인당? 최대)\s?(" + _AMT + r")(?: [a-z-]+){0,5}? ?(?:per (?:user|person|participant|trader)|까지)", body, re.I):
+            if not re.search(r"APR|subscri|deposit|stak|fixed[- ]term|hold", body[max(0, m.start() - 70):m.start()], re.I) and not re.match(r" (?:is|are) counted", body[m.end():]):
+                out.append("1인 최대 " + _amt(m[1]))
+                break
+    if not out:
+        m = re.search(r"\bup to (" + _AMT + r") in ", body, re.I)
+        if m:
+            out.append("최대 " + _amt(m[1]))
+    if not out:  # 제목의 단순 금액: '10 USDT for Your First Comment', 'Earn $100 Daily'
+        m = re.search(r"(?:earn|win|get|claim|unlock)\s(" + _AMT + r")( daily)?|(" + _AMT + r") (?:for|on) your first", tt, re.I)
+        if m:
+            out.append(("하루 " if m[2] else "") + _amt(m[1] or m[3]))
+    return " · ".join(dict.fromkeys(out))
 
 
 def signals(text: str, title: str = "") -> dict:
     t = re.sub(r"\s+", " ", re.sub(r"(\*\*|~~|__)", "", f"{title} {clean_body(text, title)}"))[:25000]
+    t = re.sub(r"(?<=[.;:])[^.;:]{0,120}\b(?:does not (?:say|state|define|mention|explain)|not stated|no new-user)\b[^.;]{0,120}[.;]", " ", t)
     low = t.lower()
     s = {}
+    s["korea_out"] = bool(KOREA_OUT.search(re.sub(r"\s+", " ", f"{title} {text}")))
     s["new_only"] = bool(re.search(
         r"(?:only|open|exclusive(?:ly)?)(?: only)? (?:to|for) new users|new users? only|only new users|new users who (?:have )?(?:registered|signed up|sign up)|never (?:traded|deposited|subscribed|staked)|"
         r"first[- ]time (?:users|traders)|have not (?:traded|deposited|subscribed)|신규 (?:가입자|회원|고객|유저|사용자)(?:만| 대상| 전용)|"
@@ -221,14 +344,13 @@ def signals(text: str, title: str = "") -> dict:
             s["deposit_pct"] = float(m2.group(1))
     s["quiz"] = bool(re.search(r"\bquiz\b|word of the day|learn (?:&|and) earn|퀴즈", low))
     s["kyc"] = bool(re.search(r"identity verification|kyc|verified users|고객확인|본인인증", low))
-    s["zero_fee"] = bool(re.search(r"zero[- ]fees?|0 fees?|fee[- ]free|수수료 (?:무료|0)", low))
-    vol = min_volume(t)
+    s["zero_fee"] = bool(re.search(r"(?<!non-)(?:zero|0)[- ](?:trading |spot )?fees?\b|fee[- ]free|수수료 (?:무료|0)", (title or "").lower())
+                         or re.search(r"enjoy (?:zero|0) (?:\w+ ){0,3}fees?", low))
+    vol = min_volume_krw(t) or min_volume(t, title)
     if vol:
         s["min_volume"] = vol
-    m = re.search(r"([\d,]+(?:\.\d+)?)\s?(천|만|억)?\s?원 이상 (?:거래|매수)", t)
-    if m:
-        base = _num(m.group(1)) * {"천": 1e3, "만": 1e4, "억": 1e8}.get(m.group(2) or "", 1)
-        s["min_volume"] = (base, "KRW")
+    if buy_min(t):
+        s["buy"] = buy_min(t)
     # '이벤트 3은 복귀 이용자만'처럼 일부 과제에만 걸린 조건은 전체 조건으로 보지 않음
     if s["dormant_only"] and not re.search(DORMANT_TITLE, (title or "").lower()):
         m = re.search(r"comeback users?|returning users?|welcome back|last \w+ trade was more than|휴면|거래 ?이력(?:이)? 없는", low)
@@ -255,8 +377,9 @@ def signals(text: str, title: str = "") -> dict:
         re.search(r"1인(?:당)? 최대\s?([\d,]+(?:\.\d+)?)\s?([A-Z]{2,8}|원)", t)
     if m and "cap_reward" not in s:
         s["cap_reward"] = (_num(m.group(1)), m.group(2))
-    m = re.search(r"([\d,]+(?:\.\d+)?)\s?%\s?(?:APR|APY|연)", t) or re.search(r"연(?:이율)?\s?([\d.]+)\s?%", t)
-    if m:
+    m = re.search(r"([\d,]+(?:\.\d+)?)\s?%\s?(?:APR|APY|연)", t) or re.search(r"연(?:이율)?\s?([\d.]+)\s?%", t) or \
+        re.search(r"(?:APRs?|APYs?):? (?:up to |as high as |of )?([\d.]+)\s?%", t)
+    if m and not re.search(r"example|assum|illustrat|suppose|예시|가정", t[max(0, m.start() - 220):m.start()], re.I):  # 계산 예시에 쓴 이율은 실제 이율이 아님
         s["apr"] = _num(m.group(1))
     m = re.search(r"Tier \d+\s?[-–]\s?([\d,]+)\s?([A-Z]{2,8})", t) or \
         re.search(r"(?:up to|maximum|cap(?:ped)? (?:at|of))\s([\d,]+)\s?([A-Z]{2,8})\s(?:subscription|deposit|staking|per user)", t, re.I) or \
@@ -271,6 +394,35 @@ def signals(text: str, title: str = "") -> dict:
 
 # ─────────────── 전략·판정 ───────────────
 FOREIGN = {"binance", "bybit", "okx", "bitget", "gate"}
+
+
+def pool_strategy(token: str, pools: list) -> dict:
+    """공식 API로 받은 런치풀 값만으로 만든 전략. pools: [{"coin", "apr", "max", "need"(필요 최근 거래량, 없으면 0)}]"""
+    is_usd = lambda c: bool(re.fullmatch(r"USDT|USDC|USD1|FDUSD|USDE|GUSD|USDG", c.upper()))
+    usd = sorted((p for p in pools if is_usd(p["coin"])), key=lambda p: (bool(p["need"]), -p["apr"]))
+    own = [p for p in pools if p["coin"].upper() == token.upper()]
+    oth = [p for p in pools if p not in usd and p not in own]
+    need = lambda p: f"최근 거래량 {_fmt(p['need'])} USDT 이상 필요" if p["need"] else "거래량 조건 없음"
+    verdict, steps, risks = "선택", [], ["보상 토큰 가격 급락", "참여자가 늘면 실제 이율 하락"]
+    if usd:
+        p = usd[0]
+        verdict = "추천" if p["apr"] >= 5 and not p["need"] else "선택"
+        summary = f"{p['coin']} 풀(연 {p['apr']:g}%, {need(p)})이 원금 변동이 가장 작음"
+        steps = [f"{p['coin']} 풀 참여 조건 확인: {need(p)}", "조건이 되면 한도 안에서 예치", "받은 토큰은 바로 팔지 미리 정해 두기"]
+        capital = f"예치금 × 연 {p['apr']:g}% × 일수/365 (이율은 참여 총액에 따라 변동)"
+    elif oth:
+        names = "·".join(p["coin"] for p in oth)
+        summary = f"{names}를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼"
+        steps = [f"{p['coin']} 풀: 연 {p['apr']:g}%, {need(p)}" for p in oth] + ["보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"]
+        capital = "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량"
+    else:
+        summary = f"{token} 풀만 있음 — {token}를 이미 갖고 있을 때만 예치"
+        steps = [f"보유 중인 {token}만 예치"]
+        capital = "보유 코인 예치 · 보상 = 예치 비중 × 풀 총량"
+    if own and (usd or oth):
+        risks.insert(0, f"{token} 풀은 표시 이율(연 {own[0]['apr']:g}%)이 높아 보여도 {token} 가격이 떨어지면 손실")
+    reasons = [f"{p['coin']} 풀 연 {p['apr']:g}% · {need(p)}" for p in usd + oth + own][:4]
+    return {"verdict": verdict, "summary": summary, "steps": steps[:4], "capital": capital, "risks": risks, "reasons": reasons}
 
 
 def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> dict:
@@ -293,6 +445,11 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     if days_left is not None and days_left < 0:
         return {"verdict": "종료", "summary": "이미 종료된 이벤트", "steps": [], "capital": "", "risks": [],
                 "reasons": [f"종료일 {ev['end']} 경과"], "auto": True, "rule": True, "v": VERSION,
+                "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
+    if sg.get("korea_out"):
+        return {"verdict": "비추천", "summary": "공지가 한국 이용자를 대상에서 제외함 — 참여 불가", "steps": ["참여하지 않기 (보상이 취소될 수 있음)"],
+                "capital": "해당 없음", "risks": ["제외 국가에서 참여하면 보상 취소·계정 제한 가능"], "must": False,
+                "reasons": ["원문의 제외 국가 목록에 한국(South Korea) 포함"], "auto": True, "rule": True, "v": VERSION,
                 "at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
     vip = re.search(r"\bVIP\b", title) and not re.search(r"non-VIP|all users", title, re.I)
     if re.search(r"affiliate", title, re.I):
@@ -336,6 +493,21 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         capital = "대출 이자·수수료 + 담보 코인"
         reasons.append("대출 할인형")
         risks = ["담보 가격 하락 시 청산·추가 담보", "상환 지연 비용"]
+    elif re.search(r"dual investment|이중 투자|듀얼 (?:투자|인베스트)", title, re.I):
+        verdict = "선택"
+        summary = "듀얼 투자는 만기 가격에 따라 다른 코인으로 돌려받을 수 있는 상품(원금 보장 아님) — 구조를 알고 원래 쓰는 사람만"
+        steps = ["목표가·만기와 정산 코인 확인", "보너스 조건(첫 가입 여부·최소 가입액) 확인", "보너스만 보고 가입하지 않기"]
+        capital = "가입 금액 — 만기 정산 결과에 따라 손실 가능"
+        reasons.append("듀얼 투자형: 원금 비보장")
+        risks = ["만기 때 가격이 떨어진 코인으로 정산될 수 있음", "만기 전 해지 불가가 일반적"]
+    elif sg.get("buy") and cat in ("기타", "신규가입") and not re.search(r"\btrad(?:e|ing)\b|futures|거래", title, re.I) and not sg.get("apr"):
+        b = _fmt(sg["buy"])
+        verdict = "선택"
+        summary = f"카드·환전으로 코인을 {b}달러어치 이상 살 계획이 있을 때만 — 결제 수수료가 보상보다 클 수 있음"
+        steps = ["이벤트 등록 먼저", "결제 화면에서 카드·환전 수수료와 적용 환율 확인", f"살 계획이 있던 만큼만 구매 (최소 {b}달러)"]
+        capital = f"구매액 {b}달러 이상 + 카드·환전 수수료 (산 코인은 내 자산으로 남음)"
+        reasons.append(f"코인 구매·환전형: 최소 {b}달러")
+        risks = ["결제 수수료·환율 차이", "산 코인의 가격 하락"]
     elif re.search(r"lifestyle|collectibles|lucky card", title, re.I):
         verdict = "소액만"
         summary = "상품·카드팩을 실제로 사야 하는 이벤트 — 원래 살 계획이 있을 때만"
@@ -353,7 +525,8 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         capital = f"퀴즈 0원 / 거래 미션 비용 ≈ {_fmt(mv[0])} {unit} × 수수료율 × 2"
         reasons += ["퀴즈 미션: 원금 불필요", f"거래 미션 최소 거래량 {_fmt(mv[0])} {unit}"]
     elif cat == "퀴즈" or (sg.get("quiz") and cat == "기타"):
-        verdict, summary = "추천", "자본 없이 몇 분이면 끝나는 이벤트 — 기간 안에 참여만 하면 됨"
+        split = re.search(r"\bshare\b|split|equally|나눠|균등", text or "", re.I)
+        verdict, summary = "추천", "자본 없이 몇 분이면 끝나는 이벤트 — " + ("보상은 참가자끼리 나눠 소액일 수 있음" if split else "기간 안에 참여만 하면 됨")
         steps = ["공지의 참여 링크에서 퀴즈·게임 참여", "보상함(Rewards Hub 등)에서 기한 내 수령"]
         capital = "없음"
         reasons.append("퀴즈·학습형: 원금이 들지 않음")
@@ -415,8 +588,14 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     elif re.search(r"launchpool|런치풀|hodler|poolx|megadrop", title, re.I):
         apr = sg.get("apr")
         verdict = "선택"
-        summary = "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음" + (f" (공지 최고 연 {apr:g}%)" if apr else "")
-        steps = ["풀별 연이율·1인 한도 확인 (상세 탭)", "USDT 등 스테이블 풀 위주로 한도까지 예치", "받은 토큰은 상장 직후 변동이 커서 즉시 매도/보유를 미리 정해 두기"]
+        lock_c = re.search(r"\b(?:lock|stake)\s([A-Z]{2,6})\b", title, re.I)
+        coin = lock_c[1].upper() if lock_c and lock_c[1].upper() not in ("STOCKS", "TOKENS", "TO") else ""
+        if coin and not re.fullmatch(STABLE, coin):
+            summary = f"{coin} 풀만 있음 — {coin}를 이미 갖고 있을 때만 예치 (보상 때문에 새로 사면 가격 위험이 더 큼)"
+            steps = [f"1인 한도·최소 {coin} 수량 확인", f"보유 중인 {coin}만 기간 동안 예치", "받은 토큰은 상장 직후 변동이 커서 매도 시점을 미리 정하기"]
+        else:
+            summary = "보유 코인을 풀에 맡기고 새 토큰을 받는 방식 — 달러 코인(USDT·USDC) 풀이 있으면 원금 변동이 가장 작음" + (f" (공지 최고 연 {apr:g}%)" if apr else "")
+            steps = ["풀별 대상 코인·1인 한도 확인", "이미 가진 코인이나 달러 코인 풀에만 예치", "받은 토큰은 상장 직후 변동이 커서 매도 시점을 미리 정하기"]
         capital = "예치 원금 (언제든 해지 가능한 경우가 많음) · 보상 = 예치 비중 × 풀 총량"
         reasons.append("런치풀·에어드롭형: 원금 손실 없이 보상 토큰 가격이 변수")
         risks = ["보상 토큰 가격 급락", "풀 참여자 증가로 실제 연이율 하락"]
@@ -445,7 +624,16 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
         verdict = "추천" if apr and apr >= 5 and stable and not sg.get("lock") else "선택"
         summary = f"보너스 이율 구간 상한까지만 단기 예치" + (f" — 공지 최대 연 {apr:g}%" if apr else "")
         steps = ["공지의 보너스 이율 적용 구간(예치 상한)·대상 확인", "상한까지만 예치 — 초과분은 기본 이율", "종료일에 해지·환매 일정 확인"]
-        if sg.get("min_hold") and not apr:
+        if re.match(r"hold\b", title, re.I) and not apr and not sg.get("min_hold"):
+            summary = ("달러 연동 코인을 거래소에 두기만 해도 자동 지급" if stable else "대상 코인을 이미 보유 중이면 그대로 두고 참여") + " — 기본 이율은 공지에 없어 앱에서 확인"
+            capital = "보유 금액 비례 지급 · 원금은 언제든 뺄 수 있음 (제외 조건은 원문 확인)"
+            steps = ["대상 코인·인정 계정 확인", "다른 달러 코인에서 바꾼 물량이 인정되는지 확인", "주간 지급 내역 확인"]
+            reasons.append("보유형: 별도 예치 없이 보유량 기준 지급")
+        elif sg.get("lock") and not stable and not apr:
+            summary = "기간을 묶어야 하는 예치(락업) — 묶인 동안 코인 가격이 떨어져도 팔 수 없어 원래 오래 들고 갈 사람만"
+            capital = "예치 원금 + 묶이는 기간의 가격 변동"
+            reasons.append("락업형 예치 (가격이 변하는 코인)")
+        elif sg.get("min_hold") and not apr:
             capital = f"최소 보유 {_fmt(sg['min_hold'])} USD 이상 유지" + (f" · 1인 최대 {_fmt(sg['cap_reward'][0])} {sg['cap_reward'][1]}" if sg.get("cap_reward") else "")
             reasons.append(f"보유형: 최소 {_fmt(sg['min_hold'])} USD, 보상은 보유 비중으로 일별 분배")
             summary = "대상 코인을 이미 보유 중이면 그대로 두고 참여 — 보상 받으려고 새로 사는 건 가격 위험이 더 큼"
@@ -570,8 +758,9 @@ def build_strategy(ev: dict, text: str = "", today: dt.date | None = None) -> di
     stable_apr = sg.get("apr") and (sg.get("apr_cap") or ("", ""))[1] in ("USDT", "USDC", "FDUSD", "USD1") \
         or (sg.get("apr") and re.search(r"\b(?:USDT|USDC|FDUSD|USD1)\b", title))
     if open_all and verdict not in ("종료", "비추천"):
-        if cat == "퀴즈" and certain:  # 제목이 퀴즈·출석인 것만 (본문에 퀴즈가 곁들여진 거래 이벤트 제외)
-            must, why = True, "무자본 퀴즈·출석, 보상 확정"
+        fixed = re.search(r"(?:get|receive|earn|claim)s? (?:a |an )?\$?\d[\d,.]* ?[A-Z]{3,5}\b(?! (?:prize|reward)? ?pool)|\d[\d,]*\s?원[^.]{0,20}(?:지급|드려|드립)", f"{title} {text}")
+        if cat == "퀴즈" and certain and fixed and not re.search(r"\bshare\b|split|equally|나눠|균등", text or "", re.I):
+            must, why = True, "무자본 퀴즈·출석, 1인당 보상 확정"  # 풀을 나눠 갖는 퀴즈는 1인 보상이 몇십 원일 수 있어 추천까지만
         elif stable_apr and sg.get("apr", 0) >= 8 and not sg.get("lock") and ev.get("cat") in ("예치·Earn", "런치풀", "에어드롭·보유") \
                 and not sg.get("min_deposit") and not sg.get("whale") and not sg.get("selected") \
                 and not re.search(r"net deposit|순입금", text or "", re.I):

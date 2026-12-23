@@ -81,10 +81,10 @@ def fake_more():
             C.item("bybit", "Word of the Day Quiz: Answer to get 1 USDT", "https://x/bybit/4", today)]
 events3, fresh3, _ = C.collect({"bybit": fake_more}, fetch_detail=lambda u, ex="": "Answer the quiz. Period: 2099-01-01 08:00 (UTC) to 2099-01-03 08:00 (UTC)")
 C.notify(events3, fresh3, post=post)
-assert not any("강력추천 이벤트" in m for m in sent), sent  # 원문 재확인 전에는 보내지 않음
+assert not any("강력추천 이벤트" in m for m in sent), sent  # 원문을 읽고 정리하기 전에는 보내지 않음
 for _e in events3:
-    if (_e.get("strategy") or {}).get("verified") == "wait":
-        _e["strategy"]["verified"] = "ok"
+    if (_e.get("strategy") or {}).get("note") == "wait":
+        _e["strategy"]["note"] = "ok"
 C.notify(events3, fresh3, post=post)
 assert any("강력추천 이벤트 1건" in s and "Word of the Day" in s and "Legends" not in s for s in sent), sent  # 강력추천만 알림
 C.notify(events3, [], post=post)
@@ -121,7 +121,7 @@ assert [e for e in _e2 if e["id"] == "x1"][0]["strategy"].get("v") == AZ2.VERSIO
 print("규칙 버전 재분석 통과")
 import audit
 _a = audit.run([{"id": "a", "ex": "x", "url": "u1", "title": "Earn Up to 5 USDT", "end": "2099-01-02", "period_kst": "2099-01-01 00:00 ~ 2099-01-03 00:00 (KST)",
-                 "strategy": {"summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백", "verdict": "선택"}}], {"sources": {}}, {}, {}, "2026-12-18")
+                 "strategy": {"summary": "해당 카드·결제 수단을 이미 쓰는 경우에만 의미 있는 캐시백", "verdict": "선택"}}], {"sources": {}}, {}, "2026-12-18T09:00:00+09:00")
 assert not _a["ok"] and any("불일치" in i for i in _a["issues"]) and any("캐시백" in i for i in _a["issues"]), _a
 print("자동 점검 통과")
 # 바이빗 런치풀·스플래시: 코인마다 주소가 같아도 서로 다른 이벤트로 (번호 충돌·누락 회귀 방지)
@@ -176,24 +176,47 @@ assert not Z.signals(_t, "Crazy Wednesday Gift Giveaway")["new_only"]
 assert Z.signals("Who: Only new users who sign up. What: trade at least 100 USDT.", "Futures Bonus")["new_only"]
 assert Z.min_volume("daily futures trading volume of at least $5,000 (any pair). a referee must reach at least 1,000 USDT in futures trading volume")[0] == 5000
 print("부분 신규 조건·친구 과제 구분 통과")
-# ── 재확인(두 번째 확인)·건수 급감 감지
-_t = "Earn quiz: answer the quiz to get 5 USDT token voucher."
-_ev = {"id": "binance-v1", "ex": "binance", "title": "Word of the Day: Test Your Knowledge", "cat": "퀴즈·출석", "url": "https://x/v1", "end": "2099-01-01", "addedAt": C.now_kst().isoformat(timespec="seconds")}
+# ── 원문을 읽고 쓴 정리본(notes): 대기 → 검사 → 반영 → 원문이 바뀌면 다시 대기
+import notes as N
+N.DATA = C.DATA
+_t = "Earn quiz: answer the quiz to get 5 USDT token voucher. Period: 2099-01-01 08:00 (UTC) to 2099-01-03 08:00 (UTC)."
+_ev = {"id": "binance-v1", "ex": "binance", "title": "Word of the Day: Test Your Knowledge", "cat": "퀴즈·출석", "url": "https://x/v1", "end": "2099-01-03", "addedAt": C.now_kst().isoformat(timespec="seconds")}
 _ev["strategy"] = C.analyze(_ev, _t)
-C.save_json(C.DATA / "verified.json", {}); C.apply_verified([_ev])
-assert _ev["strategy"]["must"] and _ev["strategy"]["verified"] == "wait" and not C.alert_ready(_ev)
-C.write_fetch_queue([_ev]); assert C.load_json(C.QUEUE_FILE, {})["verify"][0]["id"] == "binance-v1"
-C.save_json(C.DATA / "verified.json", {"binance-v1": {"key": C.verify_key(_ev), "ok": True}}); C.apply_verified([_ev])
-assert _ev["strategy"]["verified"] == "ok" and C.alert_ready(_ev)
-C.save_json(C.DATA / "verified.json", {"binance-v1": {"key": C.verify_key(_ev), "ok": False, "verdict": "비추천", "why": "순입금 10만 USDT 필요"}})
+C.save_json(C.DATA / "notes.json", {}); C.apply_notes([_ev])
+assert _ev["strategy"]["must"] and _ev["strategy"]["note"] == "wait" and not C.alert_ready(_ev)
+C.write_fetch_queue([_ev]); assert C.load_json(C.QUEUE_FILE, {})["notes"][0]["id"] == "binance-v1"
+_good = {"title": "오늘의 단어 퀴즈", "reward": "5 USDT 바우처", "who": "본인확인을 마친 회원", "how": "퀴즈 풀기 → 바우처 받기", "summary": "돈 들이지 않고 퀴즈만 풀면 됨",
+         "capital": "없음", "why": ["퀴즈형: 원금 불필요"], "risks": [], "verdict": "추천", "must": True}
+_ok, _bad = N.save({"binance-v1": {**_good, "reward": "50 USDT 바우처"}}); assert not _ok and "원문에 없는 숫자" in _bad["binance-v1"][0], _bad
+_ok, _bad = N.save({"binance-v1": _good}); assert _ok and not _bad, _bad
 for _ in range(2):  # 매 실행 반복돼도 결과가 같아야 함
-    C.apply_verified([_ev])
-    assert _ev["strategy"]["verdict"] == "비추천" and not _ev["strategy"]["must"] and len([r for r in _ev["strategy"]["reasons"] if r.startswith("원문 재확인")]) == 1
-_ev["vtext"] += " changed"; C.apply_verified([_ev]); assert _ev["strategy"]["verified"] == "wait"  # 원문이 바뀌면 다시 확인
+    C.apply_notes([_ev])
+    assert _ev["strategy"]["note"] == "ok" and _ev["strategy"]["must"] and _ev["strategy"]["steps"] == ["퀴즈 풀기", "바우처 받기"] and C.alert_ready(_ev), _ev
+C.write_fetch_queue([_ev]); assert not C.load_json(C.QUEUE_FILE, {})["notes"]
+_ev["strategy"] = C.analyze(_ev, _t + " Only new users can join and the first 100 users."); C.apply_notes([_ev]); assert _ev["strategy"]["note"] == "wait"  # 원문이 바뀌면 다시 정리
+_i = {"id": "a", "title": "Lucky draw: share 2.5M USDT", "period": "", "text": "Trade at least 25,000 USDT. first-come. Users from Belgium and South Korea are ineligible."}
+assert N.unknown_numbers("총 250만 USDT, 2.5만 USDT 거래, 3단계", _i["title"] + _i["text"]) == [] and N.unknown_numbers("26,000 USDT", _i["text"]) == ["26,000"]
+_p = N.check(_i, {**_good, "reward": "총 250만 USDT"}); assert any("한국" in x for x in _p) and any("must" in x for x in _p), _p
+assert Z.build_strategy({"title": "Lucky Card Draw", "cat": "기타", "ex": "gate", "end": "2099-01-01"}, _i["text"])["verdict"] == "비추천"
+assert not Z.KOREA_OUT.search("not available in Cuba, Democratic People's Republic of Korea, Iran.")
+print("원문 정리본 검사·반영 통과")
+# ── 전체 대조(12/24)에서 나온 오류의 회귀 방지
+assert Z.reward_of("CFD Gold Airdrop: Rewards Worth 640,000 USDx, Up to 3,435 USDx per Trader") == "총 640,000 USDx · 1인 최대 3,435 USDx"
+assert Z.reward_of("Hold RLUSD to Earn Up to 1.3x the Base APR", "from a 250,000 RLUSD prize pool. Up to 10,000,000 RLUSD per user is counted.") == "총 250,000 RLUSD"
+assert Z.reward_of("Perp Hot Tuesday: Unlock Up to 100 USDT in Rewards") == "최대 100 USDT" and Z.reward_of("Share 349.8 Million MON in APR Rewards") == "총 349,800,000 MON"
+assert Z.min_volume("Pool A 1 candy. Invites: each valid friend who completes at least 500 USDT GEN spot trading earns 1 candy. First GEN spot trade of at least 700 USDT earns 100 GEN.")[0] == 700
+assert Z.min_volume("Reward 1 returning users only: 100 USDT cumulative volume. Reward 2: 400 USDT volume in a day")[0] == 400
+assert Z.min_volume("Meme: first trade 50 USDT, cumulative 2,000 USDT.")[0] == 2000 and Z.min_volume("Leaderboards: trading (minimum 1,000 USDT cumulative stock volume)") is None
+assert not Z.signals("Eligibility: Users must register. The page does not say whether new users only. Trade 500 USDT.", "Scratch Card")["new_only"]
+assert "18:00" not in Z.kst_period("Campaign Period: December 15, 2026, at&nbsp;18:00 – January 5, 2027, at 23:59 (UTC+8)") and "2026-12-15 19:00" in Z.kst_period("Campaign Period: December 15, 2026, at 18:00 – January 5, 2027, at 23:59 (UTC+8)")
+_e = {"title": "Wallet Card", "url": "u"}; C.fill_period(_e, "Campaign Period: December 15, 2026, at&nbsp;18:00 – January 5, 2027, at&nbsp;23:59 (UTC+8)"); assert _e["period_kst"].startswith("2026-12-15 19:00"), _e
+_p = Z.pool_strategy("STRATO", [{"coin": "ETH", "apr": 6.7, "need": 60000}, {"coin": "STRATO", "apr": 1636, "need": 0}]); assert "ETH" in _p["summary"] and "달러 코인 풀이 없" in _p["summary"], _p
+assert "USDT 풀" in Z.pool_strategy("GEN", [{"coin": "USDT", "apr": 4, "need": 60000}, {"coin": "GEN", "apr": 500, "need": 0}])["summary"]
+print("전체 대조 회귀 통과")
 import audit as _A
 _s = {"sources": {"bitget": {"ok": True, "seen": 1, "hist": [100] * 10 + [1]}, "news": {"ok": False, "fails": 1}}}
-_r = _A.run([], _s, {}, {}, "2026-12-24"); assert _r["issues"] == ["수집 건수 급감: bitget (평소 100건 → 1건)"] and _r["notes"], _r
-print("원문 재확인·건수 급감 감지 통과")
+_r = _A.run([], _s, {}, "2026-12-24T09:00:00+09:00"); assert _r["issues"] == ["수집 건수 급감: bitget (평소 100건 → 1건)"] and _r["notes"], _r
+print("건수 급감 감지 통과")
 import subprocess
 subprocess.run([sys.executable, str(Path(__file__).with_name("golden.py"))], check=True)
 # 순간 연결 끊김은 같은 회차에서 1회 재시도

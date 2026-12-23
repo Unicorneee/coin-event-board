@@ -1,0 +1,153 @@
+"""공지 정리(notes) — Claude가 공지 원문을 읽고 쓴 한국어 요약·전략을 '검사한 뒤에만' 저장한다.
+
+규칙(정규식)만으로는 영문 공지의 조건을 자주 잘못 읽어서, 규칙 결과는 '초안'으로만 쓰고
+원문을 직접 읽은 정리본(notes.json)이 있으면 그것을 화면에 보여 준다. 웹 페이지는 열지 않는다
+(원문은 수집기가 fetch_queue.json 에 담아 둔 발췌를 쓴다).
+
+  python3 scripts/notes.py next [개수]     정리할 공지와 원문 발췌를 출력
+  python3 scripts/notes.py save 파일.json  검사 후 docs/data/notes.json 에 저장 (문제 있는 항목은 이유를 출력하고 저장하지 않음)
+
+파일.json 형식: {"<id>": {"title": 한글 제목, "reward": 보상, "who": 대상, "how": 할 일, "summary": 한 줄 결론,
+  "capital": 비용 대 보상, "why": [근거], "risks": [위험], "verdict": "추천|선택|소액만|비추천", "must": false}}
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from analyze import KOREA_OUT  # noqa: E402
+
+DATA = Path(__file__).resolve().parents[1] / "docs" / "data"
+KST = dt.timezone(dt.timedelta(hours=9))
+VERDICTS = ("추천", "선택", "소액만", "비추천")
+LIMIT = {"title": 60, "reward": 90, "who": 90, "how": 170, "summary": 110, "capital": 170}
+UNIT = {"천": 1e3, "만": 1e4, "억": 1e8, "k": 1e3, "m": 1e6, "b": 1e9, "thousand": 1e3, "million": 1e6, "billion": 1e9}
+# 강력추천을 막는 조건 (원문에 하나라도 있으면 '강력추천' 불가)
+VETO = re.compile(r"net deposit|순입금|lock-?up|locked product|fixed[- ]term|early redemption|락업|new users? only|only (?:available |open )?(?:to|for) new users|신규 (?:회원|가입자|고객)|"
+                  r"first[- ]come|선착순|lucky draw|raffle|추첨|mystery box|leaderboard|ranking|순위|\bVIP ?\d|invited users|share (?:a|the|of)|split equally|proportion", re.I)
+
+
+def load(name, default):
+    try:
+        return json.loads((DATA / name).read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+_N = r"(\d[\d,]*(?:\.\d+)?)"
+MONTH = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+
+
+def _val(x: str) -> float:
+    return float(x.replace(",", "").rstrip(".") or 0)
+
+
+def numbers(text: str) -> set:
+    """원문 속 숫자를 값으로 모음: '$1M'=1000000, '349.8 Million'=349800000, '1,000'=1000, 'Dec 5'→12와 5, '2.5만'=25000."""
+    text = text or ""
+    out = {float(MONTH[m[:3].lower()]) for m in re.findall(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b", text)}
+    for m in re.finditer(_N + r"\s?(천만|천|만|억|[kKmMbB](?![A-Za-z])|thousand|million|billion)?", text, re.I):
+        v = _val(m[1])
+        out.add(round(v, 6))
+        if m[2]:
+            out.add(round(v * (1e7 if m[2] == "천만" else UNIT[m[2].lower()]), 6))
+    return out
+
+
+def unknown_numbers(note_text: str, source: str) -> list:
+    """정리본에만 있고 원문에는 없는 숫자 (지어낸 숫자·옮겨 적기 실수를 잡는다). 10 이하의 정수는 단계·횟수 표현이라 제외."""
+    have, bad = numbers(source), []
+    pat = _N + r"\s?(천만|억|만|천)?(?:\s(\d[\d,]*(?:\.\d+)?)\s?(만|천)(?![가-힣]*\s?원?에))?"  # '7만 5천', '3억 4,980만'
+    for m in re.finditer(pat, note_text or ""):
+        unit = lambda u: 1e7 if u == "천만" else UNIT.get(u, 1)
+        parts = [_val(m[1]) * unit(m[2])] + ([_val(m[3]) * unit(m[4])] if m[3] else [])
+        cand = {round(sum(parts), 6)} if m[2] and m[3] else set()
+        ok = any(c in have for c in cand) or all((v == int(v) and v <= 10) or round(v, 6) in have for v in parts)
+        if not ok and note_text[m.end():m.end() + 2].strip().startswith("%") and round(parts[-1] / 100, 6) in have:
+            ok = True  # '× 0.3' → 30%
+        if not ok:
+            bad.append(m.group(0).strip())
+    return bad
+
+
+def check(item: dict, n: dict) -> list:
+    """정리본 1건 검사 → 문제 목록 (비어 있으면 통과)."""
+    src = " ".join(str(item.get(k) or "") for k in ("title", "period", "facts", "text"))
+    p = []
+    for k in ("title", "reward", "who", "how", "summary", "capital"):
+        v = n.get(k)
+        if not isinstance(v, str) or not v.strip():
+            p.append(f"{k} 비어 있음")
+        elif len(v) > LIMIT[k]:
+            p.append(f"{k} {len(v)}자 — {LIMIT[k]}자 이내로")
+    if n.get("verdict") not in VERDICTS:
+        p.append(f"verdict는 {'/'.join(VERDICTS)} 중 하나")
+    for k in ("why", "risks"):
+        v = n.get(k)
+        if not isinstance(v, list) or not all(isinstance(x, str) and 0 < len(x) <= 110 for x in v) or len(v) > 4 or (k == "why" and not v):
+            p.append(f"{k}는 110자 이내 문장 {'1~4' if k == 'why' else '0~4'}개 목록")
+    if p:
+        return p
+    if not re.search(r"[가-힣]", n["title"] + n["summary"]):
+        p.append("한국어로 써야 함")
+    for k in ("title", "reward", "who", "how", "summary"):
+        bad = unknown_numbers(n[k], src)
+        if bad:
+            p.append(f"{k}: 원문에 없는 숫자 {', '.join(bad[:5])}")
+    bad = [x for w in n["why"] for x in unknown_numbers(w, src + " " + n["capital"])]
+    if bad:
+        p.append(f"why: 원문에 없는 숫자 {', '.join(bad[:5])}")
+    if unknown_numbers(n["capital"], src) and not re.search(r"가정|약|≈", n["capital"]):
+        p.append("capital: 직접 계산한 숫자에는 '약'·'≈'·'가정' 표시 필요")
+    if KOREA_OUT.search(src) and (n["verdict"] != "비추천" or "한국" not in n["who"] + n["summary"]):
+        p.append("원문이 한국 이용자를 제외함 → verdict 비추천, who에 '한국 이용자 제외' 명시")
+    if n.get("must") and (n["verdict"] != "추천" or VETO.search(src)):
+        p.append("must(강력추천)는 원문에 선착순·추첨·순위·신규 전용·순입금·락업·나눠 받기 조건이 하나도 없고 verdict가 추천일 때만 가능 → false로")
+    return p
+
+
+def queue() -> list:
+    return load("fetch_queue.json", {}).get("notes", [])
+
+
+def save(new: dict, items: list | None = None, now: str = "") -> tuple[dict, dict]:
+    """검사를 통과한 것만 notes.json에 저장. (저장한 것, 문제 있는 것) 반환."""
+    items = {i["id"]: i for i in (items if items is not None else queue())}
+    notes, ok, bad = load("notes.json", {}), {}, {}
+    now = now or dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    for i, n in new.items():
+        if i not in items:
+            bad[i] = ["대기열에 없는 id"]
+            continue
+        p = check(items[i], n)
+        if p:
+            bad[i] = p
+            continue
+        ok[i] = {"key": items[i]["key"], **{k: (n[k].strip() if isinstance(n[k], str) else n[k]) for k in ("title", "verdict", "summary", "reward", "who", "how", "capital", "why", "risks")},
+                 **({"must": True} if n.get("must") else {}), "at": now}
+    if ok:
+        notes.update(ok)
+        (DATA / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return ok, bad
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "next"
+    if cmd == "next":
+        q = queue()[:int(sys.argv[2]) if len(sys.argv) > 2 else 15]
+        print(f"정리할 공지 {len(q)}건 (전체 대기 {len(queue())}건)")
+        for i in q:
+            print(f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(KST): {i.get('period') or '원문에 없음'}")
+            if i.get("facts"):
+                print("공식 API 값: " + i["facts"])
+            print("원문 발췌: " + i["text"])
+    elif cmd == "save":
+        ok, bad = save(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
+        print(f"저장 {len(ok)}건 · 문제 {len(bad)}건")
+        for i, p in bad.items():
+            print(f"- {i}: " + " / ".join(p))
+        sys.exit(1 if bad else 0)

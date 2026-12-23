@@ -109,7 +109,7 @@
    "verdict": "소액만",
    "must": false,
    "min": [
-    1000.0,
+    20000.0,
     "USDT"
    ],
    "new": false,
@@ -181,7 +181,7 @@
    "verdict": "소액만",
    "must": false,
    "min": [
-    50.0,
+    2000.0,
     "USDT"
    ],
    "new": true,
@@ -235,7 +235,7 @@
    "verdict": "소액만",
    "must": false,
    "min": [
-    100.0,
+    400.0,
     "USDT"
    ],
    "new": false,
@@ -283,7 +283,7 @@
    "verdict": "소액만",
    "must": false,
    "min": [
-    100.0,
+    500.0,
     "USDT"
    ],
    "new": false,
@@ -625,7 +625,7 @@
   "want": {
    "cat": "수수료",
    "end": "2027-01-01",
-   "verdict": "소액만",
+   "verdict": "비추천",
    "must": false,
    "min": [],
    "new": false,
@@ -694,7 +694,7 @@
    "verdict": "소액만",
    "must": false,
    "min": [
-    500.0,
+    700.0,
     "USDT"
    ],
    "new": false,
@@ -798,10 +798,7 @@
    "end": "2027-01-06",
    "verdict": "소액만",
    "must": false,
-   "min": [
-    200.0,
-    "USDT"
-   ],
+   "min": [],
    "new": false,
    "dormant": false
   }
@@ -868,12 +865,9 @@
   "want": {
    "cat": "거래대회(순위)",
    "end": "2027-01-11",
-   "verdict": "소액만",
+   "verdict": "비추천",
    "must": false,
-   "min": [
-    1000.0,
-    "USDT"
-   ],
+   "min": [],
    "new": false,
    "dormant": false
   }
@@ -907,7 +901,7 @@
    "verdict": "선택",
    "must": false,
    "min": [
-    100.0,
+    500.0,
     "USDT"
    ],
    "new": false,
@@ -976,6 +970,24 @@
    "verdict": "선택",
    "must": false,
    "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103444",
+  "ex": "gate",
+  "title": "Trenches Surprise Scratch Card Phase 4: Trade BSC Tokens, Scratch to Win Big",
+  "body": "Period: December 23, 2026, 06:00 UTC to December 29, 2026, 06:00 UTC\nEligibility: Users must register via \"Join Now\" and complete identity verification. UK and other restricted regions are excluded. The page does not say whether new users only.\nSteps: Register, then trade eligible BSC tokens in the Trenches zone. Buy and sell volume both count. First-time Trenches users must complete the innovation trading disclaimer questions and sign the user agreement.\nQualifying: Every 500 USDT of trading volume on eligible tokens earns 1 scratch card chance.\nCaps: Up to 2 chances per day (daily quota resets 00:00 UTC) and up to 14 during the campaign. Users who register on a given day can start scratching at 10:00 UTC the next day.\nPrizes per scratch: 16.00 GT (est. $100, 15 available), 4.80 GT (est. $30, 120), 0.80 GT (est. $5, 1,300), 0.26 GT (est. $1.60, 5,300). The page lists a 100% win rate.\nDistribution: Prizes are issued in real time while supplies last. Unused chances expire once the prize pool is fully distributed.\nPool: The page headline cites 20,000 USDT in airdrop rewards.\nLock-up or APR: Not stated.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-29",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    500.0,
+    "USDT"
+   ],
    "new": false,
    "dormant": false
   }

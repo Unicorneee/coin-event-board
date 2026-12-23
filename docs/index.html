@@ -92,7 +92,7 @@ main{padding:12px 0 60px}
 </style>
 <main><div class="wrap">
 <div class="list" id="list"></div>
-<p class="note">이벤트를 누르면 요약·공지 상세·공략 전략 탭과 원문 링크가 열립니다. 목록은 30분마다 자동 수집됩니다(AI 토큰 사용 없음). '자동' 표시 전략은 유형별 템플릿이니 원문 확인 후 판단하세요. 전략은 공지 기반 의견입니다. 보상 조건·대상 국가는 원문 공지가 우선합니다. 해외 거래소는 국내 미신고 사업자일 수 있어 접속 제한·입출금 리스크를 함께 고려하세요. 이벤트 보상 5만원 초과분은 국내 거래소 기준 제세공과금 22% 대상인 경우가 많습니다.</p>
+<p class="note">이벤트를 누르면 요약·공지 상세·공략 전략 탭과 원문 링크가 열립니다. 목록은 30분마다 자동 수집되고, 새 공지는 하루 2번(아침·저녁) 원문을 읽어 정리합니다. 그 전에는 규칙으로 만든 '자동 초안'으로 표시됩니다. 전략은 공지 기반 의견입니다. 보상 조건·대상 국가는 원문 공지가 우선합니다. 해외 거래소는 국내 미신고 사업자일 수 있어 접속 제한·입출금 리스크를 함께 고려하세요. 이벤트 보상 5만원 초과분은 국내 거래소 기준 제세공과금 22% 대상인 경우가 많습니다.</p>
 </div></main>
 
 <style>
@@ -168,7 +168,7 @@ function qa(e){
  const pk=e.period_kst||"";
  const period=e.ongoing?["ok","상시"]:pk&&/\(KST\)/.test(pk)?["ok","시각"]:e.end?["mid","날짜"]:["bad","미확인"];
  const body=e.curated||(e.detail||[]).length?["ok","읽음"]:(e.summary&&!/^자동 수집된 공지/.test(e.summary))?["mid","요약"]:["bad","없음"];
- const ana=e.curated?["ok","직접"]:st.rule?["ok","조건"]:st.summary?["mid","템플릿"]:["bad","없음"];
+ const ana=e.curated?["ok","직접"]:st.note==="ok"?["ok","원문 정리"]:st.api?["ok","공식값"]:st.summary?["mid","자동 초안"]:["bad","없음"];
  return {period,body,ana,done:period[0]!=="bad"&&body[0]!=="bad"&&ana[0]==="ok"};
 }
 const qaHtml=e=>{const q=qa(e);return `<span class="qa"><i class="q${q.period[0]}">기간 ${q.period[1]}</i><i class="q${q.body[0]}">본문 ${q.body[1]}</i><i class="q${q.ana[0]}">분석 ${q.ana[1]}</i></span>`};
@@ -181,7 +181,7 @@ function vdChips(){
  const keys=["all",...VDORDER.filter(k=>cnt(k)>0)];
  $("#vdChips").innerHTML=keys.map(k=>`<button class="chip" data-v="${k}" aria-pressed="${(filt.vd||"all")===k}">${k==="all"?"모든 판정":(k==="미검토"?"⚠ 검토 미완료":k==="강력추천"?"⭐ 강력추천":k)} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
  const done=live.filter(e=>qa(e).done).length;
- $("#qsum").textContent=`검토 완료 ${done}/${live.length}건 · 기간 확인 ${live.filter(e=>qa(e).period[0]!=="bad").length} · 본문 ${live.filter(e=>qa(e).body[0]==="ok").length} · 조건 분석 ${live.filter(e=>qa(e).ana[0]==="ok").length}`;
+ $("#qsum").textContent=`검토 완료 ${done}/${live.length}건 · 기간 확인 ${live.filter(e=>qa(e).period[0]!=="bad").length} · 본문 ${live.filter(e=>qa(e).body[0]==="ok").length} · 원문 정리 ${live.filter(e=>qa(e).ana[0]==="ok").length}`;
 }
 const CATORDER=["런치풀","런치패드·청약","에어드롭·보유","거래량 이벤트","거래대회(순위)","예치·Earn","퀴즈·출석","신규·복귀","추천인","수수료","예측","기타"];
 function catChips(){
@@ -226,7 +226,7 @@ const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
  if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["기간 근거",basis(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
-  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${({ok:" · ✅ 원문 재확인 완료",wait:" · ⏳ 원문 재확인 대기 중",fixed:" · ✏️ 원문 재확인 후 판정 수정"})[(e.strategy||{}).verified]||""}</p>
+  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${e.curated?"":st.note==="ok"?` · ✅ 원문을 읽고 정리함 (${esc(st.at||"")})`:st.api?" · ✅ 거래소 공식 API 값":" · ⏳ 자동 초안 — 원문 정리 대기 중"}</p>
   ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
   ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
   ${e.summary?`<div class="blk"><h4>한눈에 보기</h4>${esc(e.summary)}</div>`:""}
@@ -237,7 +237,7 @@ function tabHtml(e){
   ${(st.reasons||[]).length?`<div class="blk"><h4>판단 근거 (공지에서 읽은 조건)</h4><ul>${li(st.reasons)}</ul></div>`:""}
   ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}${st.daily&&dleft(e)>0?`<br>남은 ${dleft(e)}일 합계 약 ${(st.daily.amt*dleft(e)).toLocaleString(undefined,{maximumFractionDigits:2})} ${esc(st.daily.unit)} (단순 계산)`:""}</div>`:""}
   ${(st.risks||[]).length?`<div class="blk"><h4>리스크</h4><ul>${li(st.risks)}</ul></div>`:""}
-  <p class="src" style="margin-top:12px">${st.rule?"공지 본문의 조건(최소 거래량·이율·상한·신규 전용·선착순 등)을 규칙으로 읽어 만든 전략입니다. 추천/비추천은 의견입니다.":st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
+  <p class="src" style="margin-top:12px">${st.note==="ok"?"공지 원문을 읽고 정리한 뒤, 적힌 숫자가 원문에 있는지 자동 검사한 내용입니다. 수수료는 가정값이니 내 등급 수수료로 확인하세요. 추천/비추천은 의견입니다.":st.api?"거래소 공식 API가 준 값(기간·이율·한도)으로 만든 전략입니다. 추천/비추천은 의견입니다.":st.rule?"공지 조건을 규칙으로 읽어 만든 자동 초안입니다. 잘못 읽었을 수 있으니 원문을 함께 확인하세요. 다음 정리 때(아침·저녁) 원문을 읽은 내용으로 바뀝니다.":st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
 }
 function detail(id){
  const e=events.find(x=>x.id===id);if(!e)return;openId=id;
@@ -273,11 +273,11 @@ function health(){
  p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button><h2>수집 상태</h2>
  <p class="per">${status&&status.lastRun?"마지막 실행 "+esc(new Date(status.lastRun).toLocaleString("ko-KR")):"실행 기록 없음"} · 전체 ${events.length}건</p>
  ${(()=>{const a=(status||{}).audit;if(!a)return "";const ok=a.ok;return `<div class="blk"><h4>${ok?"✅ 자동 점검 통과":"⚠️ 자동 점검 — 확인 필요 "+(a.issues||[]).length+"건"}</h4>
-  <p class="src">기간 확인 ${a.period_ok}/${a.auto}건 · 읽기 대기열 본문 ${a.queue_bodies}건·제목 ${a.queue_titles}건 · 추천 재확인 대기 ${a.verify_wait||0}건</p>
+  <p class="src">기간 확인 ${a.period_ok}/${a.auto}건 · 원문 정리 완료 ${a.notes_ok||0}건 · 공식 API ${a.api_only||0}건 · 정리 대기 ${a.notes_wait||0}건</p>
   ${(a.issues||[]).length?`<ul>${li(a.issues)}</ul>`:""}${(a.notes||[]).length?`<p class="src">참고: ${esc(a.notes.join(" / "))}</p>`:""}
   ${(a.no_period||[]).length?`<p class="src">기간 미확인: ${esc(a.no_period.join(" / "))}</p>`:""}</div>`})()}
- <div class="blk"><h4>거래소별 검토 상태 (진행 중 이벤트)</h4><table class="qtab"><tr><th>거래소</th><th>건수</th><th>기간</th><th>본문</th><th>분석</th><th>완료</th></tr>${qtab()}</table>
- <p class="src" style="margin-top:6px">카드 표시 — 기간: 시각(시각까지 확인)·날짜(날짜만)·상시 / 본문: 읽음·요약(목록 요약만) / 분석: 조건(공지 조건을 규칙으로 읽음)·직접(직접 정리)·템플릿. 초록=확인, 노랑=부분, 빨강=없음.<br>표 기준 — 기간: 시각까지 확인·날짜만·상시를 확인으로 셈 · 본문: 공지 본문을 읽어 상세를 만든 건 · 분석: 공지 조건을 규칙으로 읽은 전략(직접 정리 포함) · 완료: 셋 모두 충족</p></div>
+ <div class="blk"><h4>거래소별 검토 상태 (진행 중 이벤트)</h4><table class="qtab"><tr><th>거래소</th><th>건수</th><th>기간</th><th>본문</th><th>정리</th><th>완료</th></tr>${qtab()}</table>
+ <p class="src" style="margin-top:6px">카드 표시 — 기간: 시각(시각까지 확인)·날짜(날짜만)·상시 / 본문: 읽음·요약(목록 요약만) / 분석: 원문 정리(원문을 읽고 숫자까지 검사)·공식값(거래소 API)·직접(직접 정리)·자동 초안(규칙으로 읽은 임시본). 초록=확인, 노랑=부분, 빨강=없음.<br>표 기준 — 기간: 시각까지 확인·날짜만·상시를 확인으로 셈 · 본문: 공지 본문을 읽어 상세를 만든 건 · 분석: 자동 초안을 뺀 건 · 완료: 셋 모두 충족</p></div>
  <div class="blk"><h4>수집 경로</h4><ul>${rows}</ul></div>
  <p class="src" style="margin-top:12px">실패한 거래소는 다음 실행에서 자동 재시도합니다. 계속 실패하면 해당 거래소가 서버 접속을 막은 것이므로, 그 거래소는 언론 보도 경로로만 수집됩니다.</p>`;
  $("#sheet").classList.add("on");$("#cl").onclick=close;openId=null;

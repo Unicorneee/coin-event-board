@@ -4,10 +4,16 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 
 
-def run(events: list, status: dict, queue: dict, failed: dict, today: str) -> dict:
+def _hours_ago(now: str, h: int) -> str:
+    return (dt.datetime.fromisoformat(now) - dt.timedelta(hours=h)).isoformat(timespec="seconds")
+
+
+def run(events: list, status: dict, queue: dict, now: str) -> dict:
+    today = now[:10]
     live = [e for e in events if not (e.get("end") and e["end"] < today)]
     auto = [e for e in live if not e.get("curated")]
     issues: list[str] = []
@@ -74,12 +80,18 @@ def run(events: list, status: dict, queue: dict, failed: dict, today: str) -> di
                 news.setdefault((e["ex"], re.sub(r"\s", "", q)), []).append(e["id"])
     issues += [f"언론 기사 중복 {len(v)}건: {k[1]}" for k, v in news.items() if len(v) > 1]
 
-    # 5) 대기열: 2회 이상 실패한 공지
-    for url, v in (failed or {}).items():
-        n = v.get("n", 0) if isinstance(v, dict) else int(v or 0)
-        waiting = isinstance(v, dict) and "안 나옴" in str(v.get("why", ""))  # 막 올라와 검색에 아직 없는 공지는 정상 대기
-        if n >= (4 if waiting else 2):
-            issues.append(f"본문 읽기 {n}회 실패: {url[-40:]}")
+    # 5) 원문 정리: 하루가 넘도록 정리되지 않은 공지 (예약 작업이 멈췄는지 확인)
+    wait = [e for e in auto if (e.get("strategy") or {}).get("note") == "wait"]
+    queued = {i.get("id") for i in (queue or {}).get("notes", [])}
+    late = [e for e in wait if e["id"] in queued and (e.get("addedAt") or now) < _hours_ago(now, 30)]
+    if late:
+        issues.append(f"원문 정리가 하루 넘게 밀림 {len(late)}건: {(late[0].get('title_ko') or late[0]['title'])[:30]} 등")
+
+    # 6) 한국 이용자 제외 공지가 참여 권유로 표시되는지
+    for e in auto:
+        st = e.get("strategy") or {}
+        if re.search(r"한국.{0,12}(?:제외|불가)", str(e.get("eligibility") or "")) and st.get("verdict") not in ("비추천", "종료"):
+            issues.append(f"한국 제외인데 판정이 {st.get('verdict')}: {(e.get('title_ko') or e['title'])[:30]}")
 
     no_period = [e for e in auto if not (e.get("end") or e.get("ongoing"))]
     return {
@@ -88,9 +100,10 @@ def run(events: list, status: dict, queue: dict, failed: dict, today: str) -> di
         "auto": len(auto),
         "period_ok": len(auto) - len(no_period),
         "no_period": [(e.get("title_ko") or e["title"])[:40] for e in no_period][:10],
-        "queue_bodies": len((queue or {}).get("bodies", [])),
+        "notes_ok": sum((e.get("strategy") or {}).get("note") == "ok" for e in auto),
+        "notes_wait": len(wait),
+        "api_only": sum(bool((e.get("strategy") or {}).get("api")) for e in auto),
         "queue_titles": len((queue or {}).get("titles", [])),
-        "verify_wait": sum((e.get("strategy") or {}).get("verified") == "wait" for e in auto),
         "issues": issues[:30],
         "notes": notes[:10],
     }

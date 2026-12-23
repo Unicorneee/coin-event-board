@@ -539,8 +539,11 @@ def fill_fields(ev: dict, text: str) -> None:
             ev.pop("posted_approx", None)
     text = AZ.clean_body(text, ev.get("title", ""))  # 본문 앞 메뉴·뒤 관련 공지 목록·푸터가 보상·조건으로 잘못 읽히지 않게
     f = extract_fields(text, ev.get("title", ""))
-    pool = re.search(r"(?:total |prize |reward |rewards )+pool:?\s([\d,]{3,}\s?[A-Z][A-Za-z0-9]{0,7})\b", text or "", re.I)
-    if f.get("reward"):
+    new_r = AZ.reward_of(ev.get("title", ""), text)
+    pool = None if new_r else re.search(r"(?:total |prize |reward |rewards )+pool:?\s([\d,]{3,}\s?[A-Z][A-Za-z0-9]{0,7})\b", text or "", re.I)
+    if new_r:
+        f["reward"] = new_r
+    elif f.get("reward"):
         f["reward"] = good_reward(f["reward"])
         if re.search(r"\b(?:x|times)\b|1\.\d+x", ev.get("title", "")) and pool:
             f["reward"] = f"총 {pool.group(1)}"
@@ -683,6 +686,20 @@ def spotx_url(page: str, coin: str, start: str) -> str:
     return f"{page}?ev={urllib.parse.quote(coin)}-{start.replace('-', '')}"
 
 
+SPOTX_PLAN = {  # 바이빗 공식 안내(토큰 스플래시 페이지·퍼즐 헌트 FAQ)의 배분 방식 기준
+    "Token Splash": {"verdict": "선택", "summary": "거래량 비례로 나눠 주는 이벤트 — 대상 코인을 원래 거래한다면 등록만, 보상 때문에 거래를 늘리지는 않기",
+                     "steps": ["이벤트 페이지에서 등록 (등록해야 집계)", "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)", "처음 참여하는 신규 회원은 입금 과제 보상도 확인"],
+                     "capital": "보상 = 내 거래량 ÷ 전체 거래량 × 총 보상 — 소액 거래면 보상도 소액이라 수수료가 더 클 수 있음",
+                     "risks": ["수수료가 보상보다 클 수 있음", "대상 코인 가격 변동", "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"],
+                     "reasons": ["공식 안내: 개인 보상 = 유효 거래량 비율 × 총 보상"]},
+    "Puzzle Hunt": {"verdict": "선택", "summary": "출석·입금·현물 거래·친구 초대 과제로 퍼즐 조각을 모으는 방식 — 돈이 안 드는 과제만 하고 거래 과제는 수수료와 비교",
+                    "steps": ["이벤트 페이지에서 등록", "출석처럼 비용 없는 과제부터 조각 모으기", "입금·현물 거래 과제는 필요한 금액과 수수료를 확인한 뒤 판단"],
+                    "capital": "과제별로 다름 — 거래 과제는 거래액 × 현물 수수료, 조각은 무작위 지급이라 완성이 보장되지 않음",
+                    "risks": ["조각이 무작위라 퍼즐을 못 맞출 수 있음", "거래 과제 수수료", "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"],
+                    "reasons": ["공식 FAQ: 과제(거래·입금 등)로 조각을 얻고, 조각은 무작위로 지급"]},
+}
+
+
 def _bybit_spotx(kind: str, path: str, title_fmt: str, page: str, cat: str):
     """바이빗 공식 spot-x API (인증 불필요): 진행 중(status=1)·예정(status=0) 프로젝트."""
     out, dumps = [], []
@@ -705,10 +722,17 @@ def _bybit_spotx(kind: str, path: str, title_fmt: str, page: str, cat: str):
                 c = p_.get("stakeCoin", "")
                 lines.append(f"{c} 예치 풀" + (f" — 연 {p_['apr']}%" if p_.get("apr") else "") +
                              (f" · 현재 예치 {p_['totalStakedAmount']} {c}" if p_.get("totalStakedAmount") else ""))
-            tr = a.get("totalReward")
-            it.update(cat=cat, api_event=True, api_detail=True, reward=f"총 {tr} {coin}" if tr else "",
-                      summary=f"바이빗 {kind} — {coin}" + (f" 총 {tr}개 배분" if tr else "") + (". 참여자 " + str(a.get("totalParticipantCount") or a.get("participantCount")) + "명" if (a.get("totalParticipantCount") or a.get("participantCount")) else ""),
+            tr, people = a.get("totalReward"), a.get("totalParticipantCount") or a.get("participantCount")
+            it.update(cat=cat, api_event=True, api_detail=True, reward=f"총 {_num(tr)} {coin}" if tr else "",
+                      summary=f"바이빗 {kind} — {coin}" + (f" 총 {_num(tr)}개 배분" if tr else "") + (f". 현재 참여자 {_num(people)}명" if people else ""),
                       detail=[{"h": "풀 (공식 API 실시간)", "items": lines}] if lines else [])
+            pools = [{"coin": p_.get("stakeCoin", ""), "apr": float(re.sub(r"[^\d.]", "", str(p_.get("apr") or "")) or 0), "need": 0} for p_ in a.get("pools") or []]
+            if pools:
+                it["title"] = f"Launchpool: {coin} 받기 — {'·'.join(p_['coin'] for p_ in pools)} 예치" + (" (예정)" if status == 0 else "")
+                it["api_strategy"] = AZ.pool_strategy(coin, pools)
+            elif kind in SPOTX_PLAN:
+                it["api_strategy"] = SPOTX_PLAN[kind]
+                it["how"] = SPOTX_PLAN[kind]["steps"][1]
             out.append(it)
     d = os.environ.get("DEBUG_DIR")
     if d:
@@ -854,8 +878,11 @@ def _gate_launchpool_detail(it, raw):
     it["how"] = "게이트 Launchpool 페이지에서 원하는 풀에 예치"
     it["summary"] = f"{raw.get('name')} Launchpool — {raw.get('days', '')}일간 예치하면 {raw.get('name')} 보상을 시간 단위로 나눠 받는 이벤트."
     it["detail"] = [{"h": "예치 풀 (공식 API 실시간)", "items": lines}] + ([{"h": "대상·예치 한도", "items": elig}] if elig else [])
-    it["cat"] = "에어드롭"
+    it["cat"] = "런치풀"
     it["api_detail"] = True
+    it["api_strategy"] = AZ.pool_strategy(raw.get("name") or "", [
+        {"coin": str(p.get("coin")), "apr": float(p.get("rate_year") or 0), "need": float(((p.get("transaction_config") or [{}])[0]).get("transaction_amount") or 0)} for p in pools])
+    it["api_strategy"]["risks"].append("해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인")
 
 
 def _probe(method, url, variants, log, headers=None):
@@ -922,7 +949,8 @@ def src_gate():
             st, en = raw.get("start_timest", ""), raw.get("end_timest", "")
             ms = lambda v: int(v) * (1000 if int(v) < 10**11 else 1) if str(v).isdigit() else None
             s_, e_ = ms_to_date(ms(st)) if ms(st) else "", ms_to_date(ms(en)) if ms(en) else ""
-            it = item("gate", f"Launchpool: {raw['name']} 예치하고 {raw['name']} 받기", f"https://www.gate.com/launchpool?pid={raw.get('pid')}",
+            coins = "·".join(str(p.get("coin")) for p in raw.get("reward_pools") or [])
+            it = item("gate", f"Launchpool: {raw['name']} 받기 — {coins} 예치", f"https://www.gate.com/launchpool?pid={raw.get('pid')}",
                       s_, s_, e_, src="공식 API (Gate Launchpool)", period=f"{s_} ~ {e_}")
             if ms(st) and ms(en):
                 it["period_kst"] = f"{ms_to_kst(ms(st))} ~ {ms_to_kst(ms(en))} (KST)"
@@ -1124,63 +1152,92 @@ def _tokens(t: str) -> set:
 QUEUE_FILE = DATA / "fetch_queue.json"  # Claude 예약 작업이 처리할 목록 (수집기가 매번 다시 만듦)
 
 
-def _fail_n(v) -> int:
-    return v.get("n", 0) if isinstance(v, dict) else int(v or 0)
+def note_text(title: str, text: str, n: int = 3000) -> str:
+    """정리용 원문 발췌: 상투적인 약관은 빼고, 뒤쪽에 있는 대상 제한 문장은 끝에 덧붙인다."""
+    t = re.sub(r"\s+", " ", AZ.clean_body(text, title)).strip()
+    t = re.sub(r"(?:Disclaimer: )?This is a general announcement.{0,260}?Terms and conditions apply\.|Fellow Binancians,|Disclaimer: This is not available for users in the EEA\.", " ", t)
+    i = t.find("Listing Billboard")  # 바이빗 상단 메뉴
+    if 0 <= i < 1500:
+        t = t[i + len("Listing Billboard"):]
+    m = re.search(r"Terms (?:&|and) Conditions:? These terms|For More Information:|Risk Warning and Disclaimer", t)
+    if m and m.start() > 500:
+        t, tail = t[:m.start()], t[m.start():]
+    else:
+        tail = t[n:]
+    t = re.sub(r"\s+", " ", t).strip()
+    tail = (t[n:] + " " + tail) if len(t) > n else tail
+    keep = [x.strip()[:260] for x in re.split(r"(?<=[.!?])\s+", tail) if re.search(r"South Korea|Korea \(South|한국 거주|only (?:for |open to )?new users|new users who|selected users|not eligible|신규 (?:회원|고객)", x)][:3]
+    return t[:n] + (" …(뒤쪽 조건) " + " / ".join(keep) if keep else "")
+
+
+def set_note_source(ev: dict, text: str) -> None:
+    """이 이벤트를 정리할 때 쓸 원문 발췌와 그 지문(key)을 남긴다. 정리본이 이미 있으면 발췌는 저장하지 않는다."""
+    t = note_text(ev.get("title", ""), text) if text else ""
+    if len(t) >= 60:
+        ev["nkey"] = hashlib.md5(re.sub(r"[\W_]+", "", t.lower()).encode()).hexdigest()[:10]
+        ev["ntext"] = t
 
 
 def analyze(ev: dict, text: str) -> dict:
-    """규칙 분석 + 추천·강력추천이면 근거 원문을 남겨 두 번째 확인(verify)을 받게 한다."""
-    st = AZ.build_strategy(ev, text)
-    st["rule_verdict"] = st.get("verdict")
-    ev.pop("vtext", None)
-    if text and (st.get("must") or st.get("verdict") in ("추천", "강력추천")):
-        ev["vtext"] = re.sub(r"\s+", " ", AZ.clean_body(text, ev.get("title", "")))[:4000]
-    return st
+    """규칙으로 만든 초안. 화면에는 원문을 읽고 쓴 정리본(notes.json)이 있으면 그것이 우선한다."""
+    if ev.get("api_strategy"):
+        over = bool(ev.get("end") and ev["end"] < today_str())
+        return {**ev["api_strategy"], **({"verdict": "종료", "summary": "이미 종료된 이벤트"} if over else {}), "must": False, "auto": True, "rule": True, "api": True,
+                "v": AZ.VERSION, "at": now_kst().strftime("%Y-%m-%d %H:%M")}
+    set_note_source(ev, text)
+    return AZ.build_strategy(ev, text)
 
 
-def verify_key(e: dict) -> str:
-    return hashlib.md5(((e.get("strategy") or {}).get("rule_verdict", "") + "|" + (e.get("vtext") or "")).encode()).hexdigest()[:10]
+def needs_note(e: dict) -> bool:
+    return not (e.get("curated") or e.get("api_strategy") or (e.get("strategy") or {}).get("ai")) and bool(e.get("nkey"))
 
 
-def apply_verified(events: list) -> None:
-    """Claude가 원문과 대조한 결과(verified.json)를 반영. 틀렸다고 확인되면 판정을 낮추고 강력추천을 해제한다."""
-    done = load_json(DATA / "verified.json", {})
+def apply_notes(events: list) -> None:
+    """원문을 읽고 쓴 정리본을 반영. 원문이 바뀌면(nkey 불일치) 초안으로 돌아가고 다시 정리 대기열에 들어간다."""
+    notes = load_json(DATA / "notes.json", {})
     for e in events:
         st = e.get("strategy") or {}
-        if e.get("curated") or not e.get("vtext"):
-            st.pop("verified", None)
+        for k in ("vtext",):
+            e.pop(k, None)
+        st.pop("verified", None)
+        if not needs_note(e):
             continue
-        v = done.get(e["id"])
-        if not isinstance(v, dict) or v.get("key") != verify_key(e):
-            st["verified"] = "wait"
-        elif v.get("ok") is True:
-            st["verified"] = "ok"
-        else:
-            st["verified"], st["must"] = "fixed", False
-            st["verdict"] = v.get("verdict") if v.get("verdict") in ("선택", "소액만", "비추천") else "선택"
-            why = "원문 재확인: " + str(v.get("why") or "조건이 판정과 다름")[:120]
-            st["reasons"] = [why] + [r for r in st.get("reasons") or [] if not r.startswith("원문 재확인") and "강력" not in r][:3]
-            st["summary"] = str(v.get("why") or st.get("summary", ""))[:160]
+        n = notes.get(e["id"])
+        if not n or n.get("key") != e["nkey"]:
+            st["note"] = "wait"
+            continue
+        e.pop("ntext", None)
+        e["title_ko"], e["reward"], e["eligibility"], e["how"] = n["title"], n["reward"], n["who"], n["how"]
+        if st.get("verdict") in ("종료", "신청 마감"):
+            continue  # 끝난 이벤트는 종료 표시를 유지
+        must = bool(n.get("must"))
+        e["strategy"] = {"verdict": "강력추천" if must else n["verdict"], "must": must, "summary": n["summary"], "steps": [x.strip() for x in re.split(r"\s*→\s*|\s*\|\s*", n["how"]) if x.strip()],
+                         "capital": n["capital"], "risks": n["risks"], "reasons": n["why"], "auto": False, "rule": False, "note": "ok",
+                         "v": st.get("v"), "at": n.get("at", "")}
+
+
+def over_soon(e: dict, hours: int = 3) -> bool:
+    """이미 끝났거나 몇 시간 안에 끝나는 이벤트 (정리해도 쓸 시간이 없음)."""
+    m = re.search(r"~ (20\d\d-\d\d-\d\d \d\d:\d\d)", e.get("period_kst") or "")
+    if not m:
+        return bool(e.get("end") and e["end"] < today_str())
+    return dt.datetime.strptime(m[1], "%Y-%m-%d %H:%M").replace(tzinfo=KST) < now_kst() + dt.timedelta(hours=hours)
 
 
 def write_fetch_queue(events: list) -> None:
-    """자동 수집으로 기간을 못 채운 공지(본문)와 한글 제목이 없는 공지(제목)를 정확한 목록으로 남긴다."""
-    today = now_kst().strftime("%Y-%m-%d")
-    bodies = load_json(BODIES_FILE, {})
+    """예약 작업이 처리할 목록: 원문을 읽고 정리할 공지(notes)와 한글 제목이 없는 공지(titles). 웹 접속은 필요 없다."""
+    today = today_str()
     tko = load_json(DATA / "titles_ko.json", {})
-    fails = load_json(DATA / "fetch_failed.json", {})  # Claude가 읽기에 실패한 횟수 (2회 넘으면 제외)
     live = [e for e in events if not e.get("curated") and not (e.get("end") and e["end"] < today)]
-    need_body = [e for e in live if not e.get("end") and not e.get("ongoing") and e.get("url") not in bodies
-                 and _fail_n(fails.get(e["url"])) < 6 and not e.get("api_detail")
-                 and (e.get("src") == "공식 API (Gate 공지)" or e.get("tries", 0) >= 2)]
-    need_body.sort(key=lambda e: e.get("posted", ""), reverse=True)
-    need_title = [e for e in live if not re.search(r"[가-힣]", e.get("title", "")) and e.get("url") not in tko]
+    wait = [e for e in live if (e.get("strategy") or {}).get("note") == "wait" and e.get("ntext") and not over_soon(e)]
+    order = {"강력추천": 0, "추천": 1}
+    wait.sort(key=lambda e: (order.get(e["strategy"].get("verdict"), 2), e.get("addedAt") or ""))
+    ids = {e["id"] for e in wait}
+    need_title = [e for e in live if e["id"] not in ids and not re.search(r"[가-힣]", e.get("title_ko") or e.get("title", "")) and e.get("url") not in tko]
     save_json(QUEUE_FILE, {"at": now_kst().isoformat(timespec="seconds"),
-                           "bodies": [{"url": e["url"], "title": e["title"]} for e in need_body[:12]],
-                           "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]],
-                           "verify": [{"id": e["id"], "key": verify_key(e), "title": e["title"], "verdict": e["strategy"].get("verdict"),
-                                       "summary": e["strategy"].get("summary"), "period": e.get("period_kst") or e.get("period"), "text": e["vtext"]}
-                                      for e in live if (e.get("strategy") or {}).get("verified") == "wait"][:6]})
+                           "notes": [{"id": e["id"], "key": e["nkey"], "title": e["title"], "ex": e["ex"], "cat": e.get("cat"),
+                                      "period": e.get("period_kst") or e.get("period") or "", "text": e["ntext"]} for e in wait[:40]],
+                           "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]]})
 
 
 def dedupe_news(events: list) -> None:
@@ -1313,8 +1370,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                         old[k] = i[k]
                 if i.get("api_ok"):
                     old["api_ok"] = True
+                if i.get("body") and not old.get("curated"):
+                    old["brief"] = i["body"][:600]
                 if i.get("api_detail") and not old.get("curated"):  # 공식 API 값은 매번 최신으로 (연장·시각·풀 현황)
-                    for k in ("title", "start", "end", "period_kst", "period_basis", "reward", "eligibility", "summary", "detail"):
+                    for k in ("title", "start", "end", "period_kst", "period_basis", "reward", "eligibility", "how", "summary", "detail", "api_strategy"):
                         if i.get(k):
                             old[k] = i[k]
                 continue
@@ -1334,6 +1393,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         ev = {"summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": [],
               **i, "id": ev_id(i["ex"], i["url"]), "cat": i.get("cat") or cat, "addedAt": now_kst().isoformat(timespec="seconds")}
         text = ev.pop("body", "")
+        if text and ev["src"] == "공식 API (Gate 공지)":
+            ev["brief"] = text[:600]
         if text:  # 목록 API가 본문까지 준 경우 (게이트 공지 등) — 웹 페이지를 다시 읽지 않음
             fill_period(ev, text)
             fill_fields(ev, text)
@@ -1372,13 +1433,19 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         events.append(ev)
 
     today_kst = now_kst().strftime("%Y-%m-%d")
+    known_bodies = load_json(BODIES_FILE, {})
     # 기간이 비어 있는 기존 자동 수집 이벤트: 본문을 다시 읽어 기간 보강 (이벤트당 최대 3회 시도)
     for ev in events:
         if ev.get("curated"):
             continue
         if ev.get("api_detail") or ev.get("src", "").startswith("언론") or ev.get("src") == "공식 API (Gate 공지)":
-            if (ev.get("strategy") or {}).get("v") != AZ.VERSION:
-                ev["strategy"] = analyze(ev, "")
+            brief = ""
+            if ev.get("src") == "공식 API (Gate 공지)":  # 게이트 공지는 목록 요약(200자 안팎)이 유일한 원문
+                brief = ev.get("brief") or ("" if (ev.get("summary") or "").startswith("자동 수집된 공지") else ev.get("summary") or "")
+            if ev.get("api_strategy") or (ev.get("strategy") or {}).get("v") != AZ.VERSION or (brief and not ev.get("nkey")):
+                if (ev.get("strategy") or {}).get("v") != AZ.VERSION and brief and ev.get("url") not in known_bodies:
+                    ev["reward"] = AZ.reward_of(ev["title"], brief)
+                ev["strategy"] = analyze(ev, brief)
             continue
         if ev.get("end") and ev["end"] < today_kst:
             if (ev.get("strategy") or {}).get("v") != AZ.VERSION:
@@ -1398,15 +1465,16 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             text = fetch_detail(ev["url"], ev["ex"])
             if len((text or "").strip()) < 40:
                 raise RuntimeError("본문이 비어 있음")  # 기존 값을 지우지 않도록 여기서 멈춤
-            old = {k: ev.pop(k) for k in ("start", "end", "period") if k in ev} if not ev.get("period_basis") else {}
-            if (ev.get("strategy") or {}).get("v") != AZ.VERSION and not ev.get("api_detail"):
+            changed = (ev.get("strategy") or {}).get("v") != AZ.VERSION
+            old = {k: ev.pop(k) for k in ("start", "end", "period", "period_kst", "period_basis", "ongoing") if k in ev} if changed or not ev.get("period_basis") else {}
+            if changed:
                 for k in ("reward", "eligibility", "how", "detail", "summary", "excerpt"):  # 규칙이 바뀌면 본문 해석도 새로
                     ev.pop(k, None)
             fill_period(ev, text)
-            if not ev.get("end"):  # 다시 읽어도 못 찾으면 예전 값 유지
+            fill_fields(ev, text)
+            if not ev.get("end") and not ev.get("ongoing"):  # 다시 읽어도 못 찾으면 예전 값 유지
                 for k, v in old.items():
                     ev.setdefault(k, v)
-            fill_fields(ev, text)
             if not (ev.get("strategy") or {}).get("ai"):
                 ev["strategy"] = analyze(ev, text)
             debug_dump(ev, text)
@@ -1479,7 +1547,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     skip = {k: v for k, v in skip.items() if v[:10] >= (now_kst() - dt.timedelta(days=90)).strftime("%Y-%m-%d")}
     save_json(SKIP_FILE, skip)
     events = [e for e in events if (not e.get("end") or e["end"] >= drop_before) and not e.get("excluded")]
-    apply_verified(events)
+    apply_notes(events)
     write_fetch_queue(events)  # 제외 처리 뒤에 만들어야 제외된 공지가 대기열에 안 들어감
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:
@@ -1495,8 +1563,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     status["total"] = len(events)
     try:  # 자동 점검: 겉으로 성공했지만 내용이 틀린 경우를 잡아 상태에 남김
         import audit
-        status["audit"] = audit.run(events, status, load_json(QUEUE_FILE, {}), load_json(DATA / "fetch_failed.json", {}),
-                                    now_kst().strftime("%Y-%m-%d"))
+        status["audit"] = audit.run(events, status, load_json(QUEUE_FILE, {}), now_kst().isoformat(timespec="seconds"))
     except Exception as e:  # noqa: BLE001
         status["audit"] = {"ok": False, "issues": [f"점검 오류: {type(e).__name__}: {str(e)[:100]}"]}
     save_json(EVENTS_FILE, events)
@@ -1523,8 +1590,8 @@ def tg_send(text: str, post=requests.post) -> bool:
 
 
 def alert_ready(e: dict) -> bool:
-    """재확인 대기 중이면 알림을 미룬다. 단 14시간이 지났거나 마감이 하루 안이면 '재확인 전' 표시를 달아 보낸다."""
-    if (e.get("strategy") or {}).get("verified") != "wait":
+    """원문 정리 대기 중이면 알림을 미룬다. 단 14시간이 지났거나 마감이 하루 안이면 '원문 확인 전' 표시를 달아 보낸다."""
+    if (e.get("strategy") or {}).get("note") != "wait":
         return True
     old = (e.get("addedAt") or "") < (now_kst() - dt.timedelta(hours=14)).isoformat(timespec="seconds")
     return old or bool(e.get("end") and e["end"] <= (now_kst() + dt.timedelta(days=1)).strftime("%Y-%m-%d"))
@@ -1553,8 +1620,8 @@ def notify(events, fresh, post=requests.post, site_url=None):
                 end = f" · ~{pk.group(2)} KST" if pk else (f" · ~{e['end'][5:]}" if e.get("end") else "")
                 st = e.get("strategy") or {}
                 vd = f"\n{st['verdict']}: {st.get('summary', '')[:60]}" if st.get("verdict") and st.get("verdict") != "종료" else ""
-                if st.get("verified") == "wait":
-                    vd += "\n⚠ 원문 재확인 전 — 대상·최소 금액·묶이는 기간을 확인하세요"
+                if st.get("note") == "wait":
+                    vd += "\n⚠ 원문 확인 전 — 대상·최소 금액·묶이는 기간을 확인하세요"
                 lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}{vd}\n{e['url']}")
             if len(new) > 15:
                 lines.append(f"\n외 {len(new) - 15}건")
