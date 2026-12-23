@@ -2239,8 +2239,8 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 6.12% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.96% · 1인 최대 10 BTC",
+     "ETH 예치 풀 — 연 6.14% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.99% · 1인 최대 10 BTC",
      "XAUT 예치 풀 — 연 5.13% · 1인 최대 500 XAUT"
     ]
    },
@@ -3788,7 +3788,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4298명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4336명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -4419,7 +4419,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8795명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8841명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -7621,9 +7621,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 6.75% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 1770.47% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 6.65% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.97% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 1748.08% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8942,7 +8942,7 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-14 02:00 4 68799 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-14 02:00 4 68821 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -8974,7 +8974,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T02:05:02+09:00",
+  "addedAt": "2026-12-24T02:35:25+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -8998,7 +8998,7 @@
    "auto": true,
    "rule": true,
    "v": 17,
-   "at": "2026-12-24 02:05",
+   "at": "2026-12-24 02:35",
    "rule_verdict": "선택"
   },
   "tries": 1,
