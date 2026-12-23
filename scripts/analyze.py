@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 16  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 17  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 

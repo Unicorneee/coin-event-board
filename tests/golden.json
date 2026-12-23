@@ -1,0 +1,983 @@
+[
+ {
+  "url": "https://www.gate.com/announcements/article/103154",
+  "ex": "gate",
+  "title": "Gate Prediction Markets × Event Contracts: 100 USDT Challenge",
+  "body": "Period: December 4, 2026, 08:00 UTC to December 18, 2026, 08:00 UTC. Submit event form and KYC. Event 1: post original article (1,000+ followers, 1,000+ views), top 20 get 100 USDT. Event 2: trade up to 100 USDT own funds on prediction markets, leaderboard top 5 get 500/400/300/200/100 USDT. Rewards are vouchers.",
+  "want": {
+   "cat": "예측",
+   "end": "2026-12-18",
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://coinone.co.kr/info/notice/6058",
+  "ex": "coinone",
+  "title": "[12월 3주 목요 코인 페스타] GRND 5천 원 이상 거래하면 100% 혜택 드려요!",
+  "body": "Period: 2026.12.17~12.20 (no start or end times stated)\nWho: Members whose trading or deposits are not restricted. Excluded if CARF overseas tax info is unsubmitted or under review. API trades don't count.\nRequirements: Keep event and benefit alerts on. Link a KakaoBank account and complete customer verification before the payout date.\nHow to join: Register the event code. Only trades made after registration count, with fees excluded and values converted to KRW.\nQualifying: The page's headline says trades of 5천 원 or more in GRND earn \"100%\" benefits. The leaderboard ranks cumulative trade value.\nRewards: Ranked by trade value. Tied ranks share the rewards of their tied and next-lower rank equally. Per-rank amounts, pool size, and per-user caps are not stated.\nPayout: Paid in crypto, which may be swapped for another coin of equal KRW value. Benefits over 50,000 KRW have 22% withheld. Sell or withdraw immediately after payment.\nLock-up or APR: None stated.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-20",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    5000.0,
+    "KRW"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103184",
+  "ex": "gate",
+  "title": "Gate Earn Limited-Time Rate-Up Fest: Meet the Net Deposit Threshold to Earn Up to 10% APR",
+  "body": "Period: December 7, 2026, 08:00 UTC to December 21, 2026, 08:00 UTC. Reach cumulative net deposit threshold, then subscribe 14-Day Fixed Term. Thresholds USDT 100,000 / 1,000,000 / 3,000,000. Total APR USDT 10.00%, BTC 3.10%, ETH 6.80%, XAUT 8.20%. Quotas first-come. Lock-up 14-day fixed term; early redemption forfeits bonus. Net deposits must stay above threshold.",
+  "want": {
+   "cat": "예치·Earn",
+   "end": "2026-12-21",
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103322",
+  "ex": "gate",
+  "title": "Gate ETF Welcome Back Rewards: Trade Again to Earn Up to 120 USDT",
+  "body": "Period: December 15, 2026, 07:00 UTC to December 21, 2026, 07:00 UTC. Only traders whose last ETF trade was more than 7 days ago. KYC, Join Now. First trade back at least 100 USDT earns 10 USDT, first 1,000 users. 2 USDT per 3,000 USDT volume up to 10 USDT, first-come. Sprint tiers 20,000 USDT = 15 USDT to 100,000 USDT = 100 USDT.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2026-12-21",
+   "verdict": "선택",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": true
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103377",
+  "ex": "gate",
+  "title": "Gate Square Earn Rate-Up Week: Register for a 10 USDT Voucher and Post for a Share of 10,000 USDT",
+  "body": "Period: December 15, 2026, 02:00 UTC to December 21, 2026, 14:00 UTC. Open to new and existing users. Register and publish posts on Gate Square with hashtag. First 500 registrants get 10 USDT voucher (first-come). Post tiers 3/5/7 posts = 20/50/70 USDT vouchers, limited slots. No minimum trade.",
+  "want": {
+   "cat": "기타",
+   "end": "2026-12-21",
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103330",
+  "ex": "gate",
+  "title": "Trade CFDs for a Gold Airdrop: 610,000 USDx Equivalent in Rewards, Up to 1,611 USDx",
+  "body": "Period: December 15, 2026, 09:00 UTC to December 22, 2026, 09:00 UTC. KYC, sign up. Trade CFDs. Event 1: 3,000,000 USDx cumulative CFD volume earns 0.002 XAUT (1,000 recipients), up to 0.112 XAUT per user, first-come. Event 2: check-in day needs 100,000 USDx daily volume; 3 days 200 USDx voucher, 5 days 1,000 USDx voucher.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-22",
+   "verdict": "비추천",
+   "must": false,
+   "min": [
+    100000.0,
+    "USDx"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103326",
+  "ex": "gate",
+  "title": "Gate Web3 Perp Trading Promotion Challenge: Trade and Share for a Share of 4,500 USDT",
+  "body": "Period: December 15, 2026, 10:00 UTC to December 22, 2026, 10:00 UTC. Gate Perp DEX, connect wallet, register. Event 1 new users only: at least 1,000 USDT volume earns 5 USDT, first 200 users. Event 2: minimum 20,000 USDT cumulative volume, share 3,000 USDT pool proportionally, max 200 USDT per user. Paid as futures bonus.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-22",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    1000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103336",
+  "ex": "gate",
+  "title": "Trenches Surprise Scratch Card Phase 3: Guaranteed Win, Win Up to 100 USDT",
+  "body": "Period: December 16, 2026, 06:00 UTC to December 22, 2026, 06:00 UTC. KYC, Join Now. Trade BSC tokens in Trenches zone; each 500 USDT volume earns 1 scratch card, max 2 per day and 14 total. Prizes GT from about $1.60 to $100, first-come while supplies last.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-22",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    500.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103346",
+  "ex": "gate",
+  "title": "Gate Web3 Perp Trading Streak Challenge: Trade Daily and Share 5,000 USDT in Rewards",
+  "body": "Period: December 16, 2026, 09:00 UTC to December 23, 2026, 09:00 UTC. Gate Perp DEX, register with wallet. Minimum 5,000 USDT daily volume to check in. 3 consecutive days 5 USDT (first 200), 5 days 10 USDT, 7 days 15 USDT. First-come, trial funds.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-23",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    5000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103343",
+  "ex": "gate",
+  "title": "Gate Event Contracts Consecutive Wins Challenge Phase 4, Super Consecutive Wins Champion to Receive...",
+  "body": "Period: December 16, 2026, 08:00 UTC to December 23, 2026, 08:00 UTC. KYC, register. Event contracts 5 or 15 minute cycles, each trade at least 50 USDT. Consecutive wins: 5 wins 20 USDT first 2,000 users up to 15 wins 200 USDT. Vouchers.",
+  "want": {
+   "cat": "예측",
+   "end": "2026-12-23",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    50.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103370",
+  "ex": "gate",
+  "title": "Gate Web3 First Trade Surprise: Make Your First On-Chain Trade and Share 5,000 USDT",
+  "body": "Period: December 17, 2026, 08:00 UTC to December 24, 2026, 08:00 UTC. First-time users of each service (Perp DEX, Swap, Meme Go) only. Register on event page and connect wallet. Perp: first trade at least 500 USDT and cumulative at least 20,000 USDT. Swap: first swap at least 100 USDT, cumulative 5,000 USDT. Meme: first trade 50 USDT, cumulative 2,000 USDT. 10 USDT per event, up to 30 USDT per user, pool 5,000 USDT, first come first served.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-24",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    50.0,
+    "USDT"
+   ],
+   "new": true,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103393",
+  "ex": "gate",
+  "title": "Gate ETF Chip Boost Bonuses: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
+  "body": "Period: December 18, 2026, 09:30 UTC to December 24, 2026, 09:30 UTC\nWho: New ETF traders, Futures Points users, stock traders, and VIP5+ users. Users must click \"Join Now\" and complete identity verification. UK and other restricted regions may be excluded.\nWhat: New ETF traders must register and trade at least 100 USDT total across any ETFs. Other groups earn by reaching cumulative ETF trading volume (buy plus sell) on ETF pairs.\nNew ETF traders: 10 USDT, first 1,000 qualifying users. Paid instantly as ETF Trading Fee Rebate Vouchers, with USDT credited as ETF Trial Funds (SOXL5L/SOXL5S) within 14 business days after the campaign.\nFutures Points users: up to 15 USDT at 5,000 (3 USDT), 10,000 (5 USDT), or 30,000 (15 USDT) USDT volume. Prize pool 20,000 USDT, first come, first served.\nStock traders: up to 35 USDT at 30,000 (10 USDT), 50,000 (20 USDT), or 100,000 (35 USDT) USDT volume. Prize pool 20,000 USDT, first come, first served.\nVIP5+ users: up to 500 USDT at 100,000 (50 USDT), 500,000 (200 USDT), or 1,000,000 (500 USDT) USDT volume. Prize pool 20,000 USDT, first come, first served.\nOnly the highest tier reached per category is rewarded, and tiers do not stack. Multiple accounts, wash trading, and similar conduct can lead to disqualification.\nLock-up or APR: none stated.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-24",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103271",
+  "ex": "gate",
+  "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
+  "body": "Period: December 11, 2026, 08:00 UTC to December 25, 2026, 08:00 UTC. Not new-user only, KYC required, Join Now. Trade SOXLUSDT and SOXSUSDT futures. Event 1: at least 5,000 USDT daily volume per check-in day, 10 to 50 USDT. Event 2: volume tiers 5,000 to 5,000,000 USDT, 10 to 100 USDT. Event 3: single trade at least 50,000 USDT, 20 to 60 USDT. Futures position vouchers, slot limits per tier.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-25",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    5000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103387",
+  "ex": "gate",
+  "title": "Trenches 7-Day Check-in Sprint Phase 7: Robinhood Chain Check-ins Continue, Share 20,000 USDT",
+  "body": "Period: December 18, 2026, 08:00 to December 25, 2026, 08:00 (UTC). KYC, Join Now. Trenches zone, Robinhood chain tokens. Reward 1 returning users only: 100 USDT cumulative volume, 10 USDT voucher. Reward 2: 400 USDT volume in a day, 2 USDT voucher per day. Reward 3: 2,000 USDT volume 0.82 GT up to 25,000 USDT 8.2 GT, max 12.3 GT per user. First come, first served.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-25",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103374",
+  "ex": "gate",
+  "title": "Gate Collectibles Launch Rewards, Get Up to 1,000 USDT in Cash on Your First Pack",
+  "body": "Period: December 17, 2026, 08:00 UTC to December 27, 2026, 08:00 UTC. KYC. First physical collectible card pack purchase in USDT: random cash 1 to 1,000 USDT for first 1,000 buyers (at least 1 USDT), later 0.01 to 1,000 USDT. Lottery. Social sharing leaderboard top 20: 100/50/20 USDT.",
+  "want": {
+   "cat": "기타",
+   "end": "2026-12-27",
+   "verdict": "소액만",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103376",
+  "ex": "gate",
+  "title": "Gate Social Comment Challenge, 10 USDT for Your First Comment, Win Up to 100 USDT and Gate Merch",
+  "body": "Period: December 14, 2026, 02:00 UTC to December 27, 2026, 14:00 UTC. New and existing users. Register, post at least one valid comment a day on Gate Square or Gate Live. First 500 first comments get 10 USDT voucher. Check-in tiers 2/3/5/7/10 days = 10/20/50/70/100 USDT vouchers, limited slots, first-come. Up to 120 USDT per user.",
+  "want": {
+   "cat": "기타",
+   "end": "2026-12-27",
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103407",
+  "ex": "gate",
+  "title": "Trenches Solana Lucky Mystery Box Phase 3: Guaranteed Win, Win Up to 100 USDT",
+  "body": "Period: December 21, 2026, 08:00 UTC to December 27, 2026, 08:00 UTC\nWho: Registered users can join Reward 1. Only new users (never traded in Trenches or former Gate Alpha zone before campaign start) can claim Reward 2. Identity verification required. UK and other restricted regions excluded.\nWhat: Click Join Now, then trade eligible Solana tokens in the Gate Trenches zone. Buys and sells count together.\nReward 1: One Premium Mystery Box draw per 500 USDT eligible volume. Up to 3 draws per day, 21 during the campaign. Daily quotas reset 00:00 UTC. Airdrop pool 10,000 USDT. Prizes: 15.75 GT (7 available), 4.72 GT (60), 0.79 GT (660), 0.25 GT (2,650). Stated winning rate 100%, issued in real time while supplies last.\nReward 2: New users reaching 100 USDT cumulative eligible volume receive a 10 USDT Fee Rebate Voucher. Limit 1 per user. Pool 10,000 USDT, in order of qualification. Vouchers must be activated; not withdrawable or transferable.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-27",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103445",
+  "ex": "gate",
+  "title": "Crazy Wednesday Reindeer Gift Giveaway: Unlock WLFI, Festive Surprises and High-Yield Plans",
+  "body": "Period: December 23, 2026, 6:00 UTC to December 27, 2026, 8:00 UTC\nWho: Sub-accounts, market makers, enterprises, and institutions are not eligible. Users in the UK and other restricted regions cannot participate. Identity verification is required.\nWhat: Click Join Now and complete identity verification. Tasks include a first Convert trade of at least 50 USDT, a first spot trade of at least 100 USDT, a first futures trade of at least 500 USDT, and a net deposit of at least 500 USDT held for 24 hours.\nAlso: Simple Earn subscription of at least 1,000 USDT and net staking of at least 1,000 USDT each earn one mystery box chance.\nRewards: Mystery boxes give WLFI, a Dior Christmas bag, an iPhone 18 Pro Max 2TB, or a Leica Q3, first-come, first-served. The daily prize pool updates at 00:00 UTC. Lucky bag holders share a 10,000 USDT WLFI pool in proportion to bags received.\nSimple Earn: USDT 14-day fixed term at 6% APR, max 20,000 USDT per user, requires net deposit of at least 1,000 USDT during the event. USDT 3-day at 100% APR, max 500 USDT, new users only. USDE and USDD flexible at 5%. KAIO 7-day at 80%. Quotas are first-come, first-served.\nStaking: BTC, ETH, and SOL bonus APR, with totals up to 16% (SOL 0-1 SOL). Bonus is paid in GT within 7 working days after the event ends.\nPayout: Event 1 rewards are distributed within 14 working days after the event ends. Physical items ship within 60 days after shipping details are submitted.",
+  "want": {
+   "cat": "기타",
+   "end": "2026-12-27",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    50.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103415",
+  "ex": "gate",
+  "title": "Gate Convert Lucky Draw: Trade For Streak Draws, Max 888 USDT Each",
+  "body": "Period: December 21, 2026, 10:00 (UTC) to December 28, 2026, 10:00 (UTC)\nWho: Identity verification is required before registering. Restricted regions, including the UK, are excluded. Market makers, businesses, and institutions are not eligible.\nLucky Prize Pool: 1 draw chance each at 300, 2,000, and 5,000 USDT in cumulative convert volume.\nUSDT Prize Pool: 1 chance at 10,000 USDT, 1 at 20,000 USDT, and 1 per additional 50,000 USDT (max 3 chances).\nStablecoin-to-stablecoin converts don't count toward volume.\nLucky Prize Pool rewards: 1-20 USDT in tokens or Dual Investment Trial Fund vouchers.\nUSDT Prize Pool rewards: 1-888 USDT in tokens per draw. First-come, first-served, pool refreshes daily at 00:00 UTC.\nRewards are credited within 14 business days after the event ends.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-28",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    300.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103431",
+  "ex": "gate",
+  "title": "Gate ETF Welcome Back Rewards Hub: 10 USDT on Your First Trade, Up to 130 USDT Total",
+  "body": "Period: December 22, 2026, 08:00 UTC to December 28, 2026, 08:00 UTC\nEligibility: Returning traders only. Your last ETF trade must be more than 7 days before you join. UK and other restricted regions may be unable to participate.\nRequirements: Click \"Join Now,\" register, and complete identity verification. Trade ETF pairs only; volume is buy plus sell.\nFirst trade reward: 10 USDT rebate voucher if your first ETF trade back is at least 100 USDT. First 1,000 qualifiers only.\nVolume bonus: 2 USDT per 3,000 USDT cumulative ETF volume, up to 10 times (20 USDT max per user), first-come from a 10,000 USDT pool.\nTrading Sprint: 20 USDT at 20,000 USDT volume, 50 USDT at 50,000 USDT, 100 USDT at 100,000 USDT, paid in ETF Trial Funds from a 20,000 USDT pool, first-come within each tier. Credited within 14 business days after the campaign ends.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2026-12-28",
+   "verdict": "선택",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": true
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103328",
+  "ex": "gate",
+  "title": "Copy Trading Top Trader Plan Phase 2: Compete on Two Leaderboards for Cash Rewards",
+  "body": "Period: December 15, 2026, 08:00 UTC to December 29, 2026, 08:00 UTC. KYC, Join Now. Copy trading volume leaderboard: rank 1 300 USDT (min 5,000,000 weekly volume) to ranks 4-5 50 USDT. Event 3 subsidies up to 500 USDT per user as trial vouchers.",
+  "want": {
+   "cat": "거래대회(순위)",
+   "end": "2026-12-29",
+   "verdict": "비추천",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103325",
+  "ex": "gate",
+  "title": "gStocks Triple Holding Rewards: Unlock Tiered Benefits, Share 43,000 USDT in Prizes",
+  "body": "Period: December 15, 2026, 08:00 UTC to December 29, 2026, 08:00 UTC. KYC, Join Now. gStocks. Event 1: first-ever gStocks trade plus at least $200 holdings held 72 hours earns 2 USDT. Event 2: average daily holdings at least $500, share 20,000 USDT pool by proportion, up to 200 USDT per user. Event 3: net increase tiers from $10,000 = 10 USDT. Fee rebate vouchers.",
+  "want": {
+   "cat": "에어드롭·보유",
+   "end": "2026-12-29",
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103324",
+  "ex": "gate",
+  "title": "Earnings All-Stars Challenge #3: Trade Stock Futures, Enter the Draw to Share 60,000 USDT",
+  "body": "Period: December 15, 2026, 08:00 UTC to December 29, 2026, 08:00 UTC. KYC, Join Now. Trade MUUSDT, ORCLUSDT, ACNUSDT, NKEUSDT, CCLUSDT futures. Every $3,000 volume 1 lucky draw chance, up to 10; pool 30,000 USDT first-come. Minimum $20,000 volume enters bonus lucky draw sharing 30,000 USDT.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-29",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    3000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103319",
+  "ex": "gate",
+  "title": "Gate Launches BTC and ETH CFDs: Trade on Weekends for Rewards Up to 1,005 USDx",
+  "body": "Period: December 15, 2026, 06:00 UTC to December 29, 2026, 06:00 UTC. KYC, register. BTCUSD and ETHUSD CFDs only. Event 1: trade at least 10,000 USDx to earn 5 USDx, first 2,000 users. Event 2: at least 100,000 USDx, share 10,000 USDx pool in proportion to trading volume, capped at 1,000 USDx per user. Fee rebate vouchers.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-29",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    10000.0,
+    "USDx"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103427",
+  "ex": "gate",
+  "title": "Perp Hot Tuesday Round 11: Trade popular coins to Unlock Up to 100 USDT in Rewards",
+  "body": "Period: December 22, 2026, 10:00 UTC to December 29, 2026, 10:00 UTC\nEligibility: Market makers, corporate, institutional, agent, and partner accounts are not eligible. No new-user, KYC, or region rules stated.\nAction: Trade the HOMEUSDT, ONDOUSDT, or HYPEUSDT perpetual contracts. No minimum deposit or hold amount stated.\nCampaign 1 (cumulative volume, reward): 20,000 USDT = 5 USDT; 50,000 USDT = 10 USDT; 100,000 USDT = 20 USDT; 300,000 USDT = 50 USDT; 500,000 USDT = 100 USDT. Pool 5,000 USDT, first-come, first-served, max 100 USDT per user.\nCampaign 2: First trade with cumulative volume of at least 1,000 USDT earns 5 USDT. Pool 3,000 USDT, first-come, first-served.\nCampaign 3: Trade all three tokens to reach 3,000 USDT cumulative volume for an extra 10 USDT, once per user. Pool 2,000 USDT.\nOverall max pool: 10,000 USDT. Paid as contract trial funds within 14 business days after the campaign ends.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-29",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    1000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103433",
+  "ex": "gate",
+  "title": "CFD Gold Airdrop: Rewards Worth 640,000 USDx, Up to 3,435 USDx per Trader",
+  "body": "Period: December 22, 2026, 09:00 UTC to December 29, 2026, 09:00 UTC\nWho: Sign up and verify identity first. Some regions restricted, including the UK. Subaccounts, market makers, businesses, and institutions ineligible.\nHow: Sign up, then trade CFDs. Event 1 counts cumulative buy plus sell volume. Event 2 counts a day as a check-in if you trade at least 200,000 USDx that day.\nEvent 1 (XAUT spot tokens, auto-credited, first come first served): 0.001 XAUT for 1,500,000 USDx volume (1,000 recipients), 0.02 XAUT for 85,000,000 USDx (100 recipients), 0.1 XAUT for 150,000,000 USDx (2 recipients). Total pool 3.2 XAUT.\nEvent 2 (CFD Position Vouchers): 1,000 USDx for 3 check-in days (210 recipients), 2,000 USDx for 5 check-in days (210 recipients). Awarded in order of qualification.\nPer-user maximum: up to 3,000 USDx from Event 2 plus XAUT from Event 1. The page does not explain the 3,435 USDx figure in the title.\nXAUT valued at fixed 1 XAUT = 3,599 USDT for the event. Event 2 paid within 14 business days after the event ends and data review.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-29",
+   "verdict": "비추천",
+   "must": false,
+   "min": [
+    200000.0,
+    "USDx"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103356",
+  "ex": "gate",
+  "title": "Gate Live Carnival Phase 30: Complete Live Streaming Tasks and Enter the Lucky Draw",
+  "body": "Period: December 16, 2026, 06:00 UTC to December 30, 2026, 06:00 UTC. KYC. Qualifying minimum trading volume $400. Watch live streams, check in, share; lucky draw every 80 Heat Points; leaderboard top 10 merchandise. Position vouchers max $50 per user.",
+  "want": {
+   "cat": "기타",
+   "end": "2026-12-30",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    400.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103391",
+  "ex": "gate",
+  "title": "CFD Trading Restart: Return for 200 USDx and Get Up to 612 USDT in Airdrops",
+  "body": "Period: December 18, 2026, 08:00 UTC to December 30, 2026, 08:00 UTC. Only users who previously traded CFDs and made no CFD trades for 7 consecutive days before the event. KYC, Join Now. Event 1: at least 200 USDx cumulative CFD volume, 200 USDx position voucher, first 2,000 users. Event 2: 200,000 USDx volume 2 USDT, 5,000,000 USDx 10 USDT, 150,000,000 USDx 600 USDT. Up to 612 USDT per user. First-come, first-served.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2026-12-30",
+   "verdict": "선택",
+   "must": false,
+   "min": [
+    200.0,
+    "USDx"
+   ],
+   "new": false,
+   "dormant": true
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103410",
+  "ex": "gate",
+  "title": "Year-End Stock Rewards: Invite Friends to Trade Stocks and Share an $80,000 Prize Pool",
+  "body": "Period: December 21, 2026, 08:00 UTC to December 30, 2026, 08:00 UTC\nEligibility: Inviter and friend must register and complete identity verification; friends must use the inviter's referral code. Some regions restricted, including the UK. Market makers, companies, institutions, affiliates and their downline excluded.\nEvent 1: When an invited friend reaches 500 USDT in Gate Stocks trading volume, the inviter gets one draw. Draws can win NVDAG spot tokens, Stock Trial Funds, or Trading Fee Rebate Vouchers, up to $500 per draw. Pool $70,000, first-come, first-served, refreshed daily 00:00 UTC.\nEvent 2: Friends reach a combined 20,000 USDT stock trading volume, and at least one reaches 1,000 USDT on each of two different calendar days. Reward: $5 worth of NVDAG per inviter, once. Pool $10,000 worth of NVDAG, first-come.\nVolume counts buy plus sell, Gate Stocks section only. Credited within 14 business days after the event ends.",
+  "want": {
+   "cat": "추천인",
+   "end": "2026-12-30",
+   "verdict": "소액만",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103373",
+  "ex": "gate",
+  "title": "gStocks Trading Carnival: $25,000 in ANTG Rewards for New and Existing Users",
+  "body": "Period: December 17, 2026, 08:00 UTC to December 31, 2026, 08:00 UTC. KYC, Join Now. Event 1 only for users who never traded gStocks: $0.5 ANTG per $500 volume, cap $10. Event 2: $0.5 per $1,000 volume, cap $50. Event 3: single trade at least $2,000 = check-in; 10 check-ins $10, 30 check-ins $30. Pools paid until depleted.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-31",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    2000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103379",
+  "ex": "gate",
+  "title": "Gate ETF Christmas Trading Challenge: Climb the Leaderboard, Draw Daily & Share Up to 80,000 USDT",
+  "body": "Period: December 17, 2026, 11:30 UTC to December 31, 2026, 11:30 UTC. KYC, Join Now. ETF pairs only. Leaderboard: minimum 10,000 USDT cumulative ETF volume, top 100 share 30,000 USDT. Lucky draw: trade 1,000 USDT in a day for 1 draw, up to 6 draws daily, up to 88 USDT each while supplies last. Bonus: users with 1,000 USDT volume and no ranking reward share 10,000 USDT pro rata, caps 5 to 50 USDT. Paid as ETF trial funds.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-31",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    1000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103384",
+  "ex": "gate",
+  "title": "Futures Dual Prize Pool Challenge: 10,000 USDT Automatically Credited, Up to 1,256 USDT in Tokens pe...",
+  "body": "Period: December 18, 2026, 04:00 to December 31, 2026, 04:00 (UTC). KYC, Join Now. Perpetual futures. Reward 1: 1 USDT at 50,000 USDT cumulative volume (750 slots), 5 USDT at 150,000, 50 USDT at 1,000,000. Reward 2: extra 1,200 USDT at 100,000,000 USDT volume. Up to 1,256 USDT per user. First-come, first-served, paid automatically in USDT.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2026-12-31",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    50000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103317",
+  "ex": "gate",
+  "title": "VIP Welcome Program, Round 11: Reach VIP 5 for the First Time and Claim a DJI Pocket 4, Trial Funds,...",
+  "body": "Period: December 14, 2026, 11:00 UTC to December 31, 2026, 15:59 UTC. Only users upgrading to VIP 5 or above for the first time. KYC. Futures volume rewards from 3,000,000 USDT = 80 USDT. Lucky draw 1 chance per 20,000 USDT net deposit held 3 days.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2027-01-01",
+   "verdict": "비추천",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103333",
+  "ex": "gate",
+  "title": "Gate Social Growth Points Grand Draw Round 28: Draw 5,000 USDT and More",
+  "body": "Period: December 15, 2026, 08:00 UTC to December 31, 2026, 15:59 UTC. KYC. Existing users need at least $50 trading volume; new users none. Earn Growth Points through social tasks; every 300 points 1 lucky draw, max 10 draws per day. Prize pool 5,000 USDT position vouchers and items. Lucky draw, first-come until prizes are claimed.",
+  "want": {
+   "cat": "기타",
+   "end": "2027-01-01",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    50.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103311",
+  "ex": "gate",
+  "title": "Gate Square New Creator Challenge: First Post, Earn Up to 50 USDT",
+  "body": "Period: December 15, 2026, 02:00 UTC to December 31, 2026, 15:59 UTC. New users who never posted on Gate Square only. KYC and registration. First valid original post earns random 0.1 to 10 USDT red packet; creator levels up to 50 USDT total. Rewards distributed weekly.",
+  "want": {
+   "cat": "기타",
+   "end": "2027-01-01",
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103390",
+  "ex": "gate",
+  "title": "Stock Futures Comeback Rewards: Return to Trading and Unlock NVDA Position Airdrops",
+  "body": "Period: December 18, 2026, 8:00 to January 1, 2027, 8:00 (UTC). Only accounts registered at least 30 days with no stock futures trading in the past 15 days. KYC, Join Now. Event 1: single stock futures trade at least $500, 10 USDT, first-come. Event 2: at least $2,000 daily volume check-in, up to 80 USDT for 12 days. Event 3: $50,000 to $5,000,000 cumulative volume, 20 to 550 USDT. NVDAUSDT futures position vouchers.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2027-01-01",
+   "verdict": "선택",
+   "must": false,
+   "min": [
+    500.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": true
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103449",
+  "ex": "gate",
+  "title": "Gate Lucky Card Draw, 1 Winner, 21 Get Cashback, Up to 500 USDT",
+  "body": "Period: December 23, 2026, 06:00 UTC to January 1, 2027, 06:00 UTC\nWho: Users eligible for Gate Collectibles; one personal Gate main account only, subaccounts ineligible; identity verification required. Users from Belgium, the United Kingdom, France, Germany, the Netherlands, Turkey, Austria, and South Korea are ineligible.\nHow: Register via the Join Now campaign page, sign in to the Gate App (version 8.49.0 or later), go to Events, Recommended, Packs, and pay in USDT. Only packs bought with USDT and opened after registration count.\nEvent 3: Spend more than 2,000 USDT and finish in the top 20 overall to qualify for a sellback subsidy of up to 100 USDT on one pack. Sellback must be completed within 24 hours of opening.\nEvent 1: Daily, 1 Super Lucky Pack Winner receives up to 500 USDT cashback; the 10 nearest users on each side each receive up to 10 USDT.\nEvent 2: Daily, 4 Premium Prize winners (up to 25 USDT each) and 16 Lucky Prize winners (up to 5 USDT each), drawn randomly. No minimum spend for these draws.\nLimits: Up to 410 rewards across Events 1 and 2 over 10 days. Draw periods reset daily at 16:00 UTC.\nPayout: USDT credited to main accounts in one batch within 14 business days after the campaign ends; no claim required. No lock-up or APR stated.",
+  "want": {
+   "cat": "수수료",
+   "end": "2027-01-01",
+   "verdict": "소액만",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103409",
+  "ex": "gate",
+  "title": "Gate Earn Rate-Up Fest Round 2, Earn Up to 10% APR on USDT, BTC, ETH, and XAUT",
+  "body": "Period: December 21, 2026, 08:00 (UTC) to January 4, 2027, 08:00 (UTC)\nEligibility: Standard returns open to all eligible users. Rate-up requires a cumulative net deposit threshold per coin. UK and other restricted regions excluded. KYC not mentioned.\nHow: Subscribe to a 14-day Simple Earn Fixed Term product in USDT, BTC, ETH, or XAUT. Minimum amounts are on the subscription page.\nRate-up thresholds (cumulative net deposits): USDT 100,000 / 1,000,000 / 3,000,000; BTC 1 / 10 / 30; ETH 30 / 200 / 500; XAUT 5 / 50 / 200.\nTotal APR: USDT 10% (3.7% standard + 6.3% rate-up); BTC 3.1% (0.1% + 3%); ETH 6.8% (1.8% + 5%); XAUT 8.2% (0.2% + 8%).\nCaps: rate-up applies only up to the tier's principal cap; excess earns standard APR. Quotas first-come, first-served.\nLock-up: 14-day term. Early redemption forfeits rate-up reward; redemption fee applies. Rate-up paid after maturity and eligibility checks. Matured USDT principal moves automatically into GUSD Flexible US Treasury.",
+  "want": {
+   "cat": "예치·Earn",
+   "end": "2027-01-04",
+   "verdict": "비추천",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103332",
+  "ex": "gate",
+  "title": "Stock Check-In Challenge: Semiconductor Edition",
+  "body": "Period: December 15, 2026, 10:00 UTC to January 5, 2027, 10:00 UTC. KYC, Join Now. Gate Stocks trading. Activity 1: minimum 500 USDT cumulative stock volume earns 2 USDT rebate voucher, first 5,000 users first-come. Activity 2: 1,000 USDT per check-in day, 0.04 to 0.40 SOXL shares. Activity 3: 10,000 USDT per day, random draw 50 winners.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-05",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    500.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103350",
+  "ex": "gate",
+  "title": "Gate Lead Trader Recruitment Round 10 – 37,000 USDT in Welcome Rewards and Promotion Across Gate",
+  "body": "Period: December 16, 2026, 08:00 UTC to January 5, 2027, 08:00 UTC. KYC, Join Now, apply as lead trader. First-time lead traders: futures first trade at least 5,000 USDT = 10 USDT, first-come 100 spots; cumulative 2,000,000 USDT = 100 USDT. Switchers 50 to 500 USDT bonus.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2027-01-05",
+   "verdict": "선택",
+   "must": false,
+   "min": [
+    5000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103405",
+  "ex": "gate",
+  "title": "CandyDrop 197th: CandyDrop x Genlayer (GEN), Trade and Invite Friends to Share 2,520,000 GEN",
+  "body": "Period: December 21, 2026, 6:00 UTC to January 5, 2027, 6:00 UTC\nEligibility: Click \"Join Now\" on the event page, complete tasks and identity verification. Market makers, enterprises, institutions not allowed. Agent accounts cannot join the friend-invitation activity. Restricted areas excluded.\nFirst GEN spot trade of at least 700 USDT earns a fixed 100 GEN, first-come first-served, pool 100,000 GEN.\nSpot tiers: 2,000 USDT in GEN spot volume earns 1 candy, up to 50 candies at 50,000 USDT. Pool 1,520,000 GEN, max 3,000 GEN per user.\nVIP: VIP 5+ with at least 70,000 USDT GEN buy+sell volume earns 1 to 5 candies. Pool 300,000 GEN, max 500 GEN per user.\nInvites: each valid friend who registers via event link and completes at least 500 USDT GEN spot trading earns 1 candy, up to 10. Pool 600,000 GEN, max 1,000 GEN per user.\nRewards paid within 14 working days after event ends. Total pool 2,520,000 GEN.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-05",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    500.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103430",
+  "ex": "gate",
+  "title": "AI Spotlight Futures Challenge: Trade ANT to Share 65,000 USDT",
+  "body": "Period: December 22, 2026, 8:00 UTC to January 5, 2027, 8:00 UTC\nWho: Register via Join Now and complete identity verification. Sub-accounts, market makers, corporate/institutional accounts not eligible. UK and other restricted regions cannot participate.\nWhat: Trade the ANTUSDT futures pair. Event 1: at least 5,000 USDT cumulative futures volume in a day counts as a check-in day. Event 2: cumulative ANTUSDT volume of at least 10,000 USDT. Event 3: a single valid trade of at least 50,000 USDT.\nEvent 1: 10 to 50 USDT per user by check-in days (2 to 14+). Pool 25,000 USDT. Ranked by check-in days, limited slots per tier.\nEvent 2: 10 to 100 USDT per user by cumulative volume tier (10,000 to 10,000,000 USDT). Pool 20,000 USDT.\nEvent 3: 20 to 60 USDT per user by single-trade tier (50,000 to 500,000+ USDT). Pool 20,000 USDT.\nTotal pool up to 65,000 USDT. One tier per event; rewards from the three events can be combined. Paid as Futures Position Vouchers within 14 business days after the event ends. Bot volume excluded; wash trading can lead to disqualification.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-05",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    5000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103435",
+  "ex": "gate",
+  "title": "New User Rewards: 2 USDT for Your First Futures Trade, Up to 312 USDT in Total",
+  "body": "Period: December 22, 2026, 10:00 UTC to January 5, 2027, 10:00 UTC\nEligibility: Only new users who sign up for a Gate account during the event period (may take 1-2 hours to update). Complete identity verification before Join Now. UK and other restricted regions excluded. Subaccounts, market makers, companies, institutions, affiliates excluded.\nReward 1: First-ever futures trade of at least 1,000 USDT earns 2 USDT in spot tokens. Pool 6,000 USDT, auto-credited until exhausted.\nReward 2: Invite friends via referral code who meet Reward 1. 2 USDT per friend, up to 10 USDT for 5 referrals. Pool 2,000 USDT.\nReward 3: Each day trading at least 2,000 USDT in futures = 1 check-in day. 3+ days to share a 2,000 USDT pool, proportional to qualifying days, capped at 300 USDT per user. Credited within 14 business days after the event ends and review.\nTotal up to 312 USDT in spot tokens per user.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2027-01-05",
+   "verdict": "선택",
+   "must": false,
+   "min": [
+    1000.0,
+    "USDT"
+   ],
+   "new": true,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103231",
+  "ex": "gate",
+  "title": "CFD Golden Season: Unlock 500,000 USDT, Earn Up to 81,200 USDT",
+  "body": "Period: December 9, 2026, 08:00 UTC to January 6, 2027, 08:00 UTC. KYC, Join Now. New users 200 USDx CFD voucher for first CFD trade (200 per day, first-come). 100,000,000 USDx volume earns 100 USDx voucher. Overall leaderboard pool up to 500,000 USDT, rank 1 needs 1,500,000,000 USDx volume. Weekly challenge top 50 needs 10,000,000 USDx.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-06",
+   "verdict": "비추천",
+   "must": false,
+   "min": [
+    100000000.0,
+    "USDx"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103348",
+  "ex": "gate",
+  "title": "Gate CFD Copy Trading Phase 10: Share 55,000 USDT",
+  "body": "Period: December 16, 2026, 08:00 (UTC) to January 6, 2027, 08:00 (UTC). KYC, Join Now. CFD copy trading. Event 1: single copy trade at least 200 USDT pays 100 USDT (500 slots), 500 USDT pays 200 USDT, 1,000 USDT pays 500 USDT, limited slots. Event 2: 5/10/15 copy trading days pay 50/100/200 USDT. Event 3: loss subsidies up to 500 USDT per user. Pool 55,000 USDT. Position vouchers.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-06",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    200.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103394",
+  "ex": "gate",
+  "title": "Returning User Rewards 16, Restart Trading With Top Grid Bots",
+  "body": "Period: December 18, 2026, 08:00 UTC to January 6, 2027, 08:00 UTC\nEligibility: Gate Bots returning-user campaign. Users in unrestricted regions only (page says UK users cannot participate). Page does not define \"returning user\" or mention KYC.\nAction: Complete trades using Gate Bots to reach a cumulative investment amount. Ultra AI and AIBotPro are excluded.\nReward tiers (immediate, as Bot Trial Funds): 100 USDT cumulative gives 20 USDT; 5,000 USDT gives 50 USDT; 20,000 USDT gives 100 USDT; 50,000 USDT gives 100 USDT.\nUse limit: Bot Trial Funds go to the Trial Fund Account and can only be used for Grid Trading bots.\nPer-user cap: not stated.\nPool size: not stated.\nDistribution method: threshold-based, not stated as first-come, lottery, or leaderboard.\nLock-up or APR: not stated.",
+  "want": {
+   "cat": "신규·복귀",
+   "end": "2027-01-06",
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": true
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103443",
+  "ex": "gate",
+  "title": "Holiday Referral Rewards: Open Gift Boxes, Collect Stars, and Earn Up to an Extra 300 USDT",
+  "body": "Period: December 23, 2026, 04:00 UTC to January 6, 2026, 04:00 UTC\nEligibility: Invited friends who register with the inviter's referral code and complete identity verification. Market makers, companies, institutions, affiliate accounts, and their downline are excluded. Some regions are restricted, including the United Kingdom.\nEvent 1 action: The friend must complete one of: futures volume of at least 1,000 USDT, CFD volume of at least 2,000 USDx, stock volume of at least 500 USDT, or prediction markets volume of at least 200 USDT. Each valid referral gives the inviter one gift box draw.\nEvent 1 prizes: Gift boxes may contain ETH, GT, SOL, XRP, DOGE spot tokens, or Trading Fee Rebate Vouchers. The pool is worth $100,000, first-come first-served, refreshed daily at 00:00 UTC.\nEvent 2 action: Each friend earns one star per full 20,000 USDT of futures trading volume, up to five stars per friend, for one inviter only.\nEvent 2 rewards: 3 stars = 3 USDT; 10 stars = 7 USDT more; 25 stars = 20 USDT more; 50 stars = 50 USDT more; 100 stars = 100 USDT more; 150 stars = 120 USDT more. Cap is 300 USDT per inviter; total pool is 20,000 USDT.\nPayout timing: Event 1 credited instantly. Event 2 credited within 14 business days after the event ends.\nLock-up or APR: Not stated.",
+  "want": {
+   "cat": "추천인",
+   "end": "2027-01-06",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    200.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103452",
+  "ex": "gate",
+  "title": "Futures Check-In Rewards Hub: Year-End Trading Season, Unlock Extra AAPLG Rewards in the New Year",
+  "body": "Period: December 23, 2026, 08:00 UTC to January 6, 2027, 08:00 UTC\nWho: Sub-accounts, market makers, enterprises, and institutions are not eligible. Users in the UK and other restricted regions may be unable to access the event. Identity verification is required. Multiple accounts are prohibited.\nHow: Click Join Now and complete identity verification before the event ends. Event 1 requires daily futures trading volume of at least $5,000 (any pair) during the UTC check-in day.\nEvent 2: a referee must reach at least 1,000 USDT in futures trading volume for the referral to count.\nEvent 3: at least 10 days of Event 1 check-ins and cumulative futures trading volume of at least $1,000,000 during the event.\nRewards: Event 1 pays 10 USDT per successful check-in, and Event 2 pays 10 USDT per successful referral. Both draw from a shared 500,000 USDT pool (450,000 for Event 1, 50,000 for Event 2), first come, first served.\nEvent 3: a $5,000 AAPLG pool, randomly selected. Packages are 5 x $100, 20 x $50, 100 x $20, and 150 x $10, one package per user, paid within 14 business days after the event ends.\nLock-up or APR: none stated.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-06",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    5000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103354",
+  "ex": "gate",
+  "title": "Gate P2P Starry Winter Gala: Celebrate & Trade to Win AirPods & USDT Prizes",
+  "body": "Period: December 16, 2026, 10:00 UTC to January 8, 2027, 10:00 UTC. Register Now. New P2P users first P2P buy at least 50 USDT get 1 lucky draw entry. Read 2 P2P safety lessons for 1 entry. P2P buy volume 500 / 3,000 / 6,000 USDT earns 2 / 3 / 5 entries. Lucky draw prizes AirPods and USDT.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-08",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    50.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103381",
+  "ex": "gate",
+  "title": "ETH Futures × Options Rewards Program Round 2: Triple Christmas Rewards, Claim Options Trial Vouche...",
+  "body": "Period: December 18, 2026, 08:00 (UTC) to January 10, 2027, 08:00 (UTC). KYC, Join Now. Event 1 new options users only: first options trade premium at least 20 USDT gets 5 USDT voucher, 700 spots. Event 2 open to new and existing users: ETH perpetual short at least 10,000 USDT in a week or at least 5,000 USDT options volume, 10 or 15 USDT voucher, first 200 per task each week. Event 3 returning users: 100,000 USDT options volume, 30 USDT voucher.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-10",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    5000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103378",
+  "ex": "gate",
+  "title": "Stock Triple Leaderboard Challenge: Compete Across Three Leaderboards for Up to 450 USDT",
+  "body": "Period: December 17, 2026, 10:00 UTC to January 11, 2027, 10:00 UTC. KYC, Join Now. Leaderboards: trading (minimum 1,000 USDT cumulative stock volume), profit (1,000 USDT realized profit), holdings (average 500 USDT). Ranked rewards, pools 8,500 / 6,500 / 3,250 USDT, up to 450 USDT per user.",
+  "want": {
+   "cat": "거래대회(순위)",
+   "end": "2027-01-11",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    1000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103456",
+  "ex": "gate",
+  "title": "VIP Exclusive CFD Winter Rewards: Daily Macallan Whisky Gift Box Draws & Million USDT Loss Protectio...",
+  "body": "Period: December 23, 2026, 08:00 UTC to January 14, 2027, 15:59 UTC\nEligibility: VIP 5 and above users who complete Identity Verification and sign up during the event registration period. Not available in some regions. Excluded: VIP 14+, subaccounts, market makers, corporate/institutional users, and users with 60% or more of 30-day trading volume via API.\nEvent 1 (daily drawing): Reach a daily CFD trading volume of 10,000,000 USDx to unlock one mystery box drawing per day. Every entry wins a prize; prizes are limited, first-come, first-served. The intro cites a daily chance to win a Macallan Whisky Gift Box.\nEvent 2 (loss subsidy): Sign up and trade CFDs during the event. Cumulative trading losses must reach 10,000 USDT or more.\nEvent 2 pool: 1,000,000 USDx in CFD Position Experience Vouchers, paid in descending order of loss amount until exhausted.\nEvent 2 tiers (loss / min trading volume / subsidy): 10,000–20,000 USDT / 500 / 20,000 USDT; 20,001–50,000 USDT / 800 / 30,000 USDT; 50,001–100,000 USDT / 1000 / 50,000 USDT; 100,001–200,000 USDT / 1500 / 100,000 USDT; >200,001 USDT / 2000 / 200,000 USDT. The page does not state units for minimum trading volume.\nPayout timing: Drawing vouchers are credited right after winners are selected. Other rewards are distributed within 15 business days after the event ends. Unused drawing opportunities expire and are not reissued.\nNo lock-up period or APR is stated.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-15",
+   "verdict": "비추천",
+   "must": false,
+   "min": [
+    10000.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103318",
+  "ex": "gate",
+  "title": "Stock Lead Trading Welcome Rewards, Share 24,000 USDT in Stock Trading Bonuses",
+  "body": "Period: December 15, 2026, 06:00 UTC to January 18, 2027, 06:00 UTC. Stock lead trading. Event 1 for first-time lead traders: at least 100 USDT volume, 50 USDT for first 20 users. Event 2 up to 300 USDT per person by tasks. Lucky draw 100 users with at least 500 USDT volume.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-18",
+   "verdict": "선택",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103434",
+  "ex": "gate",
+  "title": "Copy Trading Launch Gift: Complete Your First Trade and Share in a 100,000 USDT Prize Pool",
+  "body": "Period: December 22, 2026, 08:00 UTC to January 18, 2027, 08:00 UTC\nEligibility: Sign up via Join Now. Open only to specific user groups; if you cannot sign up, you are not eligible. Identity Verification required to receive rewards.\nEvent 1: Sign up, then complete a first copy trade of at least 100 USDT.\nEvent 2: Complete a single copy trade of at least 200, 500, or 1,000 USDT.\nEvent 3: One contract copy trade each day to check in. Rewards unlock at 5, 10, and 15 accumulated days.\nEvent 1 reward: 10 USDT trial funds, pool 20,000 USDT, first-come first-served, credited in real time as copy trading protection bonuses.\nEvents 2 and 3: position vouchers within 14 business days after the event ends. Event 2: 100 USDT (100 rewards), 200 USDT (50), 500 USDT (10). Event 3: 50 USDT (300), 100 USDT (200), 200 USDT (100).\nHeadline cites a 100,000 USDT total prize pool.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-18",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/103406",
+  "ex": "gate",
+  "title": "Gate Prediction Markets NBA Trading Challenge: Share 55,000 USDT",
+  "body": "Period: December 21, 2026, 08:00 UTC to January 22, 2027, 08:00 UTC\nEligibility: Only selected eligible users. Identity verification required. One main account per verified identity. Subaccounts, API users, VIP 15+, market makers, corporate and institutional accounts, restricted accounts ineligible.\nHow: Select Join Now, complete identity verification. Trade own funds on listed NBA games during the event.\nReward 1: 20 USDT per qualifying referral when the friend's first eligible trade is at least 100 USDT. First 500 referrals, up to 5 rewards (100 USDT max). Pool 10,000 USDT.\nReward 2: 20 USDT for trading at least 100 USDT on eligible NBA games on 10 UTC days. First 500 users, once per user. Pool 10,000 USDT.\nReward 3: Leaderboard by eligible volume, 35,000 USDT pool across tiers. Each tier also needs a minimum number of scratch cards (1 card per 20 USDT volume). Example: ranks 1-5 need at least 1,800,000 USDT volume and 50,000 cards.\nPayout: trial vouchers; principal can't be withdrawn, profits can under product rules. Issued within 14 business days after the event ends.",
+  "want": {
+   "cat": "거래량 이벤트",
+   "end": "2027-01-22",
+   "verdict": "소액만",
+   "must": false,
+   "min": [
+    100.0,
+    "USDT"
+   ],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.gate.com/announcements/article/102942",
+  "ex": "gate",
+  "title": "Gate Raises BTC and ETH Staking APRs: Up to 5.50%",
+  "body": "Period: November 25, 2026, 00:00 UTC to not stated. Not new-user only. BTC/ETH staking bonus APR paid in GT daily; max reference APR 5.50% ETH, 5.17% BTC, not fixed. Bonus pool limited, ends when exhausted. No lock-up; redemption credited about 3 days.",
+  "want": {
+   "cat": "예치·Earn",
+   "end": null,
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ },
+ {
+  "url": "https://www.bitget.com/support/articles/12560603903433",
+  "ex": "bitget",
+  "title": "2026 Streamer of the Year: Starting Leaderboard Revealed — The Final Sprint Starts Now!",
+  "body": "Period: not stated\nWho can join: not stated. The page lists only the Top 20 streamers and gives no eligibility, KYC, or region rules.\nWhat to do: Go live and trade with your community. Trading volume is not published; your own data will be sent by private message.\nScoring: Annual Score = Past Score × 70% + New Score × 30% (max 100). Past Scores (Jan 1 – Dec 15) are locked, and New Scores start at 0.\nRewards: \"Current Reward\" by rank: 300 USDT (1), 200 USDT (2), 150 USDT (3), 100 USDT (4–5), 60 USDT (6–10), 25 USDT (11–20). No pool size or per-user cap is stated.\nDistribution: based on leaderboard rank.\nUpdates: Leaderboard updated daily during the sprint (Dec 16–31). Final results in early January 2027.\nLock-up or APR: not stated.",
+  "want": {
+   "cat": "거래대회(순위)",
+   "end": null,
+   "verdict": "선택",
+   "must": false,
+   "min": [],
+   "new": false,
+   "dormant": false
+  }
+ }
+]

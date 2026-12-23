@@ -1128,6 +1128,41 @@ def _fail_n(v) -> int:
     return v.get("n", 0) if isinstance(v, dict) else int(v or 0)
 
 
+def analyze(ev: dict, text: str) -> dict:
+    """규칙 분석 + 추천·강력추천이면 근거 원문을 남겨 두 번째 확인(verify)을 받게 한다."""
+    st = AZ.build_strategy(ev, text)
+    st["rule_verdict"] = st.get("verdict")
+    ev.pop("vtext", None)
+    if text and (st.get("must") or st.get("verdict") in ("추천", "강력추천")):
+        ev["vtext"] = re.sub(r"\s+", " ", AZ.clean_body(text, ev.get("title", "")))[:4000]
+    return st
+
+
+def verify_key(e: dict) -> str:
+    return hashlib.md5(((e.get("strategy") or {}).get("rule_verdict", "") + "|" + (e.get("vtext") or "")).encode()).hexdigest()[:10]
+
+
+def apply_verified(events: list) -> None:
+    """Claude가 원문과 대조한 결과(verified.json)를 반영. 틀렸다고 확인되면 판정을 낮추고 강력추천을 해제한다."""
+    done = load_json(DATA / "verified.json", {})
+    for e in events:
+        st = e.get("strategy") or {}
+        if e.get("curated") or not e.get("vtext"):
+            st.pop("verified", None)
+            continue
+        v = done.get(e["id"])
+        if not isinstance(v, dict) or v.get("key") != verify_key(e):
+            st["verified"] = "wait"
+        elif v.get("ok") is True:
+            st["verified"] = "ok"
+        else:
+            st["verified"], st["must"] = "fixed", False
+            st["verdict"] = v.get("verdict") if v.get("verdict") in ("선택", "소액만", "비추천") else "선택"
+            why = "원문 재확인: " + str(v.get("why") or "조건이 판정과 다름")[:120]
+            st["reasons"] = [why] + [r for r in st.get("reasons") or [] if not r.startswith("원문 재확인") and "강력" not in r][:3]
+            st["summary"] = str(v.get("why") or st.get("summary", ""))[:160]
+
+
 def write_fetch_queue(events: list) -> None:
     """자동 수집으로 기간을 못 채운 공지(본문)와 한글 제목이 없는 공지(제목)를 정확한 목록으로 남긴다."""
     today = now_kst().strftime("%Y-%m-%d")
@@ -1142,7 +1177,10 @@ def write_fetch_queue(events: list) -> None:
     need_title = [e for e in live if not re.search(r"[가-힣]", e.get("title", "")) and e.get("url") not in tko]
     save_json(QUEUE_FILE, {"at": now_kst().isoformat(timespec="seconds"),
                            "bodies": [{"url": e["url"], "title": e["title"]} for e in need_body[:12]],
-                           "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]]})
+                           "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]],
+                           "verify": [{"id": e["id"], "key": verify_key(e), "title": e["title"], "verdict": e["strategy"].get("verdict"),
+                                       "summary": e["strategy"].get("summary"), "period": e.get("period_kst") or e.get("period"), "text": e["vtext"]}
+                                      for e in live if (e.get("strategy") or {}).get("verified") == "wait"][:6]})
 
 
 def dedupe_news(events: list) -> None:
@@ -1254,9 +1292,11 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             got = [i for i in items if i.get("url") and i.get("title") and (is_event(i["title"]) or (
                 i.pop("api_event", False) and not REGION_RE.search(" " + i["title"].lower() + " ")
                 and not any(w in i["title"].lower() for w in DONE_WORDS)))]
-            status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got), "at": now_kst().isoformat(timespec="seconds")}
+            status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got), "at": now_kst().isoformat(timespec="seconds"),
+                                       "hist": ((prev_status.get("sources", {}).get(name) or {}).get("hist") or [])[-47:] + [len(items)]}
         except Exception as e:  # noqa: BLE001
-            status["sources"][name] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
+            pv = prev_status.get("sources", {}).get(name) or {}
+            status["sources"][name] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:150]}", "fails": pv.get("fails", 0) + 1, "hist": pv.get("hist") or []}
             print(f"[{name}] 실패: {e}", file=sys.stderr)
             continue
         for i in got:
@@ -1305,7 +1345,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 print(f"  본문 읽기 실패 {ev['url']}: {e}", file=sys.stderr)
         if ev.get("api_detail") and not ev.get("period_basis"):
             ev["period_basis"] = "공식 API"
-        ev["strategy"] = AZ.build_strategy(ev, text)
+        ev["strategy"] = analyze(ev, text)
         if text and ai_budget > 0:
             ai = ai_enrich(ev, text)
             if ai:
@@ -1333,11 +1373,11 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             continue
         if ev.get("api_detail") or ev.get("src", "").startswith("언론") or ev.get("src") == "공식 API (Gate 공지)":
             if (ev.get("strategy") or {}).get("v") != AZ.VERSION:
-                ev["strategy"] = AZ.build_strategy(ev, "")
+                ev["strategy"] = analyze(ev, "")
             continue
         if ev.get("end") and ev["end"] < today_kst:
             if (ev.get("strategy") or {}).get("v") != AZ.VERSION:
-                ev["strategy"] = AZ.build_strategy(ev, "")
+                ev["strategy"] = analyze(ev, "")
             continue
         if ev.get("end") and not ev.get("period_kst") and ev["end"] > (now_kst() + dt.timedelta(days=200)).strftime("%Y-%m-%d"):
             ev.pop("end", None); ev.pop("period", None); ev.pop("period_basis", None)
@@ -1363,13 +1403,13 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                     ev.setdefault(k, v)
             fill_fields(ev, text)
             if not (ev.get("strategy") or {}).get("ai"):
-                ev["strategy"] = AZ.build_strategy(ev, text)
+                ev["strategy"] = analyze(ev, text)
             debug_dump(ev, text)
             time.sleep(1)
         except Exception as e:  # noqa: BLE001
             print(f"  기간 보강 실패 {ev['url']}: {e}", file=sys.stderr)
             if ev["tries"] >= 4 and (ev.get("strategy") or {}).get("v") != AZ.VERSION and not (ev.get("strategy") or {}).get("ai"):
-                ev["strategy"] = AZ.build_strategy(ev, "")  # 본문을 끝내 못 읽으면 남은 정보로 재분석 (매번 재시도하지 않도록)
+                ev["strategy"] = analyze(ev, "")  # 본문을 끝내 못 읽으면 남은 정보로 재분석 (매번 재시도하지 않도록)
 
     # 카테고리는 매 실행 제목으로 다시 매김 (분류 규칙이 바뀌어도 기존 이벤트에 반영). 수동본은 규칙이 '기타'면 기존 값 유지
     for e in events:
@@ -1396,7 +1436,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         if e.get("period_kst") and e.get("period_basis", "").startswith("공지 원문"):
             e["period_basis"] = e["period_basis"].replace("공지 원문", "공지 원문 (Claude가 읽어 옴)")
         fill_fields(e, b)
-        e["strategy"] = AZ.build_strategy(e, b)
+        e["strategy"] = analyze(e, b)
         e["body_src"] = hashlib.md5((b + str(AZ.VERSION)).encode()).hexdigest()[:10]
 
     # 수동 정리본은 직접 쓴 전략을 유지하되, 강력추천 여부만 같은 규칙으로 판정
@@ -1434,6 +1474,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     skip = {k: v for k, v in skip.items() if v[:10] >= (now_kst() - dt.timedelta(days=90)).strftime("%Y-%m-%d")}
     save_json(SKIP_FILE, skip)
     events = [e for e in events if (not e.get("end") or e["end"] >= drop_before) and not e.get("excluded")]
+    apply_verified(events)
     write_fetch_queue(events)  # 제외 처리 뒤에 만들어야 제외된 공지가 대기열에 안 들어감
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:
@@ -1476,6 +1517,14 @@ def tg_send(text: str, post=requests.post) -> bool:
     return True
 
 
+def alert_ready(e: dict) -> bool:
+    """재확인 대기 중이면 알림을 미룬다. 단 14시간이 지났거나 마감이 하루 안이면 '재확인 전' 표시를 달아 보낸다."""
+    if (e.get("strategy") or {}).get("verified") != "wait":
+        return True
+    old = (e.get("addedAt") or "") < (now_kst() - dt.timedelta(hours=14)).isoformat(timespec="seconds")
+    return old or bool(e.get("end") and e["end"] <= (now_kst() + dt.timedelta(days=1)).strftime("%Y-%m-%d"))
+
+
 def notify(events, fresh, post=requests.post, site_url=None):
     if not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
         return []  # 알림 설정이 없는 실행기는 알림 기록을 건드리지 않음 (다른 실행기가 보낼 수 있게)
@@ -1490,7 +1539,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
     else:
         today = now_kst().strftime("%Y-%m-%d")
         new = [e for e in events if e["id"] not in sent_new and not (e.get("end") and e["end"] < today)
-               and (e.get("strategy") or {}).get("must")]  # 알림은 '강력추천'만
+               and (e.get("strategy") or {}).get("must") and alert_ready(e)]  # 알림은 '강력추천' 중 원문 재확인을 통과한 것만
         sent_new.update(e["id"] for e in events if e.get("end") and e["end"] < today)
         if new:
             lines = [f"⭐ 강력추천 이벤트 {len(new)}건"]
@@ -1499,6 +1548,8 @@ def notify(events, fresh, post=requests.post, site_url=None):
                 end = f" · ~{pk.group(2)} KST" if pk else (f" · ~{e['end'][5:]}" if e.get("end") else "")
                 st = e.get("strategy") or {}
                 vd = f"\n{st['verdict']}: {st.get('summary', '')[:60]}" if st.get("verdict") and st.get("verdict") != "종료" else ""
+                if st.get("verified") == "wait":
+                    vd += "\n⚠ 원문 재확인 전 — 대상·최소 금액·묶이는 기간을 확인하세요"
                 lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}{vd}\n{e['url']}")
             if len(new) > 15:
                 lines.append(f"\n외 {len(new) - 15}건")

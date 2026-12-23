@@ -15,8 +15,19 @@ def run(events: list, status: dict, queue: dict, failed: dict, today: str) -> di
 
     # 1) 수집 경로 실패
     bad = [k for k, v in (status.get("sources") or {}).items() if not v.get("ok")]
+    src = status.get("sources") or {}
+    brief = [k for k in bad if k == "news" and src[k].get("fails", 1) < 6]  # 구글 뉴스 일시 제한(429)은 보조 경로라 참고로만
+    if brief:
+        notes.append("일시 실패(다음 회차 재시도): " + ", ".join(brief))
+    bad = [k for k in bad if k not in brief]
     if bad:
         issues.append("수집 실패: " + ", ".join(bad))
+    # 1-1) 성공했다고 나오지만 건수가 평소보다 크게 줄어든 경우 (사이트 구조 변경 의심)
+    for k, v in src.items():
+        h = sorted(v.get("hist") or [])
+        mid = h[len(h) // 2] if len(h) >= 6 else 0
+        if v.get("ok") and mid >= 4 and v.get("seen", 0) < mid * 0.4:
+            issues.append(f"수집 건수 급감: {k} (평소 {mid}건 → {v.get('seen')}건)")
 
     # 2) 기간: 종료일과 기간 문자열 불일치, 시작 > 종료, 비정상적으로 먼 종료일
     for e in live:
@@ -79,6 +90,7 @@ def run(events: list, status: dict, queue: dict, failed: dict, today: str) -> di
         "no_period": [(e.get("title_ko") or e["title"])[:40] for e in no_period][:10],
         "queue_bodies": len((queue or {}).get("bodies", [])),
         "queue_titles": len((queue or {}).get("titles", [])),
+        "verify_wait": sum((e.get("strategy") or {}).get("verified") == "wait" for e in auto),
         "issues": issues[:30],
         "notes": notes[:10],
     }

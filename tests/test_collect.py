@@ -81,6 +81,11 @@ def fake_more():
             C.item("bybit", "Word of the Day Quiz: Answer to get 1 USDT", "https://x/bybit/4", today)]
 events3, fresh3, _ = C.collect({"bybit": fake_more}, fetch_detail=lambda u, ex="": "Answer the quiz. Period: 2099-01-01 08:00 (UTC) to 2099-01-03 08:00 (UTC)")
 C.notify(events3, fresh3, post=post)
+assert not any("강력추천 이벤트" in m for m in sent), sent  # 원문 재확인 전에는 보내지 않음
+for _e in events3:
+    if (_e.get("strategy") or {}).get("verified") == "wait":
+        _e["strategy"]["verified"] = "ok"
+C.notify(events3, fresh3, post=post)
 assert any("강력추천 이벤트 1건" in s and "Word of the Day" in s and "Legends" not in s for s in sent), sent  # 강력추천만 알림
 C.notify(events3, [], post=post)
 assert sum("강력추천 이벤트" in s for s in sent) == 1   # 같은 이벤트 재알림 없음
@@ -171,3 +176,23 @@ assert not Z.signals(_t, "Crazy Wednesday Gift Giveaway")["new_only"]
 assert Z.signals("Who: Only new users who sign up. What: trade at least 100 USDT.", "Futures Bonus")["new_only"]
 assert Z.min_volume("daily futures trading volume of at least $5,000 (any pair). a referee must reach at least 1,000 USDT in futures trading volume")[0] == 5000
 print("부분 신규 조건·친구 과제 구분 통과")
+# ── 재확인(두 번째 확인)·건수 급감 감지
+_t = "Earn quiz: answer the quiz to get 5 USDT token voucher."
+_ev = {"id": "binance-v1", "ex": "binance", "title": "Word of the Day: Test Your Knowledge", "cat": "퀴즈·출석", "url": "https://x/v1", "end": "2099-01-01", "addedAt": C.now_kst().isoformat(timespec="seconds")}
+_ev["strategy"] = C.analyze(_ev, _t)
+C.save_json(C.DATA / "verified.json", {}); C.apply_verified([_ev])
+assert _ev["strategy"]["must"] and _ev["strategy"]["verified"] == "wait" and not C.alert_ready(_ev)
+C.write_fetch_queue([_ev]); assert C.load_json(C.QUEUE_FILE, {})["verify"][0]["id"] == "binance-v1"
+C.save_json(C.DATA / "verified.json", {"binance-v1": {"key": C.verify_key(_ev), "ok": True}}); C.apply_verified([_ev])
+assert _ev["strategy"]["verified"] == "ok" and C.alert_ready(_ev)
+C.save_json(C.DATA / "verified.json", {"binance-v1": {"key": C.verify_key(_ev), "ok": False, "verdict": "비추천", "why": "순입금 10만 USDT 필요"}})
+for _ in range(2):  # 매 실행 반복돼도 결과가 같아야 함
+    C.apply_verified([_ev])
+    assert _ev["strategy"]["verdict"] == "비추천" and not _ev["strategy"]["must"] and len([r for r in _ev["strategy"]["reasons"] if r.startswith("원문 재확인")]) == 1
+_ev["vtext"] += " changed"; C.apply_verified([_ev]); assert _ev["strategy"]["verified"] == "wait"  # 원문이 바뀌면 다시 확인
+import audit as _A
+_s = {"sources": {"bitget": {"ok": True, "seen": 1, "hist": [100] * 10 + [1]}, "news": {"ok": False, "fails": 1}}}
+_r = _A.run([], _s, {}, {}, "2026-12-24"); assert _r["issues"] == ["수집 건수 급감: bitget (평소 100건 → 1건)"] and _r["notes"], _r
+print("원문 재확인·건수 급감 감지 통과")
+import subprocess
+subprocess.run([sys.executable, str(Path(__file__).with_name("golden.py"))], check=True)

@@ -226,7 +226,7 @@ const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
  if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["기간 근거",basis(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
-  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}</p>
+  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${({ok:" · ✅ 원문 재확인 완료",wait:" · ⏳ 원문 재확인 대기 중",fixed:" · ✏️ 원문 재확인 후 판정 수정"})[(e.strategy||{}).verified]||""}</p>
   ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
   ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
   ${e.summary?`<div class="blk"><h4>한눈에 보기</h4>${esc(e.summary)}</div>`:""}
@@ -273,7 +273,7 @@ function health(){
  p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button><h2>수집 상태</h2>
  <p class="per">${status&&status.lastRun?"마지막 실행 "+esc(new Date(status.lastRun).toLocaleString("ko-KR")):"실행 기록 없음"} · 전체 ${events.length}건</p>
  ${(()=>{const a=(status||{}).audit;if(!a)return "";const ok=a.ok;return `<div class="blk"><h4>${ok?"✅ 자동 점검 통과":"⚠️ 자동 점검 — 확인 필요 "+(a.issues||[]).length+"건"}</h4>
-  <p class="src">기간 확인 ${a.period_ok}/${a.auto}건 · 읽기 대기열 본문 ${a.queue_bodies}건·제목 ${a.queue_titles}건</p>
+  <p class="src">기간 확인 ${a.period_ok}/${a.auto}건 · 읽기 대기열 본문 ${a.queue_bodies}건·제목 ${a.queue_titles}건 · 추천 재확인 대기 ${a.verify_wait||0}건</p>
   ${(a.issues||[]).length?`<ul>${li(a.issues)}</ul>`:""}${(a.notes||[]).length?`<p class="src">참고: ${esc(a.notes.join(" / "))}</p>`:""}
   ${(a.no_period||[]).length?`<p class="src">기간 미확인: ${esc(a.no_period.join(" / "))}</p>`:""}</div>`})()}
  <div class="blk"><h4>거래소별 검토 상태 (진행 중 이벤트)</h4><table class="qtab"><tr><th>거래소</th><th>건수</th><th>기간</th><th>본문</th><th>분석</th><th>완료</th></tr>${qtab()}</table>
