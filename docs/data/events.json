@@ -2306,8 +2306,8 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 5.77% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.87% · 1인 최대 10 BTC",
+     "ETH 예치 풀 — 연 5.98% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.96% · 1인 최대 10 BTC",
      "XAUT 예치 풀 — 연 5.19% · 1인 최대 500 XAUT"
     ]
    },
@@ -3832,7 +3832,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 3714명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 3772명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -4454,7 +4454,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8096명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8154명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -7533,9 +7533,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 7.71% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.18% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 2645.1% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 7.33% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.08% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 2290.46% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -7804,10 +7804,10 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:03"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
-  "tries": 3,
+  "tries": 4,
   "title_ko": "바이낸스 계정에 RLUSD 보유하고 기본 APR 최대 1.3배 받기",
   "reward": "Up to 10,000,000 RLUSD",
   "how": "All your eligible RLUSD earns the base APR. Hold RLUSD in Simple Earn or grow your holdings to earn a higher APR on part or all of your RLUSD.",
@@ -7948,10 +7948,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
-  "tries": 1,
+  "tries": 2,
+  "title_ko": "바이낸스 스타터 팩: 새해 에디션",
   "reward": "up to 200 USD",
   "eligibility": "New users who registered on Binance during the Promotion Period. Referral/Affiliate Exclusion: New users who registered via any Referral Pro/Affiliate invitatio…",
   "how": "Step Register, complete identity verification , and visit the campaign page to see if you are eligible to participate.",
@@ -7996,8 +7997,7 @@
     ]
    }
   ],
-  "excerpt": true,
-  "title_ko": "바이낸스 스타터 팩: 새해 에디션"
+  "excerpt": true
  },
  {
   "rules": [],
@@ -8085,11 +8085,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
   "title_ko": "USDT→USDC 1:1 전환(최대 15bps) + 4% APR 락드 언 보상",
-  "tries": 1,
+  "tries": 2,
   "reward": "up to 15bps) Conversion, with 4% APR",
   "eligibility": "Minimum conversion size: 1,000,000 USDT of net balance per user Maximum size: 50,000,000 USDT per user per month Source of USDT funds: USDT sourced from Binance…",
   "how": "Step 1 Enroll: Submit the enrollment form with your Binance UID.",
@@ -8240,11 +8240,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
   "title_ko": "서브 제휴 캠페인: 초대할수록 미스터리박스, 최대 1,000 USDC 보상",
-  "tries": 1,
+  "tries": 2,
   "reward": "Up to 1,000 USDC worth of Trading Rewards",
   "eligibility": "All Sub-Affiliates Promotion 1: Sub-Affiliate Referral Challenge Referral Mystery Box During the Promotion Period, Sub-Affiliates earn 1 mystery box for each Qu…",
   "summary": "Terms and conditions apply. Binance is launching the Sub-Affiliate Campaign !",
@@ -8323,14 +8323,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
   "title_ko": "MTX 심플 언 한정 고수익 이벤트 — 최대 30% APR",
   "api_ok": true,
-  "tries": 1,
+  "tries": 2,
   "reward": "Up to 30% APR",
-  "summary": "2026-12-21 11:00 2 5128 Share Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR!",
+  "summary": "2026-12-21 11:00 2 5199 Share Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR!",
   "detail": [
    {
     "h": "기간",
@@ -8448,11 +8448,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
   "title_ko": "바이낸스 라이프스타일 연말 캠페인: 선물상자 모아 2만 USDT 나눠 받기",
-  "tries": 1,
+  "tries": 2,
   "reward": "up to 20,000 USDT worth of rewards",
   "how": "Step 1: Log in to your Binance account and complete identity verification . Step 2: Open the Binance App, go to [P2P] and select [Lifestyle].",
   "summary": "This holiday season, we invite you to celebrate the Season of Giving by joining the Binance Lifestyle Christmas & New Year Campaign!",
@@ -8525,10 +8525,11 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
-  "tries": 1,
+  "tries": 2,
+  "title_ko": "바이낸스 계정에 U 보유 시 기본 APR 최대 2.0배 적립",
   "reward": "1,500,000 U",
   "how": "All your eligible U earns the base APR. Grow your holdings or trade U pairs to earn a higher APR on part or all of your U.",
   "summary": "Disclaimer: Binance is launching an airdrop campaign for U (United Stables) . Eligible users who hold U on Binance automatically qualify for weekly U rewards from a 1,500,000 U prize pool.",
@@ -8567,8 +8568,7 @@
     ]
    }
   ],
-  "excerpt": true,
-  "title_ko": "바이낸스 계정에 U 보유 시 기본 APR 최대 2.0배 적립"
+  "excerpt": true
  },
  {
   "rules": [],
@@ -8604,10 +8604,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
-  "tries": 1,
+  "tries": 2,
+  "title_ko": "바이낸스 라이트 론 크리스마스 특집 — 수수료 50% 인하 (2026-12-23)",
   "reward": "up to 5,000 USDT",
   "how": "Navigate to the Lite Loan page. Click [Borrow Now] and enter the borrow amount.",
   "summary": "Binance is excited to extend the exclusive Lite Loan promotion for another month! During the Promotion Period, users will continue to enjoy a 50% reduction on the Lite Loan service fee.",
@@ -8640,8 +8641,7 @@
     ]
    }
   ],
-  "excerpt": true,
-  "title_ko": "바이낸스 라이트 론 크리스마스 특집 — 수수료 50% 인하 (2026-12-23)"
+  "excerpt": true
  },
  {
   "rules": [],
@@ -8676,11 +8676,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
   "title_ko": "더 그레이트 홀리데이 언래핑 — 8만 USDT 보상 풀 나눠 받기",
-  "tries": 1,
+  "tries": 2,
   "reward": "Share the 80,000 USDT",
   "summary": "The holiday season is all about giving, sharing, and discovering a little something unexpected. And this year, Bybit is bringing even more reasons to celebrate!",
   "detail": [
@@ -8731,10 +8731,10 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
-  "tries": 10,
+  "tries": 11,
   "period_kst": "2026-11-05 19:00 ~ 2027-03-31 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-05",
   "end": "2027-03-31",
@@ -8797,11 +8797,11 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
   "title_ko": "모나드(MON) 고정 예치 — 이자 보상 3억 4,980만 MON 나눠 받기",
-  "tries": 2,
+  "tries": 3,
   "summary": "Binance Simple Earn is pleased to announce an APR special promotion on Monad (MON) Locked Products with a total of 349,800,000 MON tokens.",
   "detail": [
    {
@@ -8834,7 +8834,78 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-14 02:00 4 68488 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "summary": "2026-10-09 10:00 5 58297 Share To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users.",
+  "reward": "",
+  "eligibility": "",
+  "how": "no registration required. Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and future…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "Holdings calculation starts: October 10, 2026, 12:00 AM (UTC+8) Holdings calculation ends: December 31, 2026, 11:59 PM (UTC+8) USDGO HodlerYield holding reward…",
+     "Refer to the product page for the latest rates.",
+     "Notes"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "no registration required.",
+     "Hold USDGO in any of the following accounts to automatically earn rewards at a boosted APR: classic accounts (spot, margin, and futures), UTA accounts (funding…",
+     "Supported account types Classic accounts: spot, margin, and futures accounts UTA accounts: funding account, unified trading account, and Crypto Loans account Sn…",
+     "This means if your balance drops at any hourly snapshot, the whole day's rewards are based on that lower balance."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Minimum holding requirement: Your account must hold USDGO worth at least 1 USDT.",
+     "Maximum eligible holding: 20,000,000 USDGO.",
+     "If the promotion pool is fully distributed ahead of schedule, the promotion will end automatically.",
+     "Users must complete identity verification to participate in the promotion."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "USDGO HodlerYield holding rewards promotion extended through December 31",
+  "url": "https://www.bitget.com/support/articles/12560603896813",
+  "posted": "2026-10-09",
+  "src": "공식 공지",
+  "api_event": true,
+  "api_ok": true,
+  "id": "bitget-8ef1379948",
+  "cat": "에어드롭·보유",
+  "addedAt": "2026-12-23T20:35:35+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음",
+   "steps": [
+    "대상 기능·종목으로 평소 거래",
+    "보상 지급일 확인"
+   ],
+   "capital": "추가 비용 없음 (평소 거래 기준)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "자동 참여형: 별도 신청 불필요"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 16,
+   "at": "2026-12-23 20:36"
+  },
+  "tries": 1,
+  "start": "",
+  "end": "",
+  "period": "",
+  "title_ko": "USDGO 보유 수익 프로모션 12월 31일까지 연장"
+ },
+ {
+  "summary": "2026-10-14 02:00 4 68510 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
   "reward": "",
   "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
   "how": "",
@@ -8866,7 +8937,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-23T20:04:33+09:00",
+  "addedAt": "2026-12-23T20:35:34+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -8890,8 +8961,9 @@
    "auto": true,
    "rule": true,
    "v": 16,
-   "at": "2026-12-23 20:04"
+   "at": "2026-12-23 20:35"
   },
+  "tries": 1,
   "title_ko": "비트겟, UTA용 USDGO 보유 무이자 대출 프로그램 출시"
  },
  {
@@ -9088,16 +9160,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
-  "tries": 9,
+  "tries": 10,
   "ongoing": true,
   "start": "2026-12-16",
   "end": "",
   "period": "종료일 미정 (별도 공지 시까지)",
-  "summary": "2026-12-16 16:38:34 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
   "period_basis": "공지 원문 (종료일 미정)",
+  "summary": "2026-12-16 16:38:34 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
   "excerpt": true
  },
  {
@@ -9128,15 +9200,15 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 14,
-   "at": "2026-12-23 19:34"
+   "v": 16,
+   "at": "2026-12-23 20:35"
   },
-  "tries": 11,
+  "tries": 12,
   "ongoing": true,
   "start": "2026-12-04",
   "period": "종료일 미정 (별도 공지 시까지)",
-  "summary": "등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다. 이전 버전 앱을 사용 중이면 앱을 업데이트한 뒤 참여할 수 있습니다.",
   "period_basis": "공지 원문 (종료일 미정)",
+  "summary": "등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다. 이전 버전 앱을 사용 중이면 앱을 업데이트한 뒤 참여할 수 있습니다.",
   "excerpt": true
  },
  {
