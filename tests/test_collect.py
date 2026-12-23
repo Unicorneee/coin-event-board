@@ -196,3 +196,14 @@ _r = _A.run([], _s, {}, {}, "2026-12-24"); assert _r["issues"] == ["수집 건�
 print("원문 재확인·건수 급감 감지 통과")
 import subprocess
 subprocess.run([sys.executable, str(Path(__file__).with_name("golden.py"))], check=True)
+# 순간 연결 끊김은 같은 회차에서 1회 재시도
+_n, _sl = [], C.time.sleep
+C.time.sleep = lambda *_: None
+def _flaky():
+    _n.append(1)
+    if len(_n) == 1:
+        raise C.requests.ConnectionError("끊김")
+    return []
+assert C.collect({"flaky": _flaky}, fetch_detail=lambda u, ex="": "")[2]["sources"]["flaky"]["ok"] and len(_n) == 2
+C.time.sleep = _sl
+print("연결 재시도 통과")

@@ -1280,7 +1280,12 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 status["sources"][name] = {**prev_status["sources"]["news"], "skipped": "3시간마다 조회(429 방지)"}
                 continue
         try:
-            items = fn()
+            try:
+                items = fn()
+            except (requests.ConnectionError, requests.Timeout) as e:  # 인터넷이 순간 끊긴 경우 잠시 뒤 1회 재시도
+                print(f"[{name}] 연결 끊김, 20초 뒤 재시도: {type(e).__name__}", file=sys.stderr)
+                time.sleep(20)
+                items = fn()
             if os.environ.get("DEBUG_DIR"):
                 Path(os.environ["DEBUG_DIR"]).mkdir(parents=True, exist_ok=True)
                 (Path(os.environ["DEBUG_DIR"]) / f"list-{name}.json").write_text(
