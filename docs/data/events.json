@@ -3166,7 +3166,7 @@
    "v": 17,
    "at": "2026-12-24 00:33",
    "rule_verdict": "강력추천",
-   "verified": "wait"
+   "verified": "ok"
   },
   "title_ko": "오늘의 단어: 멀티에셋 분산투자 퀴즈로 BNB 보상 받기",
   "tries": 4,
@@ -3788,7 +3788,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4165명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4208명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -4419,7 +4419,7 @@
   ]
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8580명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20000개 배분. 참여자 8700명",
   "reward": "총 20000 USDT",
   "eligibility": "",
   "how": "",
@@ -5162,8 +5162,8 @@
   "addedAt": "2026-12-16T21:00:10+09:00",
   "rules": [],
   "strategy": {
-   "verdict": "추천",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 5%",
+   "verdict": "선택",
+   "summary": "연 5%는 VIP 기준 — 일반 회원은 약 연 4.5%(변동 1.5%+보너스 3%), 5,000 USDC까지. 자유 예치라 묶이지는 않음",
    "steps": [
     "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
     "상한까지만 예치 — 초과분은 기본 이율",
@@ -5177,6 +5177,7 @@
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
+    "원문 재확인: 연 5%는 VIP 기준 — 일반 회원은 약 연 4.5%(변동 1.5%+보너스 3%), 5,000 USDC까지. 자유 예치라 묶이지는 않음",
     "공지 연이율 5%·상한 5,000 USDC로 계산"
    ],
    "auto": true,
@@ -5188,7 +5189,7 @@
    },
    "at": "2026-12-24 00:33",
    "rule_verdict": "추천",
-   "verified": "wait"
+   "verified": "fixed"
   },
   "tries": 14,
   "period_kst": "2026-12-12 09:00 ~ 2026-12-31 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -5633,7 +5634,7 @@
    "v": 17,
    "at": "2026-12-24 00:33",
    "rule_verdict": "추천",
-   "verified": "wait"
+   "verified": "ok"
   },
   "tries": 12,
   "period_kst": "2026-11-27 09:00 ~ 2027-01-01 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -7492,8 +7493,8 @@
   "addedAt": "2026-12-16T21:00:12+09:00",
   "rules": [],
   "strategy": {
-   "verdict": "추천",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 13%",
+   "verdict": "선택",
+   "summary": "키르기스스탄 솜에 연동된 코인이라 환율·환전 비용 위험. 연 13%는 10만 KGST까지, 초과분은 6%",
    "steps": [
     "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
     "상한까지만 예치 — 초과분은 기본 이율",
@@ -7508,6 +7509,7 @@
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
+    "원문 재확인: 키르기스스탄 솜에 연동된 코인이라 환율·환전 비용 위험. 연 13%는 10만 KGST까지, 초과분은 6%",
     "공지 최대 연이율 13% (상한은 공지 확인)",
     "선착순 — 늦으면 보상 소진"
    ],
@@ -7516,7 +7518,7 @@
    "v": 17,
    "at": "2026-12-24 00:33",
    "rule_verdict": "추천",
-   "verified": "wait"
+   "verified": "fixed"
   },
   "tries": 14,
   "period_kst": "2026-12-12 09:00 ~ 2027-01-11 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -7766,7 +7768,7 @@
    "v": 17,
    "at": "2026-12-24 00:33",
    "rule_verdict": "추천",
-   "verified": "wait"
+   "verified": "ok"
   },
   "tries": 13,
   "start": "2026-12-14",
@@ -8548,11 +8550,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "소액만"
   },
   "title_ko": "바이낸스 라이프스타일 연말 캠페인: 선물상자 모아 2만 USDT 나눠 받기",
-  "tries": 2,
+  "tries": 3,
   "reward": "up to 20,000 USDT worth of rewards",
   "how": "Step 1: Log in to your Binance account and complete identity verification . Step 2: Open the Binance App, go to [P2P] and select [Lifestyle].",
   "summary": "This holiday season, we invite you to celebrate the Season of Giving by joining the Binance Lifestyle Christmas & New Year Campaign!",
@@ -8625,10 +8628,11 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "선택"
   },
-  "tries": 2,
+  "tries": 3,
   "title_ko": "바이낸스 계정에 U 보유 시 기본 APR 최대 2.0배 적립",
   "reward": "1,500,000 U",
   "how": "All your eligible U earns the base APR. Grow your holdings or trade U pairs to earn a higher APR on part or all of your U.",
@@ -8704,10 +8708,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "선택"
   },
-  "tries": 2,
+  "tries": 3,
   "title_ko": "바이낸스 라이트 론 크리스마스 특집 — 수수료 50% 인하 (2026-12-23)",
   "reward": "up to 5,000 USDT",
   "how": "Navigate to the Lite Loan page. Click [Borrow Now] and enter the borrow amount.",
@@ -8776,11 +8781,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "선택"
   },
   "title_ko": "더 그레이트 홀리데이 언래핑 — 8만 USDT 보상 풀 나눠 받기",
-  "tries": 2,
+  "tries": 3,
   "reward": "Share the 80,000 USDT",
   "summary": "The holiday season is all about giving, sharing, and discovering a little something unexpected. And this year, Bybit is bringing even more reasons to celebrate!",
   "detail": [
@@ -8831,10 +8837,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "소액만"
   },
-  "tries": 11,
+  "tries": 12,
   "period_kst": "2026-11-05 19:00 ~ 2027-03-31 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-05",
   "end": "2027-03-31",
@@ -8897,11 +8904,12 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "선택"
   },
   "title_ko": "모나드(MON) 고정 예치 — 이자 보상 3억 4,980만 MON 나눠 받기",
-  "tries": 3,
+  "tries": 4,
   "summary": "Binance Simple Earn is pleased to announce an APR special promotion on Monad (MON) Locked Products with a total of 349,800,000 MON tokens.",
   "detail": [
    {
@@ -8932,6 +8940,69 @@
    }
   ],
   "excerpt": true
+ },
+ {
+  "summary": "2026-10-14 02:00 4 68754 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
+  "reward": "",
+  "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
+  "how": "",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "Start time: October 23, 2026, 12:00 AM (UTC+8) End time: To be confirmed (TBC).",
+     "Please continue to monitor this announcement for the latest updates.",
+     "Interest-free limit calculation"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…"
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "Bitget to launch USDGO holdings interest-free loan program for UTA",
+  "url": "https://www.bitget.com/support/articles/12560603895942",
+  "posted": "2026-10-14",
+  "start": "2026-10-23",
+  "end": "",
+  "src": "공식 공지",
+  "period": "2026-10-23 ~ 종료일 미정 (별도 공지 시까지)",
+  "api_ok": true,
+  "id": "bitget-426076cec6",
+  "cat": "기타",
+  "addedAt": "2026-12-24T01:04:05+09:00",
+  "ongoing": true,
+  "period_basis": "공지 원문 (종료일 미정)",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "summary": "대출 이자·수수료 할인 — 원래 코인 담보대출을 쓸 계획이 있는 사람에게만 의미 있음",
+   "steps": [
+    "할인율·대상 담보·대출 한도 확인",
+    "이벤트 때문에 새로 빌리지 않기"
+   ],
+   "capital": "대출 이자·수수료 + 담보 코인",
+   "must": false,
+   "risks": [
+    "담보 가격 하락 시 청산·추가 담보",
+    "상환 지연 비용",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "대출 할인형"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "선택"
+  },
+  "tries": 1,
+  "title_ko": "비트겟, UTA용 USDGO 보유 무이자 대출 프로그램 출시"
  },
  {
   "rules": [],
@@ -9129,10 +9200,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "선택"
   },
-  "tries": 10,
+  "tries": 11,
   "ongoing": true,
   "start": "2026-12-16",
   "end": "",
@@ -9169,10 +9241,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 01:04",
+   "rule_verdict": "선택"
   },
-  "tries": 12,
+  "tries": 13,
   "ongoing": true,
   "start": "2026-12-04",
   "period": "종료일 미정 (별도 공지 시까지)",
