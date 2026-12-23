@@ -151,7 +151,7 @@ def clean_body(text: str, title: str = "") -> str:
 
 
 DORMANT_TITLE = r"welcome back|comeback|returning|return for|restart|다시 오신|휴면"
-STABLE = r"USDT|USDC|FDUSD|USD1|USDe|USDS|USDG|USDGO|RLUSD|KGST|GUSD|\bU\b"
+STABLE = r"USDT|USDC|FDUSD|USD1|USDe|USDS|USDG|USDGO|RLUSD|GUSD|\bU\b"
 
 
 def min_volume(t: str):
