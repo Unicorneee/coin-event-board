@@ -30,8 +30,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   }
  },
  {
@@ -59,8 +60,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
   "reward": "Share of 14 BNB",
@@ -118,8 +120,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
   "reward": "share 25,000,000 BILL",
@@ -188,8 +191,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
   "reward": "Up to 8,000,000 SENT",
@@ -293,8 +297,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
   "period_kst": "2026-12-09 21:30 ~ 2026-12-16 21:30 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -327,8 +332,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
   "reward": "up to 100,000 USDT in leaderboard rewards",
@@ -473,8 +479,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 7,
   "period_kst": "2026-12-11 15:00 ~ 2026-12-17 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -540,8 +547,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 5,
   "title_ko": "캔디봄 카니발 21회 — 거래하고 11만 USDT 나눠 받기",
@@ -603,8 +611,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 5,
   "title_ko": "캔디봄 × STRN — 거래하고 62.5만 STRN 나눠 받기",
@@ -720,11 +729,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 2,
-  "body_src": "b7b2ac8b37",
+  "body_src": "6278bf6282",
   "title_ko": "게이트 예측시장·이벤트 계약 100 USDT 챌린지",
   "period_kst": "2026-12-04 17:00 ~ 2026-12-18 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-04",
@@ -771,8 +781,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 6,
   "title_ko": "비트겟 PoolX ETH — ETH 예치하고 5만 USDT 에어드롭",
@@ -825,8 +836,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 8,
   "summary": "2026-12-17 15:10:00 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
@@ -853,12 +865,13 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 9,
   "excerpt": true,
-  "body_src": "df0b6b4f82",
+  "body_src": "065aa611fd",
   "start": "2026-12-17",
   "end": "2026-12-20",
   "period_basis": "공지 원문 (Claude가 읽어 옴)",
@@ -918,11 +931,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 2,
-  "body_src": "57c5e95aac",
+  "body_src": "c8af993871",
   "title_ko": "게이트 Earn 이율 인상 — 순입금 기준 충족 시 최대 연 10%",
   "period_kst": "2026-12-07 17:00 ~ 2026-12-21 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-07",
@@ -964,8 +978,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 7,
   "title_ko": "rSPCX 예치 연 8% — 기간 한정",
@@ -1089,8 +1104,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 6,
   "title_ko": "캔디봄 카니발 22회 — 거래하고 11만 USDT 나눠 받기",
@@ -1215,10 +1231,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
-  "body_src": "bb3bae6860",
+  "body_src": "2c64839792",
   "title_ko": "게이트 ETF 복귀 보상 — 다시 거래하면 최대 120 USDT",
   "period_kst": "2026-12-15 16:00 ~ 2026-12-21 16:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -1265,8 +1282,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 6,
   "title_ko": "온체인 거래 챌린지 141회(BSC) — 출석·거래로 5만 USDT 나눠 받기",
@@ -1307,11 +1325,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "title_ko": "게이트 스퀘어 Earn 이율 인상 주간 — 등록 시 10 USDT 바우처·글쓰기 1만 USDT",
-  "body_src": "a6e72491f2",
+  "body_src": "ab55771f3c",
   "period_kst": "2026-12-15 11:00 ~ 2026-12-21 23:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
   "end": "2026-12-21",
@@ -1352,11 +1371,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
-  "body_src": "2779e5f607",
+  "body_src": "33b01d09bf",
   "title_ko": "CFD 거래로 금(XAUT) 에어드롭 — 1인 최대 1,611 USDx",
   "period_kst": "2026-12-15 18:00 ~ 2026-12-22 18:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -1398,10 +1418,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
-  "body_src": "69c1b66f14",
+  "body_src": "b640664bcc",
   "title_ko": "게이트 Web3 무기한 선물 챌린지 — 4,500 USDT 나눠 받기",
   "period_kst": "2026-12-15 19:00 ~ 2026-12-22 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -1442,8 +1463,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 10,
   "period_kst": "2026-12-16 17:00 ~ 2026-12-22 13:59 (KST)",
@@ -1520,11 +1542,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
-  "body_src": "bc961090d1",
+  "body_src": "338102c735",
   "title_ko": "트렌치 스크래치 카드 3회 — 100% 당첨, 최대 100 USDT",
   "period_kst": "2026-12-16 15:00 ~ 2026-12-22 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
@@ -1571,8 +1594,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 6,
   "title_ko": "온체인 거래 챌린지 142회(SOL) — 미스터리 박스·순위 보상",
@@ -1627,8 +1651,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 6,
   "title_ko": "비트겟 라이브 스트리머 보상 — 최대 20% 수수료 환급·격주 순위 상금",
@@ -1710,8 +1735,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 6,
   "title_ko": "비트겟 인사이트 크리에이터 지원 — 글 올리면 1인 최대 200 USDT (선착순)",
@@ -1767,25 +1793,19 @@
   "addedAt": "2026-12-16T21:00:14+09:00",
   "rules": [],
   "strategy": {
-   "verdict": "비추천",
-   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
-   "steps": [
-    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
-   ],
-   "capital": "순위권 거래량 × 수수료율 × 2",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
+   "verdict": "종료",
+   "summary": "이미 종료된 이벤트",
+   "steps": [],
+   "capital": "",
+   "risks": [],
    "reasons": [
-    "순위 보상 위주, 최소 과제 보상 확인 안 됨"
+    "종료일 2026-12-23 경과"
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 13,
   "period_kst": "2026-12-09 17:00 ~ 2026-12-23 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -1844,32 +1864,22 @@
   "addedAt": "2026-12-17T12:46:52+09:00",
   "excerpt": true,
   "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 5,000 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 5,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 5,000 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "선착순 소진",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
+   "verdict": "종료",
+   "summary": "이미 종료된 이벤트",
+   "steps": [],
+   "capital": "",
+   "risks": [],
    "reasons": [
-    "공지 최소 거래량 5,000 USDT",
-    "선착순 — 늦으면 보상 소진"
+    "종료일 2026-12-23 경과"
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
-  "body_src": "8dbb6218d1",
+  "body_src": "9b552d8e49",
   "title_ko": "게이트 Web3 무기한 선물 연속 거래 챌린지 — 5,000 USDT",
   "period_kst": "2026-12-16 18:00 ~ 2026-12-23 18:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
@@ -1901,30 +1911,22 @@
   "addedAt": "2026-12-17T12:46:52+09:00",
   "excerpt": true,
   "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 50.00 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 50.00 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 50.00 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
+   "verdict": "종료",
+   "summary": "이미 종료된 이벤트",
+   "steps": [],
+   "capital": "",
+   "risks": [],
    "reasons": [
-    "공지 최소 거래량 50.00 USDT"
+    "종료일 2026-12-23 경과"
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 1,
-  "body_src": "fbcb46a6c5",
+  "body_src": "76bae55e85",
   "title_ko": "게이트 이벤트 계약 연승 챌린지 4회",
   "period_kst": "2026-12-16 17:00 ~ 2026-12-23 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
@@ -1960,27 +1962,19 @@
   "period_kst": "2026-12-16 19:00 ~ 2026-12-23 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 500 USD 거래만 채우기 — 순위 경쟁은 피하기",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 500 USD만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 500 USD × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가) / 1인 최대 보상 0.1000 BNB",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
+   "verdict": "종료",
+   "summary": "이미 종료된 이벤트",
+   "steps": [],
+   "capital": "",
+   "risks": [],
    "reasons": [
-    "공지 최소 거래량 500 USD"
+    "종료일 2026-12-23 경과"
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 7,
   "title_ko": "현물 트레이딩 토너먼트 시즌17 — 최대 400 BNB 바우처",
@@ -2045,27 +2039,19 @@
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-17T13:17:53+09:00",
   "strategy": {
-   "verdict": "선택",
-   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
-   "steps": [
-    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
-    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
-    "평소 거래를 대상 종목으로"
-   ],
-   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
-   "must": false,
-   "risks": [
-    "수수료가 보상보다 클 수 있음",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
+   "verdict": "종료",
+   "summary": "이미 종료된 이벤트",
+   "steps": [],
+   "capital": "",
+   "risks": [],
    "reasons": [
-    "거래량 비례 배분형 (순위 경쟁 아님)",
-    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)"
+    "종료일 2026-12-23 경과"
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "tries": 9,
   "period_kst": "2026-12-16 19:00 ~ 2026-12-23 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -2121,25 +2107,19 @@
   "period_kst": "2026-12-18 16:00 ~ 2026-12-23 16:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
+   "verdict": "종료",
+   "summary": "이미 종료된 이벤트",
+   "steps": [],
    "capital": "",
-   "must": false,
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "risks": [],
+   "reasons": [
+    "종료일 2026-12-23 경과"
    ],
-   "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "종료"
   },
   "title_ko": "OKX 플래시 Earn 라이트(STRN) — BTC·OKB·RLUSD·STRN 예치로 400만 STRN",
   "tries": 7,
@@ -2288,7 +2268,7 @@
   "period_basis": "공식 API (시각 포함)",
   "strategy": {
    "verdict": "선택",
-   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음 (공지 최고 연 5.77%)",
+   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음 (공지 최고 연 6.07%)",
    "steps": [
     "풀별 연이율·1인 한도 확인 (상세 탭)",
     "USDT 등 스테이블 풀 위주로 한도까지 예치",
@@ -2306,8 +2286,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)"
@@ -2353,8 +2334,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   }
  },
  {
@@ -2392,10 +2374,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 7,
+  "tries": 8,
   "title_ko": "현물 트레이딩 토너먼트 시즌18 — 최대 200만 KITE 바우처",
   "reward": "Up to 2,000,000 KITE",
   "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
@@ -2485,11 +2468,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "MU 실적 거래 이벤트 — 최대 2만 USDT 나눠 받기",
-  "tries": 5,
+  "tries": 6,
   "reward": "Up to 20,000 USDT in Rewards",
   "eligibility": "All regular and VIP 1-6 users who are eligible for Binance Futures trading, are not in a restricted jurisdiction and have not traded TradFi USDⓈ-M contracts pri…",
   "how": "Click the [Join Now] button on the landing page to register. Complete tasks during the Promotion Period to receive the corresponding rewards.",
@@ -2574,11 +2558,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "게이트 Web3 첫 거래 — 첫 온체인 거래로 5,000 USDT 나눠 받기",
-  "body_src": "c7eb9501f9",
+  "body_src": "a6147a6cec",
   "period_kst": "2026-12-17 17:00 ~ 2026-12-24 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-17",
   "end": "2026-12-24",
@@ -2630,11 +2615,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "Gate ETF 칩 부스트 보너스: ETF 신규·선물 포인트·주식·VIP5+ 대상",
-  "body_src": "77589df012",
+  "body_src": "857ec81509",
   "period_kst": "2026-12-18 18:30 ~ 2026-12-24 18:30 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-18",
   "end": "2026-12-24",
@@ -2746,11 +2732,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "tries": 2,
-  "body_src": "b8e23b1684",
+  "body_src": "4db211990e",
   "title_ko": "반도체 거래 챌린지 — SOXL·SOXS 거래로 6.5만 USDT",
   "period_kst": "2026-12-11 17:00 ~ 2026-12-25 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-11",
@@ -2806,15 +2793,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "캔디봄 카니발 23회 — 거래하고 11만 USDT 나눠 받기",
-  "tries": 4,
+  "tries": 5,
   "api_ok": true,
   "reward": "share 110,000 USDT",
   "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
-  "summary": "2026-12-17 11:00 1 7990 Share Activity : Candybomb Carnival — Trade to Share 110,000 USDT!",
+  "summary": "2026-12-17 11:00 1 8203 Share Activity : Candybomb Carnival — Trade to Share 110,000 USDT!",
   "detail": [
    {
     "h": "기간",
@@ -2876,11 +2864,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "트렌치 7일 출석 스프린트 7기: 로빈후드 체인 출석 지속, 20,000 USDT 분배",
-  "body_src": "0d8b37eaa5",
+  "body_src": "c51a39ce2f",
   "period_kst": "2026-12-18 17:00 ~ 2026-12-25 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-18",
   "end": "2026-12-25",
@@ -2928,11 +2917,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "게이트 컬렉터블 출시 — 첫 팩 구매 시 최대 1,000 USDT",
-  "body_src": "8cb79b4c91",
+  "body_src": "74047f8da1",
   "period_kst": "2026-12-17 17:00 ~ 2026-12-27 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-17",
   "end": "2026-12-27",
@@ -2982,11 +2972,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "게이트 소셜 댓글 챌린지 — 첫 댓글 10 USDT, 최대 100 USDT",
-  "body_src": "a667cff394",
+  "body_src": "ec8370a159",
   "period_kst": "2026-12-14 11:00 ~ 2026-12-27 23:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-14",
   "end": "2026-12-27",
@@ -3038,11 +3029,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "트렌치스 솔라나 럭키 미스터리박스 3기: 당첨 보장, 최대 100 USDT",
-  "body_src": "2e025677bd",
+  "body_src": "7376c130ef",
   "period_kst": "2026-12-21 17:00 ~ 2026-12-27 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-21",
   "end": "2026-12-27",
@@ -3105,10 +3097,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "크레이지 수요일 순록 선물 증정 — WLFI·연말 서프라이즈·고수익 플랜",
+  "body_src": "b255367db0",
   "period_kst": "2026-12-23 15:00 ~ 2026-12-27 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-23",
   "end": "2026-12-27",
@@ -3134,8 +3128,7 @@
      "Simple Earn: USDT 14-day fixed term at 6% APR, max 20,000 USDT per user, requires net deposit of at least 1,000 USDT during the event."
     ]
    }
-  ],
-  "body_src": "2f2f2c55c1"
+  ]
  },
  {
   "rules": [],
@@ -3170,11 +3163,13 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "강력추천",
+   "verified": "wait"
   },
   "title_ko": "오늘의 단어: 멀티에셋 분산투자 퀴즈로 BNB 보상 받기",
-  "tries": 3,
+  "tries": 4,
   "reward": "Share of 14 BNB",
   "how": "All eligible users may play up to two WOTD games per day to test their knowledge on the given topic.",
   "summary": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Multi-Asset Diversification” .",
@@ -3204,7 +3199,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "vtext": "&nbsp; This is a general announcement. Products and services referred to here may not be available in your region. Terms and conditions apply.&nbsp; Disclaimer: This is not available for users in the EEA. Fellow Binancians, Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Multi-Asset Diversification” . Read selected articles to learn more about this topic and participate in this week’s WOTD to grab a share of the rewards. Activity Period: 2026-12-21 00:00 (UTC) to 2026-12-27 23:59 (UTC) Complete Tasks to Unlock Your Share of 14 BNB WOTD is an educational word-guessing game, which allows users to increase their crypto vocabulary and stay on top of the latest market developments. How Does It Work: All eligible users may play up to two WOTD games per day to test their knowledge on the given topic. Users who achieve at least five correct answers during the Activity Period will be eligible to equally share a 4 BNB reward pool In addition, users who achieve at least five correct answers and complete either of these tasks during the Activity Period will be eligible to share a 10 BNB reward pool, distributed based on each user’s proportion of correct answers (User’s correct answers / Total correct answers of all eligible users), with a maximum reward cap of 0.01 BNB per user: Reach a cumulative trading volume of $50 equivalent in non-zero fee trades (including any of Spot, Convert, TradFi, bStocks, or Futures), or Reach a trading volume of $30 equivalent in NEWT (including Spot or Futures). All rewards will be distributed by 2027-01-10 23:59 (UTC) directly to the user’s Rewards Hub . Eligible users should claim their vouchers before the expiration date. No replacement reward will be provided. Learn how to redeem a Binance voucher . How to Enable the Second WOTD Game: After the first game, click the \" Get A New WOTD \" button. Share the featured link on social media. Unlock the second WOTD game once the shared link is clicked by a logged in user. New User Welcome Bonus: In addition, all new users who register for a Binance account using the “WOTD” referral code or via this referral link during the Activity Period, will each receive 10% off their Spot trading fees. Users may also qualify for additional welcome rewards by completing tasks available at the Rewards Hub within 14 days after registration . Play WOTD Now to Earn Rewards! Related Readings for This Week’s WOTD: HK Stocks &amp; Multi-Asset Diversification Terms &amp; Conditions: Binance reserves the right to modify or cancel the Promotion at any time without prior notice. Binance reserves the right to update the list of eligible countries/regions for the Promotion at any time. Users who were previously able to participate may no longer be eligible to join or receive rewards under the updated terms. These terms and conditions (“Activity Terms”) govern users’ participation in this WOTD activity (“Activity”). By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotions ; (b) Binance Terms of Use ; and (c) Binance Privacy Policy ; all of which are incorporated by reference into these terms and conditions.&nbsp; In case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevail, followed by the following in this order of precedence, and to the extent of such conflict: (a) Binance Terms and Conditions for Prize Promotions ; (b) Binance Terms of Use ; and (c) Binance Privacy Policy . The WOTD game may not be available in certain countries/regions. Only users from eligible countries/regions who complete account verification shall be able to participate and receive rewards. For the new user welcome bonus : The 10% Spot trading fee discount will remain valid as long as the Binance referral program is in place. Users may qualify for welcome rewards by co"
  },
  {
   "rules": [],
@@ -3240,11 +3236,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "게이트 컨버트 럭키드로: 연속 거래 추첨, 회당 최대 888 USDT",
-  "body_src": "4a11c32cfd",
+  "body_src": "61d21d68ee",
   "period_kst": "2026-12-21 19:00 ~ 2026-12-28 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-21",
   "end": "2026-12-28",
@@ -3303,11 +3300,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "게이트 ETF 웰컴백 리워드 허브: 첫 거래 10 USDT, 최대 130 USDT",
-  "body_src": "183c29cfe1",
+  "body_src": "d1245bcfd2",
   "period_kst": "2026-12-22 17:00 ~ 2026-12-28 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-22",
   "end": "2026-12-28",
@@ -3524,11 +3522,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "tries": 1,
-  "body_src": "7eed2a5989",
+  "body_src": "fcbf939a78",
   "title_ko": "카피 트레이딩 탑 트레이더 2회 — 리더보드 2종 상금",
   "period_kst": "2026-12-15 17:00 ~ 2026-12-29 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -3577,10 +3576,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "body_src": "417edae0a0",
+  "body_src": "8838578f37",
   "title_ko": "gStocks 보유 보상 3종 — 4.3만 USDT",
   "period_kst": "2026-12-15 17:00 ~ 2026-12-29 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -3634,10 +3634,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "body_src": "140968693c",
+  "body_src": "70fa671704",
   "title_ko": "실적 시즌 챌린지 3회 — 주식 선물 거래로 추첨, 6만 USDT",
   "period_kst": "2026-12-15 17:00 ~ 2026-12-29 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -3688,10 +3689,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "body_src": "8052a69d0c",
+  "body_src": "71aa3bc2cf",
   "title_ko": "게이트 BTC·ETH CFD 출시 — 주말 거래 보상 최대 1,005 USDx",
   "period_kst": "2026-12-15 15:00 ~ 2026-12-29 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -3747,15 +3749,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "캔디봄 카니발 24회 — 거래하고 11만 USDT 나눠 받기",
   "api_ok": true,
-  "tries": 3,
+  "tries": 4,
   "reward": "share 110,000 USDT",
   "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
-  "summary": "2026-12-21 11:00 0 3499 Share Activity : Candybomb Carnival — Trade to Share 110,000 USDT!",
+  "summary": "2026-12-21 11:00 0 3755 Share Activity : Candybomb Carnival — Trade to Share 110,000 USDT!",
   "detail": [
    {
     "h": "기간",
@@ -3785,7 +3788,7 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4131명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1000000개 배분. 참여자 4165명",
   "reward": "총 1000000 FIGHT",
   "eligibility": "",
   "how": "",
@@ -3825,8 +3828,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   }
  },
  {
@@ -3867,14 +3871,15 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "온체인 트레이딩 챌린지 143회(BSC) — 등록·거래로 5만 USDT 나눠 받기",
   "api_ok": true,
-  "tries": 3,
+  "tries": 4,
   "reward": "up to 100 USDT",
-  "summary": "2026-12-22 06:00 4 3142 Share Bitget Onchain trading challenge round 143 (BSC promotion) is now live! Trade any coin on the BSC during the promotion to unlock Mystery Boxes.",
+  "summary": "2026-12-22 06:00 4 3465 Share Bitget Onchain trading challenge round 143 (BSC promotion) is now live! Trade any coin on the BSC during the promotion to unlock Mystery Boxes.",
   "detail": [
    {
     "h": "기간",
@@ -3920,12 +3925,13 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "퍼프 핫 튜스데이 11회: 인기 코인 거래로 최대 100 USDT 보상",
   "excerpt": true,
-  "body_src": "78372f4278",
+  "body_src": "1988030776",
   "period_kst": "2026-12-22 19:00 ~ 2026-12-29 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-22",
   "end": "2026-12-29",
@@ -3984,11 +3990,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "title_ko": "CFD 골드 에어드롭: 64만 USDx 보상, 1인 최대 3,435 USDx",
-  "body_src": "223c95a965",
+  "body_src": "f31eb0aab6",
   "period_kst": "2026-12-22 18:00 ~ 2026-12-29 18:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-22",
   "end": "2026-12-29",
@@ -4043,13 +4050,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "비트겟 PoolX GenLayer(GEN) 상장 — ETH 락업하고 GEN 160만 개 에어드랍",
   "api_ok": true,
-  "tries": 3,
-  "summary": "2026-12-22 11:00 0 5757 Share Activity: PoolX -- Lock ETH to get GEN airdrop Locking",
+  "tries": 4,
+  "summary": "2026-12-22 11:00 0 6138 Share Activity: PoolX -- Lock ETH to get GEN airdrop Locking",
   "detail": [
    {
     "h": "기간",
@@ -4108,10 +4116,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 3,
+  "tries": 4,
   "reward": "총 56,000 RLUSD",
   "how": "1. 이벤트 페이지에서 '이벤트 참여하기' 버튼을 눌러 주세요. 이벤트 페이지 바로가기 한 번만 참여 신청하면 동일 [RLUSD FLOW] 이벤트 내 모든 미션에 자동으로 신청돼요.",
   "summary": "RLUSD를 거래하면 다양한 경품을 받을 수 있는 이벤트를 준비했습니다! 거래 미션부터 TOP 트레이딩까지!",
@@ -4198,15 +4207,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "비트겟 PoolX SpaceX — 주식 토큰 예치로 2만 USDT 에어드롭",
   "api_ok": true,
   "reward": "share of a 20,000 USDT",
   "eligibility": "This PoolX promotion includes an rSPCX newcomer pool, which is only available to new users who registered with Bitget on or after December 1, 2026, 12:00 AM (UT…",
-  "summary": "2026-11-30 16:00 1 10018 Share Bitget Stock PoolX is now available for a limited time! During the promotion, eligible new users who stake designated stock rTokens will have a chance to share a total of 20,000 USDT in rew…",
+  "summary": "2026-11-30 16:00 1 10159 Share Bitget Stock PoolX is now available for a limited time! During the promotion, eligible new users who stake designated stock rTokens will have a chance to share a total of 20,000 USDT in rew…",
   "detail": [
    {
     "h": "기간",
@@ -4331,13 +4341,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "선물 거래량 달성 시 Cash Plus 연이율 최대 9.5%",
   "api_ok": true,
-  "summary": "2026-12-15 02:00 2 11429 Share To increase earnings and capital efficiency for Cash Plus users, Bitget is launching an APR boost promotion.The base APR for Cash Plus has been increased to 4.5%.",
+  "summary": "2026-12-15 02:00 2 11726 Share To increase earnings and capital efficiency for Cash Plus users, Bitget is launching an APR boost promotion.The base APR for Cash Plus has been increased to 4.5%.",
   "detail": [
    {
     "h": "기간",
@@ -4383,11 +4394,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "tries": 1,
-  "body_src": "9d0cf73bb5",
+  "body_src": "93adb18cea",
   "title_ko": "게이트 라이브 카니발 30회 — 방송 과제·추첨",
   "period_kst": "2026-12-16 15:00 ~ 2026-12-30 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
@@ -4447,8 +4459,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   }
  },
  {
@@ -4481,12 +4494,13 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "CFD 거래 재시작: 200 USDx로 복귀, 최대 612 USDT 에어드롭",
   "excerpt": true,
-  "body_src": "54f5432832",
+  "body_src": "8462278ad6",
   "period_kst": "2026-12-18 17:00 ~ 2026-12-30 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-18",
   "end": "2026-12-30",
@@ -4536,11 +4550,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "연말 주식 보상: 친구 초대·주식 거래로 8만 달러 상금 나눠 받기",
-  "body_src": "78dd21c576",
+  "body_src": "0f361ecbf7",
   "period_kst": "2026-12-21 17:00 ~ 2026-12-30 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-21",
   "end": "2026-12-30",
@@ -4612,14 +4627,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "api_ok": true,
-  "tries": 3,
+  "tries": 4,
+  "title_ko": "캔디봄 x XAUT — 현물·주식 거래하고 2만 USDT 나눠 받기",
   "reward": "share 20,000 USDT",
   "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
-  "summary": "2026-12-23 04:00 3 1432 Share Activity: CandyBomb — trade to share 20,000 USDT",
+  "summary": "2026-12-23 04:00 3 1931 Share Activity: CandyBomb — trade to share 20,000 USDT",
   "detail": [
    {
     "h": "기간",
@@ -4646,8 +4663,7 @@
     ]
    }
   ],
-  "excerpt": true,
-  "title_ko": "캔디봄 x XAUT — 현물·주식 거래하고 2만 USDT 나눠 받기"
+  "excerpt": true
  },
  {
   "rules": [],
@@ -4684,10 +4700,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:04"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 2,
+  "tries": 3,
+  "title_ko": "현물 트레이딩 토너먼트 시즌 19 — 최대 20만 USDC 토큰 바우처",
   "reward": "Up to 200,000 USDC",
   "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
   "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
@@ -4735,15 +4753,53 @@
     ]
    }
   ],
-  "excerpt": true,
-  "title_ko": "현물 트레이딩 토너먼트 시즌 19 — 최대 20만 USDC 토큰 바우처"
+  "excerpt": true
  },
  {
-  "summary": "2026-12-23 12:00 0 149 Share Activity: CandyBomb — trade to share 75,000 STRATO",
-  "reward": "share 75,000 STRATO",
-  "eligibility": "",
-  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
   "rules": [],
+  "ex": "bitget",
+  "title": "CandyBomb x STRATO: Trade to share 75,000 STRATO",
+  "url": "https://www.bitget.com/support/articles/12560603904077",
+  "posted": "2026-12-23",
+  "start": "2026-12-23",
+  "end": "2026-12-30",
+  "src": "공식 공지",
+  "period": "",
+  "api_event": true,
+  "api_ok": true,
+  "id": "bitget-e907527d00",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-23T22:07:21+09:00",
+  "period_kst": "2026-12-23 21:00 ~ 2026-12-30 21:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "must": false,
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
+  },
+  "tries": 1,
+  "reward": "share 75,000 STRATO",
+  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
+  "summary": "2026-12-23 12:00 0 610 Share Activity: CandyBomb — trade to share 75,000 STRATO",
   "detail": [
    {
     "h": "기간",
@@ -4770,45 +4826,7 @@
     ]
    }
   ],
-  "ex": "bitget",
-  "title": "CandyBomb x STRATO: Trade to share 75,000 STRATO",
-  "url": "https://www.bitget.com/support/articles/12560603904077",
-  "posted": "2026-12-23",
-  "start": "2026-12-23",
-  "end": "2026-12-30",
-  "src": "공식 공지",
-  "period": "",
-  "api_event": true,
-  "api_ok": true,
-  "id": "bitget-e907527d00",
-  "cat": "거래량 이벤트",
-  "addedAt": "2026-12-23T22:07:21+09:00",
-  "period_kst": "2026-12-23 21:00 ~ 2026-12-30 21:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
-   "steps": [
-    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
-    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
-    "평소 거래를 대상 종목으로"
-   ],
-   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
-   "must": false,
-   "risks": [
-    "수수료가 보상보다 클 수 있음",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "거래량 비례 배분형 (순위 경쟁 아님)",
-    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 16,
-   "at": "2026-12-23 22:07"
-  }
+  "excerpt": true
  },
  {
   "id": "bybit-welcome-20",
@@ -4897,10 +4915,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 13,
+  "tries": 14,
   "summary": "2026-11-20 19:05:16 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
   "excerpt": true
  },
@@ -4944,14 +4963,15 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "산타 파티 — 50만 USDT 나눠 받기",
   "api_ok": true,
   "reward": "Share of 500,000 USDT",
-  "summary": "2026-12-03 11:00 1 33793 Share Santa’s Party Is On, and You’re on the Guest List! 🎅🎄 Slide into Santa’s Party this December and grab your share of 500,000 USDT in festive rewards!",
+  "summary": "2026-12-03 11:00 1 34077 Share Santa’s Party Is On, and You’re on the Guest List! 🎅🎄 Slide into Santa’s Party this December and grab your share of 500,000 USDT in festive rewards!",
   "detail": [
    {
     "h": "기간",
@@ -5018,16 +5038,17 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "비트겟 슈퍼 Earn 페스티벌 연장 — 순입금 달성 시 최대 연 6.8%",
   "api_ok": true,
   "reward": "up to 6.8% APR",
   "eligibility": "All users who meet the promotion's net deposit requirements for the coins and subscribe to the corresponding Simple Earn product.",
   "how": "Make your net deposit: meet the net deposit requirement for the corresponding coin within the net deposit calculation period.",
-  "summary": "2026-12-09 10:00 9 24993 Share The celebration continues, and so do the high yields! The Bitget Super Earn Festival is boosted and extended: USDT, BTC, ETH, XAUT and SOL keep earning an APR boost, up to 6.8% APR!",
+  "summary": "2026-12-09 10:00 9 25274 Share The celebration continues, and so do the high yields! The Bitget Super Earn Festival is boosted and extended: USDT, BTC, ETH, XAUT and SOL keep earning an APR boost, up to 6.8% APR!",
   "detail": [
    {
     "h": "기간",
@@ -5160,14 +5181,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
+   "v": 17,
    "daily": {
     "amt": 0.684932,
     "unit": "USDC"
    },
-   "at": "2026-12-23 20:05"
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "추천",
+   "verified": "wait"
   },
-  "tries": 13,
+  "tries": 14,
   "period_kst": "2026-12-12 09:00 ~ 2026-12-31 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-12",
   "end": "2026-12-31",
@@ -5203,7 +5226,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "vtext": "This is a general announcement and marketing communication. Products and services referred to here may not be available in your region. Terms and conditions apply. Fellow Binancians, Binance Earn is excited to renew the campaign for the USDC Simple Earn Flexible Products !&nbsp; During the Promotion Period, eligible users who subscribe to USDC Flexible Products may enjoy up to 5% APR. Promotion Period: 2026-12-12 00:00:00 (UTC) to 2026-12-30 23:59:59 (UTC) Offered Products Product User Status Eligibility Total APR = Real-Time / Base APR + Bonus Tiered APR USDC Flexible Non-VIP Users Real-Time APR (Subject to change, currently around 1.5%) +3% Bonus Tiered APR (Tier 0 - 5,000 USDC) VIP Users +4% Bonus Tiered APR (Tier 0 - 50,000 USDC) Start Earning Now! Please Note: Only master accounts are eligible for the Bonus Tiered APR. Sub-accounts will not be included in the bonus reward calculation.&nbsp; Rewards Distribution: Real-Time APR: Accrued and directly accumulated in users’ Earn Accounts every minute. Real-Time APR is subject to change every minute, please refer to the respective product page(s) for full information. Bonus Tiered APR: Distributed to users’ Spot Accounts every day. The first reward will be given the day after accrual starts (two days after subscription). For more calculation details, please refer to this FAQ . It may take up to 2 hours for newly upgraded VIP users to view the Bonus Tiered APR. Eligible users with existing USDC Flexible positions will be automatically enrolled in the Special APR without making a new subscription. The same applies to newly upgraded VIP users with existing positions. Rewards are limited . Once the rewards pool is exhausted, Bonus Tiered APR will no longer be available to new participants. During the Activity Period, users who borrow stablecoins via Binance Loans or Margin and subscribe to the promotion products for arbitrage will not be eligible for Bonus Tiered APR rewards. Any Bonus Tiered APR rewards already distributed will be deducted. Terms &amp; Conditions: These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”). By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotions ; (b) Binance Terms of Use ; and (c) Binance Privacy Notice ; all of which are incorporated by reference into these terms and conditions.&nbsp; In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevail, followed by the following in this order of precedence, and to the extent of such conflict: (a) Binance Terms and Conditions for Prize Promotions ; (b) Binance Terms of Use ; and (c) Binance Privacy Notice . Only users who complete identity verification during the Promotion Period can qualify for rewards in the Promotion .&nbsp; The products or features referred to above may not be available in your region. Users are responsible for informing themselves about and observing any restrictions and/or requirements imposed with respect to the access to and use of Binance services in each country from which the services are accessed. Changes to the Binance Simple Earn Rewards Rate will be published on the Platform from time to time. Please refer to Binance Simple Earn Terms &amp; Conditions and Risk Warning for more information prior to using Binance Simple Earn.&nbsp; Rewards: Bonus Tiered APR is offered as an additional reward on top of Real-Time APR.&nbsp; Bonus Tiered APR accrual is based on a daily random snapshot of your Flexible Product balance (taken between 00:00:00 - 23:59:59 UTC). Any redemption of Flexible Products made during the daily reward accrual window (from 00:00:00 UTC to 00:00:00 UTC of the following day) will stop the accrual of Bonus Tiered APR rewards on the redeemed amount for that day. Redemptions of Flexible Products will be processed"
  },
  {
   "id": "binance-baller-squad",
@@ -5317,15 +5341,16 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "비트겟 CFD 챔피언십 26회 — 보상 풀 4개, 7.5만 USDT",
   "api_ok": true,
   "reward": "up to an additional 100 USDT in rewards",
   "how": "New CFD user task: Place your first CFD trade with a volume of over 10,000 USDT to get three Mystery Boxes.",
-  "summary": "2026-12-14 09:00 1 17533 Share The Bitget CFD Championship (phase 26) is here! Share 75,000 USDT across four reward pools.",
+  "summary": "2026-12-14 09:00 1 17803 Share The Bitget CFD Championship (phase 26) is here! Share 75,000 USDT across four reward pools.",
   "detail": [
    {
     "h": "기간",
@@ -5395,11 +5420,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "gStocks 거래 카니발 — 신규·기존 사용자 2.5만 달러 ANTG",
-  "body_src": "7566a4aed3",
+  "body_src": "4d99fe0d44",
   "period_kst": "2026-12-17 17:00 ~ 2026-12-31 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-17",
   "end": "2026-12-31",
@@ -5449,11 +5475,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "게이트 ETF 크리스마스 트레이딩 챌린지 — 순위 경쟁·매일 추첨, 최대 8만 USDT",
-  "body_src": "8b1f5e6cdf",
+  "body_src": "a90dec469f",
   "period_kst": "2026-12-17 20:30 ~ 2026-12-31 20:30 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-17",
   "end": "2026-12-31",
@@ -5505,11 +5532,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "선물 듀얼 상금풀 챌린지: 10,000 USDT 자동 지급, 최대 1,256 USDT 토큰",
-  "body_src": "26ce2e2b69",
+  "body_src": "2365f1ce9d",
   "period_kst": "2026-12-18 13:00 ~ 2026-12-31 13:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-18",
   "end": "2026-12-31",
@@ -5558,10 +5586,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 6,
+  "tries": 7,
   "start": "",
   "end": "2026-12-31",
   "period_basis": "공지 원문",
@@ -5601,10 +5630,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "추천",
+   "verified": "wait"
   },
-  "tries": 11,
+  "tries": 12,
   "period_kst": "2026-11-27 09:00 ~ 2027-01-01 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-27",
   "end": "2027-01-01",
@@ -5640,7 +5671,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "vtext": "Onchain Earn’s USDT Spark (X Layer) reward campaign | OKX Support center Announcements Earn and Loan Article Onchain Earn’s USDT Spark (X Layer) reward campaign Published on Nov 27, 2026 7 min read Onchain Earn’s USDT Spark (X Layer) reward campaign will run from 00:00 UTC on Nov 27, 2026, to 00:00 UTC on Jan 1, 2027. Campaign details Campaign period (extended) Subscription crypto Prize pool 0: 00 am UTC on November 27 , 2026 - 0:00 am UTC on January 1, 2027 USDT 100,000 USDT Campaign rules How to participate : During the campaign, subscribe a minimum of 1 USDT to the Spark (X Layer) in Onchain Earn to qualify for bonus rewards. Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards up to 6% APR Distribution method : Bonus USDT rewards will be distributed daily, directly to your account. First reward will be paid on Nov 28, 2026. Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period. Reward calculation: Users receive daily USDT rewards based on the share of their staked amount relative to the total prize pool. The total prize pool is distributed evenly between eligible users each day. Participation eligibility This campaign is only available to users who have completed identity verification (KYC). Users may participate through the OKX App or the official website. How to subscribe to Onchain Earn App: Go to Explore and select Onchain Earn . Select USDT and choose Spark (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Web: Go to Grow , Earn , then select Onchain Earn . Select USDT under Products. Choose Spark (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Disclaimer Onchain Earn products may differ in staking mechanisms across projects. Carefully review and understand the relevant mechanisms before subscribing, including but not limited to the staking and yield generation strategies employed by the protocol, the minimum redemption amounts, interest start time, reward distribution time, principal redemption period, and estimated annualized yield. OKX only provides services related to product access and reward distribution. The platform does not bear responsibility for potential asset losses arising from protocol disputes, hacking incidents, project fraud, or other related risks. Terms and conditions The USDT Spark (X Layer) bonus reward campaign starts on November 27, 2026, 00:00 UTC and ends on January 1, 2027, 00:00 UTC (the “ campaign period” ). By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Conditions of this campaign as well as the On-Chain Earn user agreement . Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to clause 3 of OKX’s risk and compliance disclosure . OKX reserves the right to apply risk control and reward adjustment mechanisms to ensure fair and sustainable distribution of incentives. Final rewards may be subject to platform-level controls based on overall participation, type of users, and market conditions. OKX has the discretion to convert any rewards into platform vouchers or USDT of equivalent value or less value. This may happen in cases where platform restrictions in certain jurisdictions cause participants to be ineligible for certain campaign rewards, where OKX is unable to procure the prizes for the participants, or in any case that OKX deems in its full discretion that it is necessary for the rewards to be converted. The reward will be converted to an equivalent value for distribution. The rewards of this campaign may contain non-stablecoins, and the actual amount issued is based on the USDT spot pair price at the time of issuing the rewards, and according to the equivalent amount of USD. This act"
  },
  {
   "rules": [],
@@ -5679,14 +5711,15 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "비트겟 이중 투자 rANT 추가 — 최대 1만 USDT 보너스",
   "api_ok": true,
   "reward": "up to 10,000 USDT in bonuses",
-  "summary": "2026-11-29 13:00 1 33979 Share Bitget Dual Investment has added new underlying assets and term combinations, including rANT, to support a wider range of investment strategies.",
+  "summary": "2026-11-29 13:00 1 34217 Share Bitget Dual Investment has added new underlying assets and term combinations, including rANT, to support a wider range of investment strategies.",
   "detail": [
    {
     "h": "유의사항",
@@ -5738,11 +5771,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "tries": 2,
-  "body_src": "eaeb0895c9",
+  "body_src": "b970f7421d",
   "title_ko": "VIP 웰컴 11회 — 처음 VIP5 달성 시 DJI 포켓4 등",
   "period_kst": "2026-12-14 20:00 ~ 2027-01-01 00:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-14",
@@ -5795,11 +5829,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "tries": 2,
-  "body_src": "885727fdc7",
+  "body_src": "2f3ca299fb",
   "title_ko": "게이트 소셜 포인트 추첨 28회 — 5,000 USDT 등",
   "period_kst": "2026-12-15 17:00 ~ 2027-01-01 00:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -5855,10 +5890,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "body_src": "978e6799b0",
+  "body_src": "999fa4cd74",
   "title_ko": "게이트 스퀘어 신규 크리에이터 — 첫 글 작성 시 최대 50 USDT",
   "period_kst": "2026-12-15 11:00 ~ 2027-01-01 00:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -5912,10 +5948,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 2,
+  "tries": 3,
+  "title_ko": "연말 특별 — 법정화폐 입금·코인 구매로 2만 달러 USDC 바우처 나눠 받기",
   "reward": "share in a 20,000 USDC",
   "how": "During the Promotion Period, the first 4,000 eligible users who complete the following steps below will share in a 20,000 USDC prize pool equally, capped at 5 U…",
   "summary": "Binance is launching a limited-time promotion for the year-end season. During the Promotion Period, eligible users who complete their first eligible fiat deposit or crypto purchase, can unlock exclusive rewards in USDC t…",
@@ -5954,8 +5992,7 @@
     ]
    }
   ],
-  "excerpt": true,
-  "title_ko": "연말 특별 — 법정화폐 입금·코인 구매로 2만 달러 USDC 바우처 나눠 받기"
+  "excerpt": true
  },
  {
   "rules": [],
@@ -5988,11 +6025,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "주식 선물 컴백 리워드: 복귀 거래하고 NVDA 포지션 에어드롭 받기",
-  "body_src": "f63912eae5",
+  "body_src": "7e99bf18f4",
   "period_kst": "2026-12-18 17:00 ~ 2027-01-01 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-18",
   "end": "2027-01-01",
@@ -6043,11 +6081,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "비트겟 플레이북 AI 업데이트 — 100만 USDT 상금 + 입금 100% 바우처 캐시백",
-  "tries": 3,
+  "tries": 4,
   "reward": "Get 100% back in vouchers through the on-ramp To celebrate the playbook AI strategy upgrade, Bitget is offering a limited-time on-ramp voucher promotion.",
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more Bitget Playbook AI Just Leveled Up!",
   "detail": [
@@ -6099,11 +6138,12 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "올해의 스토리 공유하고 1,000 USDC 상금 풀 도전",
-  "tries": 3,
+  "tries": 4,
   "reward": "share a 1,000 USDC",
   "how": "During the Activity Period, complete all of the following steps to be eligible: Step 1: Make sure you have a verified Binance account.",
   "summary": "What a year it's been! Binance's 2026 Year in Review is here to celebrate you, our community, and the moments that shaped your year.",
@@ -6173,10 +6213,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "게이트 럭키 카드 추첨 — 1명 당첨, 21명 캐시백, 최대 500 USDT",
+  "body_src": "b8e3cfd258",
   "period_kst": "2026-12-23 15:00 ~ 2027-01-01 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-23",
   "end": "2027-01-01",
@@ -6193,8 +6235,7 @@
      "Only packs bought with USDT and opened after registration count."
     ]
    }
-  ],
-  "body_src": "36ed8bd335"
+  ]
  },
  {
   "rules": [],
@@ -6233,13 +6274,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "비트겟 × Banxa — 아이폰·PS5 프로·최대 1.5만 달러 (1주차)",
   "reward": "Up To 15,000 USDT in Rewards",
-  "summary": "2026-12-13 16:00 2 12345 Share Week 1: Unwrap the Banxa x Bitget Christmas Carnival: iPhone Duo, PS5 Pro and Up To 15,000 USDT in Rewards! 🎁 'Tis the season!",
+  "summary": "2026-12-13 16:00 2 12390 Share Week 1: Unwrap the Banxa x Bitget Christmas Carnival: iPhone Duo, PS5 Pro and Up To 15,000 USDT in Rewards! 🎁 'Tis the season!",
   "detail": [
    {
     "h": "기간",
@@ -6293,11 +6335,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "title_ko": "게이트 언 금리업 페스트 2차: USDT·BTC·ETH·XAUT 최대 10% APR",
-  "body_src": "a470ee9db3",
+  "body_src": "0b3627115b",
   "period_kst": "2026-12-21 17:00 ~ 2027-01-04 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-21",
   "end": "2027-01-04",
@@ -6423,11 +6466,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "tries": 2,
-  "body_src": "2b6ab7f579",
+  "body_src": "416b650401",
   "title_ko": "주식 출석 챌린지 — 반도체 편",
   "period_kst": "2026-12-15 19:00 ~ 2027-01-05 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -6480,14 +6524,15 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 9,
+  "tries": 10,
   "title_ko": "비트겟 월렛 카드 — 추가 10% 캐시백",
   "api_ok": true,
   "how": "Download the Bitget Wallet app and register on the campaign page. Select a spending category to lock in your extra 10% cashback.",
-  "summary": "2026-12-15 10:00 96 21406 Share Earn an extra 10% cashback with Bitget Wallet Card in one of four spending categories: AI & Digital Subscriptions, Dining & Food Delivery, Ride-Hailing or Retail & Groceries.",
+  "summary": "2026-12-15 10:00 97 21783 Share Earn an extra 10% cashback with Bitget Wallet Card in one of four spending categories: AI & Digital Subscriptions, Dining & Food Delivery, Ride-Hailing or Retail & Groceries.",
   "detail": [
    {
     "h": "기간",
@@ -6538,11 +6583,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "tries": 1,
-  "body_src": "9e019185ef",
+  "body_src": "718750542a",
   "title_ko": "게이트 리드 트레이더 모집 10회 — 3.7만 USDT 환영 보상",
   "period_kst": "2026-12-16 17:00 ~ 2027-01-05 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
@@ -6594,11 +6640,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "캔디드롭 197회: GEN 거래·친구 초대로 252만 GEN 나눠 받기",
-  "body_src": "e513026191",
+  "body_src": "7d397bde30",
   "period_kst": "2026-12-21 15:00 ~ 2027-01-05 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-21",
   "end": "2027-01-05",
@@ -6655,11 +6702,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "AI 스포트라이트 선물 챌린지: ANT 거래로 6.5만 USDT 나눠 받기",
-  "body_src": "1eb5b3f78d",
+  "body_src": "5154589e18",
   "period_kst": "2026-12-22 17:00 ~ 2027-01-05 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-22",
   "end": "2027-01-05",
@@ -6707,11 +6755,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "신규 유저 보상: 첫 선물 거래 2 USDT, 최대 312 USDT",
-  "body_src": "a21efb5466",
+  "body_src": "bec50a5c06",
   "period_kst": "2026-12-22 19:00 ~ 2027-01-05 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-22",
   "end": "2027-01-05",
@@ -6769,10 +6818,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
-  "tries": 2,
+  "tries": 3,
+  "title_ko": "OKX 플래시 언 보유 적립 — VIP 전용, USDC 보유하고 43.8만 USDC 나눠 받기",
   "reward": "share 438,000 USDC",
   "how": "Open Explore > Flash Earn > Hold to Earn , select the USDC campaign and tap Join Now.",
   "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: VIP exclusive — Hold USDC to share 438,000 USDC Published on Dec 4, 2026 12 min read Hold to Earn is a promotional rewards programme und…",
@@ -6802,8 +6853,7 @@
     ]
    }
   ],
-  "excerpt": true,
-  "title_ko": "OKX 플래시 언 보유 적립 — VIP 전용, USDC 보유하고 43.8만 USDC 나눠 받기"
+  "excerpt": true
  },
  {
   "rules": [],
@@ -6838,11 +6888,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "tries": 2,
-  "body_src": "1c0e0fa580",
+  "body_src": "1429c5cd7a",
   "title_ko": "CFD 골든 시즌 — 50만 USDT, 최대 8.12만 USDT",
   "period_kst": "2026-12-09 17:00 ~ 2027-01-06 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-09",
@@ -6893,11 +6944,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "게이트 CFD 카피트레이딩 10기 — 5만 5천 USDT 나눠 받기",
-  "body_src": "8ace5e4e25",
+  "body_src": "186f3d3f99",
   "period_kst": "2026-12-16 17:00 ~ 2027-01-06 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
   "end": "2027-01-06",
@@ -6946,11 +6998,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "복귀 유저 리워드 16: 상위 그리드 봇으로 거래 재시작",
-  "body_src": "a58173b33d",
+  "body_src": "b6d074c9d8",
   "period_kst": "2026-12-18 17:00 ~ 2027-01-06 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-18",
   "end": "2027-01-06",
@@ -7006,10 +7059,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "연말 추천 보상 — 선물상자 열고 별 모아 최대 추가 300 USDT",
+  "body_src": "e10afe1d04",
   "period_kst": "2026-12-23 13:00 ~ 2027-01-06 13:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산 · 원문의 종료 연도는 오타로 보고 다음 해로 계산",
   "start": "2026-12-23",
   "end": "2027-01-06",
@@ -7042,8 +7097,7 @@
      "Event 2 credited within 14 business days after the event ends."
     ]
    }
-  ],
-  "body_src": "975b386938"
+  ]
  },
  {
   "rules": [],
@@ -7079,10 +7133,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "선물 출석 보상 허브 — 연말 거래 시즌, 새해 AAPLG 추가 보상",
+  "body_src": "930f33f1e4",
   "period_kst": "2026-12-23 17:00 ~ 2027-01-06 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-23",
   "end": "2027-01-06",
@@ -7108,8 +7164,7 @@
      "Packages are 5 x $100, 20 x $50, 100 x $20, and 150 x $10, one package per user, paid within 14 business days after the event ends."
     ]
    }
-  ],
-  "body_src": "a7e0a2dbeb"
+  ]
  },
  {
   "rules": [],
@@ -7143,11 +7198,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "tries": 1,
-  "body_src": "041b7f58ed",
+  "body_src": "8f7379c510",
   "title_ko": "게이트 P2P 겨울 갈라 — 거래하고 에어팟·USDT 추첨",
   "period_kst": "2026-12-16 19:00 ~ 2027-01-08 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-16",
@@ -7402,11 +7458,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "ETH 선물×옵션 리워드 2차: 크리스마스 3배 보상, 옵션 체험권 수령",
-  "body_src": "fc501df12f",
+  "body_src": "ea041f2855",
   "period_kst": "2026-12-18 17:00 ~ 2027-01-10 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-18",
   "end": "2027-01-10",
@@ -7456,10 +7513,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "추천",
+   "verified": "wait"
   },
-  "tries": 13,
+  "tries": 14,
   "period_kst": "2026-12-12 09:00 ~ 2027-01-11 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-12",
   "end": "2027-01-11",
@@ -7492,7 +7551,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "vtext": "This is a general announcement and marketing communication. Products and services referred to here may not be available in your region. Terms and conditions apply. Fellow Binancians, &nbsp; Binance Earn is excited to renew the campaign for KGST Simple Earn Flexible Products !&nbsp; During the Promotion Period, users who subscribe to KGST Flexible Products may enjoy up to 13% APR, which includes exclusive Bonus Tiered APRs on top of Real-Time APR rewards.&nbsp; How to Participate: Promotion Period: 2026-12-12 00:00:00 (UTC) to 2027-01-10 23:59:59 (UTC) Subscription Format: Complete subscription on a first-come, first-served basis in accordance with the terms below. Rewards Distribution: Bonus Tiered APR: Distributed to users’ Spot Accounts on a daily basis. The first reward will be given the day after accrual starts (two days after subscription). Real-Time APR: Accrued and directly accumulated in users’ Earn Accounts every minute. Offered Products: Digital Asset Duration APR During Promotion Period Min. Subscription Limit per User Max. Subscription Limit per User Tier Range:&nbsp; Subscription Amount ≤ 100,000 KGST Tier Range:&nbsp; 100,000 KGST &lt; Subscription Amount&nbsp; KGST Flexible 13% (including 7% Bonus Tiered APR and 6% Real-Time APR) 6% (6% Real-Time APR) 1 KGST 1,500,000 KGST How to Get Started with KGST Flexible Products: Users can buy KGST on the Buy Crypto page, which supports local and international payment methods including Visa and Mastercard cards, Apple Pay, Google Pay, account balances and SWIFT Bank Transfer (corporate user exclusive). Users can also deposit KGST to their Binance account.&nbsp; Head to [ Simple Earn ], and search for KGST .&nbsp; Select FLEXIBLE, and subscribe to KGST Simple Earn Flexible Products to start earning exclusive APR Rewards! Start Earning Now! Terms &amp; Conditions: These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”). By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotions ; (b) Binance Terms of Use ; and (c) Binance Privacy Notice ; all of which are incorporated by reference into these terms and conditions.&nbsp; In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevail, followed by the following in this order of precedence, and to the extent of such conflict: (a) Binance Terms and Conditions for Prize Promotions ; (b) Binance Terms of Use ; and (c) Binance Privacy Notice . Only users who complete identity verification during the Promotion Period can qualify for rewards in the Promotion, and only master accounts qualify for rewards in the Promotion. Sub-accounts are not eligible to receive rewards.&nbsp; The products or features referred to above may not be available in your region. Users are responsible for informing themselves about and observing any restrictions and/or requirements imposed with respect to the access to and use of Binance services in each country from which the services are accessed. Changes to the Binance Simple Earn Rewards Rate will be published on the Platform from time to time. Please refer to Binance Simple Earn Terms &amp; Conditions and Risk Warning for more information prior to using Binance Simple Earn.&nbsp; Rewards: Real-Time APR is subject to change every minute, please refer to the respective product page(s) for accurate information. Real-Time APR rewards are accrued and directly accumulated in users’ Earn Accounts every minute. Bonus Tiered APR is offered as an additional reward on top of Real-Time APR. Upon subscription, Bonus Tiered APR rewards start to accrue the next day starting from 00:00 (UTC) based on the snapshot of your subscribed amounts to the Flexible Product of the day, which will be taken randomly between 00:00:00 to 23:59:59 (UTC) daily . Rewards will start to be "
  },
  {
   "rules": [],
@@ -7525,11 +7585,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "주식 리더보드 3종 챌린지 — 최대 450 USDT",
-  "body_src": "e4faa2ba42",
+  "body_src": "107f7dcbf9",
   "period_kst": "2026-12-17 19:00 ~ 2027-01-11 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-17",
   "end": "2027-01-11",
@@ -7588,7 +7649,7 @@
   "addedAt": "2026-12-23T12:26:12+09:00",
   "strategy": {
    "verdict": "선택",
-   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음 (공지 최고 연 7.71%)",
+   "summary": "보유 코인을 풀에 예치해 신규 토큰을 받는 방식 — 스테이블코인 풀이 원금 변동이 가장 작음 (공지 최고 연 6.79%)",
    "steps": [
     "풀별 연이율·1인 한도 확인 (상세 탭)",
     "USDT 등 스테이블 풀 위주로 한도까지 예치",
@@ -7606,8 +7667,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "api_ok": true
  },
@@ -7701,10 +7763,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "추천",
+   "verified": "wait"
   },
-  "tries": 12,
+  "tries": 13,
   "start": "2026-12-14",
   "end": "2027-01-14",
   "period_basis": "공지 원문 (기간 n개월·주 표기로 계산)",
@@ -7725,7 +7789,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "vtext": "Bybit Announcement | Spot Trading Launch Promotion | Zero Fees on USDG/USDT Announcement Stay on top of the latest listings, launches and what’s trending. roadmap ALL New Listings Delistings Latest Campaigns Earn Alpha Latest Bybit News Maintenance Updates Partnership Announcement Listing Billboard Spot Trading Launch Promotion | Zero Fees on USDG/USDT Dec 14, 2026 Dec 14, 2026 Four new Global Dollar (USDG) trading pairs will go live on Bybit Spot on Dec 14, 2026 . To celebrate the listing, you will enjoy zero Spot trading fees on USDG/USDT for 1 month, starting when the pair goes live. The fee waiver applies exclusively to USDG/USDT Spot trades during the promotion period. Standard Spot trading fees will apply after the promotion ends. View Bybit Spot Trading Fees About Global Dollar (USDG) Global Dollar (USDG) is a U.S. dollar-pegged stablecoin issued by Paxos. It is fully backed by reserves held in cash deposits at regulated financial institutions and short-term U.S. government securities. Eligible holders can redeem USDG directly through Paxos at a 1:1 ratio for U.S. dollars, subject to Paxos's redemption terms. Paxos publishes monthly reports on the reserves backing USDG. Learn more about USDG and its reserves . How to Get Started Once USDG/USDT goes live: Log in to your Bybit account and open Spot trading. Search for USDG/USDT . Check that you have enough USDT to buy USDG or enough USDG to sell it. Review your order details before submitting your order. Go to Bybit Spot Risk Warning and Disclaimer Digital asset trading involves significant risk and may result in the loss of some or all of your invested capital. Although USDG is designed to track the U.S. dollar, its market price on Bybit may trade above or below US$1. Before trading, consider your experience, investment objectives, and ability to bear losses. Seek independent financial advice if needed. This announcement is provided for informational purposes only. Availability of the trading pairs and promotion may vary by jurisdiction. To the extent permitted by applicable law, Bybit disclaims liability for losses resulting from trading on its platform. Read Bybit's Risk Disclosure"
  },
  {
   "ex": "okx",
@@ -7757,10 +7822,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 10,
+  "tries": 11,
   "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
   "end": "2027-01-14",
@@ -7829,10 +7895,11 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "tries": 4,
+  "tries": 5,
   "title_ko": "바이낸스 계정에 RLUSD 보유하고 기본 APR 최대 1.3배 받기",
   "reward": "Up to 10,000,000 RLUSD",
   "how": "All your eligible RLUSD earns the base APR. Hold RLUSD in Simple Earn or grow your holdings to earn a higher APR on part or all of your RLUSD.",
@@ -7905,10 +7972,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "title_ko": "VIP 전용 CFD 겨울 보상 — 매일 맥캘란 위스키 추첨, 100만 USDT 손실 보전",
+  "body_src": "7f0196530b",
   "period_kst": "2026-12-23 17:00 ~ 2027-01-15 00:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-23",
   "end": "2027-01-15",
@@ -7931,8 +8000,7 @@
      "Event 1 (daily drawing): Reach a daily CFD trading volume of 10,000,000 USDx to unlock one mystery box drawing per day."
     ]
    }
-  ],
-  "body_src": "bb2abd078b"
+  ]
  },
  {
   "rules": [],
@@ -7973,10 +8041,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
-  "tries": 2,
+  "tries": 3,
   "title_ko": "바이낸스 스타터 팩: 새해 에디션",
   "reward": "up to 200 USD",
   "eligibility": "New users who registered on Binance during the Promotion Period. Referral/Affiliate Exclusion: New users who registered via any Referral Pro/Affiliate invitatio…",
@@ -8054,10 +8123,11 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
-  "body_src": "e165d13d75",
+  "body_src": "0beada2802",
   "title_ko": "주식 리드 트레이딩 환영 보상 — 2.4만 USDT",
   "period_kst": "2026-12-15 15:00 ~ 2027-01-18 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -8110,11 +8180,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "title_ko": "USDT→USDC 1:1 전환(최대 15bps) + 4% APR 락드 언 보상",
-  "tries": 2,
+  "tries": 3,
   "reward": "up to 15bps) Conversion, with 4% APR",
   "eligibility": "Minimum conversion size: 1,000,000 USDT of net balance per user Maximum size: 50,000,000 USDT per user per month Source of USDT funds: USDT sourced from Binance…",
   "how": "Step 1 Enroll: Submit the enrollment form with your Binance UID.",
@@ -8191,12 +8262,13 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "카피트레이딩 런칭 선물: 첫 거래하고 10만 USDT 상금 나눠 받기",
   "excerpt": true,
-  "body_src": "d2ba9b9f69",
+  "body_src": "d5be31e062",
   "period_kst": "2026-12-22 17:00 ~ 2027-01-18 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-22",
   "end": "2027-01-18",
@@ -8265,11 +8337,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "title_ko": "서브 제휴 캠페인: 초대할수록 미스터리박스, 최대 1,000 USDC 보상",
-  "tries": 2,
+  "tries": 3,
   "reward": "Up to 1,000 USDC worth of Trading Rewards",
   "eligibility": "All Sub-Affiliates Promotion 1: Sub-Affiliate Referral Challenge Referral Mystery Box During the Promotion Period, Sub-Affiliates earn 1 mystery box for each Qu…",
   "summary": "Terms and conditions apply. Binance is launching the Sub-Affiliate Campaign !",
@@ -8348,14 +8421,15 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:35"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "MTX 심플 언 한정 고수익 이벤트 — 최대 30% APR",
   "api_ok": true,
-  "tries": 2,
+  "tries": 3,
   "reward": "Up to 30% APR",
-  "summary": "2026-12-21 11:00 2 5199 Share Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR!",
+  "summary": "2026-12-21 11:00 2 5486 Share Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR!",
   "detail": [
    {
     "h": "기간",
@@ -8410,11 +8484,12 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "소액만"
   },
   "title_ko": "게이트 예측시장 NBA 트레이딩 챌린지 — 5.5만 USDT 나눠 받기",
-  "body_src": "8dd10a4ef1",
+  "body_src": "bdeb1e6b92",
   "period_kst": "2026-12-21 17:00 ~ 2027-01-22 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-21",
   "end": "2027-01-22",
@@ -8859,68 +8934,6 @@
   "excerpt": true
  },
  {
-  "summary": "2026-10-14 02:00 4 68702 Share To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding c…",
-  "reward": "",
-  "eligibility": "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…",
-  "how": "",
-  "rules": [],
-  "detail": [
-   {
-    "h": "기간",
-    "items": [
-     "Start time: October 23, 2026, 12:00 AM (UTC+8) End time: To be confirmed (TBC).",
-     "Please continue to monitor this announcement for the latest updates.",
-     "Interest-free limit calculation"
-    ]
-   },
-   {
-    "h": "대상",
-    "items": [
-     "Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000…"
-    ]
-   }
-  ],
-  "ex": "bitget",
-  "title": "Bitget to launch USDGO holdings interest-free loan program for UTA",
-  "url": "https://www.bitget.com/support/articles/12560603895942",
-  "posted": "2026-10-14",
-  "start": "2026-10-23",
-  "end": "",
-  "src": "공식 공지",
-  "period": "2026-10-23 ~ 종료일 미정 (별도 공지 시까지)",
-  "api_ok": true,
-  "id": "bitget-426076cec6",
-  "cat": "기타",
-  "addedAt": "2026-12-24T00:09:06+09:00",
-  "ongoing": true,
-  "period_basis": "공지 원문 (종료일 미정)",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "summary": "대출 이자·수수료 할인 — 원래 코인 담보대출을 쓸 계획이 있는 사람에게만 의미 있음",
-   "steps": [
-    "할인율·대상 담보·대출 한도 확인",
-    "이벤트 때문에 새로 빌리지 않기"
-   ],
-   "capital": "대출 이자·수수료 + 담보 코인",
-   "must": false,
-   "risks": [
-    "담보 가격 하락 시 청산·추가 담보",
-    "상환 지연 비용",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "대출 할인형"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 16,
-   "at": "2026-12-24 00:09"
-  },
-  "tries": 1,
-  "title_ko": "비트겟, UTA용 USDGO 보유 무이자 대출 프로그램 출시"
- },
- {
   "rules": [],
   "ex": "gate",
   "title": "Gate Raises BTC and ETH Staking APRs: Up to 5.50%",
@@ -8949,11 +8962,12 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "tries": 2,
-  "body_src": "878fd31af5",
+  "body_src": "9b9e295620",
   "title_ko": "게이트 BTC·ETH 스테이킹 이율 인상 — 최대 연 5.50%",
   "ongoing": true,
   "summary": "Period: November 25, 2026, 00:00 UTC to not stated. Not new-user only.",
@@ -9058,13 +9072,14 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "tries": 6,
   "title_ko": "2026 올해의 스트리머 — 최종 순위 경쟁",
   "excerpt": true,
-  "body_src": "55b1047846",
+  "body_src": "6f2fbcc737",
   "api_ok": true,
   "reward": "\"Current Reward\" by rank: 300 USDT (1), 200 USDT (2), 150 USDT (3), 100 USDT (4–5), 60 USDT (6–10), 25 USDT (11–20). No pool size or per-user cap is stated.",
   "summary": "Period: not stated Who can join: not stated. The page lists only the Top 20 streamers and gives no eligibility, KYC, or region rules.",
@@ -9200,8 +9215,9 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "카피 트레이딩 어드밴스드 플랜 7기 — 안정적 거래 지원 20만 USDT"
  },
@@ -9241,8 +9257,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "비추천"
   },
   "title_ko": "VIP 홀리데이 업그레이드 — 입금·거래 과제로 신년 선물 받기"
  },
@@ -9281,8 +9298,9 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "트렌치 서프라이즈 스크래치 카드 4기 — BSC 토큰 거래하고 긁어서 당첨"
  },
@@ -9323,8 +9341,9 @@
    ],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "신년 리드 트레이딩 챌린지"
  },
@@ -9365,8 +9384,9 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "듀얼 인베스트먼트 13기 — 매일 100달러 적립"
  },
@@ -9405,8 +9425,9 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "앤트로픽(ANT) 48시간 거래 챌린지 — ANT 거래하고 주식 체험금 추첨"
  },
@@ -9445,8 +9466,9 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "게이트 ETF AI 주식 거래 챌린지 — 3배 포인트, 최대 500 USDT"
  },
@@ -9539,8 +9561,9 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 16,
-   "at": "2026-12-23 20:05"
+   "v": 17,
+   "at": "2026-12-24 00:33",
+   "rule_verdict": "선택"
   },
   "title_ko": "게이트 카드 신청 시 2 USDT 바우처, 6 USDT 추가 해제"
  }

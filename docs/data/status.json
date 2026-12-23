@@ -1,82 +1,114 @@
 {
- "lastRun": "2026-12-24T00:08:43+09:00",
+ "lastRun": "2026-12-24T00:32:37+09:00",
  "runner": "imac",
  "sources": {
   "binance": {
    "ok": true,
    "seen": 20,
    "events": 16,
-   "at": "2026-12-24T00:08:43+09:00"
+   "at": "2026-12-24T00:32:37+09:00",
+   "hist": [
+    20
+   ]
   },
   "bybit": {
    "ok": true,
    "seen": 50,
    "events": 31,
-   "at": "2026-12-24T00:08:43+09:00"
+   "at": "2026-12-24T00:32:37+09:00",
+   "hist": [
+    50
+   ]
   },
   "bybit_launchpool": {
    "ok": true,
    "seen": 0,
    "events": 0,
-   "at": "2026-12-24T00:08:44+09:00"
+   "at": "2026-12-24T00:32:37+09:00",
+   "hist": [
+    0
+   ]
   },
   "bybit_splash": {
    "ok": true,
    "seen": 2,
    "events": 2,
-   "at": "2026-12-24T00:08:44+09:00"
+   "at": "2026-12-24T00:32:37+09:00",
+   "hist": [
+    2
+   ]
   },
   "bybit_puzzle": {
-   "ok": true,
-   "seen": 1,
-   "events": 1,
-   "at": "2026-12-24T00:08:44+09:00"
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.bybit.com', port=443): Max retries exceeded with url: /v5/spot-x/puzzle/project/list?status=1&limit=10 (Caused by NewCon",
+   "fails": 1,
+   "hist": []
   },
   "bitget": {
-   "ok": true,
-   "seen": 100,
-   "events": 1,
-   "at": "2026-12-24T00:08:49+09:00"
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.bitget.com', port=443): Max retries exceeded with url: /api/v2/public/annoucements?language=en_US&annType=latest_news (C",
+   "fails": 1,
+   "hist": []
   },
   "bitget_promo": {
-   "ok": true,
-   "seen": 19,
-   "events": 19,
-   "at": "2026-12-24T00:08:49+09:00"
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='www.bitget.com', port=443): Max retries exceeded with url: /en/support/sections/4413154768537 (Caused by NewConnectionError(",
+   "fails": 1,
+   "hist": []
   },
   "gate": {
    "ok": true,
    "seen": 54,
    "events": 34,
-   "at": "2026-12-24T00:08:49+09:00"
+   "at": "2026-12-24T00:32:38+09:00",
+   "hist": [
+    54
+   ]
   },
   "okx": {
    "ok": true,
    "seen": 50,
    "events": 28,
-   "at": "2026-12-24T00:08:50+09:00"
+   "at": "2026-12-24T00:32:38+09:00",
+   "hist": [
+    50
+   ]
   },
   "upbit": {
    "ok": true,
    "seen": 20,
    "events": 5,
-   "at": "2026-12-24T00:08:50+09:00"
+   "at": "2026-12-24T00:32:38+09:00",
+   "hist": [
+    20
+   ]
   },
   "bithumb": {
    "ok": true,
    "seen": 4,
    "events": 3,
-   "at": "2026-12-24T00:08:50+09:00"
+   "at": "2026-12-24T00:32:38+09:00",
+   "hist": [
+    4
+   ]
   },
   "coinone": {
    "ok": true,
    "seen": 24,
    "events": 3,
-   "at": "2026-12-24T00:08:50+09:00"
+   "at": "2026-12-24T00:32:39+09:00",
+   "hist": [
+    24
+   ]
   },
   "news": {
-   "ok": false,
-   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%BD%94%EB%B9%97%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20when%3A7d&hl=ko&g"
+   "ok": true,
+   "seen": 11,
+   "events": 11,
+   "at": "2026-12-24T00:32:58+09:00",
+   "hist": [
+    11
+   ]
   }
  },
  "logos": {
@@ -93,12 +125,12 @@
  },
  "ollama": "없음: ConnectionError",
  "added": 7,
- "total": 155,
+ "total": 154,
  "audit": {
   "ok": false,
-  "live": 119,
-  "auto": 104,
-  "period_ok": 95,
+  "live": 118,
+  "auto": 103,
+  "period_ok": 94,
   "no_period": [
    "2026 올해의 스트리머 — 최종 순위 경쟁",
    "카피 트레이딩 어드밴스드 플랜 7기 — 안정적 거래 지원 20만 USDT",
@@ -112,8 +144,9 @@
   ],
   "queue_bodies": 8,
   "queue_titles": 1,
+  "verify_wait": 5,
   "issues": [
-   "수집 실패: news"
+   "수집 실패: bybit_puzzle, bitget, bitget_promo"
   ],
   "notes": [
    "종료일 1년 넘음(공지 확인됨이면 정상): 모나드(MON) 고정 예치 — 이자 보상 3억 4,98 2028-07-03"
