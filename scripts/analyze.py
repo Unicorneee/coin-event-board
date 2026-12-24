@@ -13,7 +13,7 @@ import html
 import re
 
 KST = dt.timezone(dt.timedelta(hours=9))
-VERSION = 18  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 19  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -62,7 +62,33 @@ def _ko_dates(t: str) -> str:
     return re.sub(r"(20\d\d)-(\d\d)-(\d\d \d\d:\d\d)\s?(?:\((?:KST|한국 ?시간)\)\s?)?(?:부터|~|–|—|-)\s?~?\s?(?!20\d\d)" + day + clock, tail, t)
 
 
+ROUND_LABEL = re.compile(r"\b(?:([1-9])(?:st|nd|rd|th)|(?:Phase|Round|Stage|Week|Part)\s?([1-9]))\s+(?:[A-Za-z][\w'&.$-]*\s+){0,6}?Period\s*[:：]\s*", re.I)
+
+
+def round_times(text: str) -> list:
+    """1차·2차로 나뉜 이벤트의 회차별 (번호, 시작, 종료, 시간대). 회차가 이어지지 않으면 빈 목록."""
+    t = re.sub(r"\s+", " ", text or "")[:20000]
+    out = {}
+    for m in ROUND_LABEL.finditer(t):
+        n = int(m[1] or m[2])
+        nxt = ROUND_LABEL.search(t, m.end())
+        r = n not in out and _one_period(t[m.end():min(m.end() + 130, nxt.start() if nxt else len(t))])
+        if r:
+            out[n] = (n, *r)
+    rows, base = [out[n] for n in sorted(out)], _one_period(text)
+    ok = len(rows) >= 2 and [r[0] for r in rows] == list(range(1, len(rows) + 1)) \
+        and all(a[1] < b[1] and dt.timedelta(0) <= b[1] - a[2] <= dt.timedelta(days=3) for a, b in zip(rows, rows[1:]))
+    # 전체 기간이 따로 적혀 있으면(현물 토너먼트의 1·2단계) 그 기간이 맞다. 1차만 읽혀 뒤 회차가 빠지는 경우에만 이어 붙인다
+    return rows if ok and base and base[:2] == rows[0][1:3] and rows[-1][2] > base[1] else []
+
+
 def extract_times(text: str):
+    """(시작, 종료) datetime을 KST로 반환. 1차·2차로 이어지는 이벤트는 1차 시작부터 마지막 회차 종료까지."""
+    rows = round_times(text)
+    return (rows[0][1], rows[-1][2], rows[0][3]) if rows else _one_period(text)
+
+
+def _one_period(text: str):
     """(시작, 종료) datetime을 KST로 반환. 시각이 없는 날짜만 있으면 None."""
     t = re.sub(r"\s+", " ", text or "")[:20000]
     t = re.sub(r"\s+,", ",", t)
@@ -161,7 +187,9 @@ def kst_period(text: str) -> str:
         return ""
     s, e, tz = r
     src = {0: "UTC", 8: "UTC+8", 9: "KST"}[tz]
-    note = "" if tz == 9 else f" · 공지 {src} 기준을 한국 시간으로 환산"
+    rows = round_times(text)
+    note = " · " + ", ".join(f"{n}차 {x:%m-%d %H:%M}~{y:%m-%d %H:%M}" for n, x, y, _ in rows) if rows else ""
+    note += "" if tz == 9 else f" · 공지 {src} 기준을 한국 시간으로 환산"
     m = re.search(_ENG + r"[^~]{0,30}?" + _SEP + _ENG, re.sub(r"\s+", " ", text or ""))
     if m and m.group(3) == m.group(6) and MON.get(m.group(1)[:3].lower(), 0) >= 10 and 0 < MON.get(m.group(4)[:3].lower(), 0) <= 3:
         note += " · 원문의 종료 연도는 오타로 보고 다음 해로 계산"

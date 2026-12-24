@@ -174,6 +174,11 @@ _k = Z.kst_period("Period: December 23, 2026, 04:00 UTC to January 6, 2026, 04:0
 assert "2027-01-06 13:00" in _k and "오타" in _k, _k
 assert "오타" not in Z.kst_period("Period: December 23, 2026, 04:00 UTC to January 6, 2027, 04:00 UTC")
 print("종료 연도 오타 보정 통과")
+_r2 = "1st APR Trading Competition Promotion Period: 2026-12-24 13:00 (UTC) to 2026-12-31 13:00 (UTC) 2nd APR Trading Competition Promotion Period: 2026-12-31 13:00 (UTC) to 2027-01-07 13:00 (UTC) General Rules"
+assert Z.kst_period(_r2) == "2026-12-24 22:00 ~ 2027-01-07 22:00 (KST) · 1차 12-24 22:00~12-31 22:00, 2차 12-31 22:00~01-07 22:00 · 공지 UTC 기준을 한국 시간으로 환산", Z.kst_period(_r2)
+assert Z.kst_period("Phase 3 Period: 2026-12-24 13:00 (UTC) to 2026-12-31 13:00 (UTC). Phase 2 ended.").startswith("2026-12-24 22:00 ~ 2026-12-31 22:00") and not Z.round_times("1st Promotion Period: 2026-12-24 13:00 (UTC) to 2026-12-31 13:00 (UTC)")
+assert Z.kst_period("Promotion Period: 2026-12-23 10:00 (UTC) to 2026-12-30 10:00 (UTC) Phase 1 Promotion Period: 2026-12-23 10:00 (UTC) to 2026-12-25 10:00 (UTC) Phase 2 Promotion Period: 2026-12-25 10:01 (UTC) to 2026-12-27 10:00 (UTC)").startswith("2026-12-23 19:00 ~ 2026-12-30 19:00 (KST) · 공지")
+print("1차·2차 이벤트 기간 통과")
 _t = "Who: Sub-accounts are not eligible. Identity verification is required. What: a first futures trade of at least 500 USDT. Simple Earn: USDT 3-day at 100% APR, max 500 USDT, new users only."
 assert not Z.signals(_t, "Crazy Wednesday Gift Giveaway")["new_only"]
 assert Z.signals("Who: Only new users who sign up. What: trade at least 100 USDT.", "Futures Bonus")["new_only"]
@@ -411,6 +416,9 @@ _n4 = [_ns("a", "디지털엑스, 실물연계자산 서비스 개설 기념 700
 C.dedupe_news(_n4); assert [e["id"] for e in _n4 if not e.get("excluded")] == ["z"], _n4
 _n5 = [{"id": "p", "ex": "bithumb", "title": "빗썸, 신규 회원 최대 7만원 이벤트", "src": "언론 보도(y)", "posted": "2026-12-24"}, {"id": "q", "ex": "bithumb", "title": "빗썸, 이더리움 거래 고객에 총 3억원 경품", "src": "언론 보도(y)", "posted": "2026-12-24"}]
 C.dedupe_news(_n5); assert not any(e.get("excluded") for e in _n5), _n5
+_n6 = [_ns("a", "디지털엑스, 금토큰 거래 이벤트 열어"), _ns("b", "디지털엑스, 비트코인 거래 이벤트 열어"), _ns("c", "디지털엑스, 금토큰 거래 이벤트 열어", posted="2027-03-02"),
+       _ns("z", "디지털엑스 골드 위크 챌린지(RWA·금 토큰) — 퀴즈 추첨, 총 7,000만 원", curated=True, start="2026-12-24", end="2099-01-06"), _ns("y", "디지털엑스 비트코인 순입금 이벤트", curated=True, start="2026-12-24", end="2099-01-06")]
+C.dedupe_news(_n6); assert [e["id"] for e in _n6 if not e.get("excluded")] == ["b", "c", "z", "y"], [(e["id"], e.get("excluded")) for e in _n6]
 print("언론 기사 묶기 통과")
 # 게이트 기간 보충 2: 공식 발표를 인용한 속보 (PANews 공개 검색) — 2026-12-24 실제 기사
 import gate_news as GN
