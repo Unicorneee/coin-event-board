@@ -2259,9 +2259,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 5.84% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.26% · 1인 최대 10 BTC",
-     "XAUT 예치 풀 — 연 5.22% · 1인 최대 500 XAUT"
+     "ETH 예치 풀 — 연 6.13% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.35% · 1인 최대 10 BTC",
+     "XAUT 예치 풀 — 연 5.42% · 1인 최대 500 XAUT"
     ]
    },
    {
@@ -2290,28 +2290,28 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.84%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.26%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 6.13%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.35%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "XAUT 풀은 표시 이율(연 5.22%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
+    "XAUT 풀은 표시 이율(연 5.42%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.84% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.26% · 최근 거래량 60,000 USDT 이상 필요",
-    "XAUT 풀 연 5.22% · 거래량 조건 없음"
+    "ETH 풀 연 6.13% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.35% · 최근 거래량 60,000 USDT 이상 필요",
+    "XAUT 풀 연 5.42% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:06"
+   "at": "2026-12-24 19:37"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2319,21 +2319,21 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.84%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.26%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 6.13%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.35%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "XAUT 풀은 표시 이율(연 5.22%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
+    "XAUT 풀은 표시 이율(연 5.42%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.84% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.26% · 최근 거래량 60,000 USDT 이상 필요",
-    "XAUT 풀 연 5.22% · 거래량 조건 없음"
+    "ETH 풀 연 6.13% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.35% · 최근 거래량 60,000 USDT 이상 필요",
+    "XAUT 풀 연 5.42% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-24"
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:06"
+   "at": "2026-12-24 19:37"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3996,7 +3996,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,444명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,508명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4039,7 +4039,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:06"
+   "at": "2026-12-24 19:37"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4735,7 +4735,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,123명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,176명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4778,7 +4778,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:06"
+   "at": "2026-12-24 19:37"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -8309,9 +8309,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 7.13% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.63% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 1399.83% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 7.88% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 4.02% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 1480.89% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8341,49 +8341,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 7.13%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 3.63%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 7.88%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 4.02%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1399.83%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1480.89%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 7.13% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 3.63% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1399.83% · 거래량 조건 없음"
+    "ETH 풀 연 7.88% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 4.02% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1480.89% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:06"
+   "at": "2026-12-24 19:37"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 7.13%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 3.63%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 7.88%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 4.02%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1399.83%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1480.89%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 7.13% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 3.63% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1399.83% · 거래량 조건 없음"
+    "ETH 풀 연 7.88% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 4.02% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1480.89% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-24"
@@ -10116,7 +10116,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T19:06:55+09:00",
+  "addedAt": "2026-12-24T19:37:32+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -10147,7 +10147,7 @@
   },
   "tries": 1,
   "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자",
-  "wait_from": "2026-12-24T19:06:58+09:00"
+  "wait_from": "2026-12-24T19:37:35+09:00"
  },
  {
   "rules": [],
@@ -10997,14 +10997,15 @@
   "id": "gate-b6afc52cbd",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-24T16:33:57+09:00",
-  "brief": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live.\n[중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量...",
+  "brief": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live.\n[중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量...\n[공식 채널 12-24] 🚀 A-Share & HK Stocks Futures Challenge Is Live! Get First-Trade Rewards and Share 50,000 USDT! / 🔥 Explore the trending AI sector! DEEPSEEKUSDT perpetual futures pre-market trading is now live, alongside the A-Share & HK Stocks Futures Challenge! / 🎁 First-Trade Rewards: Get 10 USDT after completing your first qualifying trade / 📅 Daily Check-In: Earn up to 50 USDT by meeting daily trading targets / 🏆 Trading Challenge: Win up to 100 USDT by reaching cumulative trading volume targets / 💎 Unlock three types of rewards and share a total prize pool of up to 50,000 USDT! / 👉 Join Now: https://gate.onelink.me/7pdk/6917e1491b1829d0 / 📢 Learn More: https://www.gate.com/announcements/article/103472",
   "excerpt": true,
   "nkey_prev": [
-   "5626200b8d"
+   "5626200b8d",
+   "c4c56e7ef0"
   ],
-  "bkey": "b311c3bcb4",
-  "nkey": "c4c56e7ef0",
-  "ntext": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live. [중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量...",
+  "bkey": "6fc73d4caa",
+  "nkey": "2d0e319c52",
+  "ntext": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live. [중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量... [공식 채널 12-24] 🚀 A-Share & HK Stocks Futures Challenge Is Live! Get First-Trade Rewards and Share 50,000 USDT! / 🔥 Explore the trending AI sector! DEEPSEEKUSDT perpetual futures pre-market trading is now live, alongside the A-Share & HK Stocks Futures Challenge! / 🎁 First-Trade Rewards: Get 10 USDT after completing your first qualifying trade / 📅 Daily Check-In: Earn up to 50 USDT by meeting daily trading targets / 🏆 Trading Challenge: Win up to 100 USDT by reaching cumulative trading volume targets / 💎 Unlock three types of rewards and share a total prize pool of up to 50,000 USDT! / 👉 Join Now: https://gate.onelink.me/7pdk/6917e1491b1829d0 / 📢 Learn More: https://www.gate.com/announcements/article/103472",
   "strategy": {
    "verdict": "선택",
    "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
@@ -11025,7 +11026,7 @@
    "auto": true,
    "rule": true,
    "v": 18,
-   "at": "2026-12-24 16:33",
+   "at": "2026-12-24 19:37",
    "note": "wait"
   },
   "wait_from": "2026-12-24T16:34:05+09:00",
@@ -11181,7 +11182,8 @@
    "at": "2026-12-24 19:06",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T19:06:58+09:00"
+  "wait_from": "2026-12-24T19:06:58+09:00",
+  "seen": "2026-12-24"
  },
  {
   "summary": "The Year-End Trading Sprint is here. Register and trade eligible U.S.",
@@ -11229,6 +11231,43 @@
    "at": "2026-12-24 19:06",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T19:06:58+09:00"
+  "wait_from": "2026-12-24T19:06:58+09:00",
+  "seen": "2026-12-24"
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "korbit",
+  "title": "디지털엑스, 금토큰 거래 이벤트 열어",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wQnZqTDUtQXZRazdsT29xRnpBNTQwcGJaSHVPaU9EN1oxdWVBY2lEUGFhSGR6NTNNbGNZODl5UTRNTGVvZUxjVVEwS2E5RWVPM2VKeGhCRnVnUC1UbXliRThSYzZfem1XZmJVTDRDTGHSAXRBVV95cUxOTm9uR2FLME0wVEJBT2luUi10b0dFd2Q2cUhDUTI1ZXFESGRqWER4S182RnV4Yl9Tb3FyRFpNMnBtY1owRVpGVG8tY1pGdnJIR2ZnYXFGSWN3WHpReVhxUnFLMFZqcUhkY0tqZlZ5cXM0YnhJcA?oc=5",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(이뉴스투데이)",
+  "period": "",
+  "id": "korbit-d1e3083d16",
+  "cat": "기타",
+  "addedAt": "2026-12-24T19:37:34+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 19:37"
+  }
  }
 ]
