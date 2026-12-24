@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:09"
+   "at": "2026-12-24 21:40"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:09"
+   "at": "2026-12-24 21:40"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4000,7 +4000,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,748명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,812명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4043,7 +4043,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:09"
+   "at": "2026-12-24 21:40"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4743,7 +4743,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,404명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,484명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4786,7 +4786,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:09"
+   "at": "2026-12-24 21:40"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6799,7 +6799,8 @@
    "at": "2026-12-24 21:09",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T21:10:11+09:00"
+  "wait_from": "2026-12-24T21:10:11+09:00",
+  "seen": "2026-12-24"
  },
  {
   "rules": [],
@@ -6932,6 +6933,63 @@
    }
   ],
   "how": "코인별 순입금 조건 충족 → 14일 Simple Earn 고정 상품 예치"
+ },
+ {
+  "summary": "Gate is launching a limited-time campaign to welcome new Gate Card users. Register and open your first card to unlock two rewards worth up to 8 USDT in cash vouchers.",
+  "reward": "첫 카드 개설 2 USDT + 카드 결제 후 6 USDT (총 100,000 USDT 한도)",
+  "eligibility": "게이트 카드를 처음 만드는 회원",
+  "how": "행사 등록 → 게이트 카드 첫 개설 → 카드로 결제하면 추가 6 USDT",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Apply Gate Card for a 2 USDT Voucher and Unlock 6 USDT More",
+  "url": "https://www.gate.com/announcements/article/103458",
+  "posted": "2026-12-23",
+  "start": "2026-12-23",
+  "end": "2027-01-04",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-3381e0f0c0",
+  "cat": "기타",
+  "addedAt": "2026-12-23T18:31:48+09:00",
+  "excerpt": true,
+  "strategy": {
+   "verdict": "선택",
+   "must": false,
+   "summary": "카드를 만들 계획이 있던 사람만 — 한국에서 발급되는지 먼저 확인",
+   "steps": [
+    "행사 등록",
+    "게이트 카드 첫 개설",
+    "카드로 결제하면 추가 6 USDT"
+   ],
+   "capital": "카드 발급·유지 비용이 있는지 확인 후 판단",
+   "reasons": [
+    "신규 카드 이용자 전용",
+    "추가 6 USDT는 결제 조건을 채워야 지급"
+   ],
+   "risks": [
+    "발급 제한 국가일 수 있음",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "more",
+   "v": 19,
+   "at": "2026-12-24 14:31"
+  },
+  "title_ko": "게이트 카드 첫 발급 — 최대 8 USDT 바우처",
+  "brief": "Gate is launching a limited-time campaign to welcome new Gate Card users. Register and open your first card to unlock two rewards worth up to 8 USDT in cash vouchers.\n[중문 요약] 开 Gate Card 领 2 USDT 现金券，消费再赢 6 USDT — 为让更多新用户体验 Gate Card，Gate 推出限时开卡及消费双重福利活动。报名并完成指定任务，最高共获价值 8 USDT 的现金券。活动奖池总额为 100,000 USDT...\n[언론 보도 12-24] Gate Card 推出限时开卡及消费福利，新用户可领取现金券 — PANews 12月24日消息，据官方公告，Gate Card 于 2026 年 12 月 23 日 08:00 至 2027 年 1 月 4 日 08:00（UTC+8）推出限时新用户福利活动。活动期间，新用户报名并成功开通首张 Gate Card，即可获得价值 2 USDT 的现金券；开卡后使用单张 Gate Card 累计完成 120 USD 符合资格消费，还可额外获得价值 6 USDT 的现金券，最高共计 8 USDT。",
+  "nkey": "493fda15d7",
+  "seen": "2026-12-24",
+  "nkey_prev": [
+   "cbc4f63832",
+   "64104b2c52"
+  ],
+  "bkey": "6ee2249ce1",
+  "period_kst": "2026-12-23 09:00 ~ 2027-01-04 09:00 (KST)",
+  "period_basis": "언론 보도(PANews) — 게이트 공식 발표 인용",
+  "ntext": "Gate is launching a limited-time campaign to welcome new Gate Card users. Register and open your first card to unlock two rewards worth up to 8 USDT in cash vouchers. [중문 요약] 开 Gate Card 领 2 USDT 现金券，消费再赢 6 USDT — 为让更多新用户体验 Gate Card，Gate 推出限时开卡及消费双重福利活动。报名并完成指定任务，最高共获价值 8 USDT 的现金券。活动奖池总额为 100,000 USDT... [언론 보도 12-24] Gate Card 推出限时开卡及消费福利，新用户可领取现金券 — PANews 12月24日消息，据官方公告，Gate Card 于 2026 年 12 月 23 日 08:00 至 2027 年 1 月 4 日 08:00（UTC+8）推出限时新用户福利活动。活动期间，新用户报名并成功开通首张 Gate Card，即可获得价值 2 USDT 的现金券；开卡后使用单张 Gate Card 累计完成 120 USD 符合资格消费，还可额外获得价值 6 USDT 的现金券，最高共计 8 USDT。",
+  "wait_from": "2026-12-24T21:40:27+09:00"
  },
  {
   "id": "gate-gen-launchpool",
@@ -8538,7 +8596,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:09"
+   "at": "2026-12-24 21:40"
   },
   "api_ok": true,
   "api_strategy": {
@@ -9849,7 +9907,8 @@
   ],
   "excerpt": true,
   "eligibility": "개인 본인확인 1단계 완료 회원",
-  "how": "행사 페이지 Register → 신규는 첫 입금(100 USDT 이상) 등 해당 과제, 기존 회원은 주간 과제로 응모권"
+  "how": "행사 페이지 Register → 신규는 첫 입금(100 USDT 이상) 등 해당 과제, 기존 회원은 주간 과제로 응모권",
+  "period": "2026-12-18 09:00 ~ 2027-01-28 09:00 (KST)"
  },
  {
   "rules": [],
@@ -9992,7 +10051,8 @@
    }
   ],
   "excerpt": true,
-  "eligibility": "행사 기간에 새로 가입한 신규 회원 중 Rewards Hub에 과제가 보이는 사람"
+  "eligibility": "행사 기간에 새로 가입한 신규 회원 중 Rewards Hub에 과제가 보이는 사람",
+  "period": "2026-11-12 22:00 ~ 2027-03-28 19:00 (KST)"
  },
  {
   "id": "digitalx-fee-free",
@@ -10846,58 +10906,6 @@
   ],
   "addedAt": "2026-12-23T18:30:00+09:00",
   "curated": true
- },
- {
-  "summary": "Gate is launching a limited-time campaign to welcome new Gate Card users. Register and open your first card to unlock two rewards worth up to 8 USDT in cash vouchers.",
-  "reward": "첫 카드 개설 2 USDT + 카드 결제 후 6 USDT (총 100,000 USDT 한도)",
-  "eligibility": "게이트 카드를 처음 만드는 회원",
-  "how": "행사 등록 → 게이트 카드 첫 개설 → 카드로 결제하면 추가 6 USDT",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Apply Gate Card for a 2 USDT Voucher and Unlock 6 USDT More",
-  "url": "https://www.gate.com/announcements/article/103458",
-  "posted": "2026-12-23",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-3381e0f0c0",
-  "cat": "기타",
-  "addedAt": "2026-12-23T18:31:48+09:00",
-  "excerpt": true,
-  "strategy": {
-   "verdict": "선택",
-   "must": false,
-   "summary": "카드를 만들 계획이 있던 사람만 — 한국에서 발급되는지 먼저 확인",
-   "steps": [
-    "행사 등록",
-    "게이트 카드 첫 개설",
-    "카드로 결제하면 추가 6 USDT"
-   ],
-   "capital": "카드 발급·유지 비용이 있는지 확인 후 판단",
-   "reasons": [
-    "신규 카드 이용자 전용",
-    "추가 6 USDT는 결제 조건을 채워야 지급"
-   ],
-   "risks": [
-    "발급 제한 국가일 수 있음",
-    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
-   ],
-   "auto": false,
-   "rule": false,
-   "note": "ok",
-   "v": 19,
-   "at": "2026-12-24 14:31"
-  },
-  "title_ko": "게이트 카드 첫 발급 — 최대 8 USDT 바우처",
-  "brief": "Gate is launching a limited-time campaign to welcome new Gate Card users. Register and open your first card to unlock two rewards worth up to 8 USDT in cash vouchers.\n[중문 요약] 开 Gate Card 领 2 USDT 现金券，消费再赢 6 USDT — 为让更多新用户体验 Gate Card，Gate 推出限时开卡及消费双重福利活动。报名并完成指定任务，最高共获价值 8 USDT 的现金券。活动奖池总额为 100,000 USDT...",
-  "nkey": "64104b2c52",
-  "seen": "2026-12-24",
-  "nkey_prev": [
-   "cbc4f63832"
-  ],
-  "bkey": "5a3b42bc2e"
  },
  {
   "summary": "During the event, users who trade through Gate Web3 Meme Go can take on challenges for party entry gifts, multi-day trading check-ins, and a spot on the New Year's Eve celebration leaderboard to earn...",
