@@ -2259,8 +2259,8 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 6.13% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.35% · 1인 최대 10 BTC",
+     "ETH 예치 풀 — 연 6.2% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.43% · 1인 최대 10 BTC",
      "XAUT 예치 풀 — 연 5.42% · 1인 최대 500 XAUT"
     ]
    },
@@ -2290,8 +2290,8 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 6.13%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.35%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 6.2%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.43%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
@@ -2302,8 +2302,8 @@
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 6.13% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.35% · 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀 연 6.2% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.43% · 최근 거래량 60,000 USDT 이상 필요",
     "XAUT 풀 연 5.42% · 거래량 조건 없음"
    ],
    "must": false,
@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:37"
+   "at": "2026-12-24 20:07"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2319,8 +2319,8 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 6.13%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.35%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 6.2%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.43%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
@@ -2331,8 +2331,8 @@
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 6.13% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.35% · 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀 연 6.2% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.43% · 최근 거래량 60,000 USDT 이상 필요",
     "XAUT 풀 연 5.42% · 거래량 조건 없음"
    ]
   },
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:37"
+   "at": "2026-12-24 20:07"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3996,7 +3996,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,508명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,571명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4039,7 +4039,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:37"
+   "at": "2026-12-24 20:07"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4735,7 +4735,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,176명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,254명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4778,7 +4778,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:37"
+   "at": "2026-12-24 20:07"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6037,6 +6037,91 @@
   "excerpt": true,
   "eligibility": "카카오뱅크 계좌 연결·고객확인을 마친 회원 (API 거래 제외)",
   "how": "수수료 무료 바우처 발급 → 이벤트 코드 등록 → USDC 한 번에 10만 원 이상 매수 → 거래 인증 글 작성"
+ },
+ {
+  "summary": "Binance Wallet is excited to launch the Capricorn Trading Competition on Binance Alpha! During the Promotion Periods, trade Capricorn（APR） in your Binance Wallet (Keyless) or via Binance Alpha to receive exclusive token…",
+  "reward": "총 $200K Worth of Rewards",
+  "eligibility": "",
+  "how": "Click [Join] on the Binance App event page to participate in the promotion. Only trading volume generated after successfully clicking [Join] will be counted as…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-24 13:00 (UTC) to 2026-12-31 13:00 (UTC) 2nd APR Trading Competition Promotion Period: 2026-12-31 13:00 (UTC) to 2027-01-07 13:00 (UTC) General Rules​​:…",
+     "The top 2,000 users by purchase volume of APR tokens during the Promotion Period will share 5,000,000 APR tokens equally (= 2,500 APR per user).",
+     "Rewards will now place greater emphasis on early trading and consistent participation during the Promotion Period, making reward distribution fairer, returns cl…",
+     "To support this, we are introducing the Early Bird Boost Multiplier ."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All rewards will be calculated in accordance with the reward distribution rules above and will be claimable in APR tokens by eligible users.",
+     "Token rewards will be made available to eligible users before 2027-01-21 13:00:00 (UTC) .",
+     "Eligible users must complete the claim within 14 days after rewards become claimable.",
+     "Any rewards not claimed within this period will be deemed forfeited and will not be reissued."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click [Join] on the Binance App event page to participate in the promotion.",
+     "Only trading volume generated after successfully clicking [Join] will be counted as valid trading volume for the competition.",
+     "Update your Binance App to the latest version, ensure you have created a Binance Wallet (Keyless) and backed it up .",
+     "During the Promotion Period, trade APR on Binance Wallet (Keyless) or Binance Alpha."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Promotion Terms”) govern users’ participation in the promotion above (“Promotion”).",
+     "By participating in this Promotion, users agree to these Promotion Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promoti…",
+     "In the case of any inconsistency or conflict between these Promotion Terms, and any other incorporated terms, the provisions of these Promotion Terms shall prev…"
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "Binance Alpha Trading Competition: Trade Capricorn (APR) and Share $200K Worth of Rewards (2026-12-24)",
+  "url": "https://www.binance.com/en/support/announcement/detail/2b19e6b993cd4370be0ada8fdb8c43fe",
+  "posted": "2026-12-24",
+  "start": "2026-12-24",
+  "end": "2026-12-31",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-57877b93cf",
+  "cat": "거래대회(순위)",
+  "addedAt": "2026-12-24T20:07:51+09:00",
+  "period_kst": "2026-12-24 22:00 ~ 2026-12-31 22:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "8e09025feb",
+  "ntext": "Binance Wallet is excited to launch the Capricorn Trading Competition on Binance Alpha! During the Promotion Periods, trade Capricorn（APR） in your Binance Wallet (Keyless) or via Binance Alpha to receive exclusive token rewards. Any user who is eligible to trade Binance Alpha tokens is eligible to participate in this trading competition. 1st APR Trading Competition Promotion Period: 2026-12-24 13:00 (UTC) to 2026-12-31 13:00 (UTC) 2nd APR Trading Competition Promotion Period: 2026-12-31 13:00 (UTC) to 2027-01-07 13:00 (UTC) General Rules​​: Participants will be ranked according to their total purchase volume on APR during the Promotion Period. The top 2,000 users by purchase volume of APR tokens during the Promotion Period will share 5,000,000 APR tokens equally (= 2,500 APR per user). Rewards will now place greater emphasis on early trading and consistent participation during the Promotion Period, making reward distribution fairer, returns clearer, and participation more accessible. To support this, we are introducing the Early Bird Boost Multiplier . To further encourage broader participation, we are also introducing the Rising Trader Boost Multiplier . Early Bird Boost Multiplier: Users can now trade earlier to earn more. In the Promotion Period, earlier trades will receive a higher multiplier, which boosts a user’s base trading volume. Daily Effective Trading Volume is calculated as follows: Daily Effective Trading Volume = Actual Trading Volume * Early Bird Boost Multiplier Note : Total trading volume for the competition is the sum of daily effective trading volume during the Promotion Period. Users’ base trading volume generated during the following days in the Promotion Period will receive the corresponding multiplier when calculating their rankings: Trading Day Eligible Date and Time (UTC) Multiplier Day 1 1st APR Trading Competition Promotion Period: 2026-12-24 13:00 to 2026-12-25 13:00 and 2nd APR Trading Competition Promotion Period: 2026-12-31 13:00 to 2027-01-01 13:00 2.0x Day 2 1st APR Trading Competition Promotion Period: 2026-12-25 13:00 to 2026-12-26 13:00 and 2nd APR Trading Competition Promotion Period: 2027-01-01 13:00 to 2027-01-02 13:00 2.0x Day 3 1st APR Trading Competition Promotion Period: 2026-12-26 13:00 to 2026-12-27 13:00 and 2nd APR Trading Competition Promotion Period: 2027-01-02 13:00 to 2027-01-03 13:00 1.8x Day 4 1st APR Trading Competition Promotion Period: 2026-12-27 13:00 to 2026-12-28 13:00 and 2nd APR Trading Competition Promotion Period: 2027-01-03 13:00 to 2027-01-04 13:00 1.8x Day 5 1st APR Trading Competition Promotion Period: 2026-12-28 13:00 to 2026-12-29 13:00 and 2nd APR Trading Competition Promotion Period: 2027-01-04 13:00 to 2027-01-05 13:00 1.5x Day 6 1st APR Trading Competition Promotion Period: 2026-12-29 13:00 to 2026-12-30 13:00 and 2nd APR Trading Competition Promotion Period: 2027-01-05 13:00 to 2027-01-06 13:00 1.3x Day 7 1st APR Trading Competition Promotion Period: 2026-12-30 13:00 to 20 …(뒤쪽 조건) Token bridging transactions are not eligible for this Promotion.",
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 10,000 USDT 거래만 채우기 — 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 10,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 10,000 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 10,000 USDT"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 20:07",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-24T20:07:55+09:00"
  },
  {
   "rules": [],
@@ -7802,9 +7887,9 @@
  },
  {
   "summary": "Gate will launch Clovis Network (CLO) spot trading and Swap, along with CandyDrop Airdrop #198.",
-  "reward": "CLO 에어드롭 (수량은 원문 확인)",
-  "eligibility": "게이트 이용자 (세부 조건은 원문 확인)",
-  "how": "게이트 캔디드롭 페이지에서 CLO 신청 → 과제별 최소 거래 금액 확인 → 작은 과제만",
+  "reward": "총 2,317,073 CLO를 사탕(점수) 비율로 나눠 받음 (개인 몫은 원문 확인)",
+  "eligibility": "게이트 이용자 (선물 첫 거래·선물 거래·친구 초대 과제, 한국 가능 여부 원문 확인)",
+  "how": "캔디드롭 페이지에서 CLO 신청 → 선물 첫 거래 과제 → 필요하면 선물 거래·친구 초대",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -7829,32 +7914,32 @@
   "strategy": {
    "verdict": "소액만",
    "must": false,
-   "summary": "공개된 요약에 보상과 과제가 없음 — 최소 거래 금액을 보고 수수료보다 보상이 클 때만",
+   "summary": "참여자끼리 나누는 구조라 내 몫을 미리 알 수 없음 — 첫 선물 거래 과제까지만",
    "steps": [
-    "게이트 캔디드롭 페이지에서 CLO 신청",
-    "과제별 최소 거래 금액 확인",
-    "작은 과제만"
+    "캔디드롭 페이지에서 CLO 신청",
+    "선물 첫 거래 과제",
+    "필요하면 선물 거래·친구 초대"
    ],
-   "capital": "과제 거래 금액 × 수수료율 (금액은 원문 확인)",
+   "capital": "과제별 최소 거래 금액은 원문 확인. 선물 수수료 0.05% 가정 시 1,000 USDT 거래에 약 0.5 USDT",
    "reasons": [
-    "상장 공지에 캔디드롭 진행 사실만 적혀 있음"
+    "CLO 현물 상장·스왑 상장과 함께 한국 시간 12-24 17:00부터 2027-01-07 17:00까지 진행",
+    "과제는 선물 첫 거래, 선물 거래, 친구 초대로 확인됨"
    ],
    "risks": [
-    "새로 상장된 코인이라 가격이 급하게 움직일 수 있음",
+    "상장 초기 CLO 가격 급락",
+    "선물 레버리지 손실",
     "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
    ],
    "auto": false,
    "rule": false,
-   "note": "more",
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 14:31"
+   "at": "2026-12-24 20:00"
   },
-  "title_ko": "캔디드롭 198 — CLO 상장 기념 에어드롭",
+  "title_ko": "캔디드롭 198 — CLO 선물 거래로 2,317,073 CLO 나눠 받기",
   "seen": "2026-12-24",
   "period_kst": "2026-12-24 17:00 ~ 2027-01-07 17:00 (KST)",
-  "period_basis": "언론 보도(PANews) — 게이트 공식 발표 인용",
-  "ntext": "Gate will launch Clovis Network (CLO) spot trading and Swap, along with CandyDrop Airdrop #198. [중문 요약] Gate 将上线 Clovis Network (CLO) 现货交易、闪兑交易并开启 CandyDrop — Gate 将上线 Clovis Network (CLO) 现货交易、闪兑交易，并开启第 198 期 CandyDrop 空投活动。 [언론 보도 12-22] Gate 将上线 Clovis Network (CLO) 并推出 CandyDrop 第 198 期活动，参与分享 2,317,073 CLO — PANews 12月22日消息，据官方公告，Gate 将于 12 月 24 日 16:00（UTC+8）首发上线 Clovis Network (CLO) 现货交易，并将于 17:00 (UTC+8) 在闪兑平台上线 Clovis Network (CLO)。Gate CandyDrop 将于 2026 年 12 月 24 日 16:00 至 2027 年 1 月 7 日 16:00（UTC+8）开启第 198 期活动：CandyDrop x Clovis Network (CLO)。用户通过完成合约首次交易、合约交易及邀请好友等任务，即可赢取糖果并参与分享 2,317,073 CLO 奖池。",
-  "wait_from": "2026-12-24T17:34:55+09:00"
+  "period_basis": "언론 보도(PANews) — 게이트 공식 발표 인용"
  },
  {
   "rules": [],
@@ -7953,25 +8038,24 @@
    ],
    "capital": "첫 과제 수수료 약 1 USDT(1,000 × 현물 0.1% 가정, 되팔면 약 2 USDT). 50,000 USDT 과제는 수수료만 약 50 USDT",
    "reasons": [
-    "첫 거래 1,000 USDT 이상이면 상금 풀 배분 대상",
-    "거래량이 큰 과제는 수수료가 많이 듦"
+    "공식 채널 글에서 첫 현물 거래 1,000 USDT 이상, 매일 현물 거래, 친구 초대 과제를 확인",
+    "기간은 한국 시간 12월 23일 19:00부터 1월 8일 19:00까지"
    ],
    "risks": [
-    "새로 상장된 코인이라 가격이 급하게 움직일 수 있음",
+    "상장 초기 STAR 가격 급락",
+    "50,000 USDT 과제는 수수료 부담이 큼",
     "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
    ],
    "auto": false,
    "rule": false,
-   "note": "more",
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 14:31"
+   "at": "2026-12-24 20:00"
   },
   "title_ko": "캔디드롭 199 — STAR 현물 거래로 4,142,858 STAR 나눠 받기",
   "seen": "2026-12-24",
   "period_kst": "2026-12-23 19:00 ~ 2027-01-08 19:00 (KST)",
-  "period_basis": "언론 보도(PANews) — 게이트 공식 발표 인용",
-  "ntext": "Gate will list Starpower (STAR) spot trading, convert trading and start the CandyDrop airdrop event (#199). [중문 요약] Gate 将上线 Starpower (STAR) 现货交易、闪兑交易并开启 CandyDrop — Gate 将上线 Starpower (STAR) 现货交易、闪兑交易，并开启第 199 期 CandyDrop 空投活动。 [공식 채널 12-23] 🍬 Massive #CandyDrop is Live! 4,142,858 $STAR to Share / 🔹 First $STAR spot trade ≥ 1,000 $USDT: share the prize pool / 🔹 Complete daily spot trading tasks: share the prize pool / 🔹 STAR spot volume ≥ 50,000 $USDT: earn 500 $STAR / 🔹 Invite 1 new user to complete the required spot trade: share the prize pool / Trade More, Earn More / 👉 Join Now: https://www.gate.com/candy-drop/detail/STAR-389 [언론 보도 12-22] Gate 将上线 Starpower (STAR) 并推出 CandyDrop 第 199 期活动，参与分享 4,142,858 STAR — PANews 12月22日消息，据官方公告，Gate 将于 12 月 23 日 18:00（UTC+8）上线 Starpower (STAR) 现货交易，并将于 19:00 (UTC+8) 在闪兑平台上线 Starpower (STAR) 。Gate CandyDrop 将于 2026 年 12 月 23 日 18:00 至 2027 年 1 月 8 日 18:00（UTC+8）开启第 199 期活动：CandyDrop x Starpower (STAR)。用户通过完成现货首次交易、每日打卡、现货交易及邀请好友等任务，即可赢取糖果并参与分享 4,142,858 STAR 奖池。",
-  "wait_from": "2026-12-24T17:34:55+09:00"
+  "period_basis": "언론 보도(PANews) — 게이트 공식 발표 인용"
  },
  {
   "id": "bybit-holiday-referral",
@@ -8309,9 +8393,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 7.88% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 4.02% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 1480.89% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 8.74% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 4.38% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 1987.11% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8341,58 +8425,58 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 7.88%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 4.02%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 8.74%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 4.38%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1480.89%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1987.11%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 7.88% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 4.02% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1480.89% · 거래량 조건 없음"
+    "ETH 풀 연 8.74% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 4.38% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1987.11% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 19:37"
+   "at": "2026-12-24 20:07"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 7.88%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 4.02%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 8.74%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 4.38%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1480.89%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1987.11%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 7.88% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 4.02% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1480.89% · 거래량 조건 없음"
+    "ETH 풀 연 8.74% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 4.38% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1987.11% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-24"
  },
  {
   "summary": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event.",
-  "reward": "최대 100,000 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "단계별로 오르는 상금 풀(1단계 5,000 USDT, 최대 100,000 USDT)을 내 걸음 수 비율로 나눔",
+  "eligibility": "게이트 이용자 (한국 가능 여부 원문 확인)",
+  "how": "이벤트 신청 → 거래·친구 초대·이벤트 공유로 걸음 수 쌓기 → 마감 후 걸음 비율로 상금 분배",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -8414,29 +8498,36 @@
   ],
   "bkey": "9072224c31",
   "nkey": "6fc4b5bf06",
-  "ntext": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event. Each stop unlocks a larger cash prize pool, up to 100,000 USDT. Your share depen... [중문 요약] Gate 双旦嘉年华，助力圣诞老人之旅，解锁最高 100,000 USDT 现金奖池 — 圣诞启程，新年同行。Gate 邀您参加双旦嘉年华，完成交易、邀请好友及分享活动等任务，为圣诞老人积累步数。与全球用户共同推进送礼之旅，逐站解... [공식 채널 12-24] 🎅 今年平安夜，换你送圣诞老人一程！ — Gate 双旦嘉年华正式开启 🎄 / 和全球用户一起点亮沿途 5 站，逐站解锁最高 100,000 USDT 现金奖池！ / 🛷 雪橇从礼物工坊出发，穿过雪林小镇和星光集市，途经极光驿站，奔向新年广场。 / 这趟旅程能走多远，由大家一起决定。 / 🎁 首站解锁 5,000 USDT，每到下一站，奖池就升一档。最终按个人有效步数占比瓜分，你走的每一步都算数！ / 🗓 活动时间 / 2026 年 12 月 24 日 16:00 至 2027 年 1 月 13 日 16:00（UTC+8） / 立即报名 → https://www.gate.com/competition/holiday-season-2026",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
+   "verdict": "소액만",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "공유 같은 비용 없는 과제로 걸음을 쌓을 수 있음 — 거래 없이 공유만 하는 정도로",
+   "steps": [
+    "이벤트 신청",
+    "거래·친구 초대·이벤트 공유로 걸음 수 쌓기",
+    "마감 후 걸음 비율로 상금 분배"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "공유 과제는 비용 없음. 거래 과제의 최소 금액은 원문 확인",
+   "reasons": [
+    "참여자 전체가 걸음을 모아야 상금 풀이 커짐",
+    "개인 몫은 걸음 비율로 정해져 미리 알 수 없음",
+    "과제별 걸음 수는 원문 확인"
+   ],
+   "risks": [
+    "걸음 많은 큰손에게 몫이 쏠림",
+    "거래 과제는 수수료 부담",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 18:06",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
-  "wait_from": "2026-12-24T17:34:55+09:00",
   "seen": "2026-12-24",
   "period_kst": "2026-12-24 17:00 ~ 2027-01-13 17:00 (KST)",
-  "period_basis": "게이트 공식 중문 채널 글"
+  "period_basis": "게이트 공식 중문 채널 글",
+  "title_ko": "게이트 연말 카니발 — 산타 여정으로 최대 100,000 USDT"
  },
  {
   "id": "binance-p2p-new-user",
@@ -9681,35 +9772,38 @@
   "addedAt": "2026-12-24T15:32:40+09:00",
   "seen": "2026-12-24",
   "nkey": "42316a4155",
-  "ntext": "Onchain Earn’s AAVE (X Layer) reward campaign extended | OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been extended from 01:00 UTC on Dec 14, 2026 to 00:00 UTC on Feb 13, 2027. Campaign details Campaign period (extended) Subscription crypto Prize pool 0:00 am UTC on December 15, 2026 - 0:00 am UTC on February 13, 2027 USDT, USDC, ETH 73,000 USDT Campaign rules How to participate : During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards. Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards. Distribution method : Bonus USDT rewards will be distributed daily, directly to your account. Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period. Reward calculation: Users receive daily USDT rewards based on the share of their staked amount relative to the total prize pool. The total prize pool is distributed evenly between eligible users each day. Participation eligibility This campaign is only available to users who have completed identity verification (KYC). Users may participate through the OKX App or the official website. How to subscribe to Onchain Earn App: Go to Explore and select Onchain Earn. Select USDT/USDC/ETH and choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Web: Go to Grow, Earn, then select Onchain Earn. Select USDT/USDC/ETH under Products. Choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Disclaimer Onchain Earn products may differ in staking mechanisms across projects. Carefully review and understand the relevant mechanisms before subscribing, including but not limited to the staking and yield generation strategies employed by the protocol, the minimum redemption amounts, interest start time, reward distribution time, principal redemption period, and estimated annualized yield. OKX only provides services related to product access and reward distribution. The platform does not bear responsibility for potential asset losses arising from protocol disputes, hacking incidents, project fraud, or other related risks. Terms and conditions The extended AAVE (X Layer) bonus reward campaign starts on December 15, 2026, 00:00 UTC and ends on February 13, 2027, 00:00 UTC (the “ campaign period” ). By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Conditions of this campaign as well as the On-Chain Earn user agreement . Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to clause 3 ",
   "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "",
+   "verdict": "소액만",
    "must": false,
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "1 USDT부터 달러 코인 예치로 참여 가능 — 소액만 넣고 한국 가능 여부부터 확인",
+   "steps": [
+    "OKX 온체인 어닝에서 USDT·USDC·ETH 선택",
+    "AAVE(X Layer) 선택",
+    "최소 1 USDT(또는 0.001 ETH) 예치"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "최소 1 USDT 예치, 거래 수수료 없음. 보너스는 전체 상금을 참여자 예치 비중대로 나누므로 내 몫은 원문 확인",
+   "reasons": [
+    "한국 시간 2026-12-14 10:00부터 2027-02-13 09:00까지로 연장됨",
+    "보너스는 매일 자금 계좌로 자동 지급",
+    "최소 금액이 1 USDT로 낮음"
+   ],
+   "risks": [
+    "온체인 상품이라 프로토콜 해킹·분쟁 손실은 OKX가 책임지지 않음",
+    "일부 국가는 참여 제외(제3항 원문 확인)",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 16:34",
-   "note": "wait"
+   "at": "2026-12-24 20:00"
   },
   "tries": 1,
   "period_kst": "2026-12-14 10:00 ~ 2027-02-13 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-14",
   "end": "2027-02-13",
   "period_basis": "공지 원문 (시각 포함)",
-  "how": "During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards.",
+  "how": "OKX 온체인 어닝에서 USDT·USDC·ETH 선택 → AAVE(X Layer) 선택 → 최소 1 USDT(또는 0.001 ETH) 예치",
   "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been…",
   "detail": [
    {
@@ -9739,7 +9833,9 @@
    }
   ],
   "excerpt": true,
-  "wait_from": "2026-12-24T16:34:05+09:00"
+  "title_ko": "OKX 온체인 어닝 AAVE(X Layer) 보너스 이벤트 연장",
+  "reward": "예치액에 따라 기본 이자 외 USDT 보너스를 매일 지급 (총 73,000 USDT)",
+  "eligibility": "본인 인증(KYC)을 마친 OKX 이용자 (한국 이용 가능 여부는 원문 확인)"
  },
  {
   "ex": "bybit",
@@ -10085,9 +10181,9 @@
  },
  {
   "summary": "2026-10-14 02:00 To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding costs of holdin…",
-  "reward": "USDGO 보유액의 30% 한도까지 USDT 대출 이자 면제",
-  "eligibility": "비트겟 통합 거래 계정(UTA) 이용자",
-  "how": "통합 거래 계정에 USDGO 보유 → USDT 차입 시 자동 면제",
+  "reward": "USDGO 보유액의 30% 한도까지 USDT 대출 이자 면제 (한도 상한 1,000만 달러)",
+  "eligibility": "비트겟 통합 거래 계정(UTA) 이용자 (VIP·기관 포함, 일반 계정은 통합 계정 전환 필요)",
+  "how": "통합 거래 계정에 USDGO 보유 → USDT 차입 시 자동 면제 (신청 불필요, 면제 한도는 매시간 재계산)",
   "rules": [],
   "detail": [
    {
@@ -10116,38 +10212,38 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T19:37:32+09:00",
+  "addedAt": "2026-12-24T20:07:52+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
   "nkey": "930138c1e9",
-  "ntext": "Bitget to launch USDGO holdings interest-free loan program for UTA 2026-10-14 02:00 To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding costs of holding USDGO. During the promotion, if you hold USDGO in your UTA and borrow USDT, you can enjoy interest waivers on eligible loan amounts—making it easier to manage your leverage and liquidity. Promotion period: Start time: October 23, 2026, 12:00 AM (UTC+8) End time: To be confirmed (TBC). Please continue to monitor this announcement for the latest updates. Interest-free limit calculation: Eligible users: Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000,000 USD Maximum reducible debt = min (USDT debt × USDT/USD index price, 10,000,000) Before adjustment: USDT interest-free quota for USDGO holdings = min (USDGO positive equity × USDGO/USD index price, maximum reducible debt) × 0.3 ÷ USDT/USD index price After adjustment: USDT interest-free quota for USDGO holdings = min (USD account equity, USDGO positive equity × USDGO/USD index price, maximum reducible debt) × 0.3 ÷ USDT/USD index price Actual interest-free quota = base interest-free quota + interest-free quota for holdings Example: For example, say you hold 1,000,000 USDGO in your UTA, have an account equity of 200,000 USDT, and borrow 800,000 USDT through margin trading. Assume the hourly USDT loan interest rate is 0.001%, and both the USDGO/USDT and USDGO/USD prices are 1. USDT interest-free limit for USDGO holdings = min(200,000, 800,000, 1,000,000) × 0.3 = 60,000 USDT Interest-bearing loan amount = loan amount − interest-free amount = 800,000 − 60,000 = 740,000 USDT Hourly interest charged = interest-bearing loan amount × hourly loan interest rate = 740,000 × 0.001% = 7.4 USDT Promotion rules: This promotion is applicable to Bitget unified trading account (UTA) ( How to upgrade to a unified trading account? ). Classic account users must switch to a unified trading account to participate. Both institutional and regular users (including VIP users) are eligible to join this promotion. Interest-free benefits are applied automatically during the promotion period. No registration or manual claim is required. Loan interest is settled hourly, and the interest-free limit is calculated dynamically every hour. If a user triggers the unified trading account risk control system (for example, through abnormal trading or wash trading), Bitget reserves the right to revoke that user's interest-free eligibility. To the extent permitted by law, Bitget reserves the right of final interpretation of this promotion. If you have any questions, contact customer service. *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect loss",
   "strategy": {
    "verdict": "선택",
    "must": false,
    "summary": "원래 레버리지·마진을 쓰는 사람만 — 일반 투자자는 신경 쓸 필요 없음",
    "steps": [
     "통합 거래 계정에 USDGO 보유",
-    "USDT 차입 시 자동 면제"
+    "USDT 차입 시 자동 면제 (신청 불필요, 면제 한도는 매시간 재계산)"
    ],
-   "capital": "대출 이자 절감분만큼 이득 (면제 비율 0.3)",
+   "capital": "대출 이자 절감분만큼 이득 (면제 비율 0.3). 예: 80만 USDT 차입 시 6만 USDT 이자 면제",
    "reasons": [
-    "종료일 미정",
-    "기존 클래식 계정은 통합 계정 전환 필요"
+    "2026-10-23 시작, 종료일은 미정(별도 공지 시까지)",
+    "이자는 매시간 정산되고 면제도 자동 적용",
+    "비정상·자전 거래가 잡히면 면제 자격이 취소될 수 있음"
    ],
    "risks": [
-    "레버리지 손실",
+    "차입 거래의 청산 위험",
+    "비정상 거래로 판단되면 자격 취소",
     "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
    ],
    "auto": false,
    "rule": false,
-   "note": "more",
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 08:55"
+   "at": "2026-12-24 19:47"
   },
   "tries": 1,
-  "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자",
-  "wait_from": "2026-12-24T19:37:35+09:00"
+  "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자"
  },
  {
   "rules": [],
@@ -10781,9 +10877,9 @@
  },
  {
   "summary": "During the event, users who trade through Gate Web3 Meme Go can take on challenges for party entry gifts, multi-day trading check-ins, and a spot on the New Year's Eve celebration leaderboard to earn...",
-  "reward": "총 5,000 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "총상금 5,000 USDT (입장 선물·다일 출석·순위 보상, 개인 금액은 원문 확인)",
+  "eligibility": "게이트 웹3 밈 고(Meme Go)로 거래하는 이용자 (한국 가능 여부 원문 확인)",
+  "how": "웹3 밈 고에서 밈 코인 거래 → 파티 입장 선물 과제 → 여러 날 출석 거래 → 순위 도전",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -10804,35 +10900,40 @@
   ],
   "bkey": "21485ac28c",
   "nkey": "4fe034258e",
-  "ntext": "During the event, users who trade through Gate Web3 Meme Go can take on challenges for party entry gifts, multi-day trading check-ins, and a spot on the New Year's Eve celebration leaderboard to earn... [중문 요약] Gate Web3 Meme 跨年狂欢派对：交易热门 Meme，共享 5,000 USDT — 活动期间，用户通过 Gate Web3 Meme Go 参与交易，即可挑战派对入场礼、多日交易打卡及跨年狂欢排行榜，赢取多重交易福利。",
   "strategy": {
    "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "밈 코인 거래가 전제이고 순위 보상도 섞여 있음 — 원래 밈을 거래하는 사람만",
+   "steps": [
+    "웹3 밈 고에서 밈 코인 거래",
+    "파티 입장 선물 과제",
+    "여러 날 출석 거래",
+    "순위 도전"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "최소 거래 금액·보상 금액은 원문 확인. 밈 코인은 가격 변동 손실이 수수료보다 클 수 있음",
+   "reasons": [
+    "보상 종류(입장 선물·출석·순위)만 확인되고 금액·기간은 발췌에 없음",
+    "순위 보상은 소액 투자자에게 불리함"
+   ],
+   "risks": [
+    "밈 코인 급락 위험",
+    "조건·기간 원문 확인 필요",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 15:32",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
   "seen": "2026-12-24",
-  "wait_from": "2026-12-24T16:34:05+09:00"
+  "title_ko": "게이트 웹3 밈 송년 파티 — 밈 거래로 5,000 USDT 나눠 받기"
  },
  {
   "summary": "During the campaign, users who participate in on-chain swaps through Gate Web3 Swap and complete the specified trading tasks can unlock the New Year Treasure Hunt Gift, Multi-Chain Treasure Gift, and...",
-  "reward": "총 5,000 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "총상금 5,000 USDT (새해 보물 선물·멀티체인 보물 선물·보물 달인 보상, 개인 금액은 원문 확인)",
+  "eligibility": "게이트 웹3 스왑 이용자 (한국 가능 여부 원문 확인)",
+  "how": "게이트 웹3 스왑에서 온체인 스왑 → 지정 거래 과제 완료 → 단계별 선물 해제",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -10853,33 +10954,39 @@
   ],
   "bkey": "d922adb2ab",
   "nkey": "697543c0c2",
-  "ntext": "During the campaign, users who participate in on-chain swaps through Gate Web3 Swap and complete the specified trading tasks can unlock the New Year Treasure Hunt Gift, Multi-Chain Treasure Gift, and... [중문 요약] Gate Web3 新年闪兑寻宝季：链上兑换，赢取 5,000 USDT 豪礼 — 活动期间，用户通过 Gate Web3 Swap 参与链上兑换，完成指定交易任务，即可解锁新年寻宝礼、多链宝藏礼及寻宝大师奖励。",
   "strategy": {
    "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "웹3 지갑·온체인 스왑을 쓰는 사람에게만 의미 있음",
+   "steps": [
+    "게이트 웹3 스왑에서 온체인 스왑",
+    "지정 거래 과제 완료",
+    "단계별 선물 해제"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "스왑 최소 금액·보상은 원문 확인. 온체인 스왑은 가스비와 슬리피지가 추가로 듦",
+   "reasons": [
+    "보상 3종이 확인되나 과제별 금액·기간은 발췌에 없음",
+    "온체인 거래라 가스비 부담이 있음"
+   ],
+   "risks": [
+    "가스비·슬리피지",
+    "조건 원문 확인 필요",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 15:32",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
   "seen": "2026-12-24",
-  "wait_from": "2026-12-24T16:34:05+09:00"
+  "title_ko": "게이트 웹3 새해 스왑 보물찾기 — 온체인 스왑으로 5,000 USDT"
  },
  {
   "summary": "The New Year Trading Event Is Here—Take on the Futures Challenge. The Gate Web3 New Year Futures Championship Is Now Live.",
-  "reward": "총 10,000 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "총상금 10,000 USDT (개인 보상은 원문 확인)",
+  "eligibility": "게이트 웹3 선물 거래 이용자 (한국 가능 여부 원문 확인)",
+  "how": "이벤트 신청 → 웹3 선물 거래 → 거래 성과에 따라 상금 분배 (세부 과제는 원문 확인)",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -10900,35 +11007,38 @@
   ],
   "bkey": "f0d0f6ac7d",
   "nkey": "bb0bd18619",
-  "ntext": "The New Year Trading Event Is Here—Take on the Futures Challenge. The Gate Web3 New Year Futures Championship Is Now Live. [중문 요약] Gate Web3 跨年合约巅峰赛：合约争锋，瓜分 10,000 USDT — 跨年交易盛宴重磅开启，合约巅峰等你挑战。Gate Web3 跨年合约巅峰赛正式上线。",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "발췌에 과제·금액이 없고 대결 방식이라 순위 보상일 가능성 — 원문 확인 전엔 비추천",
+   "steps": [
+    "이벤트 신청",
+    "웹3 선물 거래",
+    "거래 성과에 따라 상금 분배 (세부 과제는 원문 확인)"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "선물 거래 수수료(약 0.05% 가정)와 레버리지 손실 위험. 최소 금액은 원문 확인",
+   "reasons": [
+    "'대결·챔피언십' 표현이라 순위 경쟁일 가능성이 큼(추정)",
+    "과제·기간·개인 보상이 발췌에 없음"
+   ],
+   "risks": [
+    "선물 레버리지 손실",
+    "순위 경쟁이면 소액으로는 보상 어려움"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 15:32",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
   "seen": "2026-12-24",
-  "wait_from": "2026-12-24T16:34:05+09:00"
+  "title_ko": "게이트 웹3 새해 선물 대결 — 10,000 USDT 나눠 갖기"
  },
  {
   "summary": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
+  "reward": "SNDKG·SKHYNIXG·MUG 토큰과 USDT 선물 포지션 바우처 (금액은 원문 확인)",
+  "eligibility": "게이트 선물 거래 이용자 (한국 가능 여부 원문 확인)",
+  "how": "샌디스크·SK하이닉스·마이크론 선물 거래 → 2,000 USDT 거래마다 추첨 1회(최대 9회) → 당첨 보상 자동 지급",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -10950,40 +11060,39 @@
   ],
   "bkey": "41f6f7f504",
   "nkey": "e153262f21",
-  "ntext": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology. [중문 요약] 闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位... [공식 채널 12-24] ⚡️ Flash Futures Rewards Bonanza is Live! Trade Three Leading Memory Stocks and Win Guaranteed Rewards! / 🎁 Exclusive futures trading rewards for three popular stocks: SanDisk, SK hynix, and Micron Technology / 🎯 Earn 1 lucky draw chance for every 2,000 USDT in designated futures trading volume, with a maximum of 9 chances / 📊 Complete advanced trading tasks to earn up to 11 extra lucky draw chances / 🎟️ Win SNDKG, SKHYNIXG, and MUG token rewards, plus USDT Futures Position Vouchers. Rewards are automatically credited upon winning! / 👉 Join Now: https://gate.onelink.me/7pdk/df0f95843dcca684 / 📔 Learn More: https://www.gate.com/announcements/article/103473",
   "strategy": {
    "verdict": "소액만",
-   "summary": "최소 과제 2,000 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 2,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 2,000 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "당첨은 100%지만 보상 크기를 알 수 없음 — 1회분(2,000 USDT 거래)만 해 볼 만함",
+   "steps": [
+    "샌디스크·SK하이닉스·마이크론 선물 거래",
+    "2,000 USDT 거래마다 추첨 1회(최대 9회)",
+    "당첨 보상 자동 지급"
    ],
+   "capital": "수수료 약 1 USDT(2,000 × 선물 0.05% 가정) → 보상 금액은 원문 확인",
    "reasons": [
-    "공지 최소 거래량 2,000 USDT",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+    "거래량 2,000 USDT당 추첨 1회, 고급 과제로 최대 11회 추가",
+    "보상이 자동 지급되고 당첨이 보장된다고 안내됨"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "선물 레버리지 손실",
+    "토큰 보상 가치는 원문 확인",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 19:06",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
-  "wait_from": "2026-12-24T16:34:05+09:00",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "title_ko": "게이트 메모리 반도체 3종 선물 이벤트 — 토큰·바우처 100% 당첨"
  },
  {
   "summary": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live.",
-  "reward": "총 50,000 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "첫 거래 10 USDT · 출석 최대 50 USDT · 누적 거래 최대 100 USDT (총 50,000 USDT)",
+  "eligibility": "게이트 선물 이용자 (첫 거래 대상 조건·한국 가능 여부는 원문 확인)",
+  "how": "이벤트 신청 → 첫 지정 선물 거래 완료 → 하루 거래 목표 출석 → 누적 거래량 목표",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -11005,38 +11114,41 @@
   ],
   "bkey": "6fc73d4caa",
   "nkey": "2d0e319c52",
-  "ntext": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live. [중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量... [공식 채널 12-24] 🚀 A-Share & HK Stocks Futures Challenge Is Live! Get First-Trade Rewards and Share 50,000 USDT! / 🔥 Explore the trending AI sector! DEEPSEEKUSDT perpetual futures pre-market trading is now live, alongside the A-Share & HK Stocks Futures Challenge! / 🎁 First-Trade Rewards: Get 10 USDT after completing your first qualifying trade / 📅 Daily Check-In: Earn up to 50 USDT by meeting daily trading targets / 🏆 Trading Challenge: Win up to 100 USDT by reaching cumulative trading volume targets / 💎 Unlock three types of rewards and share a total prize pool of up to 50,000 USDT! / 👉 Join Now: https://gate.onelink.me/7pdk/6917e1491b1829d0 / 📢 Learn More: https://www.gate.com/announcements/article/103472",
   "strategy": {
-   "verdict": "선택",
-   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
-   "steps": [
-    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
-    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
-    "평소 거래를 대상 종목으로"
-   ],
-   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "verdict": "소액만",
    "must": false,
-   "risks": [
-    "수수료가 보상보다 클 수 있음",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "가장 작은 과제인 첫 거래 10 USDT만 노릴 만함 — 최소 거래 금액은 원문 확인",
+   "steps": [
+    "이벤트 신청",
+    "첫 지정 선물 거래 완료",
+    "하루 거래 목표 출석",
+    "누적 거래량 목표"
    ],
+   "capital": "첫 거래 수수료는 금액에 따라 다름(선물 0.05% 가정). 예: 1,000 USDT 거래 시 약 0.5 USDT → 보상 10 USDT",
    "reasons": [
-    "거래량 비례 배분형 (순위 경쟁 아님)"
+    "첫 거래 보상 10 USDT는 거래만 하면 받는 고정 보상",
+    "출석·누적 과제는 거래량이 커질수록 수수료가 늚",
+    "딥시크 선물 사전 거래와 함께 열림"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "선물 레버리지 손실(짧게 열고 닫아도 가격 변동 위험)",
+    "첫 거래 최소 금액 원문 확인",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 19:37",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
-  "wait_from": "2026-12-24T16:34:05+09:00",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "title_ko": "게이트 A주·홍콩주 선물 챌린지 — 첫 거래 10 USDT"
  },
  {
   "summary": "Gate is proud to launch the 2026 VIP Futures Elite Challenge Year-End Celebration. This final competition of the year features a 50,000 USDT prize pool, you can also enter the daily Trade lucky draw f...",
-  "reward": "총 50,000 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "총 50,000 USDT 현금 + 일일 거래 추첨 (개인 보상은 원문 확인)",
+  "eligibility": "게이트 VIP 선물 이용자 (VIP 전용)",
+  "how": "VIP 선물 챌린지 신청 → 선물 거래 성과 경쟁 → 일일 거래 추첨 참여",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -11057,37 +11169,37 @@
   ],
   "bkey": "97dd4db932",
   "nkey": "25b7ce7fd9",
-  "ntext": "Gate is proud to launch the 2026 VIP Futures Elite Challenge Year-End Celebration. This final competition of the year features a 50,000 USDT prize pool, you can also enter the daily Trade lucky draw f... [중문 요약] 2026 VIP 合约精英挑战赛年终盛典：瓜分 50,000 USDT 现金，往期荣耀选手尊享额... — 岁末巅峰对决，荣耀加冕时刻。感谢各位 VIP 选手在 2026 年的一路相伴与卓越表现，值此岁末迎新之际，Gate 隆重开启 2026 VIP 合约精英挑战赛年终盛典。...",
   "strategy": {
    "verdict": "비추천",
-   "summary": "VIP 등급(대량 거래·예치 고객) 대상 — 이미 VIP가 아니면 등급을 맞추려고 거래를 늘릴 가치가 없음",
-   "steps": [
-    "내 VIP 등급 확인 — 이미 해당되면 원문 조건 확인",
-    "아니면 패스"
-   ],
-   "capital": "VIP 등급 조건(거래량·예치금)",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "VIP 전용 대회라 일반 소액 투자자는 해당 없음",
+   "steps": [
+    "VIP 선물 챌린지 신청",
+    "선물 거래 성과 경쟁",
+    "일일 거래 추첨 참여"
    ],
+   "capital": "VIP 수준 거래량이 필요함(금액은 원문 확인)",
    "reasons": [
-    "VIP 대상",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+    "제목과 안내가 VIP 선수 대상으로 쓰임",
+    "순위 경쟁 구조"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "대규모 선물 거래 손실 위험"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 17:34",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
-  "wait_from": "2026-12-24T17:34:55+09:00",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "title_ko": "게이트 2026 VIP 선물 엘리트 챌린지 연말 대회"
  },
  {
   "summary": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT.",
-  "reward": "earn 10 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "신규 ETF 거래자: 누적 100 USDT 거래 시 10 USDT (선물 포인트·주식·VIP5+는 더 큰 보상)",
+  "eligibility": "ETF를 처음 거래하는 이용자(신청 필요). 한국 가능 여부·ETF 종류는 원문 확인",
+  "how": "이벤트 신청 → ETF 누적 거래량 100 USDT 달성 → 10 USDT 수령",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -11108,39 +11220,39 @@
   ],
   "bkey": "7f95ee2805",
   "nkey": "2361370542",
-  "ntext": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT. Futures Points users, stock traders and VIP5+ users can earn more at higher ETF tradi... [중문 요약] Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约...",
   "strategy": {
    "verdict": "소액만",
-   "summary": "최소 과제 100 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 100 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 100 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "100 USDT만 거래하면 10 USDT — 비용 대비 크지만 ETF 가격 변동은 주의",
+   "steps": [
+    "이벤트 신청",
+    "ETF 누적 거래량 100 USDT 달성",
+    "10 USDT 수령"
    ],
+   "capital": "수수료 약 0.1~0.2 USDT(100 × 현물 0.1% 가정, 되팔면 2배) → 보상 10 USDT",
    "reasons": [
-    "공지 최소 거래량 100 USDT"
+    "최소 거래량 100 USDT가 낮고 보상이 수수료보다 훨씬 큼",
+    "추가 보상은 선물 포인트·주식 거래·VIP5+에 한정"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "ETF(레버리지 상품이면) 짧은 시간에도 가격 변동 손실",
+    "신규 ETF 거래자 조건·한국 가능 여부 원문 확인",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 18:06",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
-  "wait_from": "2026-12-24T18:06:07+09:00",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "title_ko": "게이트 ETF 보너스 — 신규 ETF 거래자 100 USDT 거래 시 10 USDT"
  },
  {
   "summary": "Gate CFD's zero-fee mode is now live. Register and trade in zero-fee mode to earn rewards worth 200 USDx when you meet the trading requirement.",
-  "reward": "총 200 USDx · 1인 최대 6,200 USDx",
-  "eligibility": "",
-  "how": "",
+  "reward": "거래 조건 달성 시 200 USDx 상당, 추가 거래로 최대 6,000 USDx 상당 (1인 최대 6,200)",
+  "eligibility": "게이트 CFD 이용자 (신청 필요). 한국 가능 여부는 원문 확인",
+  "how": "이벤트 신청 → 무수수료 모드로 CFD 거래 → 거래 조건 달성 시 200 USDx 상당 수령",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -11161,35 +11273,40 @@
   ],
   "bkey": "6dd56ebaad",
   "nkey": "2279e569bc",
-  "ntext": "Gate CFD's zero-fee mode is now live. Register and trade in zero-fee mode to earn rewards worth 200 USDx when you meet the trading requirement. Trade more for additional rewards worth up to 6,000 USDx... [중문 요약] CFD 零费率模式上线体验礼：交易领 200 USDx，单人最高领 6,200 USDx 等值奖励 — Gate CFD 零费率模式正式上线。报名后体验 CFD 零费率模式，交易达标领 200 USDx 等值奖励，交易进阶最高再领 6,000 USDx 等值奖励。",
   "strategy": {
    "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "CFD를 원래 쓰는 사람만 — 거래 조건 금액을 모르고 CFD는 레버리지 위험이 큼",
+   "steps": [
+    "이벤트 신청",
+    "무수수료 모드로 CFD 거래",
+    "거래 조건 달성 시 200 USDx 상당 수령"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "무수수료 모드(수수료 0%). 필요 거래 금액은 원문 확인",
+   "reasons": [
+    "수수료가 없어 비용 부담은 작음",
+    "보상이 'USDx 상당'이라 지급 형태 원문 확인",
+    "최대 6,200은 큰 거래량을 채운 경우"
+   ],
+   "risks": [
+    "CFD 레버리지 손실·강제 청산",
+    "한국 이용자 가능 여부 원문 확인",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 19:06",
-   "note": "wait"
+   "at": "2026-12-24 20:00"
   },
-  "wait_from": "2026-12-24T19:06:58+09:00",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "title_ko": "게이트 CFD 무수수료 모드 — 거래하면 200 USDx 상당"
  },
  {
   "summary": "The Year-End Trading Sprint is here. Register and trade eligible U.S.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
+  "reward": "지정 미국 주식·ETF 거래 과제 완료 시 추첨 기회, 당첨마다 보상 1개 (SPCX·NVDA 등, 금액은 원문 확인)",
+  "eligibility": "게이트 이용자 (한국 가능 여부 원문 확인)",
+  "how": "이벤트 신청 → 활동 페이지의 지정 미국 주식·ETF 거래 → 과제 완료로 추첨 기회 획득",
   "rules": [],
   "detail": [],
   "ex": "gate",
@@ -11210,29 +11327,33 @@
   ],
   "bkey": "fec80a9d46",
   "nkey": "42890c893c",
-  "ntext": "The Year-End Trading Sprint is here. Register and trade eligible U.S. stocks or ETFs listed on the campaign page to complete tasks and earn draw chances. [중문 요약] 年终冲刺美股交易挑战赛：交易热门美股与 ETF，全年热门奖品一网打尽 — 年终交易冲刺开启。活动期间完成报名，交易活动页指定的美股或 ETF，完成任务即可获得抽奖机会。每次有效抽奖均可获得一项奖励：SPCX、NVDA、SKHY、S...",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
+   "verdict": "소액만",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "최소 거래 금액과 보상 크기를 모름 — 가장 작은 과제만 보고 결정",
+   "steps": [
+    "이벤트 신청",
+    "활동 페이지의 지정 미국 주식·ETF 거래",
+    "과제 완료로 추첨 기회 획득"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "수수료 금액은 원문 확인(주식 거래 수수료율 미확인)",
+   "reasons": [
+    "유효 추첨마다 보상 1개가 걸려 있다고 안내됨",
+    "과제별 최소 금액·기간이 발췌에 없음"
+   ],
+   "risks": [
+    "주식 가격 변동 손실",
+    "유형이 거래대회라 순위 요소가 있을 수 있음(원문 확인)",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 19:06",
-   "note": "wait"
+   "at": "2026-12-24 19:47"
   },
-  "wait_from": "2026-12-24T19:06:58+09:00",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "title_ko": "게이트 연말 스프린트 미국 주식 거래 챌린지"
  },
  {
   "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
