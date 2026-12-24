@@ -242,3 +242,74 @@ def _flaky():
 assert C.collect({"flaky": _flaky}, fetch_detail=lambda u, ex="": "")[2]["sources"]["flaky"]["ok"] and len(_n) == 2
 C.time.sleep = _sl
 print("연결 재시도 통과")
+
+# ── 2026-12-24 재점검에서 찾은 누락·오제외 재발 방지 ──
+import datetime as _dt
+_D = lambda n: (C.now_kst() + _dt.timedelta(days=n)).strftime("%Y-%m-%d")
+# 1) 회차가 다르면 다른 이벤트 (이율 100%처럼 다른 숫자가 겹쳐도), 제목 뒤쪽 회차도 구분
+assert C.title_sim("스테이킹 신규 유저 10기 — USDT 최대 100% APR", "Staking New User Rewards Phase 11: Enjoy 100% APR on USDT") == 0
+assert C.title_sim("스테이킹 신규 유저 10기 — USDT 최대 100% APR", "Staking New User Rewards Phase 10: Enjoy 100% APR on USDT") >= 0.5
+assert C.norm_title("Gate Event Contracts Consecutive Wins Challenge Phase 4") != C.norm_title("Gate Event Contracts Consecutive Wins Challenge Phase 5")
+# 2) 상장 공지라도 캔디드롭이 함께 있으면 이벤트
+_g = C._gate_ann_items([{"id": 5, "title": "Gate to List Starpower (STAR) for Spot Trading , Convert Trading and Launch CandyDrop", "brief": "Gate will list Starpower (STAR) and start the CandyDrop airdrop event (#199)."},
+                        {"id": 6, "title": "Gate to List ABC (ABC) for Spot Trading"}, {"id": 7, "title": "Gate Launchpool Project #391: Strato"}],
+                       {"cn": {"5": "Gate 将上线 STAR — 开启第 199 期 CandyDrop"}, "posts": {"5": [{"id": 9, "at": "2026-12-23T12:45:36", "text": "CandyDrop is Live!\n⏰ Dec 23, 2026, 08:00 – Jan 6, 2027, 08:00 (UTC)"}]}})
+assert len(_g) == 1 and "[중문 요약]" in _g[0]["body"] and "[공식 채널 12-23]" in _g[0]["body"] and _g[0]["chan"]["period_kst"].startswith("2026-12-23 17:00 ~ 2027-01-06 17:00 (KST)"), _g
+# 3) 게이트 공식 채널: 글과 공지 잇기, 기간 읽기
+import gate_channel as GC
+_n = [{"id": 1, "title": "New Year Lead Trading Challenge", "posted": "2026-12-23"}, {"id": 2, "title": "Gate ETF AI Stock Trading Challenge: Unlock 3x Points & Win Up to 500 USDT", "posted": "2026-12-23"},
+      {"id": 3, "title": "Gate to List Starpower (STAR) for Spot Trading and Launch CandyDrop", "posted": "2026-12-22"}, {"id": 4, "title": "Holiday Referral Rewards: Open Gift Boxes, Collect Stars", "posted": "2026-12-23"}]
+_P = lambda i, at, t, art=(): {"id": i, "at": at, "text": t, "art": list(art)}
+_m = GC.match([_P(1, "2026-12-22T03:33:00", "Gate Christmas & New Year TradFi Trading Challenge | Trade & Win GT Rewards"), _P(2, "2026-12-23T12:15:00", "Gate ETF AI Stock Trading Challenge: Win Up to 500 USDT\nTrade designated AI stock ETFs for up to 3x points"),
+               _P(3, "2026-12-23T12:45:00", "Massive #CandyDrop is Live! 4,142,858 $STAR to Share"), _P(4, "2026-12-18T09:00:00", "What’s New on Gate This Week (Dec. 12–18)"), _P(5, "2026-12-24T01:00:00", "Reminder", ["4"])], _n)
+assert {k: [p["id"] for p in v] for k, v in _m.items()} == {"2": [2], "3": [3], "4": [5]}, _m  # 비슷한 다른 행사·주간 요약 글은 잇지 않음
+_pp = lambda t, at="2026-12-23T03:40:00": (GC.period(_P(1, at, t)) or {}).get("period_kst", "")
+assert _pp("⏰ 2026/12/22 – 2027/01/04 23:59 (UTC+8)").startswith("2026-12-22 ~ 2027-01-05 00:59 (KST)")
+assert _pp("⏰ Ends January 4 at 08:00 AM, 2027 (UTC)").startswith("시작일 미기재 ~ 2027-01-04 17:00 (KST)")
+assert _pp("⏰ Dec 22 – Dec 29") == "2026-12-22 ~ 2026-12-29 (공지에 시각 표기 없음)" and _pp("📅 Dec 16–23, 2026 (UTC)", "2026-12-16T09:00:00").startswith("2026-12-16 ~ 2026-12-23")
+assert not _pp("⏰ Quiz Time: 12:00 PM, December 22 (UTC)") and not _pp("🎁 Win the Dior bag") and not _pp("Period: Mar 1 – Mar 9, 2025 (UTC)")
+# 4) 원문에 내용이 더 붙으면 기존 정리본을 계속 보여 주면서 다시 정리 대기
+_tmp = Path(tempfile.mkdtemp())
+_keep = {k: getattr(C, k) for k in ("DATA", "EVENTS_FILE", "STATUS_FILE", "STATE_FILE", "SKIP_FILE", "QUEUE_FILE")}
+C.DATA = _tmp; C.EVENTS_FILE = _tmp / "events.json"; C.STATUS_FILE = _tmp / "status.json"; C.STATE_FILE = _tmp / "s.json"; C.SKIP_FILE = _tmp / "skip.json"; C.QUEUE_FILE = _tmp / "q.json"
+_en = "The Gate ETF AI Stock Trading Challenge is live. Trade any ETF to earn points and share a prize pool with other traders."
+def _gate(body, chan=None):
+    i = C.item("gate", "Gate ETF AI Stock Trading Challenge: Win Up to 500 USDT", "https://www.gate.com/announcements/article/9", today, src="공식 API (Gate 공지)"); i["body"] = body
+    return i | ({"chan": chan} if chan else {})
+_e, _, _ = C.collect({"gate": lambda: [_gate(_en)]}, fetch_detail=lambda u, ex="": "")
+_x = _e[0]; assert _x["strategy"]["note"] == "wait" and not _x.get("end"), _x
+C.save_json(_tmp / "notes.json", {_x["id"]: {"key": _x["nkey"], "title": "정리한 제목", "reward": "r", "who": "w", "how": "a → b", "summary": "s", "capital": "c", "why": ["y"], "risks": [], "verdict": "선택", "at": "t"}})
+_e, _, _ = C.collect({"gate": lambda: [_gate(_en)]}, fetch_detail=lambda u, ex="": ""); assert _e[0]["strategy"]["note"] == "ok"
+_ch = {"start": _D(-1), "end": _D(9), "period_kst": f"{_D(-1)} 17:00 ~ {_D(9)} 17:00 (KST)"}
+_e, _, _ = C.collect({"gate": lambda: [_gate(_en + "\n[중문 요약] 交易任意 ETF 均可累计积分", _ch)]}, fetch_detail=lambda u, ex="": "")
+assert _e[0]["strategy"]["note"] == "more" and _e[0]["title_ko"] == "정리한 제목" and _e[0]["end"] == _D(9) and _e[0]["period_basis"] == "게이트 공식 채널 글", _e[0]
+assert [q["id"] for q in json.loads(C.QUEUE_FILE.read_text())["notes"]] == [_x["id"]]
+# 5) 오래된 공지: 아직 진행 중이면 올리고, 끝났거나 확인이 안 되면 다시 읽지 않게 기록
+_txt = {"a": f"Campaign Period: {_D(-60)} 08:00 (UTC) to {_D(20)} 08:00 (UTC). Subscribe USDT to earn rewards.", "b": f"Campaign Period: {_D(-60)} 08:00 (UTC) to {_D(-30)} 08:00 (UTC)", "c": "Reward product launch without dates"}
+_old = lambda: [C.item("okx", f"Earn reward campaign {k}", f"https://www.okx.com/help/{k}", _D(-60)) for k in "abc"]
+_e, _, _ = C.collect({"okx": _old}, fetch_detail=lambda u, ex="": _txt[u[-1]])
+assert [e["url"][-1] for e in _e if e["ex"] == "okx"] == ["a"], _e
+_sk = json.loads(C.SKIP_FILE.read_text()); assert "이미 종료" in _sk["okx:b"] and "확인 안 됨" in _sk["okx:c"], _sk
+# 6) 같은 캠페인의 2주차 공지(기간 같음)는 하나로, 기간이 다르면 따로
+_w = lambda n, a, b: (C.item("bitget", f"Bitget x Banxa: Win iPhone Duo, PS5 Pro & Up To $15,000! (Week {n})", f"https://www.bitget.com/support/articles/{n}", today), f"Promotion Period: {a} 16:00 (UTC) to {b} 15:59 (UTC)")
+_tw = {i["url"]: t for i, t in (_w(1, _D(-3), _D(9)), _w(2, _D(-3), _D(9)), _w(3, _D(-1), _D(12)))}
+_e, _, _ = C.collect({"bitget": lambda: [_w(k, _D(0), _D(1))[0] for k in (1, 2, 3)]}, fetch_detail=lambda u, ex="": _tw[u])
+assert sorted(e["title"][-7:] for e in _e if e["ex"] == "bitget") == ["Week 1)", "Week 3)"], [e["title"] for e in _e]
+# 7) 기간을 모르는 게이트 공지의 보관 기간
+_s = lambda t, d, **k: C.stale({"src": "공식 API (Gate 공지)", "title": t, "posted": _D(-d), **k})
+assert not _s("Dual Investment Phase 13", 20) and _s("Dual Investment Phase 13", 25) and _s("ANT 48-Hour Trading Challenge", 5) and not _s("ANT 48-Hour Trading Challenge", 3) and not _s("x", 60, end=_D(5))
+assert not C.stale({"src": "공식 공지", "title": "수수료 무료", "posted": _D(-120), "ongoing": True, "seen": _D(-1)}) and C.stale({"src": "공식 공지", "title": "수수료 무료", "posted": _D(-120), "ongoing": True, "seen": _D(-20)})
+# 8) 국내: 이벤트로 분류된 글은 제목 낱말이 없어도 인정, 이름이 바뀐 거래소
+assert C.classify("지금 코인원에서 API로 거래하면 수수료가 완전 무료!") == "수수료" and C.is_event("[코인원] 거래도, 빌리기도 수수료 완전 무료!")
+assert C.EX_KO["korbit"] == "디지털엑스" and "digitalx" in C.SOURCES and "gopax" in C.SOURCES
+class _R:
+    def __init__(s, d): s.d = d
+    def json(s): return s.d
+_hg = C.http_get
+C.http_get = lambda u, **k: _R([{"id": 2458, "type": 3, "title": "[이벤트] GHUB 데일리 거래왕 이벤트 안내", "content": "<div>이벤트 기간: 2026년 06월 15일(월) 00:00:00 ~ 2026년 06월 24일(수) 23:59:59</div>", "createdAt": "2026-06-12T08:00:00.000Z"}]) if "gopax" in u else _R({"success": True, "data": [{"title": "리워드 받아가세요!", "createdAt": 1798070400000, "url": "https://digitalx.miraeasset.com/notice/detail/?noticeId=abc"}]})
+_i = C.src_gopax()[0]; assert _i["posted"] == "2026-06-12" and "2026년 06월 24일" in _i["body"] and _i["title"].startswith("GHUB")
+assert C.src_digitalx()[0]["ex"] == "korbit" and C.url_key(C.src_digitalx()[0]["url"]).endswith("noticeId=abc")
+C.http_get = _hg
+for k, v in _keep.items(): setattr(C, k, v)
+shutil.rmtree(_tmp)
+print("누락·오제외 재발 방지 통과")

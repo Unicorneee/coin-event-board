@@ -1,0 +1,23 @@
+{
+ "gopax": {
+  "level": "stop",
+  "text": "침해 사고로 2026년 11월 6일부터 거래와 입출금이 멈춰 있음. 12월 21일 지갑 교체를 시작했지만 재개 시점은 정해지지 않음",
+  "url": "https://news.bizwatch.co.kr/article/mobile/2026/12/21/0023",
+  "src": "비즈워치 2026-12-21",
+  "at": "2026-12-24"
+ },
+ "binance": {
+  "level": "care",
+  "text": "2026년 10월 29일 해킹(약 63억 달러)으로 멈췄던 출금이 11월 26일 모두 재개됨. 이용자 보호기금(SAFU)은 목표 10억 달러의 절반 수준이므로 예치·보유형 이벤트는 금액을 나눠서 참여",
+  "url": "https://www.coindesk.com/business/2026/12/02/binance-ceo-teng-apologizes-for-usd6-3-billion-north-korea-hack-leaves-safety-fund-timeline-open",
+  "src": "코인데스크 2026-12-02",
+  "at": "2026-12-24"
+ },
+ "korbit": {
+  "level": "info",
+  "text": "코빗이 2026년 9월 16일부터 '디지털엑스'로 이름을 바꿈. 공식 주소는 digitalx.miraeasset.com이고 기존 주소로 들어가도 자동 연결됨",
+  "url": "https://digitalx.miraeasset.com/",
+  "src": "디지털엑스 공식 안내",
+  "at": "2026-12-24"
+ }
+}

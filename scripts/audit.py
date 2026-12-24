@@ -35,6 +35,11 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
         if v.get("ok") and mid >= 4 and v.get("seen", 0) < mid * 0.4:
             issues.append(f"수집 건수 급감: {k} (평소 {mid}건 → {v.get('seen')}건)")
 
+    # 1-2) 게이트 공식 채널을 하루 넘게 못 읽은 경우 (기간·조건 보충이 멈춤)
+    ch = (status.get("gate") or {}).get("channel_at")
+    if ch and ch < _hours_ago(now, 24):
+        issues.append(f"게이트 공식 채널을 하루 넘게 못 읽음 (마지막 {ch[5:16]})")
+
     # 2) 기간: 종료일과 기간 문자열 불일치, 시작 > 종료, 비정상적으로 먼 종료일
     for e in live:
         pk = e.get("period_kst") or ""
@@ -103,7 +108,8 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
         "auto": len(auto),
         "period_ok": len(auto) - len(no_period),
         "no_period": [(e.get("title_ko") or e["title"])[:40] for e in no_period][:10],
-        "notes_ok": sum((e.get("strategy") or {}).get("note") == "ok" for e in auto),
+        "notes_ok": sum((e.get("strategy") or {}).get("note") in ("ok", "more") for e in auto),
+        "notes_more": sum((e.get("strategy") or {}).get("note") == "more" for e in auto),
         "notes_wait": len(wait),
         "api_only": sum(bool((e.get("strategy") or {}).get("api")) for e in auto),
         "queue_titles": len((queue or {}).get("titles", [])),

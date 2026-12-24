@@ -39,7 +39,10 @@ TIMEOUT = 20
 MAX_DETAIL_FETCH = 40      # 한 번 실행에 본문을 읽는 새 이벤트 수 상한
 MAX_AI_ENRICH = 8          # 한 번 실행에 Claude API로 보강하는 이벤트 수 상한
 KEEP_ENDED_DAYS = 14       # 종료 후 이 일수가 지나면 목록에서 삭제
-NEW_WINDOW_DAYS = 45       # 공지일이 이보다 오래된 미등록 공지는 새로 추가하지 않음 (진행 중 장기 이벤트 포함)
+NEW_WINDOW_DAYS = 45       # 공지일이 이보다 오래된 미등록 공지는 바로 추가하지 않고, 아래 기간 안이면 본문을 한 번 읽어 아직 진행 중일 때만 추가
+OLD_WINDOW_DAYS = 200
+MAX_OLD_CHECK = 8           # 한 번 실행에 확인하는 오래된 공지 수
+GATE_NO_PERIOD_DAYS = 23   # 기간을 모르는 게이트 공지를 두는 날수 (기간이 확인된 57건 중 90%가 공지 후 23일 안에 끝남)
 
 
 def now_kst() -> dt.datetime:
@@ -79,7 +82,7 @@ EVENT_WORDS = [
     "leaderboard", "lucky", "draw", "starter pack", "less in fees", "zero fee", "zero-fee", "0 fee", "usdt to support", "year-end exclusive", "mystery box", "welcome", "new user", "win ",
     # 한국어
     "이벤트", "에어드랍", "에어드롭", "리워드", "경품", "혜택", "증정", "대회", "랭킹전", "페이백",
-    "캐시백", "드립니다", "추첨", "미션", "받아가세요", "챌린지", "프로모션", "랜덤박스",
+    "캐시백", "드립니다", "추첨", "미션", "받아가세요", "챌린지", "프로모션", "랜덤박스", "수수료 무료", "수수료 완전 무료", "수수료가 완전 무료", "수수료 0",
 ]
 EXCLUDE_WORDS = [
     "delist", "will list", "lists ", "listing:", "new listing", "maintenance", "upgrade notice",
@@ -156,6 +159,8 @@ def classify(title: str) -> str:
         return "런치풀"
     if re.search(r"candy ?drop|candy ?bomb|token splash|puzzle hunt|캔디드롭", t):
         return "거래량 이벤트"
+    if re.search(r"수수료.{0,8}(?:무료|0\s?원|0\s?%)", t) and not re.search(r"에어드|경품|랭킹|순입금", t):
+        return "수수료"
     if re.search(r"welcome back|comeback|returning user|trading restart|다시 오신", t):
         return "신규·복귀"
     if re.search(r"perp hot|dual prize pool|golden season|futures\W+options|chip boost|trenches|(?:lead|copy) trading|cfd", t) and not re.search(r"leaderboard|tournament|competition|championship", t):
@@ -611,7 +616,7 @@ def debug_dump(ev: dict, text: str) -> None:
         (Path(d) / f"{ev['id']}.txt").write_text(f"{ev['title']}\n{ev['url']}\n\n{text[:20000]}", encoding="utf-8")
 
 
-LOGO_DOMAINS = {"upbit": "upbit.com", "bithumb": "bithumb.com", "coinone": "coinone.co.kr", "korbit": "korbit.co.kr",
+LOGO_DOMAINS = {"upbit": "upbit.com", "bithumb": "bithumb.com", "coinone": "coinone.co.kr", "korbit": "digitalx.miraeasset.com",
                 "gopax": "gopax.co.kr", "binance": "binance.com", "bybit": "bybit.com", "okx": "okx.com",
                 "bitget": "bitget.com", "gate": "gate.com"}
 
@@ -768,7 +773,7 @@ def src_bitget():  # 공식 API (경로 철자 annoucements 가 공식 표기). 
             for a in data:
                 if a.get("annUrl") and a["annUrl"] not in seen:
                     seen.add(a["annUrl"])
-                    out.append(item("bitget", a.get("annTitle"), a.get("annUrl"), ms_to_date(a.get("cTime"))))
+                    out.append(item("bitget", a.get("annTitle"), a.get("annUrl"), ms_to_date(a.get("createdTime") or a.get("cTime"))))
             if len(data) < 10 or not data[-1].get("annId"):
                 break
             cursor = data[-1]["annId"]
@@ -826,35 +831,12 @@ def anchors(url, pattern, ex, base, src="공식 공지"):
         if m2 and MONTHS.get(m2.group(1).lower()):
             posted = posted or _d(m2.group(3), MONTHS[m2.group(1).lower()], m2.group(2))
             title = title[:m2.start()].strip()
-        title = re.sub(r"^(수수료 이벤트|이벤트|공지|안내|거래|입출금)\s+", "", title)
-        out.append(item(ex, title, full, posted, src=src))
-    return out
-
-
-def _gate_items(data, kind):
-    out, keys = [], []
-    for a in walk(data):
-        title = next((a[k] for k in ("title", "activity_name", "name", "project_name", "subject") if isinstance(a.get(k), str) and a.get(k)), "")
-        link = next((a[k] for k in ("url", "link", "jump_url", "detail_url", "activity_url", "web_url", "h5_url") if isinstance(a.get(k), str) and a.get(k)), "")
-        if not title:
-            continue
-        keys = keys or sorted(a.keys())
-        st = next((a[k] for k in ("start_time", "start_timest", "begin_time", "startTime") if a.get(k)), None)
-        en = next((a[k] for k in ("end_time", "end_timest", "endTime", "finish_time") if a.get(k)), None)
-        conv = lambda v: ms_to_date(int(v) * (1000 if int(v) < 10**11 else 1)) if str(v).isdigit() else str(v)[:10]
-        if link and link.startswith("/"):
-            link = "https://www.gate.com" + link
-        if not link:
-            pid = a.get("pid") or a.get("id")
-            link = f"https://www.gate.com/launchpool?pid={pid}" if kind == "launchpool" and pid else ""
-        if not link:
-            continue
-        s_, e_ = (conv(st) if st else ""), (conv(en) if en else "")
-        name = title if kind != "launchpool" or "launchpool" in title.lower() else f"Launchpool: {title}"
-        it = item("gate", name, link, s_ or today_str(), s_, e_, period=f"{s_} ~ {e_}" if s_ and e_ else "")
-        it["api_event"] = True  # 거래소가 '활동'으로 분류한 항목: 제목 키워드 검사 생략
+        label = re.match(r"^(수수료 이벤트|이벤트|공지|안내|거래|입출금)\s+", title)
+        it = item(ex, title[label.end():] if label else title, full, posted, src=src)
+        if label:
+            it["label"] = label[1]
         out.append(it)
-    return out, keys
+    return out
 
 
 def _num(v):
@@ -885,34 +867,15 @@ def _gate_launchpool_detail(it, raw):
     it["api_strategy"]["risks"].append("해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인")
 
 
-def _probe(method, url, variants, log, headers=None):
-    """게이트 신규 API는 필수 파라미터 문서가 불완전 → 후보 조합을 차례로 시도하고 응답을 기록."""
-    for v in variants:
-        try:
-            if method == "GET":
-                r = requests.get(url, params=v, headers={**UA, "Accept": "application/json", **(headers or {})}, timeout=TIMEOUT)
-            else:
-                r = requests.post(url, json=v, headers={**UA, "Accept": "application/json", "Content-Type": "application/json", **(headers or {})}, timeout=TIMEOUT)
-            log.append(f"{method} {url.rsplit('/api/v4', 1)[-1]} {json.dumps(v)} → {r.status_code} {r.text[:300]}")
-            if r.ok:
-                return r.json()
-        except Exception as e:  # noqa: BLE001
-            log.append(f"{method} {url} {v} → {type(e).__name__}: {str(e)[:120]}")
-    return None
+GATE_LISTING = re.compile(r"launchpool project|(?:to list |initial listing)(?!.*(?:candydrop|hodler|airdrop))", re.I)  # 상장만 알리는 공지·런치풀(전용 API로 수집)
+GATE_STATE = {}  # 이번 실행의 게이트 보충 자료 상태 (자동 점검용)
+GATE_PART = re.compile(r"\n\[(?:중문 요약|공식 채널 \d\d-\d\d)\] ")
 
 
-def _gate_body(d) -> str:
-    for raw in walk(d):
-        if isinstance(raw, dict):
-            for k in ("content", "body", "html", "article_content", "detail"):
-                v = raw.get(k)
-                if isinstance(v, str) and len(v) > 300:
-                    return BeautifulSoup(v, "html.parser").get_text(" ", strip=True)[:20000]
-    return ""
-
-
-def _gate_ann_items(data):
-    out = []
+def _gate_ann_items(data, extra=None):
+    """공지 목록 → 이벤트 후보. 본문(body) = 영문 요약 + 중문 요약 + 공식 채널 글 (공지 번호로 합침)."""
+    import gate_channel as G
+    out, extra = [], extra or {}
     for raw in walk(data):
         if not isinstance(raw, dict):
             continue
@@ -920,21 +883,75 @@ def _gate_ann_items(data):
         aid = raw.get("id") or raw.get("article_id")
         url = raw.get("url") or raw.get("link") or (f"/announcements/article/{aid}" if aid else "")
         url = urllib.parse.urljoin("https://www.gate.com", url) if url else ""
-        if not t or not url or not isinstance(t, str) or re.search(r"launchpool project|to list |initial listing", t, re.I):
+        if not t or not url or not isinstance(t, str) or GATE_LISTING.search(t):
             continue
         ts = raw.get("release_time") or raw.get("publish_time") or raw.get("created_at") or raw.get("time") or ""
         posted = ms_to_date(int(ts) * (1000 if int(ts) < 10**11 else 1)) if str(ts).isdigit() else str(ts)[:10]
         it = item("gate", t, url, posted, src="공식 API (Gate 공지)")
         body = raw.get("content") or raw.get("body") or raw.get("brief") or raw.get("summary") or ""
-        if isinstance(body, str) and len(body) > 80:
-            it["body"] = (BeautifulSoup(body, "html.parser").get_text(" ", strip=True) if "<" in body else body.strip())[:20000]
+        body = (BeautifulSoup(body, "html.parser").get_text(" ", strip=True) if "<" in str(body) else str(body).strip())[:20000]
+        cn, posts = (extra.get("cn") or {}).get(str(aid)), (extra.get("posts") or {}).get(str(aid)) or []
+        if cn:
+            body += "\n[중문 요약] " + cn
+        for p in posts:
+            body += f"\n[공식 채널 {p['at'][5:10]}] " + re.sub(r"\s*\n\s*", " / ", p["text"])
+        if len(body) > 80:
+            it["body"] = body
+        per = next((x for x in map(G.period, posts) if x), None)
+        if per:
+            it["chan"] = per
         out.append(it)
     return out
 
 
+def _gate_list(lang: str, page: int) -> list:
+    """게이트 공식 공지 목록 (POST /ann/list_article, 키 불필요). 제목과 200자 요약까지만 준다."""
+    r = requests.post("https://api.gateio.ws/api/v4/ann/list_article", timeout=TIMEOUT, headers={**UA, "Accept": "application/json", "Content-Type": "application/json"},
+                      json={"page": str(page), "size": "50", "lang": lang, "pinned": 0})
+    r.raise_for_status()
+    return [a for a in walk(r.json()) if a.get("id") and a.get("title")]
+
+
+def _gate_extra(rows: list, errs: list) -> dict:
+    """공지 번호별 보충 자료 {cn: 중문 요약, posts: 공식 채널 글}. 한 번 붙은 글은 저장해 두어 접속이 끊겨도 내용이 바뀌지 않는다."""
+    import gate_channel as G
+    path = DATA / "gate_extra.json"
+    st = {"last": 0, "cn": {}, "posts": {}, "wait": [], **load_json(path, {})}
+    want = {str(a["id"]) for a in rows if is_event(a["title"]) and not GATE_LISTING.search(a["title"])}
+    try:
+        for page in (1, 2):
+            for a in _gate_list("cn", page):
+                if str(a["id"]) in want and len(a.get("brief") or "") > 20:
+                    st["cn"].setdefault(str(a["id"]), re.sub(r"\s+", " ", f"{a['title']} — {a['brief']}").strip())  # 중문 제목에만 있는 조건(당첨률·인원)도 있음
+            time.sleep(0.5)
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"중문 요약 {type(e).__name__}: {str(e)[:80]}")
+    try:
+        new = G.fetch(http_get, st["last"])
+        posts = [p for p in st["wait"] if not any(q["id"] == p["id"] for q in new)] + new
+        hit = G.match(posts, [{"id": a["id"], "title": a["title"], "posted": str(a.get("release_time") or "")[:10]} for a in rows if a.get("release_time")])
+        used = set()
+        for nid, ps in hit.items():
+            used |= {p["id"] for p in ps}
+            if nid in want:
+                st["posts"][nid] = G.keep(st["posts"].get(nid) or [], ps)
+        cut = (now_kst() - dt.timedelta(days=2)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+        st["wait"] = [p for p in posts if p["id"] not in used and p["at"] >= cut]  # 공지보다 글이 먼저 올라온 경우를 위해 이틀 보관
+        st["last"] = max([st["last"]] + [p["id"] for p in posts])
+        st["at"] = now_kst().isoformat(timespec="seconds")
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"공식 채널 {type(e).__name__}: {str(e)[:80]}")
+    floor = max([int(a["id"]) for a in rows] or [0]) - 900  # 오래된 공지 자료는 정리
+    for k in ("cn", "posts"):
+        st[k] = {i: v for i, v in st[k].items() if int(i) >= floor}
+    save_json(path, st)
+    GATE_STATE.update(channel_at=st.get("at", ""), linked=len(st["posts"]), errors=[x for x in errs if x.startswith(("중문", "공식 채널"))][:3])
+    return st
+
+
 def src_gate():
-    """게이트: 공식 API(api.gateio.ws) — 런치풀·캔디드롭·HODLer 에어드롭·공지 목록. 웹 공지 페이지는 봇 차단(403)."""
-    out, errs, log = [], [], []
+    """게이트: 공식 API(런치풀·공지 목록) + 공식 텔레그램 채널 글. 웹 공지 페이지는 프로그램 접속이 막혀 있어(403) 열지 않는다."""
+    out, errs = [], []
     dbg = os.environ.get("DEBUG_DIR")
     base = "https://api.gateio.ws/api/v4"
     # 1) 런치풀 (응답 구조 확인됨)
@@ -960,21 +977,22 @@ def src_gate():
             out.append(it)
     except Exception as e:  # noqa: BLE001
         errs.append(f"launchpool {type(e).__name__}: {str(e)[:90]}")
-    # 캔디드롭·HODLer 목록 API는 API 키(KEY·SIGN) 필요 확인(2026-12-17) → 공지 목록으로 대신 수집
-    # 3) 공지 목록 (POST /ann/list_article, 키 불필요) — 이벤트 키워드로 거름
-    data = _probe("POST", base + "/ann/list_article", [{"page": 1, "size": 50, "lang": "en"}, {"page": 1, "size": 50},
-                                                        {"page": 1, "limit": 50, "language": "en"}], log)
-    if data is not None:
-        ann = _gate_ann_items(data)
-        if not ann:
-            errs.append("ann: 항목 0")
-        out += ann
+    # 2) 공지 목록 100건 + 중문 요약 + 공식 텔레그램 채널 글. 셋 다 로그인·키·승인이 필요 없다.
+    #    (캔디드롭·HODLer 목록 API는 회원 키가 있어야 응답: 2026-12-24 "Missing required header: KEY" 재확인)
+    rows = []
+    for page in (1, 2):
+        try:
+            rows += _gate_list("en", page)
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"공지 {page}쪽 {type(e).__name__}: {str(e)[:90]}")
+            break
+    if rows:
+        out += _gate_ann_items(rows, _gate_extra(rows, errs))
     else:
-        errs.append("ann: 응답 없음")
+        errs.append("ann: 항목 0")
     if dbg:
         Path(dbg).mkdir(parents=True, exist_ok=True)
         (Path(dbg) / "gate-errors.txt").write_text("\n".join(errs), encoding="utf-8")
-        (Path(dbg) / "gate-probe.txt").write_text("\n".join(log), encoding="utf-8")
     if out:
         return out
     raise RuntimeError("Gate 실패 — " + " | ".join(errs)[:300])
@@ -1005,12 +1023,41 @@ def src_bithumb():
                 posted, raw = _d(*m.groups()), raw[:m.start()].strip()
             title = re.sub(r"^(?:수수료 이벤트|이벤트|신규서비스/이벤트)\s+", "", raw)
             title = re.sub(r"\s*NEW$", "", title)
-            out.append(item("bithumb", title, full, posted))
+            it = item("bithumb", title, full, posted)
+            it["api_event"] = True  # 빗썸이 '이벤트'로 분류한 글 (제목에 이벤트 낱말이 없어도 인정)
+            out.append(it)
     return out
 
 
 def src_coinone():
-    return anchors("https://coinone.co.kr/info/notice", r"/info/notice/\d+", "coinone", "https://coinone.co.kr")
+    """분류가 '이벤트'·'수수료 이벤트'인 글은 거래소가 이벤트로 정한 것이므로 제목 낱말 검사를 건너뛴다."""
+    items = anchors("https://coinone.co.kr/info/notice", r"/info/notice/\d+", "coinone", "https://coinone.co.kr")
+    for i in items:
+        if i.pop("label", "") in ("이벤트", "수수료 이벤트"):
+            i["api_event"] = True
+    return items
+
+
+def src_digitalx():
+    """디지털엑스(2026-09-16에 코빗에서 이름 변경) 공식 API: 최근 공지 20건, 키 불필요."""
+    r = http_get("https://api.digitalx.miraeasset.com/v2/notices").json()
+    rows = r.get("data") if isinstance(r, dict) else r
+    if not rows:
+        raise RuntimeError("디지털엑스 공지 API가 비어 있음")
+    return [item("korbit", a["title"], a["url"], ms_to_date(a.get("createdAt"))) for a in rows if a.get("title") and a.get("url")]
+
+
+def src_gopax():
+    """고팍스 공식 API: 이벤트로 분류된 공지(type=3)만, 본문 포함, 키 불필요."""
+    out = []
+    for a in http_get("https://api.gopax.co.kr/notices", params={"limit": 20, "page": 0, "type": 3}).json():
+        if not a.get("title") or not a.get("id"):
+            continue
+        it = item("gopax", re.sub(r"^\[이벤트\]\s*", "", a["title"]), f"https://www.gopax.co.kr/notice/{a['id']}", str(a.get("createdAt") or "")[:10] or "2000-01-01")
+        it["body"] = BeautifulSoup(a.get("content") or "", "html.parser").get_text(" ", strip=True)[:20000]
+        it["api_event"] = True
+        out.append(it)
+    return out
 
 
 def src_upbit():  # 업비트 웹 내부 API — 해외 서버 차단 가능성 높음
@@ -1054,21 +1101,21 @@ def src_okx():  # 공식 공지 API: 공지 종류 목록을 먼저 받아 이�
     raise RuntimeError("OKX 공지 API 실패 — " + " | ".join(errs)[:300])
 
 
-NEWS_QUERIES = [("upbit", "업비트"), ("bithumb", "빗썸"), ("coinone", "코인원"), ("korbit", "코빗"), ("gopax", "고팍스")]
+NEWS_QUERIES = [("upbit", ["업비트"]), ("bithumb", ["빗썸"]), ("coinone", ["코인원"]), ("korbit", ["디지털엑스", "코빗"]), ("gopax", ["고팍스"])]
 
 
 def src_news():
     """국내 거래소 이벤트 보도 (Google 뉴스 RSS). 거래소명+이벤트 단어가 제목에 모두 있어야 채택."""
     out = []
-    for ex, name in NEWS_QUERIES:
+    for ex, names in NEWS_QUERIES:
         time.sleep(3)  # 뉴스 검색 과다 요청(429) 방지
-        q = urllib.parse.quote(f"{name} 이벤트 when:7d")
+        q = urllib.parse.quote(f"{names[0]} 이벤트 when:7d")
         r = http_get(f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko")
         soup = BeautifulSoup(r.text, "xml")
         for it in soup.find_all("item")[:15]:
             title = (it.title.get_text() if it.title else "").rsplit(" - ", 1)[0]
             strong = ("이벤트", "에어드랍", "에어드롭", "프로모션", "경품", "페이백", "랭킹전", "리워드", "캐시백", "증정")
-            if name not in title or not is_event(title) or not any(w in title for w in strong):
+            if not any(n in title for n in names) or not is_event(title) or not any(w in title for w in strong):
                 continue
             link = it.link.get_text() if it.link else ""
             pub = it.pubDate.get_text() if it.pubDate else ""
@@ -1083,7 +1130,7 @@ def src_news():
 
 SOURCES = {
     "binance": src_binance, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bybit_splash": src_bybit_splash, "bybit_puzzle": src_bybit_puzzle, "bitget": src_bitget, "bitget_promo": src_bitget_promo, "gate": src_gate, "okx": src_okx,
-    "upbit": src_upbit, "bithumb": src_bithumb, "coinone": src_coinone, "news": src_news,
+    "upbit": src_upbit, "bithumb": src_bithumb, "coinone": src_coinone, "digitalx": src_digitalx, "gopax": src_gopax, "news": src_news,
 }
 
 
@@ -1170,6 +1217,25 @@ def note_text(title: str, text: str, n: int = 3000) -> str:
     return t[:n] + (" …(뒤쪽 조건) " + " / ".join(keep) if keep else "")
 
 
+def note_key(title: str, text: str) -> str:
+    t = note_text(title, text) if text else ""
+    return hashlib.md5(re.sub(r"[\W_]+", "", t.lower()).encode()).hexdigest()[:10] if len(t) >= 60 else ""
+
+
+def gate_source(ev: dict, brief: str) -> None:
+    """게이트 공지: 처음엔 요약뿐이다가 나중에 중문 요약·채널 글이 붙는다. 앞 단계에서 쓴 정리본도 '보충 대기'로 계속 보여 주도록 지문을 남긴다."""
+    cuts = [m.start() for m in GATE_PART.finditer(brief)]
+    ev["nkey_prev"] = [k for k in (note_key(ev.get("title", ""), brief[:c]) for c in cuts) if k]
+    ev["bkey"] = hashlib.md5(brief.encode()).hexdigest()[:10]
+
+
+def gate_period(ev: dict, chan: dict | None) -> None:
+    """요약에 기간이 없으면 공식 채널 글에 적힌 기간을 쓴다."""
+    if chan and not ev.get("end"):
+        ev.update(start=chan.get("start") or ev.get("start") or "", end=chan["end"], period_kst=chan["period_kst"], period_basis="게이트 공식 채널 글")
+        ev.pop("ongoing", None)
+
+
 def set_note_source(ev: dict, text: str) -> None:
     """이 이벤트를 정리할 때 쓸 원문 발췌와 그 지문(key)을 남긴다. 정리본이 이미 있으면 발췌는 저장하지 않는다."""
     t = note_text(ev.get("title", ""), text) if text else ""
@@ -1195,7 +1261,7 @@ def needs_note(e: dict) -> bool:
     return not (e.get("curated") or e.get("api_strategy") or (e.get("strategy") or {}).get("ai")) and bool(e.get("nkey"))
 
 
-OFFICIAL = re.compile(r"^https://(?:www\.)?(?:upbit\.com|binance\.com|announcements\.bybit\.com|coinone\.co\.kr|feed\.bithumb\.com|bitget\.com|okx\.com)/")
+OFFICIAL = re.compile(r"^https://(?:www\.)?(?:upbit\.com|binance\.com|announcements\.bybit\.com|digitalx\.miraeasset\.com|coinone\.co\.kr|feed\.bithumb\.com|bitget\.com|okx\.com)/")
 
 
 def check_curated(events: list, fetch_detail, limit: int = 6) -> None:
@@ -1243,10 +1309,12 @@ def apply_notes(events: list) -> None:
         if not needs_note(e):
             continue
         n = notes.get(e["id"])
-        if not n or n.get("key") != e["nkey"]:
+        more = bool(n) and n.get("key") != e["nkey"] and n.get("key") in (e.get("nkey_prev") or [])  # 원문에 내용이 더 붙음: 기존 정리본을 보여 주면서 다시 정리 대기
+        if not n or (n.get("key") != e["nkey"] and not more):
             st["note"] = "wait"
             continue
-        e.pop("ntext", None)
+        if not more:
+            e.pop("ntext", None)
         e["title_ko"], e["reward"], e["eligibility"], e["how"] = n["title"], n["reward"], n["who"], n["how"]
         if n.get("period") and not e.get("end"):  # 규칙이 못 읽은 기간을 원문을 읽고 채움
             a, b = n["period"].split(" ~ ")
@@ -1257,7 +1325,7 @@ def apply_notes(events: list) -> None:
         must = bool(n.get("must"))
         e["strategy"] = {"verdict": "강력추천" if must else n["verdict"], "must": must, "summary": n["summary"], "steps": [x.strip() for x in re.split(r"\s*→\s*|\s*\|\s*", n["how"]) if x.strip()],
                          "capital": n["capital"], "reasons": n["why"],
-                         "risks": n["risks"] + (["해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"] if e.get("ex") in AZ.FOREIGN and n["verdict"] != "비추천" else []), "auto": False, "rule": False, "note": "ok",
+                         "risks": n["risks"] + (["해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"] if e.get("ex") in AZ.FOREIGN and n["verdict"] != "비추천" else []), "auto": False, "rule": False, "note": "more" if more else "ok",
                          "v": st.get("v"), "at": n.get("at", "")}
 
 
@@ -1282,9 +1350,9 @@ def write_fetch_queue(events: list) -> None:
     today = today_str()
     tko = load_json(DATA / "titles_ko.json", {})
     live = [e for e in events if not e.get("curated") and not (e.get("end") and e["end"] < today)]
-    wait = [e for e in live if (e.get("strategy") or {}).get("note") == "wait" and e.get("ntext") and not over_soon(e)]
+    wait = [e for e in live if (e.get("strategy") or {}).get("note") in ("wait", "more") and e.get("ntext") and not over_soon(e)]
     order = {"강력추천": 0, "추천": 1}
-    wait.sort(key=lambda e: (order.get(e["strategy"].get("verdict"), 2), e.get("addedAt") or ""))
+    wait.sort(key=lambda e: (e["strategy"]["note"] == "more", order.get(e["strategy"].get("verdict"), 2), e.get("addedAt") or ""))
     ids = {e["id"] for e in wait}
     need_title = [e for e in live if e["id"] not in ids and not re.search(r"[가-힣]", e.get("title_ko") or e.get("title", "")) and e.get("url") not in tko]
     save_json(QUEUE_FILE, {"at": now_kst().isoformat(timespec="seconds"),
@@ -1323,12 +1391,21 @@ def dedupe_news(events: list) -> None:
 
 
 COIN_PROGRAM = re.compile(r"^(launchpool|token splash|puzzle hunt):\s*(\S+)", re.I)
+ROUND = re.compile(r"(?:phase|round|season|episode|ep|part|vol|week|month|edition|day|candydrop|시즌|제|#)[\s.#]*(\d{1,4})(?![\d,.%])|(?<![\d,.])(\d{1,4})(?:st|nd|rd|th|기|회차|차|탄)(?![a-z가-힣])", re.I)
+
+
+def rounds(t: str) -> set:
+    """제목에 적힌 회차 번호 (Phase 11, 10기, Week 2, #3, 197th …)."""
+    return {int(x) for m in ROUND.finditer(t or "") for x in m.groups() if x}
 
 
 def title_sim(a: str, b: str) -> float:
     ca, cb = COIN_PROGRAM.match(a or ""), COIN_PROGRAM.match(b or "")
     if ca and cb and (ca[1].lower(), ca[2]) != (cb[1].lower(), cb[2]):
         return 0.0  # 같은 프로그램이라도 코인이 다르면 다른 이벤트
+    ra, rb = rounds(a), rounds(b)
+    if ra and rb and not ra & rb:
+        return 0.0  # 회차가 다르면 다른 이벤트 (이율 100% 같은 숫자가 겹쳐도)
     x, y = _tokens(a), _tokens(b)
     # 회차·시즌 번호가 서로 다르면 다른 이벤트 (예: 시즌16 vs 시즌17, Episode 21 vs 22)
     nx = {w for w in x if w.isdigit() and len(w) <= 4 and not w.startswith("20")}
@@ -1354,15 +1431,33 @@ def url_key(u: str) -> str:
     return p.netloc.split(".")[-2] + ":" + key if p.netloc.count(".") >= 1 else key
 
 
+def base_title(t: str) -> str:
+    """회차 번호를 뺀 제목."""
+    return re.sub(r"[\W_]+", "", ROUND.sub(" ", t or "").lower())
+
+
+def stale(e: dict) -> bool:
+    """종료일을 모르는 이벤트를 언제까지 둘지. 게이트 공지는 기간이 공개되지 않는 경우가 있어 더 짧게 둔다."""
+    if e.get("end"):
+        return False
+    ago = lambda d: (now_kst() - dt.timedelta(days=d)).strftime("%Y-%m-%d")
+    if e.get("ongoing") and (e.get("seen") or "") >= ago(10):
+        return False  # '별도 공지 시까지'이고 거래소 목록에 아직 있음
+    if e.get("src") == "공식 API (Gate 공지)" and not e.get("ongoing"):
+        h = re.search(r"\b(\d{2,3})[- ]hour", e.get("title", ""), re.I)
+        return e.get("posted", "9999") < ago(int(h[1]) // 24 + 2 if h else GATE_NO_PERIOD_DAYS)
+    return e.get("posted", "9999") < ago(NEW_WINDOW_DAYS)
+
+
 def norm_title(t: str) -> str:
-    return re.sub(r"[\W_]+", "", t.lower())[:40]
+    """같은 제목인지 비교용. 앞부분만 비교하면 뒤에 회차가 적힌 새 이벤트를 놓치므로 전체를 쓴다."""
+    return re.sub(r"[\W_]+", "", t.lower())[:300]
 
 
 def collect(sources=SOURCES, fetch_detail=detail_text):
     events = load_json(EVENTS_FILE, [])
     # 기존 자동 수집분도 현재 필터로 다시 거름 (수동 정리본은 유지)
-    events = [e for e in events if e.get("curated") or ((is_event(e["title"]) or (e.get("api_ok") and not any(w in e["title"].lower() for w in HARD_EXCLUDE))) and not (
-        not e.get("end") and e.get("posted", "9999") < (now_kst() - dt.timedelta(days=45)).strftime("%Y-%m-%d")))]
+    events = [e for e in events if e.get("curated") or ((is_event(e["title"]) or (e.get("api_ok") and not any(w in e["title"].lower() for w in HARD_EXCLUDE))) and not stale(e))]
     for e in events:  # 게이트 공지 상대주소 저장분 보정
         if e.get("url", "").startswith("/"):
             e["url"] = urllib.parse.urljoin("https://www.gate.com", e["url"])
@@ -1377,9 +1472,11 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         by_url[e.get("url")] = e
         by_url.setdefault(url_key(e.get("url")), e)
     titles = {(e["ex"], norm_title(e["title"])) for e in events}
-    skip = load_json(SKIP_FILE, {})
+    skip = {k: v for k, v in load_json(SKIP_FILE, {}).items() if not re.search(r"이미 종료 v\d+$", v) or v.endswith(f"v{AZ.VERSION}")}  # 기간 규칙이 바뀌면 '이미 종료' 판정은 다시
     status = {"lastRun": now_kst().isoformat(timespec="seconds"), "runner": os.environ.get("RUNNER", "github"), "sources": {}}
-    fresh = []
+    fresh, late = [], []
+    today = today_str()
+    old_cutoff = (now_kst() - dt.timedelta(days=OLD_WINDOW_DAYS)).strftime("%Y-%m-%d")
     cutoff = (now_kst() - dt.timedelta(days=NEW_WINDOW_DAYS)).strftime("%Y-%m-%d")
 
     prev_status = load_json(STATUS_FILE, {})
@@ -1418,13 +1515,16 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             key = (i["ex"], norm_title(i["title"]))
             old = by_url.get(i["url"]) or by_url.get(url_key(i["url"]))
             if old:  # 기존 항목: 비어 있던 기간만 채움
+                if not old.get("curated"):
+                    old["seen"] = today  # 거래소 목록에 아직 올라 있음
                 for k in ("start", "end", "period"):
                     if i.get(k) and not old.get(k):
                         old[k] = i[k]
                 if i.get("api_ok"):
                     old["api_ok"] = True
-                if i.get("body") and not old.get("curated"):
-                    old["brief"] = i["body"][:600]
+                if i.get("body") and not old.get("curated") and old.get("src") == "공식 API (Gate 공지)":
+                    old["brief"] = i["body"][:4000]
+                    gate_period(old, i.get("chan"))
                 if i.get("api_detail") and not old.get("curated"):  # 공식 API 값은 매번 최신으로 (연장·시각·풀 현황)
                     for k in ("title", "start", "end", "period_kst", "period_basis", "reward", "eligibility", "how", "summary", "detail", "api_strategy"):
                         if i.get(k):
@@ -1435,7 +1535,12 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             if i.get("api_event") and i.get("src", "").startswith("공식 API (Bybit") and any(
                     e["ex"] == i["ex"] and title_sim(e["title"], i["title"]) >= 0.6 for e in events):
                 continue
-            if key in titles or i["posted"] < cutoff or (i.get("end") and i["end"] < now_kst().strftime("%Y-%m-%d")):
+            if key in titles or (i.get("end") and i["end"] < today):
+                continue
+            if i["posted"] < cutoff and not i.get("end"):  # 오래된 공지: 본문을 한 번만 읽어 아직 진행 중인지 확인 (연장된 이벤트·상시 혜택)
+                if i["posted"] >= old_cutoff and i.get("src") == "공식 공지":
+                    titles.add(key)
+                    late.append(i)
                 continue
             titles.add(key)
             fresh.append(i)
@@ -1445,10 +1550,17 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         cat = classify(i["title"])
         ev = {"summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": [],
               **i, "id": ev_id(i["ex"], i["url"]), "cat": i.get("cat") or cat, "addedAt": now_kst().isoformat(timespec="seconds")}
-        text = ev.pop("body", "")
+        text, chan = ev.pop("body", ""), ev.pop("chan", None)
         if text and ev["src"] == "공식 API (Gate 공지)":
-            ev["brief"] = text[:600]
-        if text:  # 목록 API가 본문까지 준 경우 (게이트 공지 등) — 웹 페이지를 다시 읽지 않음
+            text = ev["brief"] = text[:4000]
+            first = text[:(GATE_PART.search(text) or re.search(r"$", text)).start()]
+            fill_period(ev, first)
+            gate_period(ev, chan)
+            fill_fields(ev, first)
+            ev["reward"] = AZ.reward_of(ev["title"], text) or ev.get("reward", "")
+            gate_source(ev, text)
+            debug_dump(ev, text)
+        elif text:  # 목록 API가 본문까지 준 경우 (고팍스) — 웹 페이지를 다시 읽지 않음
             fill_period(ev, text)
             fill_fields(ev, text)
             debug_dump(ev, text)
@@ -1479,11 +1591,39 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                         ev[k] = ai[k]
                 if isinstance(ai.get("strategy"), dict):
                     ev["strategy"] = {**ai["strategy"], "auto": False, "ai": True, "at": now_kst().strftime("%Y-%m-%d %H:%M")}
-        if ev.get("end") and ev["end"] < now_kst().strftime("%Y-%m-%d"):
-            continue  # 이미 끝난 공지는 새로 올리지 않음
+        if ev.get("end") and ev["end"] < today:  # 이미 끝난 공지는 새로 올리지 않고, 매번 다시 읽지 않도록 기록
+            skip[url_key(ev["url"])] = f"{today} 이미 종료 v{AZ.VERSION}"
+            continue
+        if ev.get("end") and any(e["ex"] == ev["ex"] and e.get("end") == ev["end"] and e.get("start") == ev.get("start") and e["url"] != ev["url"]
+                                 and base_title(e["title"]) == base_title(ev["title"]) for e in events):
+            skip[url_key(ev["url"])] = f"{today} 같은 캠페인의 다른 회차 공지 (기간 같음)"
+            continue
         if not ev["summary"]:
             ev["summary"] = "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요."
         events.append(ev)
+
+    for i in late[:MAX_OLD_CHECK]:
+        if detail_budget <= 0:
+            break
+        ev = {"summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": [],
+              **i, "id": ev_id(i["ex"], i["url"]), "cat": classify(i["title"]), "addedAt": now_kst().isoformat(timespec="seconds"), "seen": today}
+        text = ev.pop("body", "")
+        try:
+            if not text:
+                detail_budget -= 1
+                text = fetch_detail(ev["url"], ev["ex"])
+                time.sleep(1)
+            fill_period(ev, text)
+            fill_fields(ev, text)
+        except Exception as e:  # noqa: BLE001
+            print(f"  오래된 공지 확인 실패 {ev['url']}: {e}", file=sys.stderr)
+            continue
+        if (ev.get("end") or "") >= today or (ev.get("ongoing") and not ev.get("end")):
+            debug_dump(ev, text)
+            ev["strategy"] = analyze(ev, text)
+            events.append(ev)
+        else:
+            skip[url_key(ev["url"])] = f"{today} 이미 종료 v{AZ.VERSION}" if ev.get("end") else f"{today} 오래된 공지 — 진행 중인지 확인 안 됨"
 
     today_kst = now_kst().strftime("%Y-%m-%d")
     known_bodies = load_json(BODIES_FILE, {})
@@ -1495,9 +1635,11 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             brief = ""
             if ev.get("src") == "공식 API (Gate 공지)":  # 게이트 공지는 목록 요약(200자 안팎)이 유일한 원문
                 brief = ev.get("brief") or ("" if (ev.get("summary") or "").startswith("자동 수집된 공지") else ev.get("summary") or "")
-            if ev.get("api_strategy") or (ev.get("strategy") or {}).get("v") != AZ.VERSION or (brief and not ev.get("nkey")):
-                if (ev.get("strategy") or {}).get("v") != AZ.VERSION and brief and ev.get("url") not in known_bodies:
+            grown = bool(brief) and ev.get("bkey") != hashlib.md5(brief.encode()).hexdigest()[:10] and ev.get("url") not in known_bodies  # 중문 요약·채널 글이 새로 붙음
+            if ev.get("api_strategy") or (ev.get("strategy") or {}).get("v") != AZ.VERSION or (brief and not ev.get("nkey")) or grown:
+                if brief and ev.get("url") not in known_bodies:
                     ev["reward"] = AZ.reward_of(ev["title"], brief)
+                    gate_source(ev, brief)
                 ev["strategy"] = analyze(ev, brief)
             continue
         if ev.get("end") and ev["end"] < today_kst:
@@ -1577,7 +1719,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             if r.get("must"):
                 e["strategy"]["verdict"] = "강력추천"
                 e["strategy"]["reasons"] = r["reasons"][:1] + (e["strategy"].get("reasons") or [])[:3]
-        if e.get("src") == "공식 API (Gate 공지)" and re.search(r"launchpool project|to list |initial listing", e.get("title", ""), re.I):
+        if e.get("src") == "공식 API (Gate 공지)" and GATE_LISTING.search(e.get("title", "")):
             e["excluded"] = "게이트 런치풀은 전용 API로 수집"
 
     # 수동 정리본과 같은 이벤트(제목 유사)는 자동 수집분을 지우고, 수동본에 없는 기간만 채움
@@ -1587,6 +1729,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 continue
             if c.get("end") and a.get("end") and abs((dt.date.fromisoformat(c["end"]) - dt.date.fromisoformat(a["end"])).days) > 1:
                 continue  # 종료일이 다르면 다른 회차
+            if c.get("end") and (a.get("posted") or "") > c["end"]:
+                continue  # 끝난 뒤에 올라온 공지는 다음 회차
             for k in ("start", "end", "period_kst", "period_basis"):
                 if a.get(k) and not c.get(k):
                     c[k] = a[k]
@@ -1617,6 +1761,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         status["ollama"] = f"없음: {type(e).__name__}"
     status["added"] = len(fresh)
     status["total"] = len(events)
+    status["gate"] = dict(GATE_STATE)
     try:  # 자동 점검: 겉으로 성공했지만 내용이 틀린 경우를 잡아 상태에 남김
         import audit
         status["audit"] = audit.run(events, status, load_json(QUEUE_FILE, {}), now_kst().isoformat(timespec="seconds"))
@@ -1628,7 +1773,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
 
 
 # ─────────────────────────────── 텔레그램 알림 ───────────────────────────────
-EX_KO = {"upbit": "업비트", "bithumb": "빗썸", "coinone": "코인원", "korbit": "코빗", "gopax": "고팍스", "binance": "바이낸스",
+EX_KO = {"upbit": "업비트", "bithumb": "빗썸", "coinone": "코인원", "korbit": "디지털엑스", "gopax": "고팍스", "binance": "바이낸스",
          "bybit": "바이빗", "okx": "OKX", "bitget": "비트겟", "gate": "게이트"}
 
 
@@ -1706,9 +1851,3 @@ if __name__ == "__main__":
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)
-    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR"):  # 임시: 게이트 공식 무인증 경로 확인 (확인 뒤 제거)
-        try:
-            import gate_probe
-            gate_probe.run(os.environ["DEBUG_DIR"])
-        except Exception as e:  # noqa: BLE001
-            print(f"[gate_probe] {type(e).__name__}: {e}", file=sys.stderr)
