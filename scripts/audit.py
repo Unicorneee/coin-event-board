@@ -92,10 +92,14 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     if late:
         issues.append(f"원문 정리가 하루 넘게 밀림 {len(late)}건: {(late[0].get('title_ko') or late[0]['title'])[:30]} 등")
 
-    # 5-0) 예약 작업이 승인 창을 띄웠거나 웹페이지를 열었는지 (둘 다 0회여야 정상)
+    # 5-0) 예약 작업이 승인 창을 띄웠거나, 허락된 게이트 공지 말고 다른 웹페이지를 열었는지 (둘 다 0회여야 정상)
     rd = status.get("reader") or {}
     if rd.get("ask") or rd.get("web"):
-        issues.append(f"공지 정리 중 승인 요청 {rd.get('ask', 0)}회·웹 열람 {rd.get('web', 0)}회 ({rd['at'][5:16].replace('T', ' ')})")
+        issues.append(f"공지 정리 중 승인 요청·거부 {rd.get('ask', 0)}회·정해진 곳 밖의 웹 열람 {rd.get('web', 0)}회 ({rd['at'][5:16].replace('T', ' ')})")
+    # 5-0-1) 기간을 하루 넘게 모르는 진행 중 이벤트 (하루 두 번 정리 때 채워져야 함)
+    dark = [e for e in auto if not (e.get("end") or e.get("ongoing")) and (e.get("addedAt") or now) < _hours_ago(now, 30)]
+    if dark:
+        issues.append(f"기간을 하루 넘게 모르는 이벤트 {len(dark)}건: {(dark[0].get('title_ko') or dark[0]['title'])[:30]}{' 등' if len(dark) > 1 else ''}")
 
     # 5-1) 직접 정리한 이벤트가 원문과 달라졌는지
     issues += [f"직접 정리본 확인 필요 — {e['check']}: {(e.get('title_ko') or e['title'])[:30]}" for e in live if e.get("curated") and e.get("check") not in (None, "", "ok")]

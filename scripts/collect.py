@@ -118,7 +118,7 @@ HARD_EXCLUDE = ["wealth radar", "share consolidation", "strategy series"]  # 프
 
 
 def reader_run(line: str | None = None) -> dict:
-    """마지막 '공지 정리' 실행 기록. 예약 작업이 커밋 제목에 남긴 건수·웹 열람·승인 요청 횟수를 읽는다(기록이 없으면 그 값은 뺌)."""
+    """마지막 '공지 정리' 실행 기록. 예약 작업이 커밋 제목에 남긴 건수·게이트 본문·그 밖의 웹 열람·승인 요청 횟수를 읽는다(기록이 없으면 그 값은 뺌)."""
     if line is None:
         try:
             line = subprocess.run(["git", "log", "-1", "--grep=^data(claude)", "--format=%cI|%s"], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
@@ -129,7 +129,7 @@ def reader_run(line: str | None = None) -> dict:
         out = {"at": dt.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(KST).isoformat(timespec="seconds")}
     except ValueError:
         return {}
-    for key, pat in (("n", r"정리 (\d+)건"), ("web", r"웹 (\d+)회"), ("ask", r"승인 (\d+)회")):
+    for key, pat in (("n", r"정리 (\d+)건"), ("gate", r"게이트 본문 (\d+)건"), ("web", r"웹 (\d+)회"), ("ask", r"승인 (\d+)회")):
         m = re.search(pat, text)
         if m:
             out[key] = int(m[1])
@@ -1342,27 +1342,7 @@ def _tokens(t: str) -> set:
 QUEUE_FILE = DATA / "fetch_queue.json"  # Claude 예약 작업이 처리할 목록 (수집기가 매번 다시 만듦)
 
 
-def note_text(title: str, text: str, n: int = 3000) -> str:
-    """정리용 원문 발췌: 상투적인 약관은 빼고, 뒤쪽에 있는 대상 제한 문장은 끝에 덧붙인다."""
-    t = re.sub(r"\s+", " ", AZ.clean_body(text, title)).strip()
-    t = re.sub(r"(?:Disclaimer: )?This is a general announcement.{0,260}?Terms and conditions apply\.|Fellow Binancians,|Disclaimer: This is not available for users in the EEA\.", " ", t)
-    i = t.find("Listing Billboard")  # 바이빗 상단 메뉴
-    if 0 <= i < 1500:
-        t = t[i + len("Listing Billboard"):]
-    m = re.search(r"Terms (?:&|and) Conditions:? These terms|For More Information:|Risk Warning and Disclaimer", t)
-    if m and m.start() > 500:
-        t, tail = t[:m.start()], t[m.start():]
-    else:
-        tail = t[n:]
-    t = re.sub(r"\s+", " ", t).strip()
-    tail = (t[n:] + " " + tail) if len(t) > n else tail
-    keep = [x.strip()[:260] for x in re.split(r"(?<=[.!?])\s+", tail) if re.search(r"South Korea|Korea \(South|한국 거주|only (?:for |open to )?new users|new users who|selected users|not eligible|신규 (?:회원|고객)", x)][:3]
-    return t[:n] + (" …(뒤쪽 조건) " + " / ".join(keep) if keep else "")
-
-
-def note_key(title: str, text: str) -> str:
-    t = note_text(title, text) if text else ""
-    return hashlib.md5(re.sub(r"[\W_]+", "", t.lower()).encode()).hexdigest()[:10] if len(t) >= 60 else ""
+note_text, note_key = AZ.note_text, AZ.note_key
 
 
 def gate_source(ev: dict, brief: str) -> None:
@@ -1386,7 +1366,8 @@ def set_note_source(ev: dict, text: str) -> None:
     if rd:
         ev["reg_end"] = rd.isoformat()
     if len(t) >= 60:
-        ev["nkey"] = hashlib.md5(re.sub(r"[\W_]+", "", t.lower()).encode()).hexdigest()[:10]
+        if not AZ.same_source(ev.get("title", ""), text, ev.get("nkey") or ""):  # 띄어쓰기만 바뀐 경우에는 이전 지문을 그대로 둠
+            ev["nkey"] = note_key(ev.get("title", ""), text)
         ev["ntext"] = t
 
 
@@ -1495,9 +1476,7 @@ def over_soon(e: dict, hours: int = 3) -> bool:
     return dt.datetime.strptime(m[1], "%Y-%m-%d %H:%M").replace(tzinfo=KST) < now_kst() + dt.timedelta(hours=hours)
 
 
-def strip_links(t: str) -> str:
-    """발췌에서 페이지 주소를 뺀다 — 정리 작업이 주소를 열면 승인 창이 뜨므로, 아예 열 주소가 없게 한다."""
-    return re.sub(r"\s*(?:https?://|www\.|(?:gate|bybit|bitget|okx|binance)\.com/|t\.me/)[^\s)\]]*", "", t)
+strip_links = AZ.strip_links
 
 
 def write_fetch_queue(events: list) -> None:
@@ -1514,6 +1493,21 @@ def write_fetch_queue(events: list) -> None:
                            "notes": [{"id": e["id"], "key": e["nkey"], "title": e["title"], "ex": e["ex"], "cat": e.get("cat"),
                                       "period": e.get("period_kst") or e.get("period") or "", "text": strip_links(e["ntext"])} for e in wait[:40]],
                            "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]]})
+
+
+GATE_NEED_FILE = DATA / "gate_need.json"  # 본문을 아직 못 읽은 게이트 공지 번호 (docs/gate.html이 이 목록으로 링크를 만든다)
+
+
+def gate_need(events: list, limit: int = 12) -> list:
+    """게이트는 공지 목록 API가 200자 요약만 주므로, 본문(기간·조건)은 공지 정리 작업이 따로 읽어 fetched_bodies.json에 넣는다.
+    아직 본문이 없는 진행 중 공지 번호 — 기간조차 모르는 것 먼저, 그다음 새 공지부터."""
+    bodies, today, out = load_json(BODIES_FILE, {}), today_str(), []
+    for e in events:
+        m = re.search(r"/announcements/article/(\d+)$", e.get("url") or "")
+        if not m or e.get("src") != "공식 API (Gate 공지)" or e.get("curated") or e.get("excluded") or e["url"] in bodies or (e.get("end") and e["end"] < today) or over_soon(e):
+            continue
+        out.append((bool(e.get("end") or e.get("ongoing")), -int(m[1])))
+    return [-n for _, n in sorted(out)][:limit]
 
 
 NEWS_STOP = set("이벤트 이벤트를 기념 기념해 진행 진행한다 실시 실시한다 규모 상당 지급 지급한다 고객 회원 이용자 신규 거래 혜택 오픈 출시 개최 개최한다 제공 제공한다 최대 총상금 상금 수수료 무료 리워드 보상 참여 대상 "
@@ -1949,6 +1943,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     apply_notes(events)
     close_registration(events)  # 정리본을 반영한 뒤에도 신청 마감이 우선
     write_fetch_queue(events)  # 제외 처리 뒤에 만들어야 제외된 공지가 대기열에 안 들어감
+    need = gate_need(events)
+    save_json(GATE_NEED_FILE, need)
     events.sort(key=lambda e: (e.get("end") or "9999", e.get("posted") or ""))
     try:
         status["logos"] = ensure_logos()
@@ -1961,7 +1957,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         status["ollama"] = f"없음: {type(e).__name__}"
     status["added"] = len(fresh)
     status["total"] = len(events)
-    status["gate"] = dict(GATE_STATE)
+    status["gate"] = {**GATE_STATE, "need": len(need)}
     status["reader"] = reader_run()
     try:  # 자동 점검: 겉으로 성공했지만 내용이 틀린 경우를 잡아 상태에 남김
         import audit
@@ -2052,9 +2048,3 @@ if __name__ == "__main__":
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)
-    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR") and not Path(os.environ["DEBUG_DIR"], "period-probe.json").exists():  # 임시: 1회 확인
-        try:
-            import period_probe
-            period_probe.main()
-        except Exception as e:  # noqa: BLE001
-            Path(os.environ["DEBUG_DIR"], "period-probe.json").write_text(json.dumps([["error", type(e).__name__, str(e)[:300], 0, ""]]), encoding="utf-8")

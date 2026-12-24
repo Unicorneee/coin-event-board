@@ -1,9 +1,11 @@
 """공지 정리(notes) — Claude가 공지 원문을 읽고 쓴 한국어 요약·전략을 '검사한 뒤에만' 저장한다.
 
 규칙(정규식)만으로는 영문 공지의 조건을 자주 잘못 읽어서, 규칙 결과는 '초안'으로만 쓰고
-원문을 직접 읽은 정리본(notes.json)이 있으면 그것을 화면에 보여 준다. 웹 페이지는 열지 않는다
-(원문은 수집기가 fetch_queue.json 에 담아 둔 발췌를 쓴다).
+원문을 직접 읽은 정리본(notes.json)이 있으면 그것을 화면에 보여 준다. 원문은 수집기가 fetch_queue.json 에 담아 둔
+발췌를 쓴다. 게이트만 공개 목록에 200자 요약뿐이라, 공지 본문의 사실만 옮긴 요점(body)을 먼저 저장한다.
 
+  python3 scripts/notes.py gate            본문을 아직 못 읽은 게이트 공지 번호를 출력 (docs/gate.html 목록과 같음)
+  python3 scripts/notes.py body 파일.json  읽어 온 게이트 공지 본문 요점을 검사해 docs/data/fetched_bodies.json에 저장하고 대기열에 넣음
   python3 scripts/notes.py next [개수]     정리할 공지와 원문 발췌를 출력
   python3 scripts/notes.py save 파일.json  검사 후 docs/data/notes.json 에 저장 (문제 있는 항목은 이유를 출력하고 저장하지 않음)
 
@@ -20,6 +22,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import analyze as AZ  # noqa: E402
 from analyze import KOREA_OUT  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[1] / "docs" / "data"
@@ -152,6 +155,62 @@ def queue() -> list:
     return load("fetch_queue.json", {}).get("notes", [])
 
 
+GATE_URL = "https://www.gate.com/announcements/article/%s"
+BODY_PARTS = ("Period:", "Who:", "What to do:", "Rewards:", "Notes:")
+
+
+def gate_need() -> list:
+    """[(번호, 이벤트)] — 수집기가 뽑아 둔 목록에서 이미 저장한 것을 뺀다."""
+    ev, have = {e.get("url"): e for e in load("events.json", [])}, load("fetched_bodies.json", {})
+    return [(n, ev[GATE_URL % n]) for n in load("gate_need.json", []) if GATE_URL % n in ev and GATE_URL % n not in have]
+
+
+def check_body(e: dict, text: str) -> list:
+    """게이트 공지 본문 요점 1건 검사 → 문제 목록. 다른 공지와 섞이거나 기간을 잘못 옮긴 것을 잡는다."""
+    if not isinstance(text, str) or not 200 <= len(text) <= 1900:
+        return ["200~1,900자"]
+    p = [f"'{h}' 줄 없음" for h in BODY_PARTS if not any(x.startswith(h) for x in text.split("\n"))]
+    if not text.startswith("Period:"):
+        p.append("첫 줄은 Period:")
+    if re.search(r"https?://|www\.", text):
+        p.append("주소는 넣지 않는다")
+    t = AZ.extract_times(text.split("\n")[0])
+    if re.match(r"Period: .{6,40} to not stated", text):  # 공지에 종료일이 아예 없는 경우 (앱에는 '상시'로 표시)
+        t = None
+    elif not t:
+        p.append("기간 줄 형식: 'Period: December 24, 2026, 08:00 UTC to January 7, 2027, 08:00 UTC' (공지가 UTC+8이면 두 곳 모두 UTC+8)")
+    elif e.get("posted"):
+        d = dt.date.fromisoformat(e["posted"][:10])
+        if not (d - dt.timedelta(days=45) <= t[0].date() <= d + dt.timedelta(days=60) and t[0] < t[1] <= t[0] + dt.timedelta(days=400)):
+            p.append(f"기간이 공지일({d})과 맞지 않음 — 연도·날짜 확인")
+    big = {v for v in numbers(e.get("title", "")) if v >= 50 and v not in range(2020, 2040)}
+    if big and not big & numbers(text):
+        p.append("제목의 금액이 하나도 없음 — 다른 공지와 섞였는지 확인: " + ", ".join(f"{v:,.0f}" for v in sorted(big)))
+    return p
+
+
+def save_bodies(new: dict) -> tuple[list, dict]:
+    """검사를 통과한 본문 요점을 저장하고, 같은 실행에서 바로 정리할 수 있게 대기열 맨 앞에 넣는다."""
+    need = {str(n): e for n, e in gate_need()}
+    bodies, q, ok, bad = load("fetched_bodies.json", {}), load("fetch_queue.json", {}), [], {}
+    q.setdefault("notes", [])
+    for n, text in new.items():
+        e = need.get(str(n))
+        p = check_body(e, text) if e else ["목록에 없는 번호"]
+        if p:
+            bad[str(n)] = p
+            continue
+        text = text.strip()
+        bodies[GATE_URL % n] = text
+        q["notes"] = [{"id": e["id"], "key": AZ.note_key(e["title"], text), "title": e["title"], "ex": "gate", "cat": e.get("cat"),
+                       "period": AZ.kst_period(AZ.clean_body(text, e["title"])), "text": AZ.strip_links(AZ.note_text(e["title"], text))}] + [i for i in q["notes"] if i["id"] != e["id"]]
+        ok.append(str(n))
+    if ok:
+        for name, obj in (("fetched_bodies.json", bodies), ("fetch_queue.json", q)):
+            (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return ok, bad
+
+
 def save(new: dict, items: list | None = None, now: str = "") -> tuple[dict, dict]:
     """검사를 통과한 것만 notes.json에 저장. (저장한 것, 문제 있는 것) 반환."""
     items = {i["id"]: i for i in (items if items is not None else queue())}
@@ -178,7 +237,7 @@ if __name__ == "__main__":
     if cmd == "next":
         q = queue()[:int(sys.argv[2]) if len(sys.argv) > 2 else 15]
         old = load("notes.json", {})
-        print(f"정리할 공지 {len(q)}건 (전체 대기 {len(queue())}건) — 웹 페이지는 열지 않는다. 아래 발췌만 읽고, 발췌에 없는 내용은 '원문 확인'이라고 쓴다.")
+        print(f"정리할 공지 {len(q)}건 (전체 대기 {len(queue())}건) — 아래 발췌만 읽고, 발췌에 없는 내용은 '원문 확인'이라고 쓴다.")
         for i in q:
             print(f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(이미 한국 시간으로 바꾼 값): {i.get('period') or '원문에 없음'}")
             if i.get("facts"):
@@ -187,6 +246,19 @@ if __name__ == "__main__":
             if i["id"] in old:
                 print("이전 정리본(원문이 바뀌었거나 내용이 더해짐 — 위 발췌와 다른 부분은 발췌대로 고치고, 이전에 확인된 내용은 유지): "
                       + json.dumps({k: old[i["id"]].get(k) for k in ("title", "reward", "who", "how", "summary", "capital", "verdict")}, ensure_ascii=False))
+    elif cmd == "gate":
+        need = gate_need()
+        print(f"본문을 읽을 게이트 공지 {len(need)}건")
+        for n, e in need:
+            print(f"{n} | {e['title']} | 공지일 {e.get('posted', '')} | 기간 {e.get('period_kst') or '모름'}")
+    elif cmd == "body":
+        ok, bad = save_bodies(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
+        print(f"본문 저장 {len(ok)}건 · 문제 {len(bad)}건")
+        for i in queue()[:len(ok)]:
+            print(f"- {i['title'][:60]} → 한국 시간 {i['period']}")
+        for i, p in bad.items():
+            print(f"- {i}: " + " / ".join(p))
+        sys.exit(1 if bad else 0)
     elif cmd == "save":
         ok, bad = save(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
         print(f"저장 {len(ok)}건 · 문제 {len(bad)}건")

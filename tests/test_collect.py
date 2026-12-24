@@ -248,7 +248,10 @@ _r = _A.run([], _s, {}, "2026-12-24T09:00:00+09:00"); assert _r["issues"] == ["�
 print("건수 급감 감지 통과")
 assert C.reader_run("2026-12-24T10:47:57+00:00|data(claude): 정리 14건·제목 0건 (웹 0회·승인 0회)") == {"at": "2026-12-24T19:47:57+09:00", "n": 14, "web": 0, "ask": 0}
 assert C.reader_run("2026-12-24T07:04:37+00:00|data(claude): 정리 1건") == {"at": "2026-12-24T16:04:37+09:00", "n": 1} and C.reader_run("") == {}
-_r = _A.run([], {"sources": {}, "reader": {"at": "2026-12-25T07:47:00+09:00", "n": 3, "web": 2, "ask": 1}}, {}, "2026-12-25T09:00:00+09:00"); assert _r["issues"] == ["공지 정리 중 승인 요청 1회·웹 열람 2회 (12-25 07:47)"], _r
+_r = _A.run([], {"sources": {}, "reader": {"at": "2026-12-25T07:47:00+09:00", "n": 3, "web": 2, "ask": 1}}, {}, "2026-12-25T09:00:00+09:00"); assert _r["issues"] == ["공지 정리 중 승인 요청·거부 1회·정해진 곳 밖의 웹 열람 2회 (12-25 07:47)"], _r
+assert C.reader_run("2026-12-24T22:47:57+00:00|data(claude): 정리 5건·제목 0건·게이트 본문 4건 (웹 0회·승인 0회)")["gate"] == 4
+_r = _A.run([{"id": "g1", "ex": "gate", "title": "T", "addedAt": "2026-12-23T20:00:00+09:00", "strategy": {"verdict": "선택"}}, {"id": "g2", "ex": "gate", "title": "U", "url": "u", "addedAt": "2026-12-25T08:00:00+09:00", "strategy": {"verdict": "선택"}}], {"sources": {}}, {}, "2026-12-25T09:00:00+09:00")
+assert _r["issues"] == ["기간을 하루 넘게 모르는 이벤트 1건: T"], _r
 assert not _A.run([], {"sources": {}, "reader": {"at": "2026-12-25T07:47:00+09:00", "n": 3, "web": 0, "ask": 0}}, {}, "2026-12-25T09:00:00+09:00")["issues"]
 print("공지 정리 실행 기록 통과")
 import subprocess
@@ -455,3 +458,33 @@ assert list(GN.match([_zx], _za)) == ["103475"] and list(GN.match([{**_zx, "art"
 _gx = C._gate_ann_items([{"id": 103475, "title": "Gate Holiday Season Carnival: Help Santa Unlock Up to 100,000 USDT in Cash", "brief": "x" * 90}], {"news": {"103475": [_zx]}})
 assert _gx[0]["chan"]["end"] == "2027-01-13" and "[공식 채널 12-24]" in _gx[0]["body"], _gx
 print("중문 공식 채널 통과")
+# 원문 지문: 띄어쓰기만 바뀌어 3,000자 자르는 곳이 밀린 것은 같은 원문, 숫자가 바뀐 것은 다른 원문 (2026-12-24 비트겟 6건·OKX 1건이 헛되이 다시 대기열에 오름)
+_lt = "Campaign rules . " + " ".join(f"Step {i} , trade {i * 37} USDT and claim ." for i in range(130))
+_ls = _lt.replace(" ,", ",", 25)
+_ev = {"title": "Long campaign notice", "ex": "bitget"}; C.set_note_source(_ev, _lt); _k0 = _ev["nkey"]
+assert len(AZ.note_text("Long campaign notice", _lt)) == 3000 and AZ.note_key("Long campaign notice", _ls) != _k0  # 지문만 보면 달라짐
+C.set_note_source(_ev, _ls); assert _ev["nkey"] == _k0, _ev["nkey"]
+C.set_note_source(_ev, _ls.replace("trade 74 USDT", "trade 75 USDT")); assert _ev["nkey"] != _k0
+print("원문 지문 비교 통과")
+# 본문을 아직 못 읽은 게이트 공지 목록: 기간을 모르는 것 먼저, 새 공지부터. 이미 읽었거나 끝난 것·다른 거래소는 제외
+_bf, C.BODIES_FILE = C.BODIES_FILE, tmp / "fetched_bodies.json"
+_gu = "https://www.gate.com/announcements/article/%d"
+C.save_json(C.BODIES_FILE, {_gu % 5: "읽음"})
+_g = lambda n, **k: {"id": f"g{n}", "ex": "gate", "src": "공식 API (Gate 공지)", "url": _gu % n, "title": "Trade to Share 50,000 USDT", "posted": C.today_str(), **k}
+assert C.gate_need([_g(1, end="2099-01-01"), _g(2), _g(3), _g(4, end="2020-01-01"), _g(5), _g(6, src="공식 API (Gate Launchpool)"), {**_g(7), "url": "https://www.gate.com/launchpool?pid=1"}]) == [3, 2, 1]
+C.BODIES_FILE = _bf
+import datetime as _dt
+import notes as _NB
+_NB.DATA = tmp
+_d0 = _dt.date.today(); _en = lambda d: f"{d:%B} {d.day}, {d.year}"
+_body = f"Period: {_en(_d0)}, 08:00 UTC to {_en(_d0 + _dt.timedelta(days=9))}, 08:00 UTC\nWho: Verified users who register with Join Now.\nWhat to do: Trade the listed futures pairs during the event.\nRewards: Total 50,000 USDT. 2,000 USDT of volume pays 10 USDT, first-come, first-served.\nNotes: Vouchers arrive within 14 business days after the event ends."
+C.save_json(tmp / "events.json", [_g(2, id="gate-x2", cat="거래량 이벤트")]); C.save_json(tmp / "gate_need.json", [2, 9]); C.save_json(tmp / "fetched_bodies.json", {}); C.save_json(tmp / "fetch_queue.json", {"notes": [{"id": "gate-x2", "key": "old", "title": "t", "text": "요약"}], "titles": []})
+assert [n for n, _ in _NB.gate_need()] == [2]
+for _x, _w in ((_body.replace("50,000", "70,000"), "제목의 금액"), (_body.replace(str(_d0.year), "2024").replace(str(_d0.year + 1), "2025"), "공지일"), (_body.replace("Who:", "People:"), "'Who:' 줄 없음"), (_body + " https://www.gate.com/x", "주소"), (_body[:150], "자")):
+    assert any(_w in p for p in _NB.save_bodies({"2": _x})[1]["2"]), (_w, _NB.save_bodies({"2": _x}))
+assert _NB.save_bodies({"9": _body})[1] == {"9": ["목록에 없는 번호"]}
+_ok, _bad = _NB.save_bodies({"2": _body}); assert _ok == ["2"] and not _bad and not _NB.gate_need(), _bad
+_qi = C.load_json(tmp / "fetch_queue.json", {})["notes"]; assert len(_qi) == 1 and _qi[0]["key"] != "old" and "(KST)" in _qi[0]["period"], _qi
+_ge = _g(2, id="gate-x2"); C.fill_period(_ge, _body); C.analyze(_ge, _body); assert _ge["nkey"] == _qi[0]["key"] and _ge["period_kst"] == _qi[0]["period"], (_ge, _qi)  # 수집기가 다음 회차에 만드는 값과 같아야 정리본이 이어짐
+assert not _NB.check_body(_g(2), _body.replace(f"to {_en(_d0 + _dt.timedelta(days=9))}, 08:00 UTC", "to not stated"))  # 종료일이 없는 공지
+print("게이트 본문 저장 통과")
