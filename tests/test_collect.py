@@ -313,3 +313,8 @@ C.http_get = _hg
 for k, v in _keep.items(): setattr(C, k, v)
 shutil.rmtree(_tmp)
 print("누락·오제외 재발 방지 통과")
+# 9) 국내 공지에 종료 시각만 적힌 경우
+_c = {"title": "[거래 인증 이벤트] USDC 거래 인증하면 100% 혜택", "ex": "coinone"}
+C.fill_period(_c, "이벤트 기간 내(2026. 12. 31. (목) 23:59까지)에 인증한 경우에만 참여로 인정됩니다. 거래 인증 글은 혜택 지급일(2027. 1. 15.)까지 유지해야 합니다.")
+assert _c["end"] == "2026-12-31" and _c["period_kst"] == "시작일 미기재 ~ 2026-12-31 23:59 (KST)", _c
+print("국내 종료 시각 통과")

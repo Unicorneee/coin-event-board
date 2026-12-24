@@ -593,7 +593,13 @@ def fill_period(ev: dict, text: str) -> None:
     if not ev.get("end") and text:
         _fill_dates(ev, text)
     if ev.get("end") and not ev.get("period_kst") and text:
-        ev["period_kst"] = f"{ev.get('start') or '시작일 미기재'} ~ {ev['end']} (공지에 시각 표기 없음)"
+        head = ev.get("start") or "시작일 미기재"
+        # 국내 공지는 '2026. 12. 31. (목) 23:59까지'처럼 종료 시각만 따로 적는 경우가 있음
+        for m in re.finditer(r"(20\d\d)[-./년]\s?(\d{1,2})[-./월]\s?(\d{1,2})[.일]?\s?(?:\([월화수목금토일]\))?\s?(\d{1,2}):(\d{2})\s?까지", text):
+            if _d(*m.groups()[:3]) == ev["end"] and int(m[4]) < 24:
+                ev["period_kst"] = f"{head} ~ {ev['end']} {int(m[4]):02d}:{m[5]} (KST)"
+                return
+        ev["period_kst"] = f"{head} ~ {ev['end']} (공지에 시각 표기 없음)"
 
 
 def _fill_dates(ev: dict, text: str) -> None:
