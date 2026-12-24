@@ -1,5 +1,15 @@
 {
- "at": "2026-12-24T23:41:56+09:00",
- "notes": [],
+ "at": "2026-12-25T00:12:14+09:00",
+ "notes": [
+  {
+   "id": "bitget-a7b267e56b",
+   "key": "cf3659e938",
+   "title": "Bitget PoolX is listing STRATO (STRATO): Lock BTC to get 110,000 STRATO airdrop",
+   "ex": "bitget",
+   "cat": "런치풀",
+   "period": "2026-12-25 19:00 ~ 2027-01-01 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+   "text": "Bitget PoolX is listing STRATO (STRATO): Lock BTC to get 110,000 STRATO airdrop 2026-12-24 14:00 Activity: PoolX -- Lock BTC to get STRATO airdrop Locking period: 25 December 2026, 10:00 – 1 January 2027, 10:00 (UTC) Lock Now BTC locking pool details STRATO total airdrop 110,000 STRATO Maximum BTC Locking limit 50 BTC Minimum BTC Locking limit 0.0001 BTC Long-Term Holding Boost (0.5x): To reward users who maintain long-term asset holdings on the platform, this PoolX introduces a Long-Term Holding Boost mechanism. The system will apply an additional boost to each user’s effective locked amount based on the minimum holding of the corresponding locked asset over the past 15 days. Effective locked amount = user's locked amount + min (user's locked amount, lowest holding in the past 15 days) × 0.5 For detailed rules, boost coefficients, calculation criteria, and the final reward calculation method, please refer to the activity page. Token allocation: BTC pool airdrop per user = user's effective locked BTC ÷ total effective locked BTC of all eligible participants × corresponding pool airdrop. Terms and conditions 1. Participants must complete identity verification to be eligible for the promotion. 2. All participants must strictly comply with Bitget's terms and conditions. 3. Users must complete identity verification to participate in the promotion. Sub-accounts, institutional users, and market makers are not eligible for the promotion. 4. Bitget reserves the right to disqualify any user from participating in the promotion and confiscate their airdrop if any fraudulent conduct, illegal activities (e.g., using multiple accounts to claim airdrop), or other violations are found. 5. Bitget reserves the right to amend, revise, or cancel this promotion at any time without prior notice, at its sole discretion. 6. Bitget reserves the right of final interpretation of the promotion. Contact customer service if you have any questions. 7. Your tokens will be redeemed to your spot account within five minutes after the promotion ends. If auto-savings is enabled, the funds will be credited to your Earn account instead. Disclaimer Cryptocurrencies are subject to high market risk and volatility despite high growth potential. Users are strongly advised to conduct their own research and invest at their own discretion. *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us "
+  }
+ ],
  "titles": []
 }
