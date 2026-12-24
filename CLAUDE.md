@@ -25,6 +25,6 @@
 - **WebFetch·WebSearch로 웹 페이지를 열지 않는다.** gate.com을 WebFetch로 열면 매번 기윤에게 승인 창이 뜬다. 게이트 정보는 수집기(iMac)가 공식 API·공식 텔레그램 채널 2곳·PANews 속보에서 모은다(README '게이트 공지를 읽는 방법').
 - 예외 하나: 게이트 공지 본문은 **로그인하지 않은 클라우드 브라우저(mcp__remote-browser__*)로 읽어도 된다**(기윤이 2026-12-24에 승인). `docs/gate.html` 목록에 있는 공지만, 읽기만 한다(로그인·신청·거래·Switch Site 금지). 거부·차단·사람 확인이 나오면 멈추고 사실대로 적는다. 순서는 `GATE_READ.md`.
 - 공지 정리는 `python3 scripts/notes.py next` → `finish`로만 한다. `notes.json`을 손으로 고치지 않는다.
-- 코드를 고치면 `python3 scripts/dev.py test`를 통과시킨 뒤 올린다(빠진 import, 과거 공지 판정 변화, 450줄을 넘은 파일도 잡는다). 새 시험은 `tests/test_<주제>.py`로 따로 만든다. 다음 iMac 회차 뒤 `dev.py check`로 확인하기 전에는 '고쳤다'가 아니라 '확인 전'이라고 말한다.
+- 코드를 고치면 `python3 scripts/dev.py test`를 통과시킨 뒤 올린다(빠진 import, 과거 공지 판정 변화, 500줄을 넘은 파일도 잡는다). 새 시험은 `tests/test_<주제>.py`로 따로 만든다. 다음 iMac 회차 뒤 `dev.py check`로 확인하기 전에는 '고쳤다'가 아니라 '확인 전'이라고 말한다.
 - 읽기 규칙을 바꾸면 `scripts/judge.py`의 `VERSION`을 올린다(기존 이벤트를 다시 읽게 하는 값).
 - 화면의 이모지·버튼은 최소로, 쉬운 우리말로 쓴다.
