@@ -70,6 +70,8 @@ def ms_to_kst(ms) -> str:
 def http_get(url: str, headers=None, **kw) -> requests.Response:
     r = requests.get(url, headers={**UA, **(headers or {})}, timeout=TIMEOUT, **kw)
     r.raise_for_status()
+    if "charset" not in r.headers.get("Content-Type", "").lower():
+        r.encoding = "utf-8"  # 글자 표기 방식을 안 알려 주는 사이트(디지털엑스)에서 한글이 깨지지 않게
     return r
 
 
@@ -839,8 +841,8 @@ def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구
     return out
 
 
-def anchors(url, pattern, ex, base, src="공식 공지"):
-    soup = BeautifulSoup(http_get(url).text, "html.parser")
+def anchors(url, pattern, ex, base, src="공식 공지", html=None):
+    soup = BeautifulSoup(html or http_get(url).text, "html.parser")
     out, seen = [], set()
     for a in soup.find_all("a", href=True):
         href = a["href"]
@@ -1058,12 +1060,39 @@ def src_bithumb():
     return out
 
 
+def coinone_periods(html: str) -> dict:
+    """코인원 공지 화면에 함께 실려 오는 공지 목록 데이터에서 이벤트 기간을 읽음 → {공지 번호: 기간}. (본문에는 기간이 그림으로만 있음)"""
+    h = html.replace("\\\\", "\\").replace('\\"', '"')
+    cut, out = list(re.finditer(r'"id":(\d+),"category":"', h)), {}
+    for a, b in zip(cut, cut[1:] + [None]):
+        seg = h[a.start(): min(b.start() if b else len(h), a.start() + 4000)]
+        m = re.search(r'"eventPeriod":\{"startDate":"\$D([\d\-T:.]+)Z","endDate":"\$D([\d\-T:.]+)Z"\}', seg)
+        if m:
+            s, e = (dt.datetime.fromisoformat(x + "+00:00").astimezone(KST) for x in m.groups())
+            if e > s:
+                out[a[1]] = {"start": s.date().isoformat(), "end": e.date().isoformat(), "exact": True, "basis": "코인원 공지 데이터 (시각 포함)",
+                             "period_kst": f"{s:%Y-%m-%d %H:%M} ~ {e:%Y-%m-%d %H:%M} (KST)"}
+    return out
+
+
 def src_coinone():
     """분류가 '이벤트'·'수수료 이벤트'인 글은 거래소가 이벤트로 정한 것이므로 제목 낱말 검사를 건너뛴다."""
-    items = anchors("https://coinone.co.kr/info/notice", r"/info/notice/\d+", "coinone", "https://coinone.co.kr")
+    html = http_get("https://coinone.co.kr/info/notice").text
+    items = anchors("", r"/info/notice/\d+", "coinone", "https://coinone.co.kr", html=html)
+    evs = [i for i in items if i.get("label") in ("이벤트", "수수료 이벤트")]
+    per = coinone_periods(html)
+    if evs and not per:  # 목록 화면에 데이터가 없으면 공지 화면 하나를 열어 읽음 (같은 목록이 함께 실려 옴)
+        try:
+            per = coinone_periods(http_get(evs[0]["url"]).text)
+        except Exception as e:  # noqa: BLE001
+            print(f"[coinone] 기간 데이터 읽기 실패: {e}", file=sys.stderr)
     for i in items:
-        if i.pop("label", "") in ("이벤트", "수수료 이벤트"):
+        i.pop("label", None)
+        if i in evs:
             i["api_event"] = True
+            p = per.get(i["url"].rstrip("/").rsplit("/", 1)[-1])
+            if p:
+                i["chan"] = p
     return items
 
 
@@ -1258,10 +1287,10 @@ def gate_source(ev: dict, brief: str) -> None:
     ev["bkey"] = hashlib.md5(brief.encode()).hexdigest()[:10]
 
 
-def gate_period(ev: dict, chan: dict | None) -> None:
-    """요약에 기간이 없으면 공식 채널 글에 적힌 기간을 쓴다."""
-    if chan and not ev.get("end"):
-        ev.update(start=chan.get("start") or ev.get("start") or "", end=chan["end"], period_kst=chan["period_kst"], period_basis="게이트 공식 채널 글")
+def given_period(ev: dict, chan: dict | None) -> None:
+    """공지 본문이 아닌 곳에서 얻은 기간. 거래소가 데이터로 준 값(exact)은 항상 쓰고, 공식 채널 글의 기간은 본문에 기간이 없을 때만 쓴다."""
+    if chan and (chan.get("exact") or not ev.get("end")):
+        ev.update(start=chan.get("start") or ev.get("start") or "", end=chan["end"], period_kst=chan["period_kst"], period_basis=chan.get("basis") or "게이트 공식 채널 글")
         ev.pop("ongoing", None)
 
 
@@ -1558,7 +1587,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                     old["api_ok"] = True
                 if i.get("body") and not old.get("curated") and old.get("src") == "공식 API (Gate 공지)":
                     old["brief"] = i["body"][:4000]
-                    gate_period(old, i.get("chan"))
+                    given_period(old, i.get("chan"))
+                elif (i.get("chan") or {}).get("exact"):
+                    given_period(old, i["chan"])
                 if i.get("api_detail") and not old.get("curated"):  # 공식 API 값은 매번 최신으로 (연장·시각·풀 현황)
                     for k in ("title", "start", "end", "period_kst", "period_basis", "reward", "eligibility", "how", "summary", "detail", "api_strategy"):
                         if i.get(k):
@@ -1589,7 +1620,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             text = ev["brief"] = text[:4000]
             first = text[:(GATE_PART.search(text) or re.search(r"$", text)).start()]
             fill_period(ev, first)
-            gate_period(ev, chan)
+            given_period(ev, chan)
             fill_fields(ev, first)
             ev["reward"] = AZ.reward_of(ev["title"], text) or ev.get("reward", "")
             gate_source(ev, text)
@@ -1610,6 +1641,8 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 print(f"  본문 읽기 실패 {ev['url']}: {e}", file=sys.stderr)
         if ev.get("api_detail") and not ev.get("period_basis"):
             ev["period_basis"] = "공식 API"
+        if (chan or {}).get("exact"):
+            given_period(ev, chan)
         ev["strategy"] = analyze(ev, text)
         if text and ai_budget > 0:
             ai = ai_enrich(ev, text)
@@ -1641,7 +1674,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
             break
         ev = {"summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": [],
               **i, "id": ev_id(i["ex"], i["url"]), "cat": classify(i["title"]), "addedAt": now_kst().isoformat(timespec="seconds"), "seen": today}
-        text = ev.pop("body", "")
+        text, chan = ev.pop("body", ""), ev.pop("chan", None)
         try:
             if not text:
                 detail_budget -= 1
@@ -1649,6 +1682,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
                 time.sleep(1)
             fill_period(ev, text)
             fill_fields(ev, text)
+            given_period(ev, chan)
         except Exception as e:  # noqa: BLE001
             print(f"  오래된 공지 확인 실패 {ev['url']}: {e}", file=sys.stderr)
             continue
@@ -1885,9 +1919,3 @@ if __name__ == "__main__":
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)
-    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR") and not Path(os.environ["DEBUG_DIR"], "gate-square.json").exists():  # 임시: 1회용 확인 (확인 뒤 제거)
-        try:
-            import gate_probe
-            gate_probe.run(os.environ["DEBUG_DIR"])
-        except Exception as e:  # noqa: BLE001
-            print(f"[gate_probe] {type(e).__name__}: {e}", file=sys.stderr)

@@ -345,3 +345,23 @@ for _a, _b in (("2026. 12. 24. (목) 11:00 ~ 2026. 12. 27. (일) 23:59", "2026-1
     assert AZ2.kst_period(_k + _a) == _b, (_a, AZ2.kst_period(_k + _a))
 assert AZ2.kst_period("Campaign Period: 2026-12-16 09:00 to 2026-12-22 09:00").startswith("2026-12-16 18:00 ~ 2026-12-22 18:00 (KST)")
 print("국문 날짜 표기 통과")
+# 코인원: 공지 화면에 실려 오는 목록 데이터의 이벤트 기간 (본문에는 기간이 그림으로만 있음)
+_h = r"""<a href="/info/notice/6073">이벤트 [12월 4주 목요 코인 페스타] APEPE 5천 원 이상 거래하면 100% 혜택 드려요! 2026-12-24</a><a href="/info/notice/6055">이벤트 코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요 2026-12-17</a><a href="/info/notice/6078">입출금 만트라 출금 일시 중단 안내 2026-12-23</a>
+<script>self.__next_f.push([1,"{\"id\":6073,\"category\":\"이벤트\",\"subCategory\":\"일반 이벤트\",\"title\":\"APEPE\",\"isRegularEvent\":false,\"eventPeriod\":{\"startDate\":\"$D2026-12-24T01:00:00.000Z\",\"endDate\":\"$D2099-12-27T14:59:00.000Z\"},\"pinPeriod\":null},{\"id\":6055,\"category\":\"이벤트\",\"title\":\"환영\",\"isRegularEvent\":true,\"eventPeriod\":{\"startDate\":\"$undefined\",\"endDate\":\"$undefined\"}}"])</script>"""
+_p = C.coinone_periods(_h); assert set(_p) == {"6073"} and _p["6073"]["period_kst"] == "2026-12-24 10:00 ~ 2099-12-27 23:59 (KST)", _p
+class _H:
+    text = _h
+_hg = C.http_get; C.http_get = lambda u, **k: _H()
+_i = C.src_coinone(); C.http_get = _hg
+assert [("chan" in x, x.get("api_event")) for x in _i] == [(True, True), (False, True), (False, None)] and not any("label" in x for x in _i), _i
+_tmp = Path(tempfile.mkdtemp()); _keep = {k: getattr(C, k) for k in ("DATA", "EVENTS_FILE", "STATUS_FILE", "STATE_FILE", "SKIP_FILE", "QUEUE_FILE")}
+for k, n in (("DATA", ""), ("EVENTS_FILE", "events.json"), ("STATUS_FILE", "status.json"), ("STATE_FILE", "s.json"), ("SKIP_FILE", "skip.json"), ("QUEUE_FILE", "q.json")): setattr(C, k, _tmp / n if n else _tmp)
+_co = lambda: [dict(x) for x in _i]
+_e, _, _ = C.collect({"coinone": _co}, fetch_detail=lambda u, ex="": "이벤트 코드 등록 이후 발생한 거래만 인정됩니다. 이벤트 기간 내(2026. 12. 31. (목) 23:59까지) 인증해야 합니다.")
+_x = next(e for e in _e if e["url"].endswith("6073")); assert _x["end"] == "2099-12-27" and _x["period_basis"].startswith("코인원 공지 데이터") and "chan" not in _x, _x
+_x.update(end="2026-12-31", period_kst="시작일 미기재 ~ 2026-12-31 23:59 (KST)"); C.save_json(C.EVENTS_FILE, _e)
+_e, _, _ = C.collect({"coinone": _co}, fetch_detail=lambda u, ex="": ""); _x = next(e for e in _e if e["url"].endswith("6073"))
+assert _x["period_kst"] == "2026-12-24 10:00 ~ 2099-12-27 23:59 (KST)", _x  # 이미 올라간 이벤트도 거래소 데이터로 바로잡음
+for k, v in _keep.items(): setattr(C, k, v)
+shutil.rmtree(_tmp)
+print("코인원 기간 데이터 통과")
