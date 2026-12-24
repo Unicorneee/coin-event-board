@@ -117,6 +117,28 @@ def extract_times(text: str):
     return None
 
 
+def end_time(text: str, end: str, tz=None):
+    """날짜만 확인된 종료일에 시각이 따로 적혀 있으면 (한국 시간, 원문 시간대). 없으면 None.
+
+    예: '2026년 12월 31일 23:59:59(KST)까지', '2026. 12. 31. (목) 23:59까지', 'Enrollment ends: 2027-01-18 00:00 (UTC)'
+    """
+    t = re.sub(r"\s+", " ", text or "")[:20000]
+    ko = r"(20\d\d)[-./년]\s?(\d{1,2})[-./월]\s?(\d{1,2})[.일]?,?\s?(?:\([월화수목금토일]\))?\s?" + _T
+    for i, p in enumerate((ko, _ENG + r",? (?:at )?" + _T)):
+        for m in re.finditer(p, t):
+            g = m.groups()
+            x = _mk(g[2], MON.get(g[0][:3].lower(), 0), g[1], g[3], g[4]) if i else _mk(*g[:5])
+            if not x or x.date().isoformat() != end:
+                continue
+            before, after = t[max(0, m.start() - 60): m.start()], t[m.end(): m.end() + 16]
+            if not (re.search(r"(?:\bends?\b|\buntil\b|\bending\b|\bclos(?:e|es|ing)\b|\bdeadline\b|종료|마감|~|–|—)[^.]{0,45}$", before, re.I)
+                    or re.match(r"\s?(?:\([^)]{2,8}\))?\s?까지", after)):
+                continue
+            z = tz if tz is not None and not re.search(r"UTC|KST", t[m.start(): m.end() + 12]) else _tz_of(t[m.start(): m.end() + 25])
+            return x + dt.timedelta(hours=9 - z), z
+    return None
+
+
 def kst_period(text: str) -> str:
     r = extract_times(text)
     if not r:

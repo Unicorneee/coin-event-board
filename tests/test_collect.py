@@ -318,3 +318,13 @@ _c = {"title": "[거래 인증 이벤트] USDC 거래 인증하면 100% 혜택",
 C.fill_period(_c, "이벤트 기간 내(2026. 12. 31. (목) 23:59까지)에 인증한 경우에만 참여로 인정됩니다. 거래 인증 글은 혜택 지급일(2027. 1. 15.)까지 유지해야 합니다.")
 assert _c["end"] == "2026-12-31" and _c["period_kst"] == "시작일 미기재 ~ 2026-12-31 23:59 (KST)", _c
 print("국내 종료 시각 통과")
+_f = lambda ex, t, title="이벤트": (lambda e: (C.fill_period(e, t), e)[1])({"title": title, "ex": ex})
+_c = _f("bithumb", "■ 신청 기간 : 2026년 11월 20일 ~ 2026년 12월 31일 23:59:59(KST)까지 ■ 대상 최근 1년간 거래이력 없는 고객")
+assert _c["period_kst"] == "2026-11-20 ~ 2026-12-31 23:59 (KST)" and _c["end"] == "2026-12-31", _c
+_c = _f("binance", "Enrollment ends and total program quota: 2027-01-18 00:00 (UTC) or when the 1 billion USDT total quota is reached. A note on the dates : 2027-01-18 00:00 (UTC) is the enrollment cutoff only", "USDT to USDC")
+assert _c["period_kst"].startswith("시작일 미기재 ~ 2027-01-18 09:00 (KST)") and _c["end"] == "2027-01-18", _c
+_c = _f("bitget", "Promotion ends on December 31, 2026, 23:59 UTC. Rewards by 2027-01-10 08:00 (UTC).", "Trade")
+assert _c["end"] == "2027-01-01" and "2027-01-01 08:59 (KST)" in _c["period_kst"], _c
+_c = _f("bitget", "Promotion Period: Dec 7 - 31, 2026. Rewards go out on December 31, 2026, 10:00 UTC for early winners", "Santa")
+assert _c["end"] == "2026-12-31" and "시각 표기 없음" in _c["period_kst"], _c  # 종료를 뜻하는 말이 없으면 시각으로 쓰지 않음
+print("종료 시각만 있는 공지 통과")

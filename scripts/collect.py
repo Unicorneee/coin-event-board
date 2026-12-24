@@ -283,7 +283,13 @@ def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
         e = _d(*m.groups())
         if e:
             return "", e
-    m = re.search(r"(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})일?\.?\s?(?:\([^)]{1,3}\))?\s?(?:\d{1,2}:\d{2}\s?)?까지", t)
+    m = re.search(r"(?:promotion|campaign|event|activity|offer|competition|challenge|enrollment|registration)s?(?: period)?(?: will)? (?:ends?|closes?|runs? until|is open until|is valid until)"
+                  r"[^0-9.]{0,30}?\b([A-Z][a-z]{2,8})\.? (\d{1,2}),? (20\d\d)", t, re.I)
+    if m and MONTHS.get(m.group(1)[:3].lower()):  # "Promotion ends on December 31, 2026"
+        e = _d(m.group(3), MONTHS[m.group(1)[:3].lower()], m.group(2))
+        if e:
+            return "", e
+    m = re.search(r"(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})일?\.?\s?(?:\([^)]{1,3}\))?\s?(?:\d{1,2}:\d{2}(?::\d{2})?\s?)?(?:\(KST\)\s?)?까지", t)
     if m:
         e = _d(*m.groups())
         if e:
@@ -580,6 +586,9 @@ def fill_fields(ev: dict, text: str) -> None:
         ev["excerpt"] = True  # 화면에 '원문 발췌' 표시
 
 
+DOMESTIC = {"upbit", "bithumb", "coinone", "korbit", "gopax"}  # 시간대가 안 적혀 있으면 한국 시간으로 봄
+
+
 def fill_period(ev: dict, text: str) -> None:
     text = AZ.clean_body(text, ev.get("title", ""))
     if text and not ev.get("period_kst"):
@@ -594,12 +603,13 @@ def fill_period(ev: dict, text: str) -> None:
         _fill_dates(ev, text)
     if ev.get("end") and not ev.get("period_kst") and text:
         head = ev.get("start") or "시작일 미기재"
-        # 국내 공지는 '2026. 12. 31. (목) 23:59까지'처럼 종료 시각만 따로 적는 경우가 있음
-        for m in re.finditer(r"(20\d\d)[-./년]\s?(\d{1,2})[-./월]\s?(\d{1,2})[.일]?\s?(?:\([월화수목금토일]\))?\s?(\d{1,2}):(\d{2})\s?까지", text):
-            if _d(*m.groups()[:3]) == ev["end"] and int(m[4]) < 24:
-                ev["period_kst"] = f"{head} ~ {ev['end']} {int(m[4]):02d}:{m[5]} (KST)"
-                return
-        ev["period_kst"] = f"{head} ~ {ev['end']} (공지에 시각 표기 없음)"
+        k = AZ.end_time(text, ev["end"], 9 if ev.get("ex") in DOMESTIC else None)  # 종료 시각만 따로 적힌 공지
+        if k:
+            if not ev.get("curated"):
+                ev["end"] = k[0].date().isoformat()
+            ev["period_kst"] = f"{head} ~ {k[0]:%Y-%m-%d %H:%M} (KST)" + ("" if k[1] == 9 else f" · 공지 {'UTC+8' if k[1] == 8 else 'UTC'} 기준을 한국 시간으로 환산")
+        else:
+            ev["period_kst"] = f"{head} ~ {ev['end']} (공지에 시각 표기 없음)"
 
 
 def _fill_dates(ev: dict, text: str) -> None:
