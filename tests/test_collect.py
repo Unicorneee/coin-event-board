@@ -491,4 +491,18 @@ print("게이트 본문 저장 통과")
 _bd = C.brief_detail({"period_kst": "2026-12-24 17:00 ~ 2027-01-14 17:00 (KST)"}, "Period: December 24, 2026, 08:00 UTC to January 14, 2027, 08:00 UTC\nWho: Verified users. Subaccounts excluded.\nWhat to do: Trade 2,000 USDT.\nNew ETF traders: 100 USDT pays 10 USDT.\nRewards: 10 USDT each.\nNotes: First-come.")
 assert [x["h"] for x in _bd] == ["기간", "대상", "할 일", "보상", "유의사항"] and _bd[0]["items"][0].endswith("(KST)") and _bd[1]["items"] == ["Verified users.", "Subaccounts excluded."] and _bd[2]["items"][1].startswith("New ETF traders:"), _bd
 assert not C.brief_detail({}, "Period: December 4, 2026. KYC. Trade.") and not C.brief_detail({}, "Dear users,\nWho: a\nRewards: b\nNotes: c")
+# notes.py next: 이미 올린 것은 빼고, 글자 수에서 끊고, 남은 건수를 알린다
+import importlib.util as _iu, tempfile as _tf, json as _j, pathlib as _pl
+_s = _iu.spec_from_file_location("notes_next", _pl.Path(__file__).resolve().parents[1] / "scripts" / "notes.py"); _n = _iu.module_from_spec(_s); _s.loader.exec_module(_n)
+_n.DATA = _pl.Path(_tf.mkdtemp())
+_w = lambda f, d: (_n.DATA / f).write_text(_j.dumps(d, ensure_ascii=False), encoding="utf-8")
+_w("fetch_queue.json", {"at": "2026-12-25T01:12:46+09:00", "titles": [{"url": "u1", "title": "A"}, {"url": "u2", "title": "B"}],
+                        "notes": [{"id": f"x{k}", "key": f"k{k}", "title": f"T{k}", "text": "가" * 3000} for k in range(20)]})
+_w("notes.json", {"x0": {"key": "k0", "at": "2026-12-25 01:30"}, "x1": {"key": "k1", "at": "2026-12-24 20:00"}, "x2": {"key": "옛것", "at": "2026-12-25 01:30"}})
+_w("titles_ko.json", {"u1": "가"})
+_o = _n.show(25)
+assert "=== x0\n" not in _o and "=== x1\n" in _o and "=== x2\n" in _o, "이미 올린 것만 빠져야 한다"
+assert len(_o) < 30_000 and "전체 대기 19건" in _o and "남은 " in _o, "글자 수에서 끊고 남은 건수를 알려야 한다"
+assert "u2 | B" in _o and "u1 | A" not in _o
+
 print("공지 요점 표시 통과")

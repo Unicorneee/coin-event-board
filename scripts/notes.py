@@ -157,6 +157,39 @@ def queue() -> list:
     return load("fetch_queue.json", {}).get("notes", [])
 
 
+ROOM = 28_000  # next가 한 번에 보여 줄 글자 수 — 출력이 잘리면 다시 읽느라 토큰이 더 든다
+
+
+def waiting() -> tuple[list, list]:
+    """(정리할 공지, 제목이 필요한 공지). 이 대기열이 만들어진 뒤 이미 정리한 것은 뺀다(다음 수집 전까지 대기열에 남아 있으므로)."""
+    q, old, ko = load("fetch_queue.json", {}), load("notes.json", {}), load("titles_ko.json", {})
+    at = str(q.get("at", "")).replace("T", " ")[:16]
+    done = lambda i: (old.get(i["id"]) or {}).get("key") == i["key"] and old[i["id"]].get("at", "") >= at
+    return [i for i in q.get("notes", []) if not done(i)], [t for t in q.get("titles", []) if t["url"] not in ko]
+
+
+def show(limit: int) -> str:
+    """정리할 공지 목록. 건수(limit)와 글자 수(ROOM) 가운데 먼저 닿는 쪽에서 끊고, 남은 건수를 알려 준다."""
+    (q, todo), old, out = waiting(), load("notes.json", {}), []
+    for i in q[:limit]:
+        t = f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(이미 한국 시간으로 바꾼 값): {i.get('period') or '원문에 없음'}"
+        if i.get("facts"):
+            t += "\n공식 API 값: " + i["facts"]
+        t += "\n원문 발췌: " + i["text"]
+        if i["id"] in old:
+            t += ("\n이전 정리본(원문이 바뀌었거나 내용이 더해짐 — 위 발췌와 다른 부분은 발췌대로 고치고, 이전에 확인된 내용은 유지): "
+                  + json.dumps({k: old[i["id"]].get(k) for k in ("title", "reward", "who", "how", "summary", "capital", "verdict")}, ensure_ascii=False))
+        if out and sum(map(len, out)) + len(t) > ROOM:
+            break
+        out.append(t)
+    head = f"정리할 공지 {len(out)}건 (전체 대기 {len(q)}건) — 아래 발췌만 읽고, 발췌에 없는 내용은 '원문 확인'이라고 쓴다."
+    if len(out) < len(q):
+        head += f"\n남은 {len(q) - len(out)}건은 이번 것을 올린 뒤 next를 한 번 더 부르면 나온다."
+    if todo[:40]:
+        out.append(f"\n[한글 제목이 필요한 공지 {len(todo[:40])}건]\n" + "\n".join(f"{t['url']} | {t['title']}" for t in todo[:40]))
+    return "\n".join([head, *out])
+
+
 GATE_URL = "https://www.gate.com/announcements/article/%s"
 BODY_PARTS = ("Period:", "Who:", "What to do:", "Rewards:", "Notes:")
 
@@ -272,20 +305,7 @@ def finish(d: dict, ask: int = 0, web: int = 0) -> int:
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "next"
     if cmd == "next":
-        q = queue()[:int(sys.argv[2]) if len(sys.argv) > 2 else 15]
-        old = load("notes.json", {})
-        print(f"정리할 공지 {len(q)}건 (전체 대기 {len(queue())}건) — 아래 발췌만 읽고, 발췌에 없는 내용은 '원문 확인'이라고 쓴다.")
-        for i in q:
-            print(f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(이미 한국 시간으로 바꾼 값): {i.get('period') or '원문에 없음'}")
-            if i.get("facts"):
-                print("공식 API 값: " + i["facts"])
-            print("원문 발췌: " + i["text"])
-            if i["id"] in old:
-                print("이전 정리본(원문이 바뀌었거나 내용이 더해짐 — 위 발췌와 다른 부분은 발췌대로 고치고, 이전에 확인된 내용은 유지): "
-                      + json.dumps({k: old[i["id"]].get(k) for k in ("title", "reward", "who", "how", "summary", "capital", "verdict")}, ensure_ascii=False))
-        todo = load("fetch_queue.json", {}).get("titles", [])[:40]
-        if todo:
-            print(f"\n[한글 제목이 필요한 공지 {len(todo)}건]\n" + "\n".join(f"{t['url']} | {t['title']}" for t in todo))
+        print(show(int(sys.argv[2]) if len(sys.argv) > 2 else 15))
     elif cmd == "finish":
         num = lambda k: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else 0
         sys.exit(finish(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")), num("--ask"), num("--web")))
