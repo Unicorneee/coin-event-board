@@ -20,7 +20,7 @@ from pathlib import Path
 
 import requests
 import analyze as AZ
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment
 
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
@@ -361,6 +361,11 @@ def soup_text(soup) -> str:
         alt = re.sub(r"\s+", " ", im.get("alt") or "").strip()
         if len(alt) >= 15 and re.search(r"[가-힣]", alt) and re.search(r"\d", alt):
             im.replace_with(f" {alt} ")
+    # 화면 제작 도구가 글자 사이에 끼워 넣는 빈 주석 제거: 7<!-- -->3,000 USDT → 73,000 USDT
+    for c in soup.find_all(string=lambda x: isinstance(x, Comment)):
+        c.extract()
+    if hasattr(soup, "smooth"):
+        soup.smooth()
     # 글자 꾸밈 때문에 쪼개진 숫자 붙이기: <span>7</span><span>3,000 USDT</span> → 73,000 USDT (문단·표 칸 안에서, 사이에 빈칸·줄바꿈이 없을 때만)
     nodes = [n for n in soup.find_all(string=True) if n]
     for a, b in list(zip(nodes, nodes[1:])):

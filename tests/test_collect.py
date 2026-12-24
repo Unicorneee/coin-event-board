@@ -377,3 +377,5 @@ print("쪼개진 숫자 붙이기 통과")
 _o = []; C._rich_text({"child": [{"child": [{"text": "Share 7"}, {"text": "3,000 USDT", "bold": True}, {"text": " today"}]}, {"child": [{"text": "Rank 1"}]}, {"child": [{"text": "3,000"}]}]}, _o)
 assert " ".join(_o) == "Share 73,000 USDT  today Rank 1 3,000", _o
 print("바이낸스 쪼개진 숫자 통과")
+assert _sp('<table><tr><td><p>0<!-- -->:00 am UTC on December 15, 2026</p></td><td><p>7<!-- -->3,000 USDT</p></td></tr></table><p>Share <!-- -->5<!-- --> USDT</p>') == "0:00 am UTC on December 15, 2026 73,000 USDT Share 5 USDT"
+print("빈 주석으로 쪼개진 글자 통과")
