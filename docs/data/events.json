@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:40"
+   "at": "2026-12-24 22:10"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:40"
+   "at": "2026-12-24 22:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4000,7 +4000,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,812명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,878명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4043,7 +4043,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:40"
+   "at": "2026-12-24 22:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4743,7 +4743,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,484명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,550명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4786,7 +4786,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:40"
+   "at": "2026-12-24 22:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -8543,9 +8543,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 8.84% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 4.33% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 1891.65% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 9.71% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 4.82% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 1986.8% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8575,49 +8575,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 8.84%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 4.33%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 9.71%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 4.82%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1891.65%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1986.8%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 8.84% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 4.33% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1891.65% · 거래량 조건 없음"
+    "ETH 풀 연 9.71% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 4.82% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1986.8% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 21:40"
+   "at": "2026-12-24 22:10"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 8.84%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 4.33%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 9.71%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 4.82%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1891.65%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1986.8%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 8.84% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 4.33% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1891.65% · 거래량 조건 없음"
+    "ETH 풀 연 9.71% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 4.82% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1986.8% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-24"
@@ -11245,13 +11245,14 @@
   "id": "gate-a01fefaff6",
   "cat": "기타",
   "addedAt": "2026-12-24T18:06:05+09:00",
-  "brief": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT. Futures Points users, stock traders and VIP5+ users can earn more at higher ETF tradi...\n[중문 요약] Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约...",
+  "brief": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT. Futures Points users, stock traders and VIP5+ users can earn more at higher ETF tradi...\n[중문 요약] Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约...\n[공식 채널 12-24] 🕯 Gate ETF Apple Bonuses Are Live / 10 USDT for new traders & up to 550 USDT in stackable bonuses / Trade any ETF to earn AAPL3L/3S and go long or short on Apple stock / 🎁 New Trader Bonus: Trade 100 USDT in ETFs to earn 10 USDT / 💎 Exclusive Bonuses: Special rewards for Futures Points users, stock traders & VIP5+ users / 🔥 Stack Rewards: Trade more, earn more. Stack up to 550 USDT in bonuses / Join now 👉 https://gate.onelink.me/7pdk/f4e04f4b2d8e45a4",
   "excerpt": true,
   "nkey_prev": [
-   "f33e441e13"
+   "f33e441e13",
+   "2361370542"
   ],
-  "bkey": "7f95ee2805",
-  "nkey": "2361370542",
+  "bkey": "5884b80ad0",
+  "nkey": "6d0d75a62a",
   "strategy": {
    "verdict": "소액만",
    "must": false,
@@ -11273,12 +11274,14 @@
    ],
    "auto": false,
    "rule": false,
-   "note": "ok",
+   "note": "more",
    "v": 19,
    "at": "2026-12-24 19:47"
   },
   "seen": "2026-12-24",
-  "title_ko": "게이트 ETF 보너스 — 신규 ETF 거래자 100 USDT 거래 시 10 USDT"
+  "title_ko": "게이트 ETF 보너스 — 신규 ETF 거래자 100 USDT 거래 시 10 USDT",
+  "ntext": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT. Futures Points users, stock traders and VIP5+ users can earn more at higher ETF tradi... [중문 요약] Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约... [공식 채널 12-24] 🕯 Gate ETF Apple Bonuses Are Live / 10 USDT for new traders & up to 550 USDT in stackable bonuses / Trade any ETF to earn AAPL3L/3S and go long or short on Apple stock / 🎁 New Trader Bonus: Trade 100 USDT in ETFs to earn 10 USDT / 💎 Exclusive Bonuses: Special rewards for Futures Points users, stock traders & VIP5+ users / 🔥 Stack Rewards: Trade more, earn more. Stack up to 550 USDT in bonuses / Join now 👉 https://gate.onelink.me/7pdk/f4e04f4b2d8e45a4",
+  "wait_from": "2026-12-24T22:10:43+09:00"
  },
  {
   "summary": "Gate CFD's zero-fee mode is now live. Register and trade in zero-fee mode to earn rewards worth 200 USDx when you meet the trading requirement.",
