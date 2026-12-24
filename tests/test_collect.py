@@ -421,3 +421,11 @@ assert GN.period("活动时间为 10:00 (UTC) 12 月 21 日 16:00 至 12 月 24 
 _gx = C._gate_ann_items([{"id": 103432, "title": "Gate to List Starpower (STAR) for Spot Trading and Launch CandyDrop", "brief": "Gate will list Starpower (STAR) spot trading and start the CandyDrop airdrop event (#199)."}], {"news": {"103432": _mn["103432"]}})
 assert _gx[0]["chan"]["end"] == "2027-01-08" and "[언론 보도 12-22]" in _gx[0]["body"] and C.GATE_PART.search(_gx[0]["body"]), _gx
 print("속보 기간 보충 통과")
+# 중문 공식 채널: 기간이 적힌 큰 행사 글만 공지와 잇기 (2026-12-24 실제 글)
+_zp = {"id": 5001, "at": "2026-12-24T08:26:07", "art": [], "text": "🎅 今年平安夜，换你送圣诞老人一程！\nGate 双旦嘉年华正式开启 🎄\n和全球用户一起点亮沿途 5 站，逐站解锁最高 100,000 USDT 现金奖池！\n🗓 活动时间\n2026 年 12 月 24 日 16:00 至 2027 年 1 月 13 日 16:00（UTC+8）"}
+_zx = GN.from_post(_zp); assert GN.period_of(_zx)["period_kst"] == "2026-12-24 17:00 ~ 2027-01-13 17:00 (KST)" and "중문 채널" in GN.period_of(_zx)["basis"], _zx
+_za = _nt + [{"id": 103475, "title": "Gate Holiday Season Carnival: Help Santa Unlock Up to 100,000 USDT in Cash", "cn": "Gate 双旦嘉年华，助力圣诞老人之旅，解锁最高 100,000 USDT 现金奖池 — 圣诞启程，新年同行。", "posted": "2026-12-24"}]
+assert list(GN.match([_zx], _za)) == ["103475"] and list(GN.match([{**_zx, "art": ["103454"]}], _za)) == ["103454"] and not GN.match([{**_zx, "art": ["1", "2"]}], _za)
+_gx = C._gate_ann_items([{"id": 103475, "title": "Gate Holiday Season Carnival: Help Santa Unlock Up to 100,000 USDT in Cash", "brief": "x" * 90}], {"news": {"103475": [_zx]}})
+assert _gx[0]["chan"]["end"] == "2027-01-13" and "[공식 채널 12-24]" in _gx[0]["body"], _gx
+print("중문 공식 채널 통과")

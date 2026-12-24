@@ -45,11 +45,14 @@ def parse(html: str) -> list:
     return out
 
 
-def fetch(get, last: int = 0, max_pages: int = 12) -> list:
+URL_ZH = "https://t.me/s/GateZhNews"  # 'Gate 官方公告' (gate.com/community에 올라 있는 중문 공식 채널) — 큰 행사는 여기에 기간이 적힌다
+
+
+def fetch(get, last: int = 0, max_pages: int = 12, url: str = "") -> list:
     """last보다 새 글만 받는다. 처음(last=0)에는 여러 쪽을 거슬러 읽고, 그다음부터는 보통 한 쪽이면 된다."""
     have, before = {}, None
     for _ in range(max_pages):
-        rows = parse(get(URL + (f"?before={before}" if before else "")).text)
+        rows = parse(get((url or URL) + (f"?before={before}" if before else "")).text)
         if not rows:
             break
         for p in rows:

@@ -951,7 +951,7 @@ def _gate_ann_items(data, extra=None):
         for p in posts:
             body += f"\n[공식 채널 {p['at'][5:10]}] " + re.sub(r"\s*\n\s*", " / ", p["text"])
         for n in news:
-            body += f"\n[언론 보도 {n['at'][5:10]}] {n['title']} — {n['text']}"
+            body += f"\n[{'공식 채널' if n.get('ch') else '언론 보도'} {n['at'][5:10]}] {n['title']} — {n['text']}"
         if len(body) > 80:
             it["body"] = body
         per = next((x for x in map(G.period, posts) if x), None) or next((x for x in map(GN.period_of, news) if x), None)
@@ -999,15 +999,30 @@ def _gate_extra(rows: list, errs: list) -> dict:
         st["at"] = now_kst().isoformat(timespec="seconds")
     except Exception as e:  # noqa: BLE001
         errs.append(f"공식 채널 {type(e).__name__}: {str(e)[:80]}")
-    # 속보: 위 두 곳에 기간이 없는 최근 공지가 있을 때만, 50분에 한 번
     day = lambda a: str(a.get("release_time") or "")[:10]
+    ann = [{"id": a["id"], "title": a["title"] + " " + (a.get("brief") or ""), "cn": st["cn"].get(str(a["id"]), ""), "posted": day(a)} for a in rows if day(a)]
+    # 중문 공식 채널: 기간이 적힌 글만 쓴다 (나머지는 홍보 글)
+    try:
+        new = G.fetch(http_get, st.get("zlast", 0), 12 if st.get("zlast") else 4, G.URL_ZH)
+        posts = [p for p in st.get("zwait") or []] + [x for x in map(GN.from_post, new) if GN.period_of(x)]
+        hit, used = GN.match(posts, ann), set()
+        for nid, xs in hit.items():
+            used |= {x["id"] for x in xs}
+            if nid in want:
+                st["news"][nid] = GN.keep(st["news"].get(nid) or [], xs)
+        cut = (now_kst() - dt.timedelta(days=2)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+        st["zwait"] = [x for x in posts if x["id"] not in used and x["at"] >= cut]
+        st["zlast"] = max([st.get("zlast", 0)] + [p["id"] for p in new])
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"공식 채널(중문) {type(e).__name__}: {str(e)[:80]}")
+    # 속보: 공식 자료에 기간이 없는 최근 공지가 있을 때만, 50분에 한 번
     recent = (now_kst() - dt.timedelta(days=7)).strftime("%Y-%m-%d")
     need = [a for a in rows if str(a["id"]) in want and day(a) >= recent and not any(map(G.period, st["posts"].get(str(a["id"])) or []))
             and not any(map(GN.period_of, st["news"].get(str(a["id"])) or []))]
     if need and (st.get("news_at") or "") < (now_kst() - dt.timedelta(minutes=50)).isoformat(timespec="seconds"):
         try:
             arts = GN.fetch(requests.post, (now_kst() - dt.timedelta(days=8)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
-            hit = GN.match(arts, [{"id": a["id"], "title": a["title"] + " " + (a.get("brief") or ""), "cn": st["cn"].get(str(a["id"]), ""), "posted": day(a)} for a in rows if day(a)])
+            hit = GN.match(arts, ann)
             for nid, xs in hit.items():
                 if nid in want:
                     st["news"][nid] = GN.keep(st["news"].get(nid) or [], xs)
@@ -2002,9 +2017,3 @@ if __name__ == "__main__":
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)
-    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR") and not Path(os.environ["DEBUG_DIR"], "gate-channels2.json").exists():  # 임시: 1회용 확인 (확인 뒤 제거)
-        try:
-            import news_probe
-            news_probe.run(os.environ["DEBUG_DIR"])
-        except Exception as e:  # noqa: BLE001
-            print(f"[news_probe] {type(e).__name__}: {e}", file=sys.stderr)

@@ -95,7 +95,14 @@ def drop_no(t: str) -> str:
 
 
 def period_of(a: dict) -> dict | None:
-    return period(a["title"] + "。" + a["text"], a["at"])
+    p = period(a["title"] + "。" + a["text"], a["at"])
+    return {**p, "basis": "게이트 공식 중문 채널 글"} if p and a.get("ch") else p
+
+
+def from_post(p: dict) -> dict:
+    """중문 공식 채널 글을 기사와 같은 모양으로."""
+    head, _, rest = p["text"].partition("\n")
+    return {"id": f"zh{p['id']}", "at": p["at"][:19] + "Z", "title": head.strip(), "text": re.sub(r"\s*\n\s*", " / ", rest).strip()[:900], "art": p.get("art") or [], "ch": 1}
 
 
 def keep(old: list, new: list, cap: int = 1) -> list:
@@ -126,6 +133,10 @@ def match(news: list, notices: list) -> dict:
     w = lambda x: math.log((len(g) + 1) / df.get(x, 0.5))
     out: dict = {}
     for a in news:
+        if a.get("art"):  # 공지 번호가 적힌 글: 하나일 때만 그대로 잇고, 여러 공지를 모은 글은 쓰지 않음
+            if len(a["art"]) == 1 and a["art"][0] in g:
+                out.setdefault(a["art"][0], []).append(a)
+            continue
         no, text = drop_no(a["title"] + " " + a["text"]), a["title"] + " " + a["text"]
         if no:
             hit = [str(n["id"]) for n in notices if drop_no(n["title"] + " " + (n.get("cn") or "")) == no]
