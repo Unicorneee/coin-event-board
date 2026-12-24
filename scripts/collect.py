@@ -923,12 +923,13 @@ def _gate_launchpool_detail(it, raw):
 
 GATE_LISTING = re.compile(r"launchpool project|(?:to list |initial listing)(?!.*(?:candydrop|hodler|airdrop))", re.I)  # 상장만 알리는 공지·런치풀(전용 API로 수집)
 GATE_STATE = {}  # 이번 실행의 게이트 보충 자료 상태 (자동 점검용)
-GATE_PART = re.compile(r"\n\[(?:중문 요약|공식 채널 \d\d-\d\d)\] ")
+GATE_PART = re.compile(r"\n\[(?:중문 요약|(?:공식 채널|언론 보도) \d\d-\d\d)\] ")
 
 
 def _gate_ann_items(data, extra=None):
-    """공지 목록 → 이벤트 후보. 본문(body) = 영문 요약 + 중문 요약 + 공식 채널 글 (공지 번호로 합침)."""
+    """공지 목록 → 이벤트 후보. 본문(body) = 영문 요약 + 중문 요약 + 공식 채널 글 + 공식 발표를 인용한 속보 (공지 번호로 합침)."""
     import gate_channel as G
+    import gate_news as GN
     out, extra = [], extra or {}
     for raw in walk(data):
         if not isinstance(raw, dict):
@@ -944,14 +945,16 @@ def _gate_ann_items(data, extra=None):
         it = item("gate", t, url, posted, src="공식 API (Gate 공지)")
         body = raw.get("content") or raw.get("body") or raw.get("brief") or raw.get("summary") or ""
         body = (BeautifulSoup(body, "html.parser").get_text(" ", strip=True) if "<" in str(body) else str(body).strip())[:20000]
-        cn, posts = (extra.get("cn") or {}).get(str(aid)), (extra.get("posts") or {}).get(str(aid)) or []
+        cn, posts, news = (extra.get("cn") or {}).get(str(aid)), (extra.get("posts") or {}).get(str(aid)) or [], (extra.get("news") or {}).get(str(aid)) or []
         if cn:
             body += "\n[중문 요약] " + cn
         for p in posts:
             body += f"\n[공식 채널 {p['at'][5:10]}] " + re.sub(r"\s*\n\s*", " / ", p["text"])
+        for n in news:
+            body += f"\n[언론 보도 {n['at'][5:10]}] {n['title']} — {n['text']}"
         if len(body) > 80:
             it["body"] = body
-        per = next((x for x in map(G.period, posts) if x), None)
+        per = next((x for x in map(G.period, posts) if x), None) or next((x for x in map(GN.period_of, news) if x), None)
         if per:
             it["chan"] = per
         out.append(it)
@@ -967,10 +970,11 @@ def _gate_list(lang: str, page: int) -> list:
 
 
 def _gate_extra(rows: list, errs: list) -> dict:
-    """공지 번호별 보충 자료 {cn: 중문 요약, posts: 공식 채널 글}. 한 번 붙은 글은 저장해 두어 접속이 끊겨도 내용이 바뀌지 않는다."""
+    """공지 번호별 보충 자료 {cn: 중문 요약, posts: 공식 채널 글, news: 속보}. 한 번 붙은 글은 저장해 두어 접속이 끊겨도 내용이 바뀌지 않는다."""
     import gate_channel as G
+    import gate_news as GN
     path = DATA / "gate_extra.json"
-    st = {"last": 0, "cn": {}, "posts": {}, "wait": [], **load_json(path, {})}
+    st = {"last": 0, "cn": {}, "posts": {}, "news": {}, "wait": [], **load_json(path, {})}
     want = {str(a["id"]) for a in rows if is_event(a["title"]) and not GATE_LISTING.search(a["title"])}
     try:
         for page in (1, 2):
@@ -995,11 +999,27 @@ def _gate_extra(rows: list, errs: list) -> dict:
         st["at"] = now_kst().isoformat(timespec="seconds")
     except Exception as e:  # noqa: BLE001
         errs.append(f"공식 채널 {type(e).__name__}: {str(e)[:80]}")
+    # 속보: 위 두 곳에 기간이 없는 최근 공지가 있을 때만, 50분에 한 번
+    day = lambda a: str(a.get("release_time") or "")[:10]
+    recent = (now_kst() - dt.timedelta(days=7)).strftime("%Y-%m-%d")
+    need = [a for a in rows if str(a["id"]) in want and day(a) >= recent and not any(map(G.period, st["posts"].get(str(a["id"])) or []))
+            and not any(map(GN.period_of, st["news"].get(str(a["id"])) or []))]
+    if need and (st.get("news_at") or "") < (now_kst() - dt.timedelta(minutes=50)).isoformat(timespec="seconds"):
+        try:
+            arts = GN.fetch(requests.post, (now_kst() - dt.timedelta(days=8)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+            hit = GN.match(arts, [{"id": a["id"], "title": a["title"] + " " + (a.get("brief") or ""), "cn": st["cn"].get(str(a["id"]), ""), "posted": day(a)} for a in rows if day(a)])
+            for nid, xs in hit.items():
+                if nid in want:
+                    st["news"][nid] = GN.keep(st["news"].get(nid) or [], xs)
+            st["news_at"] = now_kst().isoformat(timespec="seconds")
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"속보 {type(e).__name__}: {str(e)[:80]}")
     floor = max([int(a["id"]) for a in rows] or [0]) - 900  # 오래된 공지 자료는 정리
-    for k in ("cn", "posts"):
+    for k in ("cn", "posts", "news"):
         st[k] = {i: v for i, v in st[k].items() if int(i) >= floor}
     save_json(path, st)
-    GATE_STATE.update(channel_at=st.get("at", ""), linked=len(st["posts"]), errors=[x for x in errs if x.startswith(("중문", "공식 채널"))][:3])
+    GATE_STATE.update(channel_at=st.get("at", ""), linked=len(st["posts"]), news_at=st.get("news_at", ""), news=len(st["news"]),
+                      errors=[x for x in errs if x.startswith(("중문", "공식 채널", "속보"))][:3])
     return st
 
 

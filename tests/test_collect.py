@@ -399,3 +399,25 @@ C.dedupe_news(_n4); assert [e["id"] for e in _n4 if not e.get("excluded")] == ["
 _n5 = [{"id": "p", "ex": "bithumb", "title": "빗썸, 신규 회원 최대 7만원 이벤트", "src": "언론 보도(y)", "posted": "2026-12-24"}, {"id": "q", "ex": "bithumb", "title": "빗썸, 이더리움 거래 고객에 총 3억원 경품", "src": "언론 보도(y)", "posted": "2026-12-24"}]
 C.dedupe_news(_n5); assert not any(e.get("excluded") for e in _n5), _n5
 print("언론 기사 묶기 통과")
+# 게이트 기간 보충 2: 공식 발표를 인용한 속보 (PANews 공개 검색) — 2026-12-24 실제 기사
+import gate_news as GN
+_pa = lambda i, at, t, d: {"article": {"id": i, "publishedAt": at, "title": t, "desc": d}}
+_arts = [_pa("a", "2026-12-22T10:48:35.529Z", "Gate 将上线 Starpower (STAR) 并推出 CandyDrop 第 199 期活动，参与分享 4,142,858 STAR", "PANews 12月22日消息，据官方公告，Gate 将于 12 月 23 日 18:00（UTC+8）上线 Starpower (STAR) 现货交易，并将于 19:00 (UTC+8) 在闪兑平台上线 Starpower (STAR) 。Gate CandyDrop 将于 2026 年 12 月 23 日 18:00 至 2027 年 1 月 8 日 18:00（UTC+8）开启第 199 期活动：CandyDrop x Starpower (STAR)。"),
+         _pa("b", "2026-12-22T08:38:33.826Z", "Gate 将上线 Clovis Network (CLO) 并推出 CandyDrop 第 198 期活动，参与分享 2,317,073 CLO", "据官方公告，Gate 将于 12 月 24 日 16:00（UTC+8）首发上线 Clovis Network (CLO) 现货交易。Gate CandyDrop 将于 2026 年 12 月 24 日 16:00 至 2027 年 1 月 7 日 16:00（UTC+8）开启第 198 期活动"),
+         _pa("c", "2026-12-21T08:51:00.000Z", "Gate 理财加息狂欢第 2 期已开启，USDT、BTC、ETH、XAUT 理财最高年化10%", "活动时间为 12 月 21 日 16:00 至 2027 年 1 月 4 日 16:00（UTC+8）"),
+         _pa("d", "2026-12-23T09:28:00.000Z", "数据：Gate 英伟达（NVDA）永续合约持仓规模达 1.18 亿美元，位列全球 CEX 第二", "x"), _pa("e", "2026-12-23T09:28:00.000Z", "Gateway 发布新版本", "x")]
+class _PR:
+    def raise_for_status(s): pass
+    def json(s): return {"items": _arts}
+_nw = GN.fetch(lambda *a, **k: _PR(), "2026-12-14T00:00:00.000Z"); assert [a["id"] for a in _nw] == ["a", "b", "c", "d"], _nw
+_nt = [{"id": 103432, "title": "Gate to List Starpower (STAR) for Spot Trading and Launch CandyDrop start the CandyDrop airdrop event (#199).", "cn": "Gate 将上线 Starpower (STAR) 现货交易、闪兑交易并开启 CandyDrop — 并开启第 199 期 CandyDrop 空投活动。", "posted": "2026-12-22"},
+       {"id": 103429, "title": "Gate to List Clovis Network (CLO) along with CandyDrop Airdrop #198.", "cn": "Gate 将上线 Clovis Network (CLO) 现货交易、闪兑交易并开启 CandyDrop — 第 198 期 CandyDrop", "posted": "2026-12-22"},
+       {"id": 103409, "title": "Gate Earn Rate-Up Fest Round 2", "cn": "Gate 理财加息狂欢第 2 期：USDT、BTC、ETH、XAUT 理财最高 10% 年化 — 简介", "posted": "2026-12-21"},
+       {"id": 103454, "title": "Dual Investment Phase 13: Earn $100 Daily", "cn": "双币投资打卡十三期：每日领 $100 — 简介", "posted": "2026-12-23"}]
+_mn = GN.match(_nw, _nt); assert {k: [a["id"] for a in v] for k, v in _mn.items()} == {"103432": ["a"], "103429": ["b"], "103409": ["c"]}, _mn
+assert GN.period_of(_mn["103432"][0])["period_kst"] == "2026-12-23 19:00 ~ 2027-01-08 19:00 (KST)" and GN.period_of(_mn["103429"][0])["period_kst"] == "2026-12-24 17:00 ~ 2027-01-07 17:00 (KST)"
+assert GN.period_of(_mn["103409"][0])["period_kst"] == "2026-12-21 17:00 ~ 2027-01-04 17:00 (KST)" and GN.period_of(_nw[3]) is None
+assert GN.period("活动时间为 10:00 (UTC) 12 月 21 日 16:00 至 12 月 24 日 16:00", "2026-12-21T00:00:00Z") is None  # 다른 시간대가 섞이면 쓰지 않음
+_gx = C._gate_ann_items([{"id": 103432, "title": "Gate to List Starpower (STAR) for Spot Trading and Launch CandyDrop", "brief": "Gate will list Starpower (STAR) spot trading and start the CandyDrop airdrop event (#199)."}], {"news": {"103432": _mn["103432"]}})
+assert _gx[0]["chan"]["end"] == "2027-01-08" and "[언론 보도 12-22]" in _gx[0]["body"] and C.GATE_PART.search(_gx[0]["body"]), _gx
+print("속보 기간 보충 통과")

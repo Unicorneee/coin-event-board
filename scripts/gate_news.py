@@ -69,3 +69,78 @@ def _out(s, e) -> dict:
     s, e = s and s.astimezone(KST), e.astimezone(KST)
     return {"start": s.date().isoformat() if s else "", "end": e.date().isoformat(),
             "period_kst": f"{s:%Y-%m-%d %H:%M} ~ {e:%Y-%m-%d %H:%M} (KST)" if s else f"시작일 미기재 ~ {e:%Y-%m-%d %H:%M} (KST)", "basis": "언론 보도(PANews) — 게이트 공식 발표 인용"}
+
+
+# ─────────────── 받기 · 공지와 잇기 ───────────────
+def fetch(post, since: str) -> list:
+    """since(UTC ISO) 이후 'Gate' 기사를 최신순 50건까지. 게이트 이벤트로 보이는 제목만 남긴다."""
+    r = post(API, json={"query": "Gate", "mode": "time", "type": ["NORMAL", "NEWS"], "take": 50, "publishedFrom": since},
+             headers={"Content-Type": "application/json", "PA-Accept-Language": "zh", "PA-Content-Format": "markdown", "User-Agent": "coin-event-board/1.0 (personal use)"}, timeout=30)
+    r.raise_for_status()
+    out = []
+    for i in r.json().get("items") or []:
+        a = i.get("article") or {}
+        t = (a.get("title") or "").strip()
+        if re.search(r"Gate(?![A-Za-z])", t) and a.get("publishedAt"):
+            out.append({"id": a.get("id"), "at": a["publishedAt"][:19] + "Z", "title": t, "text": re.sub(r"\s+", " ", a.get("desc") or "")[:1200]})
+    return out
+
+
+def drop_no(t: str) -> str:
+    """캔디드롭 회차 번호: 'CandyDrop 197th' · '(#199)' · '第 199 期 CandyDrop' · 'CandyDrop 第 199 期'."""
+    if not re.search(r"candy\s?drop", t or "", re.I):
+        return ""
+    m = re.search(r"第\s*(\d{2,4})\s*期|#\s?(\d{2,4})|candy\s?drop\s*(?:round\s*)?(\d{2,4})(?:st|nd|rd|th)?\b|\b(\d{2,4})(?:st|nd|rd|th)\s+(?:round|candy)", t, re.I)
+    return next((x for x in m.groups() if x), "") if m else ""
+
+
+def period_of(a: dict) -> dict | None:
+    return period(a["title"] + "。" + a["text"], a["at"])
+
+
+def keep(old: list, new: list, cap: int = 1) -> list:
+    """공지 하나에 기사 1건만: 이미 기간이 있는 기사가 있으면 그대로, 없으면 기간이 있는 새 기사로 바꾼다."""
+    if any(map(period_of, old)):
+        return old
+    rows = sorted(old + [n for n in new if all(o["id"] != n["id"] for o in old)], key=lambda a: a["at"])
+    return ([a for a in rows if period_of(a)] or rows)[:cap]
+
+
+def _grams(t: str) -> set:
+    t = re.sub(r"(?<=\d),(?=\d{3})", "", (t or "").lower())
+    out = set(re.findall(r"[a-z]{2,}|\d+(?:\.\d+)?", t))
+    for w in re.findall(r"[\u4e00-\u9fff]+", t):
+        out |= {w[k:k + 2] for k in range(len(w) - 1)}
+    return out
+
+
+def match(news: list, notices: list) -> dict:
+    """기사 → 공지 번호. 캔디드롭은 회차 번호로, 나머지는 중문 제목이 충분히 겹치고 후보가 하나일 때만 잇는다."""
+    import math
+    cn = {str(n["id"]): (n.get("cn") or "").split(" — ")[0] for n in notices}
+    g = {k: _grams(v) for k, v in cn.items()}
+    df: dict = {}
+    for s in g.values():
+        for x in s:
+            df[x] = df.get(x, 0) + 1
+    w = lambda x: math.log((len(g) + 1) / df.get(x, 0.5))
+    out: dict = {}
+    for a in news:
+        no, text = drop_no(a["title"] + " " + a["text"]), a["title"] + " " + a["text"]
+        if no:
+            hit = [str(n["id"]) for n in notices if drop_no(n["title"] + " " + (n.get("cn") or "")) == no]
+        else:
+            day, have, sc = dt.date.fromisoformat(a["at"][:10]), _grams(text), []
+            for n in notices:
+                k = str(n["id"])
+                if not g[k] or not n.get("posted") or not -3 <= (day - dt.date.fromisoformat(n["posted"])).days <= 6:
+                    continue
+                tot = sum(map(w, g[k]))
+                nums = {x for x in g[k] if x[0].isdigit() and len(x) >= 3}
+                if tot and not (nums - have):  # 제목의 금액이 기사에 모두 있어야 함
+                    sc.append((sum(w(x) for x in g[k] & have) / tot, k))
+            sc.sort(reverse=True)
+            hit = [sc[0][1]] if sc and sc[0][0] >= 0.6 and (len(sc) < 2 or sc[0][0] - sc[1][0] >= 0.15) else []
+        if len(hit) == 1:
+            out.setdefault(hit[0], []).append(a)
+    return out
