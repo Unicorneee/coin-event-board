@@ -647,6 +647,28 @@ def fill_fields(ev: dict, text: str) -> None:
         ev["excerpt"] = True  # 화면에 '원문 발췌' 표시
 
 
+# 따로 읽어 온 공지 요점("Period: … / Who: … / What to do: … / Rewards: … / Notes: …")의 줄 머리 → 화면 제목
+BRIEF_HEADS = (("신청 마감", r"registration deadline"), ("일정", r"schedule"), ("대상", r"who(?: can join)?|eligibility"), ("할 일", r"what(?: to do)?|how(?: to join)?|action|tasks|steps"),
+               ("보상", r"rewards?|prizes?"), ("유의사항", r"notes?|limits|risk|payout(?: timing)?|distribution(?: method)?"))
+
+
+def brief_detail(ev: dict, text: str) -> list:
+    """요점 형식의 본문을 줄 머리대로 나눈다. 형식이 아니면 빈 목록(일반 본문으로 처리)."""
+    lines, out, cur = [x.strip() for x in (text or "").split("\n") if x.strip()], {}, None
+    if len(lines) < 4 or not lines[0].startswith("Period:"):
+        return []
+    for x in lines[1:]:
+        m = re.match(r"([A-Za-z][A-Za-z ]{2,24}):\s*(.+)", x)
+        head = next((h for h, pat in BRIEF_HEADS if m and re.fullmatch(pat, m[1], re.I)), None)
+        if head:
+            cur, x = head, m[2]
+        if cur:
+            out.setdefault(cur, []).extend(s.strip()[:300] for s in re.split(r"(?<=[.;])\s+(?=[A-Z0-9])", x) if s.strip())
+    if len(out) < 3:
+        return []
+    return [{"h": "기간", "items": [ev.get("period_kst") or "공지에 종료일 없음", "공지 표기: " + lines[0][7:].strip()]}] + [{"h": h, "items": out[h]} for h, _ in BRIEF_HEADS if h in out]
+
+
 DOMESTIC = {"upbit", "bithumb", "coinone", "korbit", "gopax"}  # 시간대가 안 적혀 있으면 한국 시간으로 봄
 
 
@@ -1888,9 +1910,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
 
     # 외부에서 읽어 온 본문(게이트 등 자동 접속이 막힌 공지) 반영 — docs/data/fetched_bodies.json {url: text}
     bodies = load_json(BODIES_FILE, {})
+    body_mark = lambda b: hashlib.md5(f"{b}{AZ.VERSION}·2".encode()).hexdigest()[:10]  # 표시 방식을 바꾸면 끝 숫자를 올림
     for e in events:
         b = bodies.get(e.get("url"))
-        if not b or e.get("curated") or e.get("body_src") == hashlib.md5((b + str(AZ.VERSION)).encode()).hexdigest()[:10]:
+        if not b or e.get("curated") or e.get("body_src") == body_mark(b):
             continue
         for k in ("start", "end", "period", "period_kst", "period_basis", "reward", "eligibility", "how", "detail", "summary"):
             e.pop(k, None)
@@ -1898,8 +1921,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
         if e.get("period_kst") and e.get("period_basis", "").startswith("공지 원문"):
             e["period_basis"] = e["period_basis"].replace("공지 원문", "공지 원문 (Claude가 읽어 옴)")
         fill_fields(e, b)
+        e["detail"] = brief_detail(e, b) or e.get("detail") or []
         e["strategy"] = analyze(e, b)
-        e["body_src"] = hashlib.md5((b + str(AZ.VERSION)).encode()).hexdigest()[:10]
+        e["body_src"] = body_mark(b)
 
     check_curated(events, fetch_detail)
 

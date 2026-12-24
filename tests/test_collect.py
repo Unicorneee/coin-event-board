@@ -488,3 +488,7 @@ _qi = C.load_json(tmp / "fetch_queue.json", {})["notes"]; assert len(_qi) == 1 a
 _ge = _g(2, id="gate-x2"); C.fill_period(_ge, _body); C.analyze(_ge, _body); assert _ge["nkey"] == _qi[0]["key"] and _ge["period_kst"] == _qi[0]["period"], (_ge, _qi)  # 수집기가 다음 회차에 만드는 값과 같아야 정리본이 이어짐
 assert not _NB.check_body(_g(2), _body.replace(f"to {_en(_d0 + _dt.timedelta(days=9))}, 08:00 UTC", "to not stated"))  # 종료일이 없는 공지
 print("게이트 본문 저장 통과")
+_bd = C.brief_detail({"period_kst": "2026-12-24 17:00 ~ 2027-01-14 17:00 (KST)"}, "Period: December 24, 2026, 08:00 UTC to January 14, 2027, 08:00 UTC\nWho: Verified users. Subaccounts excluded.\nWhat to do: Trade 2,000 USDT.\nNew ETF traders: 100 USDT pays 10 USDT.\nRewards: 10 USDT each.\nNotes: First-come.")
+assert [x["h"] for x in _bd] == ["기간", "대상", "할 일", "보상", "유의사항"] and _bd[0]["items"][0].endswith("(KST)") and _bd[1]["items"] == ["Verified users.", "Subaccounts excluded."] and _bd[2]["items"][1].startswith("New ETF traders:"), _bd
+assert not C.brief_detail({}, "Period: December 4, 2026. KYC. Trade.") and not C.brief_detail({}, "Dear users,\nWho: a\nRewards: b\nNotes: c")
+print("공지 요점 표시 통과")
