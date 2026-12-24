@@ -2291,7 +2291,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 09:11"
+   "at": "2026-12-24 09:43"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2361,7 +2361,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 09:11"
+   "at": "2026-12-24 09:43"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3852,7 +3852,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 4,843명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 4,870명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -3895,7 +3895,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 09:11"
+   "at": "2026-12-24 09:43"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4581,7 +4581,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,426명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,453명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4624,7 +4624,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 09:12"
+   "at": "2026-12-24 09:43"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7748,7 +7748,9 @@
     ]
    }
   ],
-  "curated": true
+  "curated": true,
+  "checked": "2026-12-24T09:43:44+09:00",
+  "check": "ok"
  },
  {
   "rules": [],
@@ -7998,7 +8000,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 09:12"
+   "at": "2026-12-24 09:43"
   },
   "api_ok": true,
   "api_strategy": {
@@ -8084,7 +8086,9 @@
     ]
    }
   ],
-  "curated": true
+  "curated": true,
+  "checked": "2026-12-24T09:43:44+09:00",
+  "check": "ok"
  },
  {
   "ex": "bybit",
@@ -8665,42 +8669,37 @@
   "title": "Sub-Affiliate Campaign: More Invites, More Mystery Boxes — Stack Up to 1,000 USDC worth of Trading Rewards!",
   "url": "https://www.binance.com/en/support/announcement/detail/1e96f4bf4800475ba895f6d497be9f2e",
   "posted": "2026-12-21",
-  "start": "2026-12-21",
-  "end": "2027-01-20",
   "src": "공식 공지",
-  "period": "",
   "id": "binance-935eb4fd64",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-21T19:18:40+09:00",
-  "period_kst": "2026-12-21 19:00 ~ 2027-01-20 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
    "verdict": "비추천",
-   "summary": "제휴사(어필리에이트) 전용 — 일반 이용자는 대상이 아님",
+   "must": false,
+   "summary": "제휴사 전용 — 일반 이용자는 대상이 아님",
    "steps": [
-    "제휴사로 등록된 계정일 때만 원문 조건 확인"
+    "제휴사 계정이면 초대 링크로 신규 회원 유치",
+    "입금 50달러·거래 100달러 달성 확인"
    ],
    "capital": "해당 없음",
-   "must": false,
-   "risks": [
-    "선착순 소진",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
    "reasons": [
-    "제휴사 전용",
-    "선착순 — 늦으면 보상 소진",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+    "일반 회원 참여 불가"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 00:33",
-   "rule_verdict": "비추천"
+   "risks": [],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "title_ko": "서브 제휴 캠페인: 초대할수록 미스터리박스, 최대 1,000 USDC 보상",
-  "tries": 3,
-  "reward": "Up to 1,000 USDC worth of Trading Rewards",
-  "eligibility": "All Sub-Affiliates Promotion 1: Sub-Affiliate Referral Challenge Referral Mystery Box During the Promotion Period, Sub-Affiliates earn 1 mystery box for each Qu…",
+  "title_ko": "하위 제휴사 캠페인 — 최대 1,000 USDC",
+  "tries": 4,
+  "period_kst": "2026-12-21 19:00 ~ 2027-01-20 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-21",
+  "end": "2027-01-20",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "추천 거래량에 따라 최대 1,000 USDC 바우처",
+  "eligibility": "바이낸스 하위 제휴사(Sub-Affiliate)로 등록된 계정만",
   "summary": "Terms and conditions apply. Binance is launching the Sub-Affiliate Campaign !",
   "detail": [
    {
@@ -8738,7 +8737,9 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "2551b09447",
+  "how": "제휴사 계정이면 초대 링크로 신규 회원 유치 → 입금 50달러·거래 100달러 달성 확인"
  },
  {
   "rules": [],
@@ -8746,46 +8747,44 @@
   "title": "MTX Simple Earn Limited-Time High-Yield Event Is Live - Earn Up to 30% APR",
   "url": "https://www.bitget.com/support/articles/12560603903911",
   "posted": "2026-12-21",
-  "start": "2026-12-21",
-  "end": "2027-01-20",
   "src": "공식 공지",
-  "period": "",
   "api_event": true,
   "id": "bitget-e7d7f5df43",
   "cat": "예치·Earn",
   "addedAt": "2026-12-21T20:19:43+09:00",
-  "period_kst": "2026-12-21 20:00 ~ 2027-01-20 20:00 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 30% · 가격이 변하는 코인이라 이자보다 시세 손실이 클 수 있음",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "예치금 × 30% × 일수/365 (공지 최대 이율 기준)",
    "must": false,
-   "risks": [
-    "예치 코인 자체의 가격 하락",
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "MTX를 이미 갖고 있을 때만 — 이자보다 코인 가격 하락이 더 클 수 있음",
+   "steps": [
+    "Earn",
+    "Simple Earn에서 MTX 검색",
+    "예치"
    ],
+   "capital": "MTX 예치금 × 연 30% × 일수/365 (이율은 변동)",
    "reasons": [
-    "공지 최대 연이율 30% (상한은 공지 확인)"
+    "언제든 해지 가능, 이자는 매시간 지급",
+    "2027-01-20에 상품 종료"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 00:33",
-   "rule_verdict": "선택"
+   "risks": [
+    "MTX 가격 하락",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "title_ko": "MTX 심플 언 한정 고수익 이벤트 — 최대 30% APR",
+  "title_ko": "MTX 심플 언 자유 예치 — 최대 연 30%",
   "api_ok": true,
-  "tries": 3,
-  "reward": "Up to 30% APR",
-  "summary": "2026-12-21 11:00 2 5486 Share Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR!",
+  "tries": 4,
+  "period_kst": "2026-12-21 20:00 ~ 2027-01-20 20:00 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
+  "start": "2026-12-21",
+  "end": "2027-01-20",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "최대 연 30% (1인 한도 500,000 MTX)",
+  "summary": "2026-12-21 11:00 Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR!",
   "detail": [
    {
     "h": "기간",
@@ -8806,7 +8805,10 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "2b672c3283",
+  "eligibility": "비트겟 회원 (한도 소진 시 마감)",
+  "how": "Earn → Simple Earn에서 MTX 검색 → 예치"
  },
  {
   "rules": [],
@@ -8877,41 +8879,41 @@
   "title": "Binance Lifestyle Christmas & New Year Campaign: Collect Gift Boxes and Share 20,000 USDT Worth of Rewards!",
   "url": "https://www.binance.com/en/support/announcement/detail/0592fa193d8741afba2c38d85c754955",
   "posted": "2026-12-22",
-  "start": "2026-12-22",
-  "end": "2027-01-22",
   "src": "공식 공지",
-  "period": "",
   "id": "binance-6e805d04c8",
   "cat": "기타",
   "addedAt": "2026-12-22T13:04:11+09:00",
-  "period_kst": "2026-12-22 09:00 ~ 2027-01-22 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
    "verdict": "소액만",
-   "summary": "상품·카드팩을 실제로 사야 하는 이벤트 — 원래 살 계획이 있을 때만",
-   "steps": [
-    "대상 상품·최소 구매액 확인",
-    "살 계획이 있던 것만 구매"
-   ],
-   "capital": "구매 금액 (되팔 때 손실 가능)",
    "must": false,
-   "risks": [
-    "구매 금액 대비 보상 불확실",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "원래 살 상품권·상품이 있을 때만 — 보상 때문에 일부러 살 필요는 없음",
+   "steps": [
+    "앱 P2P",
+    "Lifestyle에서 주문 (누적 10 USDT 이상)",
+    "다른 날 한 번 더 주문하면 상자 1개 추가"
    ],
+   "capital": "구매 금액 10 USDT 이상 · 보상은 전체 상자 수에 따라 결정",
    "reasons": [
-    "구매 조건형"
+    "모인 상자가 많을수록 총액이 커지지만 내 몫은 작아짐"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "소액만"
+   "risks": [
+    "필요 없는 물건을 사면 손해",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "title_ko": "바이낸스 라이프스타일 연말 캠페인: 선물상자 모아 2만 USDT 나눠 받기",
-  "tries": 3,
-  "reward": "up to 20,000 USDT worth of rewards",
-  "how": "Step 1: Log in to your Binance account and complete identity verification . Step 2: Open the Binance App, go to [P2P] and select [Lifestyle].",
+  "title_ko": "바이낸스 라이프스타일 연말 — 총 2만 USDT 나눠 받기",
+  "tries": 4,
+  "period_kst": "2026-12-22 09:00 ~ 2027-01-22 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-22",
+  "end": "2027-01-22",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "총 10,000~20,000 USDT 바우처를 선물상자 수에 비례해 배분",
+  "how": "앱 P2P → Lifestyle에서 주문 (누적 10 USDT 이상) → 다른 날 한 번 더 주문하면 상자 1개 추가",
   "summary": "This holiday season, we invite you to celebrate the Season of Giving by joining the Binance Lifestyle Christmas & New Year Campaign!",
   "detail": [
    {
@@ -8947,7 +8949,9 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "20fd20832e",
+  "eligibility": "본인확인을 마친 회원 (첫 주문 상자 3개, 기존 이용자 2개)"
  },
  {
   "rules": [],
@@ -8955,41 +8959,41 @@
   "title": "Hold U in Any Binance Accounts to Earn Up to 2.0x the Base APR",
   "url": "https://www.binance.com/en/support/announcement/detail/c79d1adac88846b9b9c01f90d6288127",
   "posted": "2026-12-23",
-  "start": "2026-12-25",
-  "end": "2027-01-22",
   "src": "공식 공지",
-  "period": "",
   "id": "binance-5f589300b4",
   "cat": "예치·Earn",
   "addedAt": "2026-12-23T17:30:33+09:00",
-  "period_kst": "2026-12-25 09:00 ~ 2027-01-22 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "",
    "must": false,
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "달러 연동 코인이라 원금 변동이 작음 — 기본 이율이 공지에 없어 시작 후 앱에서 확인하고 결정",
+   "steps": [
+    "현물·펀딩 계정에 U 보유",
+    "평소보다 늘린 물량 1.5배, U 거래쌍을 주 5,000 U 이상 거래하면 1.5배"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "선택"
+   "capital": "보유량 비례 지급 · 거래 조건(주 5,000 U)은 수수료를 생각하면 일부러 채울 필요 없음",
+   "reasons": [
+    "USDC·RLUSD 등에서 바꾼 물량은 '늘린 물량'으로 안 쳐 줌 (USDT로 산 것은 인정)",
+    "공지의 연 5% 계산은 설명용 예시"
+   ],
+   "risks": [
+    "기본 이율이 낮을 수 있음",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "tries": 3,
-  "title_ko": "바이낸스 계정에 U 보유 시 기본 APR 최대 2.0배 적립",
-  "reward": "1,500,000 U",
-  "how": "All your eligible U earns the base APR. Grow your holdings or trade U pairs to earn a higher APR on part or all of your U.",
+  "tries": 4,
+  "title_ko": "U 보유만 해도 매주 보상 — 총 150만 U",
+  "period_kst": "2026-12-25 09:00 ~ 2027-01-22 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-25",
+  "end": "2027-01-22",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "총 1,500,000 U를 매주 배분 · 기본 이율의 최대 2.0배",
+  "how": "현물·펀딩 계정에 U 보유 → 평소보다 늘린 물량 1.5배, U 거래쌍을 주 5,000 U 이상 거래하면 1.5배",
   "summary": "Disclaimer: Binance is launching an airdrop campaign for U (United Stables) . Eligible users who hold U on Binance automatically qualify for weekly U rewards from a 1,500,000 U prize pool.",
   "detail": [
    {
@@ -9026,7 +9030,9 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "97fb17f5d8",
+  "eligibility": "U(United Stables)를 보유한 회원 (빌린 물량 제외, 별도 신청 없음)"
  },
  {
   "rules": [],
@@ -9034,42 +9040,41 @@
   "title": "Binance Lite Loan Christmas Special: Borrow Simply and Pay 50% Less in Fees (2026-12-23)",
   "url": "https://www.binance.com/en/support/announcement/detail/3f1999d750e342db9e2d6481a7fdceca",
   "posted": "2026-12-23",
-  "start": "2026-12-23",
-  "end": "2027-01-23",
   "src": "공식 공지",
-  "period": "",
   "id": "binance-ce5e6baee0",
   "cat": "수수료",
   "addedAt": "2026-12-23T18:31:42+09:00",
-  "period_kst": "2026-12-23 09:00 ~ 2027-01-23 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
    "verdict": "선택",
-   "summary": "대출 이자·수수료 할인 — 원래 코인 담보대출을 쓸 계획이 있는 사람에게만 의미 있음",
-   "steps": [
-    "할인율·대상 담보·대출 한도 확인",
-    "이벤트 때문에 새로 빌리지 않기"
-   ],
-   "capital": "대출 이자·수수료 + 담보 코인",
    "must": false,
-   "risks": [
-    "담보 가격 하락 시 청산·추가 담보",
-    "상환 지연 비용",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "원래 BTC를 맡기고 단기로 빌릴 계획이 있던 사람만 — 5,000 USDT는 보상이 아니라 대출 한도",
+   "steps": [
+    "Lite Loan에서 금액 입력",
+    "BTC 담보로 최대 5,000 USDT 대출"
    ],
+   "capital": "1,000 USDT 대출 시 수수료 약 5 USDT(0.5%), 조기 상환해도 환불 없음",
    "reasons": [
-    "대출 할인형"
+    "30일 동안은 가격이 떨어져도 강제 청산 없음",
+    "담보 BTC는 Simple Earn 이자를 계속 받음"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "선택"
+   "risks": [
+    "만기에 못 갚으면 담보 손실",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "tries": 3,
-  "title_ko": "바이낸스 라이트 론 크리스마스 특집 — 수수료 50% 인하 (2026-12-23)",
-  "reward": "up to 5,000 USDT",
-  "how": "Navigate to the Lite Loan page. Click [Borrow Now] and enter the borrow amount.",
+  "tries": 4,
+  "title_ko": "바이낸스 라이트 대출 — 수수료 1% → 0.5%",
+  "period_kst": "2026-12-23 09:00 ~ 2027-01-23 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-23",
+  "end": "2027-01-23",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "대출 선납 수수료 1% → 0.5%",
+  "how": "Lite Loan에서 금액 입력 → BTC 담보로 최대 5,000 USDT 대출",
   "summary": "Binance is excited to extend the exclusive Lite Loan promotion for another month! During the Promotion Period, users will continue to enjoy a 50% reduction on the Lite Loan service fee.",
   "detail": [
    {
@@ -9100,7 +9105,9 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "08e4bff81d",
+  "eligibility": "본인확인을 마친 회원 (BTC 담보 필요)"
  },
  {
   "rules": [],
@@ -9108,40 +9115,40 @@
   "title": "The Great Holiday Unwrap: Your Way to Share the 80,000 USDT Reward Pool",
   "url": "https://announcements.bybit.com/en-US/article/the-great-holiday-unwrap-your-way-to-share-the-80-000-usdt-reward-pool--arte9b3923ed119/",
   "posted": "2026-12-18",
-  "start": "2026-12-17",
-  "end": "2027-01-29",
   "src": "공식 공지",
-  "period": "2026-12-18 09:00 ~ 2027-01-28 09:00 (KST)",
   "id": "bybit-758d0ba0e1",
   "cat": "기타",
   "addedAt": "2026-12-18T21:28:43+09:00",
-  "period_kst": "2026-12-17 19:00 ~ 2027-01-29 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
    "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
    "must": false,
-   "risks": [
-    "선착순 소진",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "해당 서비스를 처음 쓰는 사람은 첫 이용 보너스만 챙기기 — 기존 회원 추첨은 평소 활동 범위에서만",
+   "steps": [
+    "행사 페이지 Register",
+    "신규는 첫 입금(100 USDT 이상) 등 해당 과제, 기존 회원은 주간 과제로 응모권"
    ],
+   "capital": "첫 법정화폐 입금 100 USDT → 5 USDT · 첫 P2P 50 USDT → 2 USDT 쿠폰",
    "reasons": [
-    "선착순 — 늦으면 보상 소진",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+    "보상은 선착순 한정",
+    "경품은 USDT로 지급"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "선택"
+   "risks": [
+    "응모해도 당첨 보장 없음",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "title_ko": "더 그레이트 홀리데이 언래핑 — 8만 USDT 보상 풀 나눠 받기",
-  "tries": 3,
-  "reward": "Share the 80,000 USDT",
+  "title_ko": "바이빗 연말 이벤트 — 첫 이용 보너스와 6주 추첨, 총 8만 USDT",
+  "tries": 4,
+  "period_kst": "2026-12-17 19:00 ~ 2027-01-29 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-17",
+  "end": "2027-01-29",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "신규: 첫 입금 5 USDT, P2P 2 USDT, 카드 2달러, Pay 1 USDT · 기존: 매주 추첨",
   "summary": "The holiday season is all about giving, sharing, and discovering a little something unexpected. And this year, Bybit is bringing even more reasons to celebrate!",
   "detail": [
    {
@@ -9154,7 +9161,10 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "f0cc92a0d1",
+  "eligibility": "개인 본인확인 1단계 완료 회원",
+  "how": "행사 페이지 Register → 신규는 첫 입금(100 USDT 이상) 등 해당 과제, 기존 회원은 주간 과제로 응모권"
  },
  {
   "ex": "bybit",
@@ -9167,43 +9177,38 @@
   "addedAt": "2026-12-16T21:00:24+09:00",
   "rules": [],
   "strategy": {
-   "verdict": "소액만",
-   "summary": "[신규 전용] 최소 과제 100 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 100 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 100 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "verdict": "선택",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
-    "선착순 소진",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "신규 가입자만 — 100 USDT 거래까지만 하고 추첨에 응모",
+   "steps": [
+    "가입·본인확인",
+    "20 USDT 이상 입금(P2P·법정화폐·원클릭)",
+    "100 USDT 이상 거래",
+    "추첨권 사용"
    ],
+   "capital": "거래 100 USDT 수수료 약 0.1 USDT(현물 0.1% 가정) → 추첨권",
    "reasons": [
-    "공지 최소 거래량 100 USDT",
-    "신규 사용자 전용 조건 있음",
-    "선착순 — 늦으면 보상 소진",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+    "기존 회원은 대상 아님",
+    "당첨금은 선착순 소진 시 조기 종료"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "소액만"
+   "risks": [
+    "당첨 보장 없음",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "tries": 12,
+  "tries": 13,
+  "title_ko": "바이빗 신규 — 첫 입금·거래하고 매주 8만 USDT 추첨",
   "period_kst": "2026-11-05 19:00 ~ 2027-03-31 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-11-05",
   "end": "2027-03-31",
   "period_basis": "공지 원문 (시각 포함)",
-  "period": "2026-11-12 22:00 ~ 2027-03-28 19:00 (KST)",
-  "title_ko": "원화·법정화폐 입금 이벤트 — 간단한 과제로 8만 USDT 추첨",
-  "reward": "Share of 80,000 USDT",
-  "how": "Step 1: Create a new Bybit account and complete Identity Verification. Sign Up Now Step 2: Go to Rewards Hub and complete tasks to earn USDT bonuses and lucky d…",
+  "reward": "매주 총 80,000 USDT 추첨",
+  "how": "가입·본인확인 → 20 USDT 이상 입금(P2P·법정화폐·원클릭) → 100 USDT 이상 거래 → 추첨권 사용",
   "summary": "Our Fiat-to-Crypto Frenzy Rewards event is back, bringing you more opportunities to explore crypto and win rewards.",
   "detail": [
    {
@@ -9222,7 +9227,9 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "71f31c04a6",
+  "eligibility": "행사 기간에 새로 가입한 신규 회원 중 Rewards Hub에 과제가 보이는 사람"
  },
  {
   "rules": [],
@@ -9230,40 +9237,41 @@
   "title": "Monad (MON) Locked Products: Share 349.8 Million MON in APR Rewards",
   "url": "https://www.binance.com/en/support/announcement/detail/2ef96a97faf1409d8573226751d42998",
   "posted": "2026-12-18",
-  "start": "2026-12-18",
-  "end": "2028-07-03",
   "src": "공식 공지",
-  "period": "",
   "id": "binance-5ca3fc0a42",
   "cat": "예치·Earn",
   "addedAt": "2026-12-18T10:19:10+09:00",
-  "period_kst": "2026-12-18 09:00 ~ 2028-07-03 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "",
    "must": false,
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "기간 묶임(락업) 또는 중도 해지 시 우대 이율 상실",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "MON을 이미 오래 들고 갈 사람만 7일 상품으로 — 묶인 동안 가격이 떨어져도 팔 수 없음",
+   "steps": [
+    "Earn에서 MON 검색",
+    "7일 또는 90일 상품 선택해 예치"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "선택"
+   "capital": "이율은 참여 총액에 따라 매시간 변동 · 가격 하락이 이자보다 클 수 있음",
+   "reasons": [
+    "첫 30일은 하루 500,000 MON, 이후 300,000 MON 배분",
+    "참여자가 늘수록 이율 하락"
+   ],
+   "risks": [
+    "MON 가격 하락",
+    "기간 중 해지 제한",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "title_ko": "모나드(MON) 고정 예치 — 이자 보상 3억 4,980만 MON 나눠 받기",
-  "tries": 4,
+  "title_ko": "모나드(MON) 락업 예치 — 총 3억 4,980만 MON",
+  "tries": 5,
+  "period_kst": "2026-12-18 09:00 ~ 2028-07-03 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-18",
+  "end": "2028-07-03",
+  "period_basis": "공지 원문 (시각 포함)",
+  "reward": "총 349,800,000 MON을 매일 나눠 지급",
   "summary": "Binance Simple Earn is pleased to announce an APR special promotion on Monad (MON) Locked Products with a total of 349,800,000 MON tokens.",
   "detail": [
    {
@@ -9293,7 +9301,10 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "0079bfb695",
+  "eligibility": "본인확인을 마친 회원 (최소 100 MON)",
+  "how": "Earn에서 MON 검색 → 7일 또는 90일 상품 선택해 예치"
  },
  {
   "summary": "2026-10-14 02:00 To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding costs of holdin…",
@@ -9328,7 +9339,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T09:11:44+09:00",
+  "addedAt": "2026-12-24T09:43:21+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -9356,6 +9367,7 @@
    "v": 18,
    "at": "2026-12-24 08:55"
   },
+  "tries": 1,
   "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자"
  },
  {
@@ -9470,7 +9482,9 @@
    }
   ],
   "curated": true,
-  "ongoing": true
+  "ongoing": true,
+  "checked": "2026-12-24T09:43:44+09:00",
+  "check": "ok"
  },
  {
   "rules": [],
@@ -9484,31 +9498,37 @@
   "addedAt": "2026-12-17T11:45:12+09:00",
   "strategy": {
    "verdict": "선택",
-   "summary": "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음",
-   "steps": [
-    "대상 기능·종목으로 평소 거래",
-    "보상 지급일 확인"
-   ],
-   "capital": "추가 비용 없음 (평소 거래 기준)",
    "must": false,
-   "risks": [],
-   "reasons": [
-    "자동 참여형: 별도 신청 불필요"
+   "summary": "평소 거래할 때 주문 방식만 바꾸면 됨 — 보상 조건이 까다로워 일부러 거래할 필요는 없음",
+   "steps": [
+    "주문 화면에서 '빠른체결'로 거래 (USDT·BTC·XRP·ETH 등 10종)"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "선택"
+   "capital": "추가 비용 없음 (평소 거래 수수료만)",
+   "reasons": [
+    "보상은 매주 화요일 지급",
+    "보상 목적의 반복 주문은 제외될 수 있음"
+   ],
+   "risks": [
+    "주문가보다 1% 안에서 불리하게 체결될 수 있음"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "tries": 11,
+  "tries": 12,
+  "summary": "2026-12-16 16:38:34 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
   "ongoing": true,
   "start": "2026-12-16",
-  "end": "",
-  "period": "종료일 미정 (별도 공지 시까지)",
+  "period": "2026-12-16 ~ 종료일 미정 (별도 공지 시까지)",
   "period_basis": "공지 원문 (종료일 미정)",
-  "summary": "2026-12-16 16:38:34 공유하기 안녕하세요. 당신의 안전한 금융 파트너, 빗썸입니다.",
-  "excerpt": true
+  "excerpt": true,
+  "nkey": "39888f75f4",
+  "title_ko": "빗썸 '빠른체결' 이벤트 — 비싸게 사거나 싸게 팔면 차액 보상",
+  "reward": "체결가가 이후 24시간 최고가(매수)·최저가(매도)면 리워드",
+  "eligibility": "고객확인·원화 계좌 연결을 마친 개인 회원 (자동 참여)",
+  "how": "주문 화면에서 '빠른체결'로 거래 (USDT·BTC·XRP·ETH 등 10종)"
  },
  {
   "ex": "coinone",
@@ -9522,33 +9542,39 @@
   "rules": [],
   "strategy": {
    "verdict": "선택",
-   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
-   "steps": [
-    "대상(가입 시점·1인 1회) 확인",
-    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
-    "포인트·쿠폰 유효기간 안에 사용"
-   ],
-   "capital": "소액 입금·첫 거래 수수료",
    "must": false,
-   "risks": [
-    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   "summary": "코인원에 처음 가입하는 사람이라면 할 만함 — 기존·재가입 회원은 대상 아님",
+   "steps": [
+    "가입 후 7일 안에 '미션 시작하기'",
+    "미션 5개를 순서대로 완료",
+    "완주 보너스 4,000P 수령"
    ],
+   "capital": "원화 입금과 첫 매수 1회 (소액, 산 코인은 내 자산)",
    "reasons": [
-    "신규 회원 전용"
+    "누른 시각부터 7일 안에 끝내야 함",
+    "광고성 알림 수신 동의 필요"
    ],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 01:04",
-   "rule_verdict": "선택"
+   "risks": [
+    "예산 소진 시 조기 종료"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
+   "v": 18,
+   "at": "2026-12-24 08:55"
   },
-  "tries": 13,
-  "ongoing": true,
-  "start": "2026-12-04",
-  "period": "종료일 미정 (별도 공지 시까지)",
-  "period_basis": "공지 원문 (종료일 미정)",
+  "tries": 14,
+  "reward": "최대 30,000P (1P = 1원으로 교환)",
   "summary": "등록 2026-12-17 10:00 꼭 알아두세요 - 웰컴 미션은 코인원 앱 5.43.0 이상 버전에서 참여할 수 있습니다. 이전 버전 앱을 사용 중이면 앱을 업데이트한 뒤 참여할 수 있습니다.",
-  "excerpt": true
+  "ongoing": true,
+  "start": "2026-12-17",
+  "period": "2026-12-17 ~ 종료일 미정 (별도 공지 시까지)",
+  "period_basis": "공지 원문 (종료일 미정)",
+  "excerpt": true,
+  "nkey": "5b821a606f",
+  "title_ko": "코인원 신규 가입 미션 — 최대 30,000P",
+  "eligibility": "2026년 12월 17일 10시 이후 처음 가입한 개인 회원",
+  "how": "가입 후 7일 안에 '미션 시작하기' → 미션 5개를 순서대로 완료 → 완주 보너스 4,000P 수령"
  },
  {
   "summary": "To help more users make steady progress with Copy Trading, the Copy Trading Advancement Plan is back. Complete tiered tasks to unlock three levels and earn exclusive rewards.",
