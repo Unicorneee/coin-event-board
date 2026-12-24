@@ -61,7 +61,7 @@ header p{margin:0;opacity:.9;font-size:14px}
 <div class="chips" id="catChips" style="margin-top:6px"></div>
 <div class="chips" id="vdChips" style="margin-top:6px"></div>
 <div class="row2"><input id="q" type="search" placeholder="이벤트·코인 검색" aria-label="검색">
-<select id="sort" aria-label="정렬"><option value="end">마감순</option><option value="new">최신순</option></select>
+<select id="sort" aria-label="정렬"><option value="end">마감순</option><option value="vd">추천순</option><option value="new">최신순</option></select>
 <select id="hide" aria-label="표시"><option value="act">진행 중</option><option value="new">새로 올라온 것</option><option value="mine">참여 중</option><option value="all">전체(종료·숨김 포함)</option></select></div>
 </div></div>
 
@@ -207,7 +207,8 @@ function shown(){
   if(q&&!(title(e)+" "+e.title+" "+(e.summary||"")+" "+(e.reward||"")).toLowerCase().includes(q))return false;
   return true});
  const s=$("#sort").value;
- a.sort((x,y)=>s==="new"?String(y.posted||"").localeCompare(String(x.posted||"")):((dleft(x)??9999)-(dleft(y)??9999)));
+ const vr=e=>{const t=e.strategy||{},i=["추천","소액만","선택","신청 마감","비추천","종료"].indexOf(t.verdict);return t.must?-1:i<0?3:i};
+ a.sort((x,y)=>s==="vd"&&vr(x)!==vr(y)?vr(x)-vr(y):s==="new"?String(y.posted||"").localeCompare(String(x.posted||"")):((dleft(x)??9999)-(dleft(y)??9999)));
  return a;
 }
 function render(){

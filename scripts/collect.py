@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
 EVENTS_FILE = DATA / "events.json"
 STATUS_FILE = DATA / "status.json"
-SKIP_FILE = DATA / "skip.json"
-BODIES_FILE = DATA / "fetched_bodies.json"  # 자동 접속이 막힌 공지 본문 (Claude 예약 작업이 채움)  # 제외한 공지(종료·지역 전용·수동본 중복) — 매번 다시 읽지 않도록
+SKIP_FILE = DATA / "skip.json"  # 제외한 공지(종료·지역 전용·수동본 중복) — 매번 다시 읽지 않도록
+BODIES_FILE = DATA / "fetched_bodies.json"  # 수집기가 직접 못 읽는 공지 본문 {url: text}
 STATE_FILE = DATA / "notify_state.json"
 
 UA = {
@@ -1256,7 +1256,8 @@ def apply_notes(events: list) -> None:
             continue  # 끝난 이벤트는 종료 표시를 유지
         must = bool(n.get("must"))
         e["strategy"] = {"verdict": "강력추천" if must else n["verdict"], "must": must, "summary": n["summary"], "steps": [x.strip() for x in re.split(r"\s*→\s*|\s*\|\s*", n["how"]) if x.strip()],
-                         "capital": n["capital"], "risks": n["risks"], "reasons": n["why"], "auto": False, "rule": False, "note": "ok",
+                         "capital": n["capital"], "reasons": n["why"],
+                         "risks": n["risks"] + (["해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"] if e.get("ex") in AZ.FOREIGN and n["verdict"] != "비추천" else []), "auto": False, "rule": False, "note": "ok",
                          "v": st.get("v"), "at": n.get("at", "")}
 
 
