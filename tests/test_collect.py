@@ -388,3 +388,14 @@ _au = lambda w: audit.run([{"id": "o1", "ex": "okx", "url": "u", "title": "Hold 
                             "strategy": {"summary": "s", "verdict": "선택", "note": "more"}}], {"sources": {}}, {"notes": [{"id": "o1"}]}, "2026-12-24T16:00:00+09:00")
 assert _au("2026-12-24T15:00:00+09:00")["ok"] and not _au("2026-12-22T15:00:00+09:00")["ok"]
 print("정리 지연 기준 통과")
+# 이벤트 이름이 따옴표로 묶여 있지 않은 기사 3건도 1건으로 (디지털엑스 금 토큰 이벤트가 3건으로 올라온 문제)
+_ns = lambda i, t, **k: {"id": i, "ex": "korbit", "title": t, "src": "언론 보도(x)", "posted": "2026-12-24", **k}
+_n3 = [_ns("a", "디지털엑스, 실물연계자산 서비스 개설 기념 7000만원 규모 이벤트 실시"), _ns("b", "디지털엑스, RWA 섹션 출시 기념 금 토큰 지급 이벤트"), _ns("c", "디지털엑스, RWA 섹션 열고 금토큰 이벤트…총상금 7000만 규모"),
+       _ns("d", "디지털엑스, 비트코인 순입금 고객에 1만원 리워드")]
+C.dedupe_news(_n3); assert [e["id"] for e in _n3 if not e.get("excluded")] == ["a", "d"], [(e["id"], e.get("excluded")) for e in _n3]
+_n4 = [_ns("a", "디지털엑스, 실물연계자산 서비스 개설 기념 7000만원 규모 이벤트 실시"), _ns("b", "디지털엑스, RWA 섹션 출시 기념 금 토큰 지급 이벤트"),
+       _ns("z", "디지털엑스 골드 위크 챌린지(RWA·금 토큰) — 퀴즈 추첨, 총 7,000만 원", curated=True, end="2099-01-06")]
+C.dedupe_news(_n4); assert [e["id"] for e in _n4 if not e.get("excluded")] == ["z"], _n4
+_n5 = [{"id": "p", "ex": "bithumb", "title": "빗썸, 신규 회원 최대 7만원 이벤트", "src": "언론 보도(y)", "posted": "2026-12-24"}, {"id": "q", "ex": "bithumb", "title": "빗썸, 이더리움 거래 고객에 총 3억원 경품", "src": "언론 보도(y)", "posted": "2026-12-24"}]
+C.dedupe_news(_n5); assert not any(e.get("excluded") for e in _n5), _n5
+print("언론 기사 묶기 통과")
