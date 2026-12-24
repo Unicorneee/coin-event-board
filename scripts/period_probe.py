@@ -62,7 +62,8 @@ def page(url):
 def run(debug_dir, items):
     jobs = []
     with cf.ThreadPoolExecutor(6) as ex:
-        for u in ["https://rss.odaily.news/rss/newsflash", "https://www.odaily.news/zh-CN/newsflash", "https://www.odaily.news/zh-CN/activity",
+        for u in ["https://www.odaily.news/zh-CN/search?keywords=Gate", "https://www.odaily.news/zh-CN/search?keywords=Gate&page=2", "https://www.odaily.news/zh-CN/newsflash/550747",
+                  "https://rss.odaily.news/rss/newsflash", "https://www.odaily.news/zh-CN/newsflash", "https://www.odaily.news/zh-CN/activity",
                   "https://www.chaincatcher.com/rss/clist", "https://www.chaincatcher.com/news", "https://www.techflowpost.com/rss.aspx",
                   "https://api.jinse.cn/noah/v2/lives?limit=100&reading=false&source=web&flag=down&id=0&category=0",
                   *[f"https://www.odaily.news/zh-CN/activity/{i}" for i in range(3144, 3164)],
