@@ -2,7 +2,7 @@
 import json, shutil, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import collect as C
+from harness import C
 
 tmp = Path(tempfile.mkdtemp())
 C.DATA = tmp; C.EVENTS_FILE = tmp / "events.json"; C.STATUS_FILE = tmp / "status.json"; C.STATE_FILE = tmp / "notify_state.json"; C.SKIP_FILE = tmp / "skip.json"; C.QUEUE_FILE = tmp / "fetch_queue.json"; C.GATE_NEED_FILE = tmp / "gate_need.json"

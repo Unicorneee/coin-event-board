@@ -4,7 +4,8 @@ import json, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(R / "scripts"))
-import collect as C, analyze as Z
+from harness import C
+import analyze as Z
 F = R / "tests" / "golden.json"
 
 

@@ -1,0 +1,114 @@
+"""텔레그램 알림(강력추천만)과 거래소 로고 받기."""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import re
+import sys
+
+import requests
+
+from base import http_get, load_json, now_kst, ROOT, save_json, STATE_FILE
+
+
+LOGO_DOMAINS = {"upbit": "upbit.com", "bithumb": "bithumb.com", "coinone": "coinone.co.kr", "korbit": "digitalx.miraeasset.com",
+                "gopax": "gopax.co.kr", "binance": "binance.com", "bybit": "bybit.com", "okx": "okx.com",
+                "bitget": "bitget.com", "gate": "gate.com"}
+
+
+def ensure_logos() -> dict:
+    """거래소 아이콘이 없으면 한 번만 받아 docs/logos/ 에 저장."""
+    folder = ROOT / "docs" / "logos"
+    folder.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for ex, dom in LOGO_DOMAINS.items():
+        f = folder / f"{ex}.png"
+        if f.exists() and f.stat().st_size > 200:
+            result[ex] = "있음"
+            continue
+        for u in (f"https://www.google.com/s2/favicons?domain={dom}&sz=128", f"https://icons.duckduckgo.com/ip3/{dom}.ico"):
+            try:
+                r = http_get(u)
+                if len(r.content) > 200:
+                    f.write_bytes(r.content)
+                    result[ex] = "받음"
+                    break
+            except Exception:  # noqa: BLE001
+                continue
+        result.setdefault(ex, "실패")
+    return result
+
+
+# ─────────────────────────────── 텔레그램 알림 ───────────────────────────────
+EX_KO = {"upbit": "업비트", "bithumb": "빗썸", "coinone": "코인원", "korbit": "디지털엑스", "gopax": "고팍스", "binance": "바이낸스",
+         "bybit": "바이빗", "okx": "OKX", "bitget": "비트겟", "gate": "게이트"}
+
+
+def tg_send(text: str, post=requests.post) -> bool:
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        return False
+    for chunk in [text[i:i + 3800] for i in range(0, len(text), 3800)]:
+        r = post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
+                 json={"chat_id": chat, "text": chunk, "disable_web_page_preview": True})
+        if getattr(r, "status_code", 200) >= 400:
+            print(f"텔레그램 전송 실패: {getattr(r, 'text', '')[:200]}", file=sys.stderr)
+            return False
+    return True
+
+
+def alert_ready(e: dict) -> bool:
+    """원문 정리 대기 중이면 알림을 미룬다. 단 14시간이 지났거나 마감이 하루 안이면 '원문 확인 전' 표시를 달아 보낸다."""
+    if (e.get("strategy") or {}).get("note") != "wait":
+        return True
+    old = (e.get("addedAt") or "") < (now_kst() - dt.timedelta(hours=14)).isoformat(timespec="seconds")
+    return old or bool(e.get("end") and e["end"] <= (now_kst() + dt.timedelta(days=1)).strftime("%Y-%m-%d"))
+
+
+def notify(events, fresh, post=requests.post, site_url=None):
+    if not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
+        return []  # 알림 설정이 없는 실행기는 알림 기록을 건드리지 않음 (다른 실행기가 보낼 수 있게)
+    state = load_json(STATE_FILE, None)
+    first_run = state is None
+    state = state or {"new": [], "d1": [], "d1_day": ""}
+    site_url = site_url or os.environ.get("SITE_URL", "")
+    sent_new = set(state["new"])
+    msgs = []
+    if first_run:  # 처음 실행: 기존 목록으로 알림 폭탄이 가지 않도록 '이미 알림'으로 표시만
+        sent_new.update(e["id"] for e in events)
+    else:
+        today = now_kst().strftime("%Y-%m-%d")
+        new = [e for e in events if e["id"] not in sent_new and not (e.get("end") and e["end"] < today)
+               and (e.get("strategy") or {}).get("must") and alert_ready(e)]  # 알림은 '강력추천' 중 원문 재확인을 통과한 것만
+        sent_new.update(e["id"] for e in events if e.get("end") and e["end"] < today)
+        if new:
+            lines = [f"⭐ 강력추천 이벤트 {len(new)}건"]
+            for e in new[:15]:
+                pk = re.search(r"~ (\d{4}-(\d\d-\d\d \d\d:\d\d))", e.get("period_kst") or "")
+                end = f" · ~{pk.group(2)} KST" if pk else (f" · ~{e['end'][5:]}" if e.get("end") else "")
+                st = e.get("strategy") or {}
+                vd = f"\n{st['verdict']}: {st.get('summary', '')[:60]}" if st.get("verdict") and st.get("verdict") != "종료" else ""
+                if st.get("note") == "wait":
+                    vd += "\n⚠ 원문 확인 전 — 대상·최소 금액·묶이는 기간을 확인하세요"
+                lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}{vd}\n{e['url']}")
+            if len(new) > 15:
+                lines.append(f"\n외 {len(new) - 15}건")
+            msgs.append("\n".join(lines))
+            sent_new.update(e["id"] for e in new)
+    # 마감 하루 전 알림: KST 09시 이후 그날 첫 실행에서 1회
+    now = now_kst()
+    tomorrow = (now + dt.timedelta(days=1)).strftime("%Y-%m-%d")
+    if now.hour >= 9 and state.get("d1_day") != now.strftime("%Y-%m-%d"):
+        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"] and (e.get("strategy") or {}).get("must")]
+        if due:
+            lines = [f"⏰ 강력추천 이벤트 내일({tomorrow[5:]}) 마감 {len(due)}건"]
+            for e in due:
+                lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}\n{e['url']}")
+            msgs.append("\n".join(lines))
+            state["d1"] = (state["d1"] + [e["id"] for e in due])[-500:]
+        state["d1_day"] = now.strftime("%Y-%m-%d")
+    for m in msgs:
+        tg_send(m + (f"\n\n📋 {site_url}" if site_url else ""), post=post)
+    state["new"] = sorted(sent_new)[-2000:]
+    save_json(STATE_FILE, state)
+    return msgs
