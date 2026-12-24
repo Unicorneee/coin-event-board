@@ -2327,7 +2327,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 23:11"
+   "at": "2026-12-24 23:41"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2398,7 +2398,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 23:11"
+   "at": "2026-12-24 23:41"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -2667,33 +2667,23 @@
   "how": "행사 페이지 등록·지갑 연결 → 밈코인 첫 거래 50 USDT + 누적 2,000 USDT"
  },
  {
-  "summary": "During the event, new users can unlock a Christmas welcome gift by completing their first perpetual futures trade and earn higher-tier rewards by reaching additional trading milestones.",
-  "reward": "첫 거래 500 USDT 이상 5 USDT, 1인 최대 30 USDT (총 5,000 USDT 체험금)",
-  "eligibility": "게이트 Perp DEX(지갑으로 하는 선물 거래)를 처음 쓰는 사람, 선착순 350자리",
-  "how": "지갑을 연결하고 신청 → 첫 선물 거래 500 USDT 이상",
   "rules": [],
-  "detail": [],
   "ex": "gate",
   "title": "Gate Web3 Christmas Welcome Gift: Unlock Exclusive New User Rewards and Share 5,000 USDT",
   "url": "https://www.gate.com/announcements/article/103369",
   "posted": "2026-12-17",
-  "start": "2026-12-17",
-  "end": "2026-12-24",
   "src": "공식 API (Gate 공지)",
-  "period": "",
   "id": "gate-4b9c5b74f4",
   "cat": "신규·복귀",
   "addedAt": "2026-12-24T15:01:38+09:00",
   "brief": "During the event, new users can unlock a Christmas welcome gift by completing their first perpetual futures trade and earn higher-tier rewards by reaching additional trading milestones.\n[중문 요약] Gate Web3 圣诞新人见面礼：解锁新人专属福利，瓜分 5,000 USDT — 活动期间，新用户完成首次合约交易，即有机会领取圣诞见面礼，持续交易还可解锁更多进阶奖励。总奖池 5,000 USDT，单人最高可获得 30 USDT，奖励有限...\n[공식 채널 12-18] 🎄 Christmas Gifts for New Perp Traders / Start Your Gate Perp DEX Journey and Share 5,000 $USDT in Trial Funds! / 🎅 First trade ≥ 500 $USDT: 5 $USDT reward / 🎁 Unlock higher rewards as you trade / 💰 Earn up to 30 $USDT per user / 🗓 December 17 – December 24, 2026 (UTC) / ✨ 350 Reward Spots — First Come, First Served! / 🔗 Join Now: https://www.gatedex.com/activity/detail?id=772&network=EVM / 📖 More Details: https://www.gate.com/announcements/article/103369",
-  "period_kst": "2026-12-17 ~ 2026-12-24 (공지에 시각 표기 없음)",
-  "period_basis": "게이트 공식 채널 글",
   "excerpt": true,
   "nkey_prev": [
    "3d87b7f96b",
    "ab34198e06"
   ],
   "bkey": "a344129f41",
-  "nkey": "843a028fff",
+  "nkey": "9ad0f8a7be",
   "strategy": {
    "verdict": "선택",
    "must": false,
@@ -2713,12 +2703,62 @@
    ],
    "auto": false,
    "rule": false,
-   "note": "ok",
+   "note": "more",
    "v": 19,
    "at": "2026-12-24 14:31"
   },
   "title_ko": "게이트 Web3 크리스마스 첫 거래 선물 — 최대 30 USDT 체험금",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "period_kst": "2026-12-17 17:00 ~ 2026-12-24 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-17",
+  "end": "2026-12-24",
+  "period_basis": "공지 원문 (Claude가 읽어 옴) (시각 포함)",
+  "reward": "첫 거래 500 USDT 이상 5 USDT, 1인 최대 30 USDT (총 5,000 USDT 체험금)",
+  "summary": "Period: December 17, 2026, 08:00 UTC to December 24, 2026, 08:00 UTC Who: New users of the product only: people who have never traded perpetual futures on Gate Perp DEX and who register on the event page.",
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-17 17:00 ~ 2026-12-24 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+     "공지 표기: December 17, 2026, 08:00 UTC to December 24, 2026, 08:00 UTC"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "New users of the product only: people who have never traded perpetual futures on Gate Perp DEX and who register on the event page.",
+     "Subaccounts, institutions, market makers and affiliates excluded."
+    ]
+   },
+   {
+    "h": "할 일",
+    "items": [
+     "Connect a wallet, register, then trade any perpetual pair on Gate Perp DEX.",
+     "Volume before registering and API volume do not count."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "Total 5,000 USDT, up to 30 USDT per person.",
+     "First trade of 500 USDT or more pays 5 USDT (100 places); cumulative 10,000 USDT pays 10 (150 places); cumulative 50,000 USDT pays 30 (100 places).",
+     "Only the highest one is paid."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "First-come, first-served.",
+     "Paid as perpetual futures trial funds within 14 business days.",
+     "Cannot be combined with the Perp First Trade Surprise event; only the larger reward is paid."
+    ]
+   }
+  ],
+  "ntext": "Period: December 17, 2026, 08:00 UTC to December 24, 2026, 08:00 UTC Who: New users of the product only: people who have never traded perpetual futures on Gate Perp DEX and who register on the event page. Subaccounts, institutions, market makers and affiliates excluded. What to do: Connect a wallet, register, then trade any perpetual pair on Gate Perp DEX. Volume before registering and API volume do not count. Rewards: Total 5,000 USDT, up to 30 USDT per person. First trade of 500 USDT or more pays 5 USDT (100 places); cumulative 10,000 USDT pays 10 (150 places); cumulative 50,000 USDT pays 30 (100 places). Only the highest one is paid. Notes: First-come, first-served. Paid as perpetual futures trial funds within 14 business days. Cannot be combined with the Perp First Trade Surprise event; only the larger reward is paid.",
+  "body_src": "b4356b9d1b",
+  "wait_from": "2026-12-24T23:41:56+09:00",
+  "eligibility": "게이트 Perp DEX(지갑으로 하는 선물 거래)를 처음 쓰는 사람, 선착순 350자리",
+  "how": "지갑을 연결하고 신청 → 첫 선물 거래 500 USDT 이상"
  },
  {
   "rules": [],
@@ -4232,7 +4272,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,995명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 6,052명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4275,7 +4315,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 23:11"
+   "at": "2026-12-24 23:41"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4985,7 +5025,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,691명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,745명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -5028,7 +5068,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 23:11"
+   "at": "2026-12-24 23:41"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -9054,13 +9094,13 @@
    "risks": [
     "APR 가격 급락 위험",
     "[Join]을 누르기 전 거래는 인정되지 않음",
-    "보상은 기한 안에 직접 받지 않으면 사라짐 (기한은 원문 확인)"
+    "보상은 2027년 1월 21일 22:00 전에 열리고, 열린 뒤 14일 안에 직접 받지 않으면 사라짐"
    ],
    "auto": false,
    "rule": false,
    "note": "ok",
    "v": 19,
-   "at": "2026-12-24 20:18"
+   "at": "2026-12-24 23:12"
   },
   "seen": "2026-12-24",
   "tries": 1,
@@ -9110,7 +9150,7 @@
   ],
   "excerpt": true,
   "title_ko": "바이낸스 알파 카프리콘(APR) 거래대회 1·2차 — 매수량 상위 2,000명 보상",
-  "eligibility": "바이낸스 알파 토큰을 거래할 수 있는 이용자 (한국 가능 여부 원문 확인)"
+  "eligibility": "바이낸스 알파 토큰을 거래할 수 있는 이용자 (국가별 제한은 공지에 없음)"
  },
  {
   "rules": [],
@@ -10055,7 +10095,7 @@
    "rule": true,
    "api": true,
    "v": 19,
-   "at": "2026-12-24 23:11"
+   "at": "2026-12-24 23:41"
   },
   "api_ok": true,
   "api_strategy": {
@@ -11748,13 +11788,13 @@
   "strategy": {
    "verdict": "소액만",
    "must": false,
-   "summary": "1 USDT부터 달러 코인 예치로 참여 가능 — 소액만 넣고 한국 가능 여부부터 확인",
+   "summary": "1 USDT부터 달러 코인 예치로 참여 가능 — 놀고 있는 달러 코인이 있을 때 소액만",
    "steps": [
     "OKX 온체인 어닝에서 USDT·USDC·ETH 선택",
     "AAVE(X Layer) 선택",
     "최소 1 USDT(또는 0.001 ETH) 예치"
    ],
-   "capital": "최소 1 USDT 예치, 거래 수수료 없음. 보너스는 전체 상금을 참여자 예치 비중대로 나누므로 내 몫은 원문 확인",
+   "capital": "최소 1 USDT 예치, 거래 수수료 없음. 보너스는 전체 상금을 참여자 예치 비중대로 나눠 미리 알 수 없음",
    "reasons": [
     "한국 시간 2026-12-14 10:00부터 2027-02-13 09:00까지로 연장됨",
     "보너스는 매일 자금 계좌로 자동 지급",
@@ -11762,14 +11802,14 @@
    ],
    "risks": [
     "온체인 상품이라 프로토콜 해킹·분쟁 손실은 OKX가 책임지지 않음",
-    "일부 국가는 참여 제외(제3항 원문 확인)",
+    "제외 국가는 OKX 위험 고지 3항에 따로 적혀 있음 — 예치 화면이 열리는지 먼저 확인",
     "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
    ],
    "auto": false,
    "rule": false,
    "note": "ok",
    "v": 19,
-   "at": "2026-12-24 20:00"
+   "at": "2026-12-24 23:12"
   },
   "tries": 2,
   "title_ko": "OKX 온체인 어닝 AAVE(X Layer) 보너스 이벤트 연장",
@@ -11808,7 +11848,7 @@
   ],
   "excerpt": true,
   "reward": "예치액에 따라 기본 이자 외 USDT 보너스를 매일 지급 (총 73,000 USDT)",
-  "eligibility": "본인 인증(KYC)을 마친 OKX 이용자 (한국 이용 가능 여부는 원문 확인)"
+  "eligibility": "본인 인증(KYC)을 마친 OKX 이용자 (일부 국가 제외 — 한국 포함 여부는 공지에 없음)"
  },
  {
   "ex": "bybit",
