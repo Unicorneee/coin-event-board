@@ -2291,7 +2291,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 13:26"
+   "at": "2026-12-24 13:57"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2361,7 +2361,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 13:26"
+   "at": "2026-12-24 13:57"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3852,7 +3852,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,083명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,112명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -3895,7 +3895,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 13:26"
+   "at": "2026-12-24 13:57"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4581,7 +4581,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,661명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,682명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4624,7 +4624,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 13:26"
+   "at": "2026-12-24 13:57"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -8000,7 +8000,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 13:26"
+   "at": "2026-12-24 13:57"
   },
   "api_ok": true,
   "api_strategy": {
@@ -9341,7 +9341,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T13:25:53+09:00",
+  "addedAt": "2026-12-24T13:57:36+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
