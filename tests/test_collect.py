@@ -328,3 +328,5 @@ assert _c["end"] == "2027-01-01" and "2027-01-01 08:59 (KST)" in _c["period_kst"
 _c = _f("bitget", "Promotion Period: Dec 7 - 31, 2026. Rewards go out on December 31, 2026, 10:00 UTC for early winners", "Santa")
 assert _c["end"] == "2026-12-31" and "시각 표기 없음" in _c["period_kst"], _c  # 종료를 뜻하는 말이 없으면 시각으로 쓰지 않음
 print("종료 시각만 있는 공지 통과")
+assert C.strip_links("Join: https://www.gate.com/announcements/article/103432 / Period 1") == "Join: / Period 1" and C.strip_links("see gate.com/candy-drop now") == "see now" and C.strip_links("BTC/USDT 1.5%") == "BTC/USDT 1.5%"
+print("발췌 주소 제거 통과")

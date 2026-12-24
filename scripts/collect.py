@@ -1361,6 +1361,11 @@ def over_soon(e: dict, hours: int = 3) -> bool:
     return dt.datetime.strptime(m[1], "%Y-%m-%d %H:%M").replace(tzinfo=KST) < now_kst() + dt.timedelta(hours=hours)
 
 
+def strip_links(t: str) -> str:
+    """발췌에서 페이지 주소를 뺀다 — 정리 작업이 주소를 열면 승인 창이 뜨므로, 아예 열 주소가 없게 한다."""
+    return re.sub(r"\s*(?:https?://|www\.|(?:gate|bybit|bitget|okx|binance)\.com/|t\.me/)[^\s)\]]*", "", t)
+
+
 def write_fetch_queue(events: list) -> None:
     """예약 작업이 처리할 목록: 원문을 읽고 정리할 공지(notes)와 한글 제목이 없는 공지(titles). 웹 접속은 필요 없다."""
     today = today_str()
@@ -1373,7 +1378,7 @@ def write_fetch_queue(events: list) -> None:
     need_title = [e for e in live if e["id"] not in ids and not re.search(r"[가-힣]", e.get("title_ko") or e.get("title", "")) and e.get("url") not in tko]
     save_json(QUEUE_FILE, {"at": now_kst().isoformat(timespec="seconds"),
                            "notes": [{"id": e["id"], "key": e["nkey"], "title": e["title"], "ex": e["ex"], "cat": e.get("cat"),
-                                      "period": e.get("period_kst") or e.get("period") or "", "text": e["ntext"]} for e in wait[:40]],
+                                      "period": e.get("period_kst") or e.get("period") or "", "text": strip_links(e["ntext"])} for e in wait[:40]],
                            "titles": [{"url": e["url"], "title": e["title"]} for e in need_title[:40]]})
 
 
