@@ -20,6 +20,9 @@ assert C.is_event("Holiday Season Referral Rush: Share 25,000 USDT in Airdrops!"
 assert not C.is_event("Bitget spot copy trade now supports rIMMX/USDT")
 assert C.is_event("[이벤트] 익절 더블업 — 수익 나면 포인트 드립니다")
 assert not C.is_event("[점검] 지갑 점검 안내")
+assert not C.is_event("Gate CFD Update: Zero-Fee Mode Now Live With Self-Service Switching Between Zero-Fee and ECN Modes")  # 기능 안내
+assert C.is_event("Rewards Hub Update: Win Up to 100 USDT")  # 보상이 있으면 유지
+assert C.is_event("Spot Trading Launch Promotion | Zero Fees on USDG/USDT")
 # 2) 분류
 assert C.classify("Binance Earn: Enjoy Up to 5% APR with USDC Flexible Products") == "예치·Earn"
 assert C.classify("Word of the Day: Test Your Knowledge") == "퀴즈·출석"

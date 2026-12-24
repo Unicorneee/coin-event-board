@@ -116,11 +116,18 @@ REGION_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.strip(" ()]")) for 
 HARD_EXCLUDE = ["wealth radar", "share consolidation", "strategy series"]  # 프로모션 목록에 있어도 이벤트가 아닌 것
 
 
+# 기능 변경 안내("Gate CFD Update: Zero-Fee Mode Now Live …")는 보상 낱말이 없으면 이벤트가 아님
+FEATURE_RE = re.compile(r"\bupdates?\s*:|^\s*update\b|\bupdate (?:on|to|regarding)\b|\bmode now live\b", re.I)
+GAIN_RE = re.compile(r"reward|\bwin\b|\bshare\b|prize|bonus|airdrop|up to|\bearn\b|voucher|gift|raffle|draw|campaign|challenge|competition|promotion", re.I)
+
+
 def is_event(title: str) -> bool:
     t = " " + title.lower() + " "
     if REGION_RE.search(t):
         return False
     if any(w in t for w in DONE_WORDS):
+        return False
+    if FEATURE_RE.search(title) and not GAIN_RE.search(title):
         return False
     if any(w in t for w in ALWAYS_WORDS):
         return True
