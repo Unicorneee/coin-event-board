@@ -96,8 +96,8 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     rd = status.get("reader") or {}
     if rd.get("ask") or rd.get("web"):
         issues.append(f"공지 정리 중 승인 요청·거부 {rd.get('ask', 0)}회·정해진 곳 밖의 웹 열람 {rd.get('web', 0)}회 ({rd['at'][5:16].replace('T', ' ')})")
-    # 5-0-1) 기간을 하루 넘게 모르는 진행 중 이벤트 (하루 두 번 정리 때 채워져야 함)
-    dark = [e for e in auto if not (e.get("end") or e.get("ongoing")) and (e.get("addedAt") or now) < _hours_ago(now, 30)]
+    # 5-0-1) 기간을 하루 넘게 모르는 진행 중 이벤트. 게이트는 공개 목록에 요약만 있어 원래 비는 경우가 있으므로 뺀다(요청하면 읽음)
+    dark = [e for e in auto if e.get("ex") != "gate" and not (e.get("end") or e.get("ongoing")) and (e.get("addedAt") or now) < _hours_ago(now, 30)]
     if dark:
         issues.append(f"기간을 하루 넘게 모르는 이벤트 {len(dark)}건: {(dark[0].get('title_ko') or dark[0]['title'])[:30]}{' 등' if len(dark) > 1 else ''}")
 

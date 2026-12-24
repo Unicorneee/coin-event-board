@@ -93,7 +93,7 @@ main{padding:12px 0 60px}
 </style>
 <main><div class="wrap">
 <div class="list" id="list"></div>
-<p class="note">이벤트를 누르면 요약·공지 상세·공략 전략 탭과 원문 링크가 열립니다. 목록은 30분마다 자동 수집되고, 새 공지는 하루 2번(아침·저녁) 원문을 읽어 정리합니다. 그 전에는 규칙으로 만든 '자동 초안'으로 표시됩니다. 전략은 공지 기반 의견입니다. 보상 조건·대상 국가는 원문 공지가 우선합니다. 해외 거래소는 국내 미신고 사업자일 수 있어 접속 제한·입출금 리스크를 함께 고려하세요. 이벤트 보상 5만원 초과분은 국내 거래소 기준 제세공과금 22% 대상인 경우가 많습니다.</p>
+<p class="note">이벤트를 누르면 요약·공지 상세·공략 전략 탭과 원문 링크가 열립니다. 목록은 30분마다 자동 수집되고, 새 공지는 매일 저녁 원문을 읽어 정리합니다. 그 전에는 규칙으로 만든 '자동 초안'으로 표시됩니다. 전략은 공지 기반 의견입니다. 보상 조건·대상 국가는 원문 공지가 우선합니다. 해외 거래소는 국내 미신고 사업자일 수 있어 접속 제한·입출금 리스크를 함께 고려하세요. 이벤트 보상 5만원 초과분은 국내 거래소 기준 제세공과금 22% 대상인 경우가 많습니다.</p>
 </div></main>
 
 <style>
@@ -178,12 +178,14 @@ function qa(e){
  const brief=e.src==="공식 API (Gate 공지)"&&!(e.detail||[]).length;  // 게이트는 본문이 막혀 목록 요약만 있는 경우
  const body=e.curated||(e.detail||[]).length||(noted(st)&&!brief)?["ok","읽음"]:st.api?["ok","공식값"]:(e.summary&&!/^자동 수집된 공지/.test(e.summary))?["mid","요약"]:["bad","없음"];
  const ana=e.curated?["ok","직접"]:noted(st)?["ok",brief?"요약 정리":"원문 정리"]:st.api?["ok","공식값"]:st.summary?["mid","자동 초안"]:["bad","없음"];
- return {period,body,ana,done:period[0]!=="bad"&&body[0]!=="bad"&&ana[0]==="ok"};
+ return {period,body,ana,done:(period[0]!=="bad"||st.verdict==="비추천")&&body[0]!=="bad"&&ana[0]==="ok"};  // 비추천은 할 필요가 없으니 기간이 없어도 확인 완료로 봄
 }
 const qaHtml=e=>{const q=qa(e);return `<span class="qa"><i class="q${q.period[0]}">기간 ${q.period[1]}</i><i class="q${q.body[0]}">본문 ${q.body[1]}</i><i class="q${q.ana[0]}">분석 ${q.ana[1]}</i></span>`};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#askCopy");if(!b)return;try{await navigator.clipboard.writeText(ASK);b.textContent="복사했습니다"}catch(_){const t=document.createElement("textarea");t.value=ASK;t.style.width="100%";t.rows=3;b.replaceWith(t);t.select()}});
 const VDORDER=["강력추천","추천","선택","소액만","비추천","신청 마감","미검토"];
 // 판정 필터 (강력추천은 별도 칩, '아직 확인 중'은 기간·본문·분석 중 빠진 것이 있는 이벤트)
-const VDNOTE='기간·본문·분석 가운데 아직 확인하지 못한 것이 남은 이벤트입니다. 매일 저녁 8시 반 무렵까지 공지 원문을 읽어 채우고, 다 채워지면 이 목록에서 빠집니다.';
+const ASK='GitHub 저장소 Unicorneee/coin-event-board를 받아 GATE_READ.md 순서대로, 아직 기간을 모르는 게이트 공지를 읽고 채워 줘.';
+const VDNOTE=`<div class="src" style="margin:0 0 12px">아직 확인이 덜 된 이벤트입니다. 새 공지는 매일 저녁 8시 46분에 원문을 읽어 채웁니다. 게이트는 공개 목록에 요약만 있어 기간이 비는 경우가 있는데, 한 건은 '원문 공지 열기'로 바로 볼 수 있고, 여러 건을 한꺼번에 채우려면 아래 문구를 새 Claude 대화에 붙여 넣으세요.<button id="askCopy" style="display:block;margin-top:10px;padding:9px 14px;border:1px solid currentColor;border-radius:10px;background:none;color:inherit;font:inherit">문구 복사</button></div>`;
 const vdMatch=(e,v)=>{const st=e.strategy||{};if(v==="all")return true;if(v==="강력추천")return !!st.must;if(v==="미검토")return !qa(e).done;return !st.must&&st.verdict===v};
 function vdChips(){
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
@@ -228,11 +230,11 @@ function render(){
  $("#kNew").textContent=events.filter(isNew).length;
  document.querySelector("#kNew+span").textContent="새로 올라옴";
  const a=shown();
- $("#list").innerHTML=(EX[filt.ex]?exNote(filt.ex):"")+(filt.vd==="미검토"?`<p class="src" style="margin:0 0 10px">${VDNOTE}</p>`:"")+(a.length?a.map(e=>{const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),st=e.strategy||{},m=mine[e.id];
+ $("#list").innerHTML=(EX[filt.ex]?exNote(filt.ex):"")+(filt.vd==="미검토"?VDNOTE:"")+(a.length?a.map(e=>{const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),st=e.strategy||{},m=mine[e.id];
   return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto&&!st.rule?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span>${qaHtml(e)}</span><span class="dd${n!=null&&n>=0&&eff(e)<=3?" hot":""}">${effTxt(e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`);
 }
 const per=e=>e.period_kst||e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 · 개인별 참여기간 또는 종료일 미정":"");
-const basis=e=>e.curated?"직접 정리":e.period_basis||(e.src==="공식 API (Gate 공지)"&&!e.end?"게이트 공개 목록에는 요약만 있어 기간을 아직 모름 — 매일 저녁 공지 본문을 읽어 채움":"")||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
+const basis=e=>e.curated?"직접 정리":e.period_basis||(e.src==="공식 API (Gate 공지)"&&!e.end?"게이트 공개 목록에는 요약만 있어 기간을 아직 모름 — '원문 공지 열기'에서 확인":"")||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
 const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};

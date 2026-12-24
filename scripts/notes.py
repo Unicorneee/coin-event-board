@@ -4,7 +4,8 @@
 원문을 직접 읽은 정리본(notes.json)이 있으면 그것을 화면에 보여 준다. 원문은 수집기가 fetch_queue.json 에 담아 둔
 발췌를 쓴다. 게이트만 공개 목록에 200자 요약뿐이라, 공지 본문의 사실만 옮긴 요점(body)을 먼저 저장한다.
 
-  python3 scripts/notes.py gate            본문을 아직 못 읽은 게이트 공지 번호를 출력 (docs/gate.html 목록과 같음)
+  python3 scripts/notes.py finish 파일.json [--ask N] [--web N]  검사·저장·커밋·올리기를 한 번에 (호출 횟수를 줄여 토큰을 아낌)
+  python3 scripts/notes.py gate [all]      본문을 아직 못 읽은 게이트 공지 번호를 출력 (비추천은 빼고, all이면 전부)
   python3 scripts/notes.py body 파일.json  읽어 온 게이트 공지 본문 요점을 검사해 docs/data/fetched_bodies.json에 저장하고 대기열에 넣음
   python3 scripts/notes.py next [개수]     정리할 공지와 원문 발췌를 출력
   python3 scripts/notes.py save 파일.json  검사 후 docs/data/notes.json 에 저장 (문제 있는 항목은 이유를 출력하고 저장하지 않음)
@@ -18,6 +19,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -232,6 +234,41 @@ def save(new: dict, items: list | None = None, now: str = "") -> tuple[dict, dic
     return ok, bad
 
 
+def git(*a) -> tuple[int, str]:
+    r = subprocess.run(["git", *a], cwd=DATA.parents[1], capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def finish(d: dict, ask: int = 0, web: int = 0) -> int:
+    """정리본(과 제목 번역)을 저장하고 바로 올린다. 통과한 것만 올리고, 문제가 있는 항목은 이유를 출력한다(고친 것만 담아 다시 부르면 됨)."""
+    ok, bad = save(d["notes"] if "notes" in d else d)
+    want, ko = {t["url"] for t in load("fetch_queue.json", {}).get("titles", [])}, load("titles_ko.json", {})
+    new_t = {u: t.strip() for u, t in (d.get("titles") or {}).items() if u in want and isinstance(t, str) and re.search("[가-힣]", t) and len(t) <= 60} if "notes" in d else {}
+    if new_t:
+        ko.update(new_t)
+        (DATA / "titles_ko.json").write_text(json.dumps(ko, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    before = git("show", "HEAD:docs/data/fetched_bodies.json")
+    g = len(load("fetched_bodies.json", {})) - (len(json.loads(before[1])) if not before[0] else 0)
+    print(f"저장 {len(ok)}건 · 제목 {len(new_t)}건" + (f" · 게이트 본문 {g}건" if g else "") + f" · 문제 {len(bad)}건")
+    for i, p in bad.items():
+        print(f"- {i}: " + " / ".join(p))
+    if ok or new_t or g or ask or web:
+        git("checkout", "--", "docs/data/fetch_queue.json")  # 수집기가 매번 새로 만드는 파일이라 올리지 않는다
+        git("add", *[f"docs/data/{n}" for n in ("notes.json", "titles_ko.json", "fetched_bodies.json") if (DATA / n).exists()])
+        c, out = git("commit", "--allow-empty", "-qm", f"data(claude): 정리 {len(ok)}건·제목 {len(new_t)}건" + (f"·게이트 본문 {g}건" if g else "") + f" (웹 {web}회·승인 {ask}회)")
+        for _ in range(2):
+            c = c or git("pull", "-q", "--rebase", "origin", "main")[0]
+            c, out = (c, out) if c else git("push", "-q", "origin", "HEAD:main")
+            if not c:
+                break
+            c = 0
+        head, there = git("rev-parse", "HEAD")[1], git("ls-remote", "origin", "main")[1][:40]
+        print(f"올림: {head[:7]}" if head == there else f"올리지 못함: {out[-300:]}")
+        if head != there:
+            return 2
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "next"
     if cmd == "next":
@@ -246,9 +283,17 @@ if __name__ == "__main__":
             if i["id"] in old:
                 print("이전 정리본(원문이 바뀌었거나 내용이 더해짐 — 위 발췌와 다른 부분은 발췌대로 고치고, 이전에 확인된 내용은 유지): "
                       + json.dumps({k: old[i["id"]].get(k) for k in ("title", "reward", "who", "how", "summary", "capital", "verdict")}, ensure_ascii=False))
+        todo = load("fetch_queue.json", {}).get("titles", [])[:40]
+        if todo:
+            print(f"\n[한글 제목이 필요한 공지 {len(todo)}건]\n" + "\n".join(f"{t['url']} | {t['title']}" for t in todo))
+    elif cmd == "finish":
+        num = lambda k: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else 0
+        sys.exit(finish(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")), num("--ask"), num("--web")))
     elif cmd == "gate":
-        need = gate_need()
-        print(f"본문을 읽을 게이트 공지 {len(need)}건")
+        full, need = "all" in sys.argv, gate_need()
+        rest = [x for x in need if not full and (x[1].get("strategy") or {}).get("verdict") == "비추천"]
+        need = [x for x in need if x not in rest]
+        print(f"본문을 읽을 게이트 공지 {len(need)}건" + (f" (요약만으로 비추천인 {len(rest)}건은 뺌)" if rest else ""))
         for n, e in need:
             print(f"{n} | {e['title']} | 공지일 {e.get('posted', '')} | 기간 {e.get('period_kst') or '모름'}")
     elif cmd == "body":

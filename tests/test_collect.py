@@ -250,7 +250,7 @@ assert C.reader_run("2026-12-24T10:47:57+00:00|data(claude): 정리 14건·제�
 assert C.reader_run("2026-12-24T07:04:37+00:00|data(claude): 정리 1건") == {"at": "2026-12-24T16:04:37+09:00", "n": 1} and C.reader_run("") == {}
 _r = _A.run([], {"sources": {}, "reader": {"at": "2026-12-25T07:47:00+09:00", "n": 3, "web": 2, "ask": 1}}, {}, "2026-12-25T09:00:00+09:00"); assert _r["issues"] == ["공지 정리 중 승인 요청·거부 1회·정해진 곳 밖의 웹 열람 2회 (12-25 07:47)"], _r
 assert C.reader_run("2026-12-24T22:47:57+00:00|data(claude): 정리 5건·제목 0건·게이트 본문 4건 (웹 0회·승인 0회)")["gate"] == 4
-_r = _A.run([{"id": "g1", "ex": "gate", "title": "T", "addedAt": "2026-12-23T20:00:00+09:00", "strategy": {"verdict": "선택"}}, {"id": "g2", "ex": "gate", "title": "U", "url": "u", "addedAt": "2026-12-25T08:00:00+09:00", "strategy": {"verdict": "선택"}}], {"sources": {}}, {}, "2026-12-25T09:00:00+09:00")
+_r = _A.run([{"id": "g0", "ex": "gate", "title": "G", "addedAt": "2026-12-20T20:00:00+09:00", "strategy": {"verdict": "선택"}}, {"id": "g1", "ex": "bybit", "title": "T", "addedAt": "2026-12-23T20:00:00+09:00", "strategy": {"verdict": "선택"}}, {"id": "g2", "ex": "gate", "title": "U", "url": "u", "addedAt": "2026-12-25T08:00:00+09:00", "strategy": {"verdict": "선택"}}], {"sources": {}}, {}, "2026-12-25T09:00:00+09:00")
 assert _r["issues"] == ["기간을 하루 넘게 모르는 이벤트 1건: T"], _r
 assert not _A.run([], {"sources": {}, "reader": {"at": "2026-12-25T07:47:00+09:00", "n": 3, "web": 0, "ask": 0}}, {}, "2026-12-25T09:00:00+09:00")["issues"]
 print("공지 정리 실행 기록 통과")
