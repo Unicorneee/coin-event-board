@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>본문을 읽을 게이트 공지</title></head>
+<body><h1>본문을 읽을 게이트 공지</h1><ul id="l"><li>불러오는 중…</li></ul>
+<script>
+// 공지 정리 작업이 여는 목록: 공개 요약만 있고 본문(기간·조건)이 아직 없는 게이트 공지
+fetch("data/gate_need.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+  const l=document.getElementById("l");l.textContent="";
+  d.forEach(x=>{const li=document.createElement("li"),a=document.createElement("a");a.href="https://www.gate.com/announcements/article/"+Number(x);a.target="_blank";a.rel="noopener";a.textContent="article "+Number(x);li.append(a);l.append(li)});
+  if(!d.length)l.textContent="없음";
+}).catch(()=>{document.getElementById("l").textContent="목록을 불러오지 못함"});
+</script></body></html>
