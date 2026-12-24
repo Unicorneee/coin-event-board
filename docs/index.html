@@ -75,9 +75,9 @@ main{padding:12px 0 60px}
 .ev h3{margin:0;font-size:15px;line-height:1.35;font-weight:500}
 .meta{font-size:12.5px;color:var(--mute);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
 .vd{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid currentColor}
-.qa{display:flex;gap:6px;margin-top:4px;font-size:11px;color:var(--mute)}
-.qa i{font-style:normal;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
-.qa i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--qc,#999)}
+.qa{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:4px;font-size:11px;color:var(--mute)}
+.qa i{font-style:normal;display:inline-flex;flex:none;align-items:center;gap:3px;white-space:nowrap}
+.qa i::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--qc,#999)}
 .qok{--qc:#1a8f4a}.qmid{--qc:#d49a00}.qbad{--qc:#c8323c}
 .qtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 .qtab th,.qtab td{padding:5px 4px;border-bottom:1px solid var(--rule);text-align:right}
@@ -140,7 +140,7 @@ const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m
 // 종료 시각(KST)이 공지에 있으면 그 시각이 지나면 종료(-1)로 봄
 const endAt=e=>{const m=/~\s*(?:(20\d\d)-)?(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(e.period_kst||e.period||"");if(!m||!e.end)return null;const y=m[1]||e.end.slice(0,4);if(`${y}-${m[2]}-${m[3]}`!==e.end)return null;return new Date(`${y}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`)};
 const dleft=e=>{const d=pd(e.end);if(!d)return null;const t=endAt(e);if(t&&Date.now()>t.getTime())return -1;return Math.round((d-today())/864e5)};
-const ddTxt=(n,e)=>n==null?(e&&e.ongoing?"상시":"기간 확인"):n<0?"종료":n===0?"D-day":"D-"+n;
+const ddTxt=(n,e)=>n==null?(e&&e.ongoing?"상시":"미확인"):n<0?"종료":n===0?"D-day":"D-"+n;
 // 신청 마감이 종료보다 빠르면 신청 마감까지 남은 날을 우선 표시
 const regLeft=e=>{const r=pd(e.reg_end),d=dleft(e);if(!r||(e.strategy||{}).verdict==="신청 마감")return null;const n=Math.round((r-today())/864e5);return n>=0&&(d==null||n<d)?n:null};
 const eff=e=>regLeft(e)??dleft(e);
@@ -177,7 +177,7 @@ function qa(e){
  const period=e.ongoing?["ok","상시"]:pk&&/\(KST\)/.test(pk)?["ok","시각"]:e.end?["mid","날짜"]:["bad","미확인"];
  const brief=e.src==="공식 API (Gate 공지)"&&!(e.detail||[]).length;  // 게이트는 본문이 막혀 목록 요약만 있는 경우
  const body=e.curated||(e.detail||[]).length||(noted(st)&&!brief)?["ok","읽음"]:st.api?["ok","공식값"]:(e.summary&&!/^자동 수집된 공지/.test(e.summary))?["mid","요약"]:["bad","없음"];
- const ana=e.curated?["ok","직접"]:noted(st)?["ok","원문 정리"]:st.api?["ok","공식값"]:st.summary?["mid","자동 초안"]:["bad","없음"];
+ const ana=e.curated?["ok","직접"]:noted(st)?["ok",brief?"요약 정리":"원문 정리"]:st.api?["ok","공식값"]:st.summary?["mid","자동 초안"]:["bad","없음"];
  return {period,body,ana,done:period[0]!=="bad"&&body[0]!=="bad"&&ana[0]==="ok"};
 }
 const qaHtml=e=>{const q=qa(e);return `<span class="qa"><i class="q${q.period[0]}">기간 ${q.period[1]}</i><i class="q${q.body[0]}">본문 ${q.body[1]}</i><i class="q${q.ana[0]}">분석 ${q.ana[1]}</i></span>`};
@@ -231,12 +231,12 @@ function render(){
   return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3><span class="meta"><span>${esc(e.cat||"")}</span>${st.verdict?`<span class="vd" style="color:${VC[st.verdict]||"#666"}">${esc(st.verdict)}${st.auto&&!st.rule?" · 자동":""}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span>${qaHtml(e)}</span><span class="dd${n!=null&&n>=0&&eff(e)<=3?" hot":""}">${effTxt(e)}</span></button>`}).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`);
 }
 const per=e=>e.period_kst||e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 · 개인별 참여기간 또는 종료일 미정":"");
-const basis=e=>e.curated?"직접 정리":e.period_basis||(e.src==="공식 API (Gate 공지)"&&!e.end?"게이트가 공지 본문을 프로그램에 공개하지 않아 공식 요약·공식 채널 글만 읽음 — 두 곳에 기간이 없으니 원문에서 확인 (게이트 이벤트의 90%는 공지 후 23일 안에 끝남)":"")||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
+const basis=e=>e.curated?"직접 정리":e.period_basis||(e.src==="공식 API (Gate 공지)"&&!e.end?"게이트가 공지 본문을 프로그램에 공개하지 않아 공식 요약·공식 채널 글·언론 속보만 읽음 — 여기에 기간이 없으니 원문에서 확인 (게이트 이벤트의 90%는 공지 후 23일 안에 끝남)":"")||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
 const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
  if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["신청 마감",e.reg_end&&e.reg_end!==e.end?e.reg_end+"까지 신청":""],["기간 근거",basis(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
-  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${e.curated?"":noted(st)?` · ✅ 원문을 읽고 정리함 (${esc(st.at||"")})${st.note==="more"?" · 공지 내용이 달라져 다음 정리 때 다시 확인":""}`:st.api?" · ✅ 거래소 공식 API 값":" · ⏳ 자동 초안 — 원문 정리 대기 중"}</p>
+  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${e.curated?"":noted(st)?` · ✅ ${qa(e).body[1]==="요약"?"거래소가 공개한 요약만 읽고 정리함":"원문을 읽고 정리함"} (${esc(st.at||"")})${st.note==="more"?" · 공지 내용이 달라져 다음 정리 때 다시 확인":""}`:st.api?" · ✅ 거래소 공식 API 값":" · ⏳ 자동 초안 — 원문 정리 대기 중"}</p>
   ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
   ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
   ${e.summary?`<div class="blk"><h4>${/[가-힣]/.test(e.summary)?"한눈에 보기":"공지 원문 요약 (영문)"}</h4>${esc(e.summary)}</div>`:""}
@@ -255,7 +255,7 @@ function detail(id){
  p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button>
  <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px"><span class="ex" style="width:auto"><i style="background:${x[1]}"><img src="logos/${e.ex}.png" alt="" onload="this.parentNode.style.background='#fff'" onerror="this.remove();this.parentNode.textContent='${x[0].slice(0,2)}'"></i></span><b>${esc(x[0])}</b><span class="src">· ${esc(e.cat||"")}</span></span>
  <h2>${esc(title(e))}</h2>
- <p class="per"><b>${effTxt(e)}</b>${per(e)?" · "+esc(per(e)):""}</p>
+ <p class="per"><b>${effTxt(e)==="미확인"?"기간 미확인":effTxt(e)}</b>${per(e)?" · "+esc(per(e)):""}</p>
  ${exst[e.ex]&&exst[e.ex].level!=="info"?exNote(e.ex):""}
  ${u?`<a class="open" href="${esc(u)}" target="_blank" rel="noopener">원문 공지 열기 ↗</a>`:""}
  <div class="mine">${Object.entries(MS).map(([k,v])=>`<button data-m="${k}" aria-pressed="${m===k}">${v}</button>`).join("")}</div>
