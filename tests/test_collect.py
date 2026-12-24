@@ -210,6 +210,11 @@ assert N.unknown_numbers("총 250만 USDT, 2.5만 USDT 거래, 3단계", _i["tit
 _p = N.check(_i, {**_good, "reward": "총 250만 USDT"}); assert any("한국" in x for x in _p) and any("must" in x for x in _p), _p
 assert Z.build_strategy({"title": "Lucky Card Draw", "cat": "기타", "ex": "gate", "end": "2099-01-01"}, _i["text"])["verdict"] == "비추천"
 assert not Z.KOREA_OUT.search("not available in Cuba, Democratic People's Republic of Korea, Iran.")
+_i2 = {"id": "b", "title": "Gate CFD Zero-Fee Mode: Trade for 200 USDx in Rewards", "period": "2026-12-23 19:00 ~ 2027-01-08 19:00 (KST)", "text": "Register and trade in zero-fee mode. 2026 年 12 月 23 日 18:00 至 2027 年 1 月 8 日 18:00（UTC+8）"}
+_g2 = {**_good, "reward": "200 USDx", "must": False, "verdict": "선택"}
+assert N.check(_i2, _g2) == [] and any("신규" in x for x in N.check(_i2, {**_g2, "who": "게이트 CFD를 처음 써 보는 이용자"})) and any("VIP" in x for x in N.check(_i2, {**_g2, "who": "VIP 이용자"}))
+assert any("한국 시간" in x for x in N.check(_i2, {**_g2, "why": ["공식 보도는 시작을 UTC+8 18:00로 전함(기간 표기와 1시간 차이)"]})) and N.check(_i2, {**_g2, "how": "가입 다음 날(UTC)부터 거래"}) == []
+assert N.check({**_i2, "title": "For New CFD Traders"}, {**_g2, "reward": "보상", "who": "CFD를 처음 거래하는 이용자"}) == []
 _c = [{"id": "c1", "ex": "upbit", "title": "4주 챌린지", "url": "https://upbit.com/service_center/notice?id=1", "curated": True, "end": "2099-12-29", "strategy": {"verdict": "선택", "summary": "x"}},
       {"id": "c2", "ex": "binance", "title": "T", "url": "https://www.binance.com/en/support/announcement/detail/a", "curated": True, "end": "2099-12-29", "strategy": {"verdict": "선택"}}]
 C.check_curated(_c, lambda u, ex="": "이벤트 일정 신청 기간 : 2026-11-18(수) 공지사항 게시 이후 ~ 2026-12-01(화) 23:59:59 미션 달성 기간 : 2099-11-18(수) 00:00:00 ~ 2099-12-29(화) 23:59:59 안내드립니다." if "upbit" in u
@@ -236,6 +241,11 @@ import audit as _A
 _s = {"sources": {"bitget": {"ok": True, "seen": 1, "hist": [100] * 10 + [1]}, "news": {"ok": False, "fails": 1}}}
 _r = _A.run([], _s, {}, "2026-12-24T09:00:00+09:00"); assert _r["issues"] == ["수집 건수 급감: bitget (평소 100건 → 1건)"] and _r["notes"], _r
 print("건수 급감 감지 통과")
+assert C.reader_run("2026-12-24T10:47:57+00:00|data(claude): 정리 14건·제목 0건 (웹 0회·승인 0회)") == {"at": "2026-12-24T19:47:57+09:00", "n": 14, "web": 0, "ask": 0}
+assert C.reader_run("2026-12-24T07:04:37+00:00|data(claude): 정리 1건") == {"at": "2026-12-24T16:04:37+09:00", "n": 1} and C.reader_run("") == {}
+_r = _A.run([], {"sources": {}, "reader": {"at": "2026-12-25T07:47:00+09:00", "n": 3, "web": 2, "ask": 1}}, {}, "2026-12-25T09:00:00+09:00"); assert _r["issues"] == ["공지 정리 중 승인 요청 1회·웹 열람 2회 (12-25 07:47)"], _r
+assert not _A.run([], {"sources": {}, "reader": {"at": "2026-12-25T07:47:00+09:00", "n": 3, "web": 0, "ask": 0}}, {}, "2026-12-25T09:00:00+09:00")["issues"]
+print("공지 정리 실행 기록 통과")
 import subprocess
 subprocess.run([sys.executable, str(Path(__file__).with_name("golden.py"))], check=True)
 # 순간 연결 끊김은 같은 회차에서 1회 재시도

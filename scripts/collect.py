@@ -13,6 +13,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -114,6 +115,25 @@ REGION_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.strip(" ()]")) for 
 
 
 HARD_EXCLUDE = ["wealth radar", "share consolidation", "strategy series"]  # 프로모션 목록에 있어도 이벤트가 아닌 것
+
+
+def reader_run(line: str | None = None) -> dict:
+    """마지막 '공지 정리' 실행 기록. 예약 작업이 커밋 제목에 남긴 건수·웹 열람·승인 요청 횟수를 읽는다(기록이 없으면 그 값은 뺌)."""
+    if line is None:
+        try:
+            line = subprocess.run(["git", "log", "-1", "--grep=^data(claude)", "--format=%cI|%s"], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return {}
+    at, _, text = line.partition("|")
+    try:
+        out = {"at": dt.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(KST).isoformat(timespec="seconds")}
+    except ValueError:
+        return {}
+    for key, pat in (("n", r"정리 (\d+)건"), ("web", r"웹 (\d+)회"), ("ask", r"승인 (\d+)회")):
+        m = re.search(pat, text)
+        if m:
+            out[key] = int(m[1])
+    return out
 
 
 # 기능 변경 안내("Gate CFD Update: Zero-Fee Mode Now Live …")는 보상 낱말이 없으면 이벤트가 아님
@@ -1935,6 +1955,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     status["added"] = len(fresh)
     status["total"] = len(events)
     status["gate"] = dict(GATE_STATE)
+    status["reader"] = reader_run()
     try:  # 자동 점검: 겉으로 성공했지만 내용이 틀린 경우를 잡아 상태에 남김
         import audit
         status["audit"] = audit.run(events, status, load_json(QUEUE_FILE, {}), now_kst().isoformat(timespec="seconds"))

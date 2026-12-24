@@ -96,6 +96,13 @@ def check_period(v: str, src: str) -> str:
     return ""
 
 
+# 시각은 한국 시간으로만 쓴다 (기간은 이미 환산돼 있어, 원문의 UTC 시각을 함께 적으면 어긋난 것처럼 보임)
+CLOCK = re.compile(r"UTC\s?\+|\d{1,2}:\d{2}[^.]{0,14}UTC|UTC[^.]{0,14}\d{1,2}:\d{2}|UTC 기준|시간 차이")
+# '대상'에 원문에 없는 자격을 붙이는 실수: (정리본 표현, 원문에 있어야 하는 표현, 이름)
+WHO_ONLY = [(re.compile(r"신규|처음|첫 ?(?:이용|거래|가입)"), re.compile(r"\bnew|\bfirst|신규|처음|첫|최초|新|首", re.I), "신규·첫 이용"),
+            (re.compile(r"VIP", re.I), re.compile(r"VIP", re.I), "VIP")]
+
+
 def check(item: dict, n: dict) -> list:
     """정리본 1건 검사 → 문제 목록 (비어 있으면 통과)."""
     src = " ".join(str(item.get(k) or "") for k in ("title", "period", "facts", "text"))
@@ -125,6 +132,11 @@ def check(item: dict, n: dict) -> list:
         p.append(f"why: 원문에 없는 숫자 {', '.join(bad[:5])}")
     if unknown_numbers(n["capital"], src) and not re.search(r"가정|약|≈", n["capital"]):
         p.append("capital: 직접 계산한 숫자에는 '약'·'≈'·'가정' 표시 필요")
+    if any(CLOCK.search(x) for x in [n[k] for k in ("title", "reward", "who", "how", "summary", "capital")] + n["why"] + n["risks"]):
+        p.append("시각은 한국 시간으로만 — 기간(KST)은 이미 한국 시간으로 바꾼 값이라 원문의 UTC 시각과 다른 것이 정상이니 UTC 시각·시간 차이는 적지 않는다")
+    for say, need, name in WHO_ONLY:
+        if say.search(n["who"]) and not need.search(src):
+            p.append(f"who: 원문에 '{name}' 조건이 없음")
     if n.get("period"):
         bad = check_period(n["period"], src)
         if bad:
@@ -168,7 +180,7 @@ if __name__ == "__main__":
         old = load("notes.json", {})
         print(f"정리할 공지 {len(q)}건 (전체 대기 {len(queue())}건) — 웹 페이지는 열지 않는다. 아래 발췌만 읽고, 발췌에 없는 내용은 '원문 확인'이라고 쓴다.")
         for i in q:
-            print(f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(KST): {i.get('period') or '원문에 없음'}")
+            print(f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(이미 한국 시간으로 바꾼 값): {i.get('period') or '원문에 없음'}")
             if i.get("facts"):
                 print("공식 API 값: " + i["facts"])
             print("원문 발췌: " + i["text"])

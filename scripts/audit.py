@@ -92,6 +92,11 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     if late:
         issues.append(f"원문 정리가 하루 넘게 밀림 {len(late)}건: {(late[0].get('title_ko') or late[0]['title'])[:30]} 등")
 
+    # 5-0) 예약 작업이 승인 창을 띄웠거나 웹페이지를 열었는지 (둘 다 0회여야 정상)
+    rd = status.get("reader") or {}
+    if rd.get("ask") or rd.get("web"):
+        issues.append(f"공지 정리 중 승인 요청 {rd.get('ask', 0)}회·웹 열람 {rd.get('web', 0)}회 ({rd['at'][5:16].replace('T', ' ')})")
+
     # 5-1) 직접 정리한 이벤트가 원문과 달라졌는지
     issues += [f"직접 정리본 확인 필요 — {e['check']}: {(e.get('title_ko') or e['title'])[:30]}" for e in live if e.get("curated") and e.get("check") not in (None, "", "ok")]
 
