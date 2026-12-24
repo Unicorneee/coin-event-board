@@ -1,5 +1,5 @@
 {
- "last": 25188,
+ "last": 25189,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -48,7 +48,9 @@
   "103369": "Gate Web3 圣诞新人见面礼：解锁新人专属福利，瓜分 5,000 USDT — 活动期间，新用户完成首次合约交易，即有机会领取圣诞见面礼，持续交易还可解锁更多进阶奖励。总奖池 5,000 USDT，单人最高可获得 30 USDT，奖励有限...",
   "103470": "Gate Web3 Meme 跨年狂欢派对：交易热门 Meme，共享 5,000 USDT — 活动期间，用户通过 Gate Web3 Meme Go 参与交易，即可挑战派对入场礼、多日交易打卡及跨年狂欢排行榜，赢取多重交易福利。",
   "103469": "Gate Web3 新年闪兑寻宝季：链上兑换，赢取 5,000 USDT 豪礼 — 活动期间，用户通过 Gate Web3 Swap 参与链上兑换，完成指定交易任务，即可解锁新年寻宝礼、多链宝藏礼及寻宝大师奖励。",
-  "103468": "Gate Web3 跨年合约巅峰赛：合约争锋，瓜分 10,000 USDT — 跨年交易盛宴重磅开启，合约巅峰等你挑战。Gate Web3 跨年合约巅峰赛正式上线。"
+  "103468": "Gate Web3 跨年合约巅峰赛：合约争锋，瓜分 10,000 USDT — 跨年交易盛宴重磅开启，合约巅峰等你挑战。Gate Web3 跨年合约巅峰赛正式上线。",
+  "103473": "闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位...",
+  "103472": "A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量..."
  },
  "posts": {
   "103231": [
@@ -227,12 +229,6 @@
  },
  "wait": [
   {
-   "id": 25159,
-   "at": "2026-12-22T07:20:19",
-   "text": "📊 Top Stocks to Watch This Week (Dec. 22–27)\nAI Stocks Rebound as PCE Inflation Data and The Potential Santa Claus Rally Take Center Stage. Here are Five Stocks to Watch:\n🗣 $ANT (Anthropic): Nasdaq-100 Inclusion\n🗣 $AMD: AI Chip Export Policies and Helios Deliveries\n🗣 $GEV (GE Vernova): Dividend Increase and AI Power Demand\n🗣 $NVDA (Nvidia): Potential $17 Billion Chip Financing\n🗣 $MU (Micron): Record Earnings and Rising Memory Prices\n📚 Read the Full Analysis: https://www.gate.com/blog/top-stocks-to-watch-this-week-december-22-27-ant-amd-more",
-   "art": []
-  },
-  {
    "id": 25160,
    "at": "2026-12-22T08:02:15",
    "text": "✨ Friends Complete Stages, You Both Open Chests: Win up to $1,000 in Rewards from a Single Chest\n👉 Invite Friends to Take on Challenges and Open Chests: https://www.gate.com/referral/newbie-challenge?gt_nav_bar=0\nFriends can Choose From Six Stages: Deposit, Spot, Futures, CFD, Prediction Markets, and Stocks\n✅ Complete Any 1 Stage — Open a Basic Chest\n✅ Complete Any 3 Stages — Unlock a Growth Chest\n✅ Complete All 6 Stages — Open an Ultimate Chest\n🚀 Invite More Friends to Earn More Chest-Opening Chances and Share a $500,000 Prize Pool",
@@ -295,5 +291,5 @@
    "art": []
   }
  ],
- "at": "2026-12-24T16:03:08+09:00"
+ "at": "2026-12-24T16:33:55+09:00"
 }

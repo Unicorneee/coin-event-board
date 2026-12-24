@@ -749,7 +749,8 @@
      "Event 2: trade up to 100 USDT own funds on prediction markets, leaderboard top 5 get 500/400/300/200/100 USDT."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -906,7 +907,8 @@
    }
   ],
   "nkey": "10ad3d3365",
-  "ntext": "Period: 2026.12.17~12.20 (no start or end times stated) Who: Members whose trading or deposits are not restricted. Excluded if CARF overseas tax info is unsubmitted or under review. API trades don't count. Requirements: Keep event and benefit alerts on. Link a KakaoBank account and complete customer verification before the payout date. How to join: Register the event code. Only trades made after registration count, with fees excluded and values converted to KRW. Qualifying: The page's headline says trades of 5천 원 or more in GRND earn \"100%\" benefits. The leaderboard ranks cumulative trade value. Rewards: Ranked by trade value. Tied ranks share the rewards of their tied and next-lower rank equally. Per-rank amounts, pool size, and per-user caps are not stated. Payout: Paid in crypto, which may be swapped for another coin of equal KRW value. Benefits over 50,000 KRW have 22% withheld. Sell or withdraw immediately after payment. Lock-up or APR: None stated."
+  "ntext": "Period: 2026.12.17~12.20 (no start or end times stated) Who: Members whose trading or deposits are not restricted. Excluded if CARF overseas tax info is unsubmitted or under review. API trades don't count. Requirements: Keep event and benefit alerts on. Link a KakaoBank account and complete customer verification before the payout date. How to join: Register the event code. Only trades made after registration count, with fees excluded and values converted to KRW. Qualifying: The page's headline says trades of 5천 원 or more in GRND earn \"100%\" benefits. The leaderboard ranks cumulative trade value. Rewards: Ranked by trade value. Tied ranks share the rewards of their tied and next-lower rank equally. Per-rank amounts, pool size, and per-user caps are not stated. Payout: Paid in crypto, which may be swapped for another coin of equal KRW value. Benefits over 50,000 KRW have 22% withheld. Sell or withdraw immediately after payment. Lock-up or APR: None stated.",
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -955,7 +957,8 @@
      "Total APR USDT 10.00%, BTC 3.10%, ETH 6.80%, XAUT 8.20%."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -1254,7 +1257,8 @@
      "First trade back at least 100 USDT earns 10 USDT, first 1,000 users."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -1351,7 +1355,8 @@
    }
   ],
   "seen": "2026-12-24",
-  "brief": "Gate Square is launching Earn Rate-Up Week, inviting you to share your earning strategies, asset allocation ideas, practical tips, and subscription experiences.\n[중문 요약] Gate 广场理财加息周：报名领 10 USDT，发帖瓜分 10,000 USDT 奖池 — Gate 广场同步开启「理财加息周」，邀请您分享理财习惯、资产配置思路、理财攻略及真实申购体验。"
+  "brief": "Gate Square is launching Earn Rate-Up Week, inviting you to share your earning strategies, asset allocation ideas, practical tips, and subscription experiences.\n[중문 요약] Gate 广场理财加息周：报名领 10 USDT，发帖瓜分 10,000 USDT 奖池 — Gate 广场同步开启「理财加息周」，邀请您分享理财习惯、资产配置思路、理财攻略及真实申购体验。",
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -1400,7 +1405,8 @@
      "Event 1: 3,000,000 USDx cumulative CFD volume earns 0.002 XAUT (1,000 recipients), up to 0.112 XAUT per user, first-come."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -1448,7 +1454,8 @@
      "Event 2: minimum 20,000 USDT cumulative volume, share 3,000 USDT pool proportionally, max 200 USDT per user."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "ex": "upbit",
@@ -1574,7 +1581,8 @@
      "Prizes GT from about $1.60 to $100, first-come while supplies last."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -1904,7 +1912,8 @@
      "3 consecutive days 5 USDT (first 200), 5 days 10 USDT, 7 days 15 USDT."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -1953,7 +1962,8 @@
      "Consecutive wins: 5 wins 20 USDT first 2,000 users up to 15 wins 200 USDT."
     ]
    }
-  ]
+  ],
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -2249,9 +2259,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 5.93% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.23% · 1인 최대 10 BTC",
-     "XAUT 예치 풀 — 연 5.21% · 1인 최대 500 XAUT"
+     "ETH 예치 풀 — 연 5.95% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.24% · 1인 최대 10 BTC",
+     "XAUT 예치 풀 — 연 5.22% · 1인 최대 500 XAUT"
     ]
    },
    {
@@ -2280,28 +2290,28 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.93%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.23%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 5.95%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.24%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "XAUT 풀은 표시 이율(연 5.21%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
+    "XAUT 풀은 표시 이율(연 5.22%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.93% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.23% · 최근 거래량 60,000 USDT 이상 필요",
-    "XAUT 풀 연 5.21% · 거래량 조건 없음"
+    "ETH 풀 연 5.95% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.24% · 최근 거래량 60,000 USDT 이상 필요",
+    "XAUT 풀 연 5.22% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:03"
+   "at": "2026-12-24 16:33"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2309,21 +2319,21 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.93%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.23%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 5.95%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.24%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "XAUT 풀은 표시 이율(연 5.21%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
+    "XAUT 풀은 표시 이율(연 5.22%)이 높아 보여도 XAUT 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.93% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.23% · 최근 거래량 60,000 USDT 이상 필요",
-    "XAUT 풀 연 5.21% · 거래량 조건 없음"
+    "ETH 풀 연 5.95% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.24% · 최근 거래량 60,000 USDT 이상 필요",
+    "XAUT 풀 연 5.22% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-24"
@@ -2372,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:03"
+   "at": "2026-12-24 16:33"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -2579,7 +2589,8 @@
   "excerpt": true,
   "nkey": "9bead99c9e",
   "ntext": "This is a general announcement. Products and services referred to here may not be available in your region. Binance is launching the MU Bell Rush, exclusive to new TradFi traders, with a prize pool of up to 20,000 USDT in rewards. Trade at least 100 USDT on eligible TradFi USDⓈ-M contracts to claim a 25 USDT MUUSDT position voucher, then keep trading to unlock four tiers of token vouchers on a first-come, first-served basis. Promotion Period: 2026-12-17 10:00 (UTC) to 2026-12-23 23:59 (UTC) Join Now Eligibility: All regular and VIP 1-6 users who are eligible for Binance Futures trading, are not in a restricted jurisdiction and have not traded TradFi USDⓈ-M contracts prior to joining the campaign. Note: If no task card is displayed on your campaign page, it means you are not eligible for this promotion. Eligible TradFi USDⓈ-M Contracts: MUUSDT, MUUUSDT, DRAMUSDT How to Participate: Click the [Join Now] button on the landing page to register. Complete tasks during the Promotion Period to receive the corresponding rewards. Please note that all task rewards are limited in quantity and will be distributed to eligible users on a first-come, first-served basis. Task List: Eligible users who complete any or all of the tasks below will receive the rewards corresponding to that task as set out in the table below on a first-come, first-served basis. Tasks Reward Per Eligible User Total Number of Rewards Trade a minimum cumulative amount of 100 USDT equivalent on eligible TradFi USDⓈ-M contracts 25 USDT in MUUSDT Position Voucher 4,000 Trade a minimum cumulative amount of 2,000 USDT equivalent on eligible TradFi USDⓈ-M contracts 0.2 USDT to 2 USDT in Token Voucher 2,000 Trade a minimum cumulative amount of 20,000 USDT equivalent on eligible TradFi USDⓈ-M contracts 2 USDT to 5 USDT in Token Voucher 900 Trade a minimum cumulative amount of 50,000 USDT equivalent on eligible TradFi USDⓈ-M contracts 4 USDT to 6 USDT in Token Voucher 600 Trade a minimum cumulative amount of 100,000 USDT equivalent on eligible TradFi USDⓈ-M contracts 6 USDT to 15 USDT in Token Voucher 400 Terms and Conditions: All promotions are only available to users who are eligible for Binance Futures trading and may not be available or may be restricted in certain jurisdictions or regions or to certain users, depending on legal and regulatory requirements. Users are responsible for informing themselves about and observing any restrictions and/or requirements imposed with respect to the access to and use of Binance Futures trading services in each country/region from which the services are accessed. Binance reserves the right to change, modify or impose additional restrictions with respect to the access to and use of the Binance Futures trading services from time to time in its sole discretion at any time without notification. Binance reserves the right, at any time and in its sole and absolute discretion, to restrict, suspend, or withdraw the availability of any promotion in any jurisdiction  …(뒤쪽 조건) Sub accounts, Market makers, liquidity providers and brokers in the USDⓈ-Margined Futures Liquidity Provider Program are not eligible to participate. / Sub accounts, Market makers, liquidity providers and brokers in the USDⓈ-Margined Futures Liquidity Provider Program are not eligible to participate.",
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -3294,7 +3305,7 @@
    "v": 18,
    "at": "2026-12-24 14:31"
   },
-  "tries": 3,
+  "tries": 4,
   "seen": "2026-12-24",
   "api_ok": true,
   "summary": "등록 2026-12-24 10:00 꼭 알아두세요 - 해외 납세의무 정보(CARF) 미제출 또는 심사 진행 등의 사유로 거래 및 입출금이 제한된 회원은 이벤트 실적 인정 및 리워드 지급 대상에서 제외됩니다. 상세 내용은 [해외 납세 정보] 메뉴를 참고해 주시기 바랍니다.",
@@ -3985,7 +3996,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,222명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,247명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4028,7 +4039,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:03"
+   "at": "2026-12-24 16:33"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4724,7 +4735,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,825명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,864명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4767,7 +4778,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:03"
+   "at": "2026-12-24 16:33"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -5253,7 +5264,7 @@
    "v": 18,
    "at": "2026-12-24 08:55"
   },
-  "tries": 3,
+  "tries": 4,
   "nkey": "1324584a21",
   "title_ko": "빗썸 휴면 고객 — 100% 당첨 랜덤박스",
   "seen": "2026-12-24",
@@ -6011,7 +6022,7 @@
    "v": 18,
    "at": "2026-12-24 14:55"
   },
-  "tries": 3,
+  "tries": 4,
   "nkey": "7a7678b351",
   "title_ko": "코인원 USDC 10만 원 매수 인증 — 최대 1.71 USDC",
   "seen": "2026-12-24",
@@ -7727,6 +7738,69 @@
   "seen": "2026-12-24"
  },
  {
+  "id": "digitalx-gold-week",
+  "ex": "korbit",
+  "cat": "퀴즈·출석",
+  "title": "디지털엑스 골드 위크 챌린지(RWA·금 토큰) — 무료 퀴즈 추첨, 총 7,000만 원",
+  "start": "2026-12-24",
+  "end": "2027-01-06",
+  "posted": "2026-12-24",
+  "url": "https://www.digitalasset.works/news/articleView.html?idxno=45162",
+  "src": "언론 보도(디지털애셋·아시아경제·뉴스후플러스) — 공지 원문은 디지털엑스 앱·홈페이지 공지에서 확인",
+  "period": "1주차 2026-12-24 ~ 12-30 (팍스골드) · 2주차 2026-12-31 ~ 2027-01-06 (테더골드)",
+  "reward": "퀴즈 추첨 주차별 5,000명 2,000원 상당 · 럭키드로우 주차별 5명 100만 원 상당 · 순입금·거래 상위 50명 순위 보상",
+  "eligibility": "고객확인·신한은행 계좌 연동·마케팅 수신 동의를 마친 디지털엑스(옛 코빗) 회원",
+  "how": "공지에서 '이벤트 참여하기' 누르기 → 퀴즈 풀기 → 2주차에 한 번 더",
+  "summary": "금 토큰을 모아 보여 주는 메뉴가 생긴 것을 기념해 2주 동안 진행한다. 퀴즈는 돈이 들지 않고, 보상은 현금이 아니라 금 토큰(1주차 팍스골드, 2주차 테더골드)으로 준다.",
+  "rules": [
+   "'이벤트 참여하기'를 누르지 않으면 퀴즈를 풀어도 인정 안 됨",
+   "보상 지급일 2027-01-12, 수량은 1월 10일 종가로 계산",
+   "럭키드로우는 퀴즈·순입금·거래 미션을 모두 해야 응모됨 (미션별 최소 금액은 공지에서 확인)"
+  ],
+  "strategy": {
+   "verdict": "추천",
+   "summary": "퀴즈만 두 번 풀기 — 돈이 들지 않음. 순입금·거래 순위 경쟁은 큰돈을 넣는 사람의 몫이라 건너뛰기",
+   "steps": [
+    "고객확인·신한은행 계좌 연동·마케팅 수신 동의가 되어 있는지 확인",
+    "공지에서 '이벤트 참여하기'를 누르고 1주차 퀴즈 풀기 (12월 30일까지)",
+    "12월 31일부터 2주차 퀴즈 풀기 (1월 6일까지)"
+   ],
+   "capital": "퀴즈는 무료. 거래 미션까지 하더라도 디지털엑스는 거래 수수료가 0%라 비용은 사고파는 가격 차이 정도",
+   "risks": [
+    "추첨이라 당첨이 확정되지 않음",
+    "보상이 금 토큰이라 받을 때까지 가치가 변함",
+    "국내 거래소 경품이 5만 원을 넘으면 제세공과금 22%"
+   ],
+   "reasons": [
+    "기존 회원도 참여 가능, 퀴즈는 비용 없음",
+    "주차별 5,000명 추첨이라 당첨 인원이 많은 편"
+   ],
+   "at": "2026-12-24",
+   "must": false
+  },
+  "detail": [
+   {
+    "h": "일정",
+    "items": [
+     "1주차 12월 24~30일: 팍스골드(PAXG)",
+     "2주차 12월 31일~1월 6일: 테더골드(XAUT)",
+     "지급 2027년 1월 12일"
+    ]
+   },
+   {
+    "h": "보상 (주차별 3,500만 원)",
+    "items": [
+     "퀴즈: 정답자 중 5,000명 추첨, 2,000원 상당",
+     "순입금 상위 50명: 총 1,000만 원 상당을 순위별로",
+     "거래 상위 50명: 총 1,000만 원 상당을 순위별로",
+     "럭키드로우: 세 미션을 모두 마친 회원 중 5명, 100만 원 상당"
+    ]
+   }
+  ],
+  "addedAt": "2026-12-24T16:30:00+09:00",
+  "curated": true
+ },
+ {
   "rules": [],
   "ex": "gate",
   "title": "Gate P2P Starry Winter Gala: Celebrate & Trade to Win AirPods & USDT Prizes",
@@ -8121,9 +8195,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 6.57% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.27% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 1807.47% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 6.6% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.34% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 1456.14% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8153,49 +8227,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 6.57%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 3.27%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 6.6%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 3.34%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1807.47%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1456.14%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 6.57% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 3.27% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1807.47% · 거래량 조건 없음"
+    "ETH 풀 연 6.6% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 3.34% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1456.14% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:03"
+   "at": "2026-12-24 16:34"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 6.57%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 3.27%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 6.6%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 3.34%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1807.47%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1456.14%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 6.57% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 3.27% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1807.47% · 거래량 조건 없음"
+    "ETH 풀 연 6.6% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 3.34% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1456.14% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-24"
@@ -8335,38 +8409,40 @@
   "rules": [],
   "strategy": {
    "verdict": "선택",
-   "summary": "대상 코인을 이미 보유 중이면 그대로 두고 참여 — 보상 받으려고 새로 사는 건 가격 위험이 더 큼",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "최소 보유 100 USD 이상 유지 · 1인 최대 650 USDT /일",
    "must": false,
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "토큰화 주식을 이미 갖고 있으면 Join만 누르기 — 보상 받으려고 새로 사면 주가 하락 위험이 더 큼",
+   "steps": [
+    "Flash Earn",
+    "Hold to Earn에서 Join",
+    "xNVDA·xTSLA·xQQQ 등 보유 유지",
+    "매일 직접 수령"
    ],
+   "capital": "최소 100달러 보유 · 보상은 전체 참여액에 따라 변동",
    "reasons": [
-    "보유형: 최소 100 USD, 보상은 보유 비중으로 일별 분배"
+    "하루 중 가장 적었던 보유액으로 계산",
+    "가입 다음 날(UTC)부터 적립"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "주식 토큰 가격 하락",
+    "매일 직접 받아야 함",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 18,
-   "at": "2026-12-24 16:03",
-   "note": "wait"
+   "at": "2026-12-24 16:04"
   },
   "tries": 1,
-  "title_ko": "OKX 플래시 Earn 보유 보상 — 지정 토큰 보유로 50만 USDT",
+  "title_ko": "OKX 토큰화 주식 보유 보상 — 총 50만 USDT",
   "nkey": "eee58a29f1",
   "seen": "2026-12-24",
   "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
   "end": "2027-01-14",
   "period_basis": "공지 원문 (시각 포함)",
-  "reward": "총 500,000 USDT",
-  "how": "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
+  "reward": "총 500,000 USDT를 기간 내내 매일 보유 비율로 배분 (1인 하루 최대 650 USDT)",
+  "how": "Flash Earn → Hold to Earn에서 Join → xNVDA·xTSLA·xQQQ 등 보유 유지 → 매일 직접 수령",
   "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT Published on Dec 15, 2026 9 min read Hold to Earn is a promotional rewards programme under Fl…",
   "detail": [
    {
@@ -8394,7 +8470,7 @@
    }
   ],
   "excerpt": true,
-  "ntext": "OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT | OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT Published on Dec 15, 2026 9 min read Hold to Earn is a promotional rewards programme under Flash Earn where eligible users can join a campaign and hold its qualifying assets to share token rewards, without subscribing or staking those assets into a campaign pool. Join Now Flash Earn just got bigger. Flash Earn now offers three ways to earn: Stake to Earn: Stake tokens to earn crypto airdrops. Trade to Earn: Trade to share rewards. Hold to Earn: Hold selected tokens to share rewards. All three are available in Flash Earn, accessible from the Earn and Trade sections. Join one, two, or all three. Hold to Earn campaign details Campaign period: 15 December 2026, 00:00 – 14 January 2027, 00:00 (UTC) Total reward pool: 500,000 USDT Pool information Item Details Eligible assets xSPY xANT xSKHY xCRCL xMSTR xSPCX xSNDK xMU xQQQ xGOOGL xINTC xTSLA xNVDA xAMZN xAAPL xMETA Eligible accounts Funding Account Trading Account Simple Earn Flexible Flexible Loan Collaterals Dual Investment Accounts Borrowed tokenised stocks are excluded. Reward asset USDT Reward mode Share of a daily reward pool Minimum daily qualifying holding value USD 100 Maximum rewards per user per UTC day 650 USDT All eligible assets listed above are valued together within the specified account scope for this campaign. They are not separate subscription pools. How to join Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign. Enrollment must be successful before you can be considered for rewards; holding an eligible asset alone does not enroll you automatically. Rewards start from 00:00:00 UTC on the next UTC day after successful enrollment. No rewards accrue for the UTC day on which you enroll. Reward calculation is limited to the active campaign period. Hold the eligible assets within the eligible accounts during the campaign period. Once you qualify for rewards, you can view the eligible USD value of your holdings and your accumulated rewards on the campaign page. If you are not eligible for rewards, your accumulated rewards and the eligible USD value of your holdings will not be displayed on the campaign page. Rewards for each UTC campaign day become available to claim from 08:00 UTC on the following day, after daily settlement. Visit the campaign page to claim your available rewards. Eligibility You must complete identity verification to participate in this campaign. Participation is limited to the eligible account types listed in the campaign terms (limited to main accounts) that meet the campaign’s jurisdiction and OKX entity requirements. Sub-accounts, KYB users and institutional users are not eligible to participate. Important notes Daily calculation window: Each UTC campaign day runs from 00:00:00 to 23:59:59 (UTC). Random snapshots of y …(뒤쪽 조건) Sub-accounts are not eligible to participate. / Sub-accounts are not eligible to participate."
+  "eligibility": "본인확인을 마친 회원 (대상 토큰 합계 100달러 이상)"
  },
  {
   "rules": [],
@@ -9440,8 +9516,8 @@
   "cat": "예치·Earn",
   "addedAt": "2026-12-24T15:32:40+09:00",
   "seen": "2026-12-24",
-  "nkey": "51face3ab5",
-  "ntext": "Onchain Earn’s AAVE (X Layer) reward campaign extended | OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been extended from 01:00 UTC on Dec 14, 2026 to 00:00 UTC on Feb 13, 2027. Campaign details Campaign period (extended) Subscription crypto Prize pool 0 :00 am UTC on December 15, 2026 - 0:00 am UTC on February 13, 2027 USDT, USDC, ETH 7 3,000 USDT Campaign rules How to participate : During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards. Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards. Distribution method : Bonus USDT rewards will be distributed daily, directly to your account. Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period. Reward calculation: Users receive daily USDT rewards based on the share of their staked amount relative to the total prize pool. The total prize pool is distributed evenly between eligible users each day. Participation eligibility This campaign is only available to users who have completed identity verification (KYC). Users may participate through the OKX App or the official website. How to subscribe to Onchain Earn App: Go to Explore and select Onchain Earn . Select USDT/USDC/ETH and choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Web: Go to Grow , Earn , then select Onchain Earn . Select USDT/USDC/ETH under Products. Choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Disclaimer Onchain Earn products may differ in staking mechanisms across projects. Carefully review and understand the relevant mechanisms before subscribing, including but not limited to the staking and yield generation strategies employed by the protocol, the minimum redemption amounts, interest start time, reward distribution time, principal redemption period, and estimated annualized yield. OKX only provides services related to product access and reward distribution. The platform does not bear responsibility for potential asset losses arising from protocol disputes, hacking incidents, project fraud, or other related risks. Terms and conditions The extended AAVE (X Layer) bonus reward campaign starts on December 15, 2026, 00:00 UTC and ends on February 13, 2027, 00:00 UTC (the “ campaign period” ). By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Conditions of this campaign as well as the On-Chain Earn user agreement . Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to cla",
+  "nkey": "42316a4155",
+  "ntext": "Onchain Earn’s AAVE (X Layer) reward campaign extended | OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been extended from 01:00 UTC on Dec 14, 2026 to 00:00 UTC on Feb 13, 2027. Campaign details Campaign period (extended) Subscription crypto Prize pool 0:00 am UTC on December 15, 2026 - 0:00 am UTC on February 13, 2027 USDT, USDC, ETH 73,000 USDT Campaign rules How to participate : During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards. Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards. Distribution method : Bonus USDT rewards will be distributed daily, directly to your account. Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period. Reward calculation: Users receive daily USDT rewards based on the share of their staked amount relative to the total prize pool. The total prize pool is distributed evenly between eligible users each day. Participation eligibility This campaign is only available to users who have completed identity verification (KYC). Users may participate through the OKX App or the official website. How to subscribe to Onchain Earn App: Go to Explore and select Onchain Earn. Select USDT/USDC/ETH and choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Web: Go to Grow, Earn, then select Onchain Earn. Select USDT/USDC/ETH under Products. Choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Disclaimer Onchain Earn products may differ in staking mechanisms across projects. Carefully review and understand the relevant mechanisms before subscribing, including but not limited to the staking and yield generation strategies employed by the protocol, the minimum redemption amounts, interest start time, reward distribution time, principal redemption period, and estimated annualized yield. OKX only provides services related to product access and reward distribution. The platform does not bear responsibility for potential asset losses arising from protocol disputes, hacking incidents, project fraud, or other related risks. Terms and conditions The extended AAVE (X Layer) bonus reward campaign starts on December 15, 2026, 00:00 UTC and ends on February 13, 2027, 00:00 UTC (the “ campaign period” ). By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Conditions of this campaign as well as the On-Chain Earn user agreement . Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to clause 3 ",
   "strategy": {
    "verdict": "선택",
    "summary": "보너스 이율 구간 상한까지만 단기 예치",
@@ -9460,11 +9536,11 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 17,
-   "at": "2026-12-24 16:03",
+   "v": 18,
+   "at": "2026-12-24 16:34",
    "note": "wait"
   },
-  "tries": 0,
+  "tries": 1,
   "period_kst": "2026-12-14 10:00 ~ 2027-02-13 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-14",
   "end": "2027-02-13",
@@ -9475,8 +9551,8 @@
    {
     "h": "기간",
     "items": [
-     "(extended) Subscription crypto Prize pool 0 :00 am UTC on December 15, 2026",
-     "0:00 am UTC on February 13, 2027 USDT, USDC, ETH 7 3,000 USDT Campaign rules"
+     "(extended) Subscription crypto Prize pool 0:00 am UTC on December 15, 2026",
+     "0:00 am UTC on February 13, 2027 USDT, USDC, ETH 73,000 USDT Campaign rules"
     ]
    },
    {
@@ -9498,7 +9574,8 @@
     ]
    }
   ],
-  "excerpt": true
+  "excerpt": true,
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "ex": "bybit",
@@ -9875,11 +9952,12 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T16:03:26+09:00",
+  "addedAt": "2026-12-24T16:33:56+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
-  "nkey": "802bb9515e",
+  "nkey": "930138c1e9",
+  "ntext": "Bitget to launch USDGO holdings interest-free loan program for UTA 2026-10-14 02:00 To thank users for their continued support of Bitget's unified trading account (UTA), Bitget has launched the USDGO holdings interest-free loan program—designed to help reduce the funding costs of holding USDGO. During the promotion, if you hold USDGO in your UTA and borrow USDT, you can enjoy interest waivers on eligible loan amounts—making it easier to manage your leverage and liquidity. Promotion period: Start time: October 23, 2026, 12:00 AM (UTC+8) End time: To be confirmed (TBC). Please continue to monitor this announcement for the latest updates. Interest-free limit calculation: Eligible users: Bitget unified trading account (UTA) users ( How to upgrade to a unified trading account?) Eligible asset: USDGO Loan coin: USDT Interest-free limit cap: 10,000,000 USD Maximum reducible debt = min (USDT debt × USDT/USD index price, 10,000,000) Before adjustment: USDT interest-free quota for USDGO holdings = min (USDGO positive equity × USDGO/USD index price, maximum reducible debt) × 0.3 ÷ USDT/USD index price After adjustment: USDT interest-free quota for USDGO holdings = min (USD account equity, USDGO positive equity × USDGO/USD index price, maximum reducible debt) × 0.3 ÷ USDT/USD index price Actual interest-free quota = base interest-free quota + interest-free quota for holdings Example: For example, say you hold 1,000,000 USDGO in your UTA, have an account equity of 200,000 USDT, and borrow 800,000 USDT through margin trading. Assume the hourly USDT loan interest rate is 0.001%, and both the USDGO/USDT and USDGO/USD prices are 1. USDT interest-free limit for USDGO holdings = min(200,000, 800,000, 1,000,000) × 0.3 = 60,000 USDT Interest-bearing loan amount = loan amount − interest-free amount = 800,000 − 60,000 = 740,000 USDT Hourly interest charged = interest-bearing loan amount × hourly loan interest rate = 740,000 × 0.001% = 7.4 USDT Promotion rules: This promotion is applicable to Bitget unified trading account (UTA) ( How to upgrade to a unified trading account? ). Classic account users must switch to a unified trading account to participate. Both institutional and regular users (including VIP users) are eligible to join this promotion. Interest-free benefits are applied automatically during the promotion period. No registration or manual claim is required. Loan interest is settled hourly, and the interest-free limit is calculated dynamically every hour. If a user triggers the unified trading account risk control system (for example, through abnormal trading or wash trading), Bitget reserves the right to revoke that user's interest-free eligibility. To the extent permitted by law, Bitget reserves the right of final interpretation of this promotion. If you have any questions, contact customer service. *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect loss",
   "strategy": {
    "verdict": "선택",
    "must": false,
@@ -9899,12 +9977,13 @@
    ],
    "auto": false,
    "rule": false,
-   "note": "ok",
+   "note": "more",
    "v": 18,
    "at": "2026-12-24 08:55"
   },
   "tries": 1,
-  "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자"
+  "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자",
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "rules": [],
@@ -10053,7 +10132,7 @@
    "v": 18,
    "at": "2026-12-24 08:55"
   },
-  "tries": 3,
+  "tries": 4,
   "nkey": "39888f75f4",
   "title_ko": "빗썸 '빠른체결' 이벤트 — 비싸게 사거나 싸게 팔면 차액 보상",
   "seen": "2026-12-24",
@@ -10101,7 +10180,7 @@
    "v": 18,
    "at": "2026-12-24 08:55"
   },
-  "tries": 3,
+  "tries": 4,
   "nkey": "5b821a606f",
   "title_ko": "코인원 신규 가입 미션 — 최대 30,000P",
   "seen": "2026-12-24",
@@ -10686,7 +10765,8 @@
    "at": "2026-12-24 15:32",
    "note": "wait"
   },
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "summary": "During the campaign, users who participate in on-chain swaps through Gate Web3 Swap and complete the specified trading tasks can unlock the New Year Treasure Hunt Gift, Multi-Chain Treasure Gift, and...",
@@ -10732,7 +10812,8 @@
    "at": "2026-12-24 15:32",
    "note": "wait"
   },
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
   "summary": "The New Year Trading Event Is Here—Take on the Futures Challenge. The Gate Web3 New Year Futures Championship Is Now Live.",
@@ -10780,69 +10861,106 @@
    "at": "2026-12-24 15:32",
    "note": "wait"
   },
-  "seen": "2026-12-24"
+  "seen": "2026-12-24",
+  "wait_from": "2026-12-24T16:34:05+09:00"
  },
  {
-  "id": "digitalx-gold-week",
-  "ex": "korbit",
-  "cat": "퀴즈·출석",
-  "title": "디지털엑스 골드 위크 챌린지(RWA·금 토큰) — 무료 퀴즈 추첨, 총 7,000만 원",
-  "start": "2026-12-24",
-  "end": "2027-01-06",
+  "summary": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Flash Futures Rewards Bonanza: Trade Three Memory Stocks and Get Guaranteed Token & Voucher Rewards",
+  "url": "https://www.gate.com/announcements/article/103473",
   "posted": "2026-12-24",
-  "url": "https://www.digitalasset.works/news/articleView.html?idxno=45162",
-  "src": "언론 보도(디지털애셋·아시아경제·뉴스후플러스) — 공지 원문은 디지털엑스 앱·홈페이지 공지에서 확인",
-  "period": "1주차 2026-12-24 ~ 12-30 (팍스골드) · 2주차 2026-12-31 ~ 2027-01-06 (테더골드)",
-  "reward": "퀴즈 추첨 주차별 5,000명 2,000원 상당 · 럭키드로우 주차별 5명 100만 원 상당 · 순입금·거래 상위 50명 순위 보상",
-  "eligibility": "고객확인·신한은행 계좌 연동·마케팅 수신 동의를 마친 디지털엑스(옛 코빗) 회원",
-  "how": "공지에서 '이벤트 참여하기' 누르기 → 퀴즈 풀기 → 2주차에 한 번 더",
-  "summary": "금 토큰을 모아 보여 주는 메뉴가 생긴 것을 기념해 2주 동안 진행한다. 퀴즈는 돈이 들지 않고, 보상은 현금이 아니라 금 토큰(1주차 팍스골드, 2주차 테더골드)으로 준다.",
-  "rules": [
-   "'이벤트 참여하기'를 누르지 않으면 퀴즈를 풀어도 인정 안 됨",
-   "보상 지급일 2027-01-12, 수량은 1월 10일 종가로 계산",
-   "럭키드로우는 퀴즈·순입금·거래 미션을 모두 해야 응모됨 (미션별 최소 금액은 공지에서 확인)"
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-b637dcd644",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-24T16:33:57+09:00",
+  "brief": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology.\n[중문 요약] 闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位...",
+  "excerpt": true,
+  "nkey_prev": [
+   "602ba61632"
   ],
+  "bkey": "61683cc376",
+  "nkey": "5c6982bba6",
+  "ntext": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology. [중문 요약] 闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位...",
   "strategy": {
-   "verdict": "추천",
-   "summary": "퀴즈만 두 번 풀기 — 돈이 들지 않음. 순입금·거래 순위 경쟁은 큰돈을 넣는 사람의 몫이라 건너뛰기",
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
    "steps": [
-    "고객확인·신한은행 계좌 연동·마케팅 수신 동의가 되어 있는지 확인",
-    "공지에서 '이벤트 참여하기'를 누르고 1주차 퀴즈 풀기 (12월 30일까지)",
-    "12월 31일부터 2주차 퀴즈 풀기 (1월 6일까지)"
+    "원문에서 과제별 보상 확인"
    ],
-   "capital": "퀴즈는 무료. 거래 미션까지 하더라도 디지털엑스는 거래 수수료가 0%라 비용은 사고파는 가격 차이 정도",
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
    "risks": [
-    "추첨이라 당첨이 확정되지 않음",
-    "보상이 금 토큰이라 받을 때까지 가치가 변함",
-    "국내 거래소 경품이 5만 원을 넘으면 제세공과금 22%"
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 16:33",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-24T16:34:05+09:00"
+ },
+ {
+  "summary": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live.",
+  "reward": "총 50,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "A-Share & HK Stocks Futures Challenge: Get Rewards on Your First Trade, Trade to Share 50,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103472",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-b6afc52cbd",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-24T16:33:57+09:00",
+  "brief": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live.\n[중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量...",
+  "excerpt": true,
+  "nkey_prev": [
+   "5626200b8d"
+  ],
+  "bkey": "b311c3bcb4",
+  "nkey": "c4c56e7ef0",
+  "ntext": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live. [중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "must": false,
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "기존 회원도 참여 가능, 퀴즈는 비용 없음",
-    "주차별 5,000명 추첨이라 당첨 인원이 많은 편"
+    "거래량 비례 배분형 (순위 경쟁 아님)"
    ],
-   "at": "2026-12-24",
-   "must": false
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 16:33",
+   "note": "wait"
   },
-  "detail": [
-   {
-    "h": "일정",
-    "items": [
-     "1주차 12월 24~30일: 팍스골드(PAXG)",
-     "2주차 12월 31일~1월 6일: 테더골드(XAUT)",
-     "지급 2027년 1월 12일"
-    ]
-   },
-   {
-    "h": "보상 (주차별 3,500만 원)",
-    "items": [
-     "퀴즈: 정답자 중 5,000명 추첨, 2,000원 상당",
-     "순입금 상위 50명: 총 1,000만 원 상당을 순위별로",
-     "거래 상위 50명: 총 1,000만 원 상당을 순위별로",
-     "럭키드로우: 세 미션을 모두 마친 회원 중 5명, 100만 원 상당"
-    ]
-   }
-  ],
-  "addedAt": "2026-12-24T16:30:00+09:00",
-  "curated": true
+  "wait_from": "2026-12-24T16:34:05+09:00"
  }
 ]
