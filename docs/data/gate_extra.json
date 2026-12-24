@@ -1,5 +1,5 @@
 {
- "last": 25192,
+ "last": 25193,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -54,7 +54,9 @@
   "103476": "Gate CFD 功能升级公告：零费率模式正式上线，支持与 ECN 模式自助切换 — 零费率模式正式上线，支持与 ECN 模式自助切换",
   "103475": "Gate 双旦嘉年华，助力圣诞老人之旅，解锁最高 100,000 USDT 现金奖池 — 圣诞启程，新年同行。Gate 邀您参加双旦嘉年华，完成交易、邀请好友及分享活动等任务，为圣诞老人积累步数。与全球用户共同推进送礼之旅，逐站解...",
   "103474": "2026 VIP 合约精英挑战赛年终盛典：瓜分 50,000 USDT 现金，往期荣耀选手尊享额... — 岁末巅峰对决，荣耀加冕时刻。感谢各位 VIP 选手在 2026 年的一路相伴与卓越表现，值此岁末迎新之际，Gate 隆重开启 2026 VIP 合约精英挑战赛年终盛典。...",
-  "103479": "Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约..."
+  "103479": "Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约...",
+  "103482": "CFD 零费率模式上线体验礼：交易领 200 USDx，单人最高领 6,200 USDx 等值奖励 — Gate CFD 零费率模式正式上线。报名后体验 CFD 零费率模式，交易达标领 200 USDx 等值奖励，交易进阶最高再领 6,000 USDx 等值奖励。",
+  "103481": "年终冲刺美股交易挑战赛：交易热门美股与 ETF，全年热门奖品一网打尽 — 年终交易冲刺开启。活动期间完成报名，交易活动页指定的美股或 ETF，完成任务即可获得抽奖机会。每次有效抽奖均可获得一项奖励：SPCX、NVDA、SKHY、S..."
  },
  "posts": {
   "103231": [
@@ -229,6 +231,13 @@
     "at": "2026-12-23T12:45:36",
     "text": "🍬 Massive #CandyDrop is Live! 4,142,858 $STAR to Share\n🔹 First $STAR spot trade ≥ 1,000 $USDT: share the prize pool \n🔹 Complete daily spot trading tasks: share the prize pool \n🔹 STAR spot volume ≥ 50,000 $USDT: earn 500 $STAR \n🔹 Invite 1 new user to complete the required spot trade: share the prize pool\nTrade More, Earn More\n👉 Join Now: https://www.gate.com/candy-drop/detail/STAR-389"
    }
+  ],
+  "103473": [
+   {
+    "id": 25193,
+    "at": "2026-12-24T09:48:08",
+    "text": "⚡️ Flash Futures Rewards Bonanza is Live! Trade Three Leading Memory Stocks and Win Guaranteed Rewards!\n🎁 Exclusive futures trading rewards for three popular stocks: SanDisk, SK hynix, and Micron Technology\n🎯 Earn 1 lucky draw chance for every 2,000 USDT in designated futures trading volume, with a maximum of 9 chances\n📊 Complete advanced trading tasks to earn up to 11 extra lucky draw chances\n🎟️ Win SNDKG, SKHYNIXG, and MUG token rewards, plus USDT Futures Position Vouchers. Rewards are automatically credited upon winning!\n👉 Join Now: https://gate.onelink.me/7pdk/df0f95843dcca684\n📔 Learn More: https://www.gate.com/announcements/article/103473"
+   }
   ]
  },
  "news": {
@@ -333,8 +342,8 @@
    "art": []
   }
  ],
- "at": "2026-12-24T18:36:21+09:00",
+ "at": "2026-12-24T19:06:39+09:00",
  "news_at": "2026-12-24T18:36:22+09:00",
  "zwait": [],
- "zlast": 8558
+ "zlast": 8560
 }

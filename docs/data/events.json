@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:36"
+   "at": "2026-12-24 19:06"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:36"
+   "at": "2026-12-24 19:06"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3996,7 +3996,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,408명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,444명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4039,7 +4039,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:36"
+   "at": "2026-12-24 19:06"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4735,7 +4735,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,068명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,123명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4778,7 +4778,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:36"
+   "at": "2026-12-24 19:06"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -8362,7 +8362,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:36"
+   "at": "2026-12-24 19:06"
   },
   "api_ok": true,
   "api_strategy": {
@@ -10116,7 +10116,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T18:36:23+09:00",
+  "addedAt": "2026-12-24T19:06:55+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -10147,7 +10147,7 @@
   },
   "tries": 1,
   "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자",
-  "wait_from": "2026-12-24T18:36:26+09:00"
+  "wait_from": "2026-12-24T19:06:58+09:00"
  },
  {
   "rules": [],
@@ -10942,32 +10942,38 @@
   "id": "gate-b637dcd644",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-24T16:33:57+09:00",
-  "brief": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology.\n[중문 요약] 闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位...",
+  "brief": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology.\n[중문 요약] 闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位...\n[공식 채널 12-24] ⚡️ Flash Futures Rewards Bonanza is Live! Trade Three Leading Memory Stocks and Win Guaranteed Rewards! / 🎁 Exclusive futures trading rewards for three popular stocks: SanDisk, SK hynix, and Micron Technology / 🎯 Earn 1 lucky draw chance for every 2,000 USDT in designated futures trading volume, with a maximum of 9 chances / 📊 Complete advanced trading tasks to earn up to 11 extra lucky draw chances / 🎟️ Win SNDKG, SKHYNIXG, and MUG token rewards, plus USDT Futures Position Vouchers. Rewards are automatically credited upon winning! / 👉 Join Now: https://gate.onelink.me/7pdk/df0f95843dcca684 / 📔 Learn More: https://www.gate.com/announcements/article/103473",
   "excerpt": true,
   "nkey_prev": [
-   "602ba61632"
+   "602ba61632",
+   "5c6982bba6"
   ],
-  "bkey": "61683cc376",
-  "nkey": "5c6982bba6",
-  "ntext": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology. [중문 요약] 闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位...",
+  "bkey": "41f6f7f504",
+  "nkey": "e153262f21",
+  "ntext": "Exclusive futures trading rewards are here for three leading memory stocks: SanDisk, SK hynix, and Micron Technology. [중문 요약] 闪存合约夺宝季：三大芯股交易挑战，代币卡券 100% 放送 — 闪迪、SK 海力士、美光科技三大存储芯股合约交易福利来袭。完成指定合约交易任务即可参与幸运抽奖，100% 领取 SNDKG、SKHYNIXG、MUG 代币奖励和 USDT 仓位... [공식 채널 12-24] ⚡️ Flash Futures Rewards Bonanza is Live! Trade Three Leading Memory Stocks and Win Guaranteed Rewards! / 🎁 Exclusive futures trading rewards for three popular stocks: SanDisk, SK hynix, and Micron Technology / 🎯 Earn 1 lucky draw chance for every 2,000 USDT in designated futures trading volume, with a maximum of 9 chances / 📊 Complete advanced trading tasks to earn up to 11 extra lucky draw chances / 🎟️ Win SNDKG, SKHYNIXG, and MUG token rewards, plus USDT Futures Position Vouchers. Rewards are automatically credited upon winning! / 👉 Join Now: https://gate.onelink.me/7pdk/df0f95843dcca684 / 📔 Learn More: https://www.gate.com/announcements/article/103473",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "verdict": "소액만",
+   "summary": "최소 과제 2,000 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
    "steps": [
-    "원문에서 과제별 보상 확인"
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 2,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
    ],
-   "capital": "거래대금 × 수수료율 × 2",
+   "capital": "비용 ≈ 2,000 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
    "must": false,
    "risks": [
     "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [],
+   "reasons": [
+    "공지 최소 거래량 2,000 USDT",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
    "auto": true,
    "rule": true,
    "v": 18,
-   "at": "2026-12-24 16:33",
+   "at": "2026-12-24 19:06",
    "note": "wait"
   },
   "wait_from": "2026-12-24T16:34:05+09:00",
@@ -11128,5 +11134,101 @@
   },
   "wait_from": "2026-12-24T18:06:07+09:00",
   "seen": "2026-12-24"
+ },
+ {
+  "summary": "Gate CFD's zero-fee mode is now live. Register and trade in zero-fee mode to earn rewards worth 200 USDx when you meet the trading requirement.",
+  "reward": "총 200 USDx · 1인 최대 6,200 USDx",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate CFD Zero-Fee Mode: Trade for 200 USDx in Rewards, Up to 6,200 USDx per User",
+  "url": "https://www.gate.com/announcements/article/103482",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-f92b1ad321",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-24T19:06:57+09:00",
+  "brief": "Gate CFD's zero-fee mode is now live. Register and trade in zero-fee mode to earn rewards worth 200 USDx when you meet the trading requirement. Trade more for additional rewards worth up to 6,000 USDx...\n[중문 요약] CFD 零费率模式上线体验礼：交易领 200 USDx，单人最高领 6,200 USDx 等值奖励 — Gate CFD 零费率模式正式上线。报名后体验 CFD 零费率模式，交易达标领 200 USDx 等值奖励，交易进阶最高再领 6,000 USDx 等值奖励。",
+  "excerpt": true,
+  "nkey_prev": [
+   "3341290c00"
+  ],
+  "bkey": "6dd56ebaad",
+  "nkey": "2279e569bc",
+  "ntext": "Gate CFD's zero-fee mode is now live. Register and trade in zero-fee mode to earn rewards worth 200 USDx when you meet the trading requirement. Trade more for additional rewards worth up to 6,000 USDx... [중문 요약] CFD 零费率模式上线体验礼：交易领 200 USDx，单人最高领 6,200 USDx 等值奖励 — Gate CFD 零费率模式正式上线。报名后体验 CFD 零费率模式，交易达标领 200 USDx 等值奖励，交易进阶最高再领 6,000 USDx 等值奖励。",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 19:06",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-24T19:06:58+09:00"
+ },
+ {
+  "summary": "The Year-End Trading Sprint is here. Register and trade eligible U.S.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Year End Sprint U.S. Stock Trading Challenge",
+  "url": "https://www.gate.com/announcements/article/103481",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-bd579890ec",
+  "cat": "거래대회(순위)",
+  "addedAt": "2026-12-24T19:06:57+09:00",
+  "brief": "The Year-End Trading Sprint is here. Register and trade eligible U.S. stocks or ETFs listed on the campaign page to complete tasks and earn draw chances.\n[중문 요약] 年终冲刺美股交易挑战赛：交易热门美股与 ETF，全年热门奖品一网打尽 — 年终交易冲刺开启。活动期间完成报名，交易活动页指定的美股或 ETF，完成任务即可获得抽奖机会。每次有效抽奖均可获得一项奖励：SPCX、NVDA、SKHY、S...",
+  "excerpt": true,
+  "nkey_prev": [
+   "a551bbd2ed"
+  ],
+  "bkey": "fec80a9d46",
+  "nkey": "42890c893c",
+  "ntext": "The Year-End Trading Sprint is here. Register and trade eligible U.S. stocks or ETFs listed on the campaign page to complete tasks and earn draw chances. [중문 요약] 年终冲刺美股交易挑战赛：交易热门美股与 ETF，全年热门奖品一网打尽 — 年终交易冲刺开启。活动期间完成报名，交易活动页指定的美股或 ETF，完成任务即可获得抽奖机会。每次有效抽奖均可获得一项奖励：SPCX、NVDA、SKHY、S...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 19:06",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-24T19:06:58+09:00"
  }
 ]
