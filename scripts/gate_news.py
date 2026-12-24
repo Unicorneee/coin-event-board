@@ -95,8 +95,11 @@ def drop_no(t: str) -> str:
 
 
 def period_of(a: dict) -> dict | None:
-    p = period(a["title"] + "。" + a["text"], a["at"])
-    return {**p, "basis": "게이트 공식 중문 채널 글"} if p and a.get("ch") else p
+    # 행사 이름으로 이은 기사는 그 이름이 나온 문장의 기간만 쓴다 (다른 행사의 기간을 잘못 붙이지 않도록)
+    p = period(a.get("sent") or a["title"] + "。" + a["text"], a["at"])
+    if p and (a.get("ch") or a.get("press")):
+        p = {**p, "basis": "게이트 공식 중문 채널 글" if a.get("ch") else f"언론 보도({a['press']}) — 게이트 공식 발표 인용"}
+    return p
 
 
 def from_post(p: dict) -> dict:
@@ -121,8 +124,34 @@ def _grams(t: str) -> set:
     return out
 
 
+def _flat(t: str) -> str:
+    return re.sub(r"[\s\"'“”‘’「」『』《》()（）·,，、。!！&｜|]", "", (t or "").lower())
+
+
+def core_name(cn: str) -> str:
+    """중문 제목에서 행사 이름만: 'A 股港股合约挑战：首单有礼，…' → 'a股港股合约挑战'."""
+    h = _flat(re.split(r"[:：，！!]", (cn or "").split(" — ")[0])[0])
+    h = re.sub(r"(?:火热|现已|正式|限时|重磅)?(?:开启|上线|来袭|启动)$", "", re.sub(r"^gate(?:web3)?", "", h))
+    return h if len(h) >= 6 and re.search(r"[\u4e00-\u9fff]{3,}", h) else ""
+
+
+def by_name(a: dict, notices: list) -> tuple:
+    """기사에 행사 이름이 그대로 나오면 (공지 번호, 이름이 나온 문장). 여러 공지가 걸리면 쓰지 않는다."""
+    day, flat, hit = dt.date.fromisoformat(a["at"][:10]), _flat(a["title"] + a["text"]), {}
+    for n in notices:
+        h = core_name(n.get("cn") or "")
+        if h and h in flat and n.get("posted") and -3 <= (day - dt.date.fromisoformat(n["posted"])).days <= 14:
+            hit[str(n["id"])] = h
+    hit = {k: h for k, h in hit.items() if not any(h != x and h in x for x in hit.values())}
+    if len(hit) != 1:
+        return "", ""
+    (k, h), = hit.items()
+    sents = [x for x in re.split(r"(?<=[。；;])", a["title"] + "。" + a["text"]) if h in _flat(x)]
+    return k, " ".join(sents)
+
+
 def match(news: list, notices: list) -> dict:
-    """기사 → 공지 번호. 캔디드롭은 회차 번호로, 나머지는 중문 제목이 충분히 겹치고 후보가 하나일 때만 잇는다."""
+    """기사 → 공지 번호. 캔디드롭은 회차 번호로, 행사 이름이 그대로 나오면 그 이름으로, 나머지는 중문 제목이 충분히 겹치고 후보가 하나일 때만 잇는다."""
     import math
     cn = {str(n["id"]): (n.get("cn") or "").split(" — ")[0] for n in notices}
     g = {k: _grams(v) for k, v in cn.items()}
@@ -140,6 +169,8 @@ def match(news: list, notices: list) -> dict:
         no, text = drop_no(a["title"] + " " + a["text"]), a["title"] + " " + a["text"]
         if no:
             hit = [str(n["id"]) for n in notices if drop_no(n["title"] + " " + (n.get("cn") or "")) == no]
+        elif (named := by_name(a, notices))[0]:
+            hit, a = [named[0]], ({**a, "sent": named[1]} if period(named[1], a["at"]) or core_name(cn[named[0]]) not in _flat(a["title"]) else a)
         else:
             day, have, sc = dt.date.fromisoformat(a["at"][:10]), _grams(text), []
             for n in notices:

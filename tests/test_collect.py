@@ -441,6 +441,11 @@ assert GN.period_of(_mn["103409"][0])["period_kst"] == "2026-12-21 17:00 ~ 2027-
 assert GN.period("活动时间为 10:00 (UTC) 12 月 21 日 16:00 至 12 月 24 日 16:00", "2026-12-21T00:00:00Z") is None  # 다른 시간대가 섞이면 쓰지 않음
 _gx = C._gate_ann_items([{"id": 103432, "title": "Gate to List Starpower (STAR) for Spot Trading and Launch CandyDrop", "brief": "Gate will list Starpower (STAR) spot trading and start the CandyDrop airdrop event (#199)."}], {"news": {"103432": _mn["103432"]}})
 assert _gx[0]["chan"]["end"] == "2027-01-08" and "[언론 보도 12-22]" in _gx[0]["body"] and C.GATE_PART.search(_gx[0]["body"]), _gx
+_nm = [{"id": 103472, "title": "A-Share & HK Stocks Futures Challenge", "cn": "A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — 聚焦 AI", "posted": "2026-12-24"},
+       {"id": 103468, "title": "Gate Web3 New Year Futures", "cn": "Gate Web3 跨年合约巅峰赛：合约争锋，瓜分 10,000 USDT — 开启", "posted": "2026-12-24"}]
+_na = {"id": "o1", "at": "2026-12-24T08:43:00Z", "press": "오데일리", "title": "机器人概念股走强，Gate 某合约涨近 8%", "text": "赛事 12 月 25 日 02:30 至 12 月 26 日 02:30（UTC+8）。Gate 于 2026 年 12 月 24 日 16:00 至 2027 年 1 月 7 日 16:00（UTC+8）推出 “A 股港股合约挑战 ”，总奖池达 50,000 USDT。"}
+_nr = GN.match([_na], _nm); assert list(_nr) == ["103472"] and GN.period_of(_nr["103472"][0])["period_kst"] == "2026-12-24 17:00 ~ 2027-01-07 17:00 (KST)" and "오데일리" in GN.period_of(_nr["103472"][0])["basis"], _nr
+assert GN.core_name("跨年带单挑战开启，跟单量达标享阶梯奖励，带单交易再分 8,000 USDT") == "跨年带单挑战" and not GN.match([{**_na, "text": "A 股港股合约挑战与跨年合约巅峰赛同步开启，12 月 24 日 16:00 至 12 月 30 日 16:00（UTC+8）。"}], _nm)
 print("속보 기간 보충 통과")
 # 중문 공식 채널: 기간이 적힌 큰 행사 글만 공지와 잇기 (2026-12-24 실제 글)
 _zp = {"id": 5001, "at": "2026-12-24T08:26:07", "art": [], "text": "🎅 今年平安夜，换你送圣诞老人一程！\nGate 双旦嘉年华正式开启 🎄\n和全球用户一起点亮沿途 5 站，逐站解锁最高 100,000 USDT 现金奖池！\n🗓 活动时间\n2026 年 12 月 24 日 16:00 至 2027 年 1 月 13 日 16:00（UTC+8）"}
