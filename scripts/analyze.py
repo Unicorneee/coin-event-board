@@ -21,7 +21,13 @@ MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "ju
 _T = r"(\d{1,2}):(\d{2})(?::\d{2})?"
 _ISO = r"(20\d\d)[-./](\d{1,2})[-./](\d{1,2})"
 _ENG = r"([A-Z][a-z]{2,8})\.? (\d{1,2}),? (20\d\d)"
-_SEP = r"\s*(?:\([^)]{0,6}\))?\s*(?:to|until|–|—|-|~)\s*"
+_SEP = r"\s*(?:\([^)]{0,6}\))?\s*(?:to|until|–|—|-|~|→|➡️?)\s*"
+
+
+def _year_of(month: int) -> int:
+    """연도가 없는 날짜: 올해로 보되, 6개월 넘게 차이 나면 다음 해·지난해."""
+    now = dt.datetime.now(KST)
+    return now.year + (1 if month < now.month - 6 else 0) - (1 if month > now.month + 6 else 0)
 
 
 def _mk(y, m, d, hh="0", mm="0"):
@@ -62,10 +68,12 @@ def extract_times(text: str):
         mo = MON.get(m.group(2)[:3].lower())
         if not mo:
             return m.group(0)
-        now = dt.datetime.now(KST)
-        y = now.year + (1 if mo < now.month - 6 else 0) - (1 if mo > now.month + 6 else 0)
-        return f"{m.group(2)} {m.group(1)}, {y} {m.group(3)} {m.group(4)}"
+        return f"{m.group(2)} {m.group(1)}, {_year_of(mo)} {m.group(3)} {m.group(4)}"
     t = re.sub(r"\b(\d{1,2}) ([A-Z][a-z]{2,8})\.? \((\d{1,2}:\d{2}) (UTC(?:[+-]\d{1,2})?|KST)\)", _dmy, t)
+    # 연도 없는 표기: "Dec 23, 08:00" · "08:00 Dec 23" · "08:00, Dec 23" → 연도를 채움
+    noy = lambda mon, d, hm, m: f"{mon} {d}, {_year_of(MON[mon[:3].lower()])} {hm}" if mon[:3].lower() in MON else m.group(0)
+    t = re.sub(r"\b([A-Z][a-z]{2,8})\.? (\d{1,2}),? (?:at )?(\d{1,2}:\d{2})(?![\d:])", lambda m: noy(m[1], m[2], m[3], m), t)
+    t = re.sub(r"(\d{1,2}:\d{2})(?: \(?UTC\)?)?,? (?:on )?([A-Z][a-z]{2,8})\.? (\d{1,2})(?!\d|,? 20\d\d|:)", lambda m: noy(m[2], m[3], m[1], m), t)
     pats = [
         _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+" + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+)?" + _T,
         _ENG + r",? " + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ENG + r",? )?" + _T,
