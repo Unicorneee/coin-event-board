@@ -2045,3 +2045,9 @@ if __name__ == "__main__":
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)
+    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR") and not Path(os.environ["DEBUG_DIR"], "period-probe.json").exists():  # 임시: 1회 확인
+        try:
+            import period_probe
+            period_probe.main()
+        except Exception as e:  # noqa: BLE001
+            Path(os.environ["DEBUG_DIR"], "period-probe.json").write_text(json.dumps([["error", type(e).__name__, str(e)[:300], 0, ""]]), encoding="utf-8")
