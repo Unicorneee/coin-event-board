@@ -368,3 +368,12 @@ print("코인원 기간 데이터 통과")
 _ce = [{"id": "d1", "ex": "korbit", "curated": True, "url": "https://digitalx.miraeasset.com/info/fee", "title": "수수료 무료", "end": _D(200), "check": "ok"}]
 C.check_curated(_ce, lambda u, ex="": "수수료 안내 | 디지털엑스"); assert _ce[0]["check"] == "" and _ce[0]["checked"], _ce  # 못 읽었는데 'ok'로 두지 않음
 print("직접 정리본 대조 실패 처리 통과")
+# 꾸밈 태그로 쪼개진 숫자 (OKX: 73,000 USDT가 '7 3,000 USDT'로 읽혀 3,000으로 잘못 보이던 문제)
+assert _sp('<table><tr><td><p><span>7</span><span>3,000 USDT</span></p></td><td>5</td></tr></table>') == "73,000 USDT 5"
+assert _sp('<p><b>0</b><span>:00 am UTC on December 15, 2026</span></p><p>up to <b>2</b>.0<i>%</i></p>') == "0:00 am UTC on December 15, 2026 up to 2.0 %"
+assert _sp('<div><span>Published on Sep 10, 2026</span><span>2 min read</span></div>') == "Published on Sep 10, 2026 2 min read"
+assert _sp('<p>1<br>3,000 USDT</p><tr><td>1st 1</td><td>3,000</td></tr><li><b>Top 5</b> <span>100 USDT</span></li>') == "1 3,000 USDT 1st 1 3,000 Top 5 100 USDT"
+print("쪼개진 숫자 붙이기 통과")
+_o = []; C._rich_text({"child": [{"child": [{"text": "Share 7"}, {"text": "3,000 USDT", "bold": True}, {"text": " today"}]}, {"child": [{"text": "Rank 1"}]}, {"child": [{"text": "3,000"}]}]}, _o)
+assert " ".join(_o) == "Share 73,000 USDT  today Rank 1 3,000", _o
+print("바이낸스 쪼개진 숫자 통과")

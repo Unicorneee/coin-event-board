@@ -5380,10 +5380,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 18,
+   "v": 17,
    "at": "2026-12-24 08:55"
   },
-  "tries": 11,
+  "tries": 0,
   "title_ko": "비트겟 슈퍼 Earn 연장 — 순입금 3만 USDT부터 최대 연 6.8%",
   "api_ok": true,
   "period_kst": "2026-12-09 01:00 ~ 2026-12-31 01:00 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
@@ -8356,10 +8356,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 18,
+   "v": 17,
    "at": "2026-12-24 08:55"
   },
-  "tries": 12,
+  "tries": 0,
   "title_ko": "OKX 토큰화 주식 보유 보상 — 총 50만 USDT",
   "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
@@ -9499,10 +9499,11 @@
    "reasons": [],
    "auto": true,
    "rule": true,
-   "v": 18,
+   "v": 17,
    "at": "2026-12-24 15:32",
    "note": "wait"
-  }
+  },
+  "tries": 0
  },
  {
   "ex": "bybit",

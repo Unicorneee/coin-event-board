@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import itertools
 import html
 import json
 import os
@@ -317,8 +318,14 @@ def _rich_text(node, out):
             if k in node:
                 _rich_text(node[k], out)
     elif isinstance(node, list):
+        prev = ""  # 바로 앞 형제 글자: 꾸밈 때문에 쪼개진 숫자("7" + "3,000")는 붙임
         for n in node:
-            _rich_text(n, out)
+            t = n.get("text") if isinstance(n, dict) else None
+            if isinstance(t, str) and out and prev[-1:].isdigit() and re.match(r"\d|[,.:]\d", t):
+                out[-1] += t
+            else:
+                _rich_text(n, out)
+            prev = t if isinstance(t, str) else ""
 
 
 def binance_text(url: str) -> str:
@@ -345,13 +352,24 @@ def binance_text(url: str) -> str:
     return ""
 
 
+_BLOCKS = ["p", "td", "th", "li", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "div", "section", "article", "body", "tr", "table", "ul", "ol"]
+
+
 def soup_text(soup) -> str:
     """글자 + 그림 설명문(alt). 국내 거래소는 기간·보상을 그림으로 올리고 그 내용을 그림 설명문에 글로 적어 두는 경우가 많다."""
     for im in soup.find_all("img"):
         alt = re.sub(r"\s+", " ", im.get("alt") or "").strip()
         if len(alt) >= 15 and re.search(r"[가-힣]", alt) and re.search(r"\d", alt):
             im.replace_with(f" {alt} ")
-    return soup.get_text(" ", strip=True)
+    # 글자 꾸밈 때문에 쪼개진 숫자 붙이기: <span>7</span><span>3,000 USDT</span> → 73,000 USDT (문단·표 칸 안에서, 사이에 빈칸·줄바꿈이 없을 때만)
+    nodes = [n for n in soup.find_all(string=True) if n]
+    for a, b in list(zip(nodes, nodes[1:])):
+        if a[-1:].isdigit() and re.match(r"\d|[,.:]\d", b):
+            box = a.find_parent(_BLOCKS)
+            if box is not None and box is b.find_parent(_BLOCKS) and box.name not in ("div", "section", "article", "body", "tr", "table", "ul", "ol") \
+                    and not any(getattr(x, "name", None) in ("br", "hr") for x in itertools.takewhile(lambda x: x is not b, a.next_elements)):
+                a.replace_with(a + "\u2060")
+    return soup.get_text(" ", strip=True).replace("\u2060 ", "").replace("\u2060", "")
 
 
 def upbit_text(url: str) -> str:
