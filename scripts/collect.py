@@ -1338,6 +1338,8 @@ def check_curated(events: list, fetch_detail, limit: int = 6) -> None:
                 raise RuntimeError("본문이 비어 있음")
         except Exception as x:  # noqa: BLE001
             print(f"  직접 정리본 대조 실패 {e['url']}: {x}", file=sys.stderr)
+            if "본문이 비어 있음" in str(x):  # 화면을 프로그램으로 읽을 수 없는 곳(디지털엑스): 하루 한 번만 시도하고 '대조 안 됨'으로 둠
+                e["checked"], e["check"] = now.isoformat(timespec="seconds"), ""
             continue
         debug_dump(e, text)
         e["checked"], msg = now.isoformat(timespec="seconds"), []

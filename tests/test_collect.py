@@ -365,3 +365,6 @@ assert _x["period_kst"] == "2026-12-24 10:00 ~ 2099-12-27 23:59 (KST)", _x  # �
 for k, v in _keep.items(): setattr(C, k, v)
 shutil.rmtree(_tmp)
 print("코인원 기간 데이터 통과")
+_ce = [{"id": "d1", "ex": "korbit", "curated": True, "url": "https://digitalx.miraeasset.com/info/fee", "title": "수수료 무료", "end": _D(200), "check": "ok"}]
+C.check_curated(_ce, lambda u, ex="": "수수료 안내 | 디지털엑스"); assert _ce[0]["check"] == "" and _ce[0]["checked"], _ce  # 못 읽었는데 'ok'로 두지 않음
+print("직접 정리본 대조 실패 처리 통과")
