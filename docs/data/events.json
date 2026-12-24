@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:33"
+   "at": "2026-12-24 17:04"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:33"
+   "at": "2026-12-24 17:04"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3996,7 +3996,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,247명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,287명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4039,7 +4039,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:33"
+   "at": "2026-12-24 17:04"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4735,7 +4735,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,864명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,912명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4778,7 +4778,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:33"
+   "at": "2026-12-24 17:04"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -8248,7 +8248,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 16:34"
+   "at": "2026-12-24 17:04"
   },
   "api_ok": true,
   "api_strategy": {
@@ -9952,7 +9952,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T16:33:56+09:00",
+  "addedAt": "2026-12-24T17:04:20+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -9983,7 +9983,7 @@
   },
   "tries": 1,
   "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자",
-  "wait_from": "2026-12-24T16:34:05+09:00"
+  "wait_from": "2026-12-24T17:04:23+09:00"
  },
  {
   "rules": [],
@@ -10910,7 +10910,8 @@
    "at": "2026-12-24 16:33",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T16:34:05+09:00"
+  "wait_from": "2026-12-24T16:34:05+09:00",
+  "seen": "2026-12-24"
  },
  {
   "summary": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live.",
@@ -10961,6 +10962,7 @@
    "at": "2026-12-24 16:33",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T16:34:05+09:00"
+  "wait_from": "2026-12-24T16:34:05+09:00",
+  "seen": "2026-12-24"
  }
 ]
