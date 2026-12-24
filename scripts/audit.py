@@ -88,7 +88,7 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     # 5) 원문 정리: 하루가 넘도록 정리되지 않은 공지 (예약 작업이 멈췄는지 확인)
     wait = [e for e in auto if (e.get("strategy") or {}).get("note") == "wait"]
     queued = {i.get("id") for i in (queue or {}).get("notes", [])}
-    late = [e for e in wait if e["id"] in queued and (e.get("addedAt") or now) < _hours_ago(now, 30)]
+    late = [e for e in auto if (e.get("strategy") or {}).get("note") in ("wait", "more") and e["id"] in queued and (e.get("wait_from") or e.get("addedAt") or now) < _hours_ago(now, 30)]
     if late:
         issues.append(f"원문 정리가 하루 넘게 밀림 {len(late)}건: {(late[0].get('title_ko') or late[0]['title'])[:30]} 등")
 

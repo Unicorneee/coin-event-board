@@ -1382,7 +1382,7 @@ def check_curated(events: list, fetch_detail, limit: int = 6) -> None:
 
 
 def apply_notes(events: list) -> None:
-    """원문을 읽고 쓴 정리본을 반영. 원문이 바뀌면(nkey 불일치) 초안으로 돌아가고 다시 정리 대기열에 들어간다."""
+    """원문을 읽고 쓴 정리본을 반영. 원문이 바뀌면(nkey 불일치) 다시 정리 대기열에 넣고, 그동안은 규칙 초안보다 정확한 이전 정리본을 계속 보여 준다."""
     notes = load_json(DATA / "notes.json", {})
     for e in events:
         st = e.get("strategy") or {}
@@ -1392,12 +1392,17 @@ def apply_notes(events: list) -> None:
         if not needs_note(e):
             continue
         n = notes.get(e["id"])
-        more = bool(n) and n.get("key") != e["nkey"] and n.get("key") in (e.get("nkey_prev") or [])  # 원문에 내용이 더 붙음: 기존 정리본을 보여 주면서 다시 정리 대기
-        if not n or (n.get("key") != e["nkey"] and not more):
+        more = bool(n) and n.get("key") != e["nkey"]  # 원문에 내용이 더 붙었거나 바뀜: 이전 정리본을 보여 주면서 다시 정리 대기
+        changed = more and n.get("key") not in (e.get("nkey_prev") or [])
+        if not n or (changed and n["verdict"] != "비추천" and AZ.KOREA_OUT.search(e.get("ntext") or "")):  # 바뀐 원문이 한국을 제외하면 초안(비추천)을 씀
             st["note"] = "wait"
+            e.setdefault("wait_from", now_kst().isoformat(timespec="seconds"))
             continue
-        if not more:
+        if more:
+            e.setdefault("wait_from", now_kst().isoformat(timespec="seconds"))
+        else:
             e.pop("ntext", None)
+            e.pop("wait_from", None)
         e["title_ko"], e["reward"], e["eligibility"], e["how"] = n["title"], n["reward"], n["who"], n["how"]
         if n.get("period") and not e.get("end"):  # 규칙이 못 읽은 기간을 원문을 읽고 채움
             a, b = n["period"].split(" ~ ")
@@ -1405,7 +1410,7 @@ def apply_notes(events: list) -> None:
             e.pop("ongoing", None)
         if st.get("verdict") in ("종료", "신청 마감"):
             continue  # 끝난 이벤트는 종료 표시를 유지
-        must = bool(n.get("must"))
+        must = bool(n.get("must")) and not changed  # 바뀐 원문을 다시 읽기 전에는 강력추천으로 두지 않음
         e["strategy"] = {"verdict": "강력추천" if must else n["verdict"], "must": must, "summary": n["summary"], "steps": [x.strip() for x in re.split(r"\s*→\s*|\s*\|\s*", n["how"]) if x.strip()],
                          "capital": n["capital"], "reasons": n["why"],
                          "risks": n["risks"] + (["해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"] if e.get("ex") in AZ.FOREIGN and n["verdict"] != "비추천" else []), "auto": False, "rule": False, "note": "more" if more else "ok",

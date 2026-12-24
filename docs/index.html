@@ -236,7 +236,7 @@ const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
 function tabHtml(e){
  const st=e.strategy||{};
  if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["신청 마감",e.reg_end&&e.reg_end!==e.end?e.reg_end+"까지 신청":""],["기간 근거",basis(e)],["대상",e.eligibility],["보상",e.reward],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
-  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${e.curated?"":noted(st)?` · ✅ 원문을 읽고 정리함 (${esc(st.at||"")})${st.note==="more"?" · 새 내용이 붙어 다음 정리 때 보충":""}`:st.api?" · ✅ 거래소 공식 API 값":" · ⏳ 자동 초안 — 원문 정리 대기 중"}</p>
+  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${e.curated?"":noted(st)?` · ✅ 원문을 읽고 정리함 (${esc(st.at||"")})${st.note==="more"?" · 공지 내용이 달라져 다음 정리 때 다시 확인":""}`:st.api?" · ✅ 거래소 공식 API 값":" · ⏳ 자동 초안 — 원문 정리 대기 중"}</p>
   ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
   ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
   ${e.summary?`<div class="blk"><h4>${/[가-힣]/.test(e.summary)?"한눈에 보기":"공지 원문 요약 (영문)"}</h4>${esc(e.summary)}</div>`:""}

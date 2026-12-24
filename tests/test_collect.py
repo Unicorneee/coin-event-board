@@ -193,7 +193,11 @@ for _ in range(2):  # 매 실행 반복돼도 결과가 같아야 함
     C.apply_notes([_ev])
     assert _ev["strategy"]["note"] == "ok" and _ev["strategy"]["must"] and _ev["strategy"]["steps"] == ["퀴즈 풀기", "바우처 받기"] and C.alert_ready(_ev), _ev
 C.write_fetch_queue([_ev]); assert not C.load_json(C.QUEUE_FILE, {})["notes"]
-_ev["strategy"] = C.analyze(_ev, _t + " Only new users can join and the first 100 users."); C.apply_notes([_ev]); assert _ev["strategy"]["note"] == "wait"  # 원문이 바뀌면 다시 정리
+_ev["strategy"] = C.analyze(_ev, _t + " Only new users can join and the first 100 users."); C.apply_notes([_ev])
+assert _ev["strategy"]["note"] == "more" and not _ev["strategy"]["must"] and _ev["strategy"]["summary"] == _good["summary"] and _ev["wait_from"], _ev  # 원문이 바뀌면 이전 정리본을 보여 주면서 다시 정리 (강력추천은 풀림)
+C.write_fetch_queue([_ev]); assert C.load_json(C.QUEUE_FILE, {})["notes"][0]["id"] == "binance-v1"
+_ev["strategy"] = C.analyze(_ev, _t + " Users from Belgium and South Korea are ineligible for this event."); C.apply_notes([_ev]); assert _ev["strategy"]["note"] == "wait" and _ev["strategy"]["verdict"] == "비추천", _ev  # 바뀐 원문이 한국을 제외하면 초안(비추천)
+_ev["strategy"] = C.analyze(_ev, _t); C.apply_notes([_ev]); assert _ev["strategy"]["note"] == "ok" and "wait_from" not in _ev and "ntext" not in _ev
 assert N.check_period("2026-12-16 ~ 2026-12-31", "sprint (Dec 16–31)") == "" and N.check_period("2026-12-17 01:00 ~ 2027-01-01 00:59", "Dec 16, 16:00 – Dec 31, 15:59 (UTC)") == "" and N.check_period("2026-12-10 ~ 2026-12-31", "Dec 16–31")
 _pv = {"id": "p1", "ex": "gate", "title": "Streamer", "url": "u", "cat": "기타", "nkey": "k1", "strategy": {"verdict": "선택", "v": 1}}
 C.save_json(C.DATA / "notes.json", {"p1": {**{k: _good[k] for k in _good if k != "must"}, "key": "k1", "period": "2099-12-16 ~ 2099-12-31", "at": "x"}}); C.apply_notes([_pv])
@@ -379,3 +383,8 @@ assert " ".join(_o) == "Share 73,000 USDT  today Rank 1 3,000", _o
 print("바이낸스 쪼개진 숫자 통과")
 assert _sp('<table><tr><td><p>0<!-- -->:00 am UTC on December 15, 2026</p></td><td><p>7<!-- -->3,000 USDT</p></td></tr></table><p>Share <!-- -->5<!-- --> USDT</p>') == "0:00 am UTC on December 15, 2026 73,000 USDT Share 5 USDT"
 print("빈 주석으로 쪼개진 글자 통과")
+# 정리 지연 경고: 공지가 올라온 시각이 아니라 '정리 대기'가 시작된 시각부터 셈
+_au = lambda w: audit.run([{"id": "o1", "ex": "okx", "url": "u", "title": "Hold to Earn", "end": "2099-01-02", "period_kst": "2026-12-15 09:00 ~ 2099-01-02 09:00 (KST)", "addedAt": "2026-12-20T09:00:00+09:00", "wait_from": w,
+                            "strategy": {"summary": "s", "verdict": "선택", "note": "more"}}], {"sources": {}}, {"notes": [{"id": "o1"}]}, "2026-12-24T16:00:00+09:00")
+assert _au("2026-12-24T15:00:00+09:00")["ok"] and not _au("2026-12-22T15:00:00+09:00")["ok"]
+print("정리 지연 기준 통과")

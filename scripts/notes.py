@@ -173,7 +173,7 @@ if __name__ == "__main__":
                 print("공식 API 값: " + i["facts"])
             print("원문 발췌: " + i["text"])
             if i["id"] in old:
-                print("이전 정리본(위 발췌에 새 내용이 더해짐 — 확인된 내용은 유지하고 새 내용만 반영): "
+                print("이전 정리본(원문이 바뀌었거나 내용이 더해짐 — 위 발췌와 다른 부분은 발췌대로 고치고, 이전에 확인된 내용은 유지): "
                       + json.dumps({k: old[i["id"]].get(k) for k in ("title", "reward", "who", "how", "summary", "capital", "verdict")}, ensure_ascii=False))
     elif cmd == "save":
         ok, bad = save(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
