@@ -69,6 +69,10 @@ def run(debug_dir, items):
                   *[f"https://www.odaily.news/zh-CN/activity/{i}" for i in range(3144, 3164)],
                   *[f"https://t.me/s/{c}" for c in ("Gate_zh", "Gate_Launch", "GateLaunch", "GateDEX", "GateWeb3", "GateCard", "Gate_Korea", "GateKorea", "GateETF", "GateCopyTrading", "GateStocks")]]:
             jobs.append(ex.submit(page, u))
+        for u in ("/rewards/activity/activity-type", "/rewards/activity/activity-list?recommend_type=hot&page=1&page_size=20", "/rewards/activity/my-activity-entry", "/rewards/getUserIdentity",
+                  "/launch/candydrop/activity-list", "/launch/project-list"):  # 공식 이벤트 목록(시작·종료 시각 포함)이 실제로 열려 있는지: 키 없이 부르면 '키가 필요하다'는 응답이 와야 정상
+            for host in ("https://api.gateio.ws/api/v4", "https://fx-api.gateio.ws/api/v4"):
+                jobs.append(ex.submit(page, host + u))
         for no, en, zh in items:
             q = (f'Find the official Gate exchange post about the campaign "{en}" (Chinese title: "{zh}"). Quote the exact campaign period (活动时间: start and end date, time and time zone) '
                  "as written in the post text or in the poster image, and the minimum requirement and reward per user. If no post states the period, answer NOT FOUND.")
