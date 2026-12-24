@@ -37,7 +37,8 @@ def _mk(y, m, d, hh="0", mm="0"):
         return None
 
 
-def _tz_of(seg: str) -> int:
+def _tz_of(seg: str, ko: bool = False) -> int:
+    """날짜 주변 글자에서 시간대를 읽음. 적혀 있지 않으면 국문 공지(ko)는 한국 시간, 영문 공지는 UTC로 봄."""
     s = seg.upper()
     if "UTC+8" in s or "GMT+8" in s or "UTC+08" in s:
         return 8
@@ -45,13 +46,28 @@ def _tz_of(seg: str) -> int:
         return 9
     if "UTC" in s or "GMT" in s:
         return 0
-    return 9 if re.search(r"[가-힣]", seg) else 0
+    return 9 if ko or re.search(r"[가-힣]", seg) else 0
+
+
+def _ko_dates(t: str) -> str:
+    """국문 날짜+시각을 숫자 표기로 통일: '2026. 12. 24. (목) 11:00 ~ 12. 27. (일) 23:59', '2026년 12월 24일(목) 오전 11시' → '2026-12-24 11:00 …'"""
+    day = r"(\d{1,2})\s?(?:\.|월)\s?(\d{1,2})\s?(?:\.|일)?\s?(?:\(\s?[월화수목금토일]\s?\))?,?\s?"
+    h = lambda ap, hh, mm: f"{(int(hh) % 12 + 12) if ap == '오후' else (int(hh) % 12 if ap == '오전' else int(hh)):02d}:{mm or '00'}"
+    clock = r"(오전|오후)?\s?(\d{1,2})(?:\s?:\s?(\d{2})(?::\d{2})?|\s?시(?:\s?(\d{1,2})분)?)"
+    t = re.sub(r"(20\d\d)\s?(?:\.|년)\s?" + day + clock, lambda m: f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d} " + h(m[4], m[5], m[6] or (m[7] or '').zfill(2)), t)
+    # 종료일에 연도가 없는 경우: 시작일의 연도로 채움 (12월 → 1월이면 다음 해)
+    def tail(m):
+        y = int(m[1]) + (1 if int(m[4]) < int(m[2]) else 0)
+        return f"{m[1]}-{m[2]}-{m[3]} ~ {y}-{int(m[4]):02d}-{int(m[5]):02d} " + h(m[6], m[7], m[8] or (m[9] or '').zfill(2))
+    return re.sub(r"(20\d\d)-(\d\d)-(\d\d \d\d:\d\d)\s?(?:\((?:KST|한국 ?시간)\)\s?)?(?:부터|~|–|—|-)\s?~?\s?(?!20\d\d)" + day + clock, tail, t)
 
 
 def extract_times(text: str):
     """(시작, 종료) datetime을 KST로 반환. 시각이 없는 날짜만 있으면 None."""
     t = re.sub(r"\s+", " ", text or "")[:20000]
     t = re.sub(r"\s+,", ",", t)
+    ko = len(re.findall(r"[가-힣]", t[:4000])) >= 20  # 국문 공지
+    t = _ko_dates(t)
     t = re.sub(r"(20\d\d),? at (?=\d{1,2}:\d{2}|\d{1,2}\s?[AaPp][Mm])", r"\1 ", t)  # "December 15, 2026, at 18:00"
     t = re.sub(r"\b[A-Z](?=(?:January|February|March|April|May|June|July|August|September|October|November|December)\b)", "", t)  # 'NDecember' 같은 오타
 
@@ -85,14 +101,14 @@ def extract_times(text: str):
         mo = MON.get(g[0][:3].lower())
         d0 = _mk(g[2], mo, g[1], g[3], g[4]) if mo else None
         if d0:
-            off = dt.timedelta(hours=9 - _tz_of(t[m1.start(): m1.end() + 15]))
-            return d0 + off, d0 + off + dt.timedelta(hours=1), _tz_of(t[m1.start(): m1.end() + 15])
+            off = dt.timedelta(hours=9 - _tz_of(t[m1.start(): m1.end() + 15], ko))
+            return d0 + off, d0 + off + dt.timedelta(hours=1), _tz_of(t[m1.start(): m1.end() + 15], ko)
     for i, p in enumerate(pats):
         m = re.search(p, t)
         if not m:
             continue
         g = m.groups()
-        tz = _tz_of(t[m.start(): m.end() + 25])
+        tz = _tz_of(t[m.start(): m.end() + 25], ko)
         if i == 0:
             s = _mk(g[0], g[1], g[2], g[3], g[4])
             e = _mk(g[5] or g[0], g[6] or g[1], g[7] or g[2], g[8], g[9])
