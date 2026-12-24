@@ -343,6 +343,15 @@ def binance_text(url: str) -> str:
     return ""
 
 
+def soup_text(soup) -> str:
+    """글자 + 그림 설명문(alt). 국내 거래소는 기간·보상을 그림으로 올리고 그 내용을 그림 설명문에 글로 적어 두는 경우가 많다."""
+    for im in soup.find_all("img"):
+        alt = re.sub(r"\s+", " ", im.get("alt") or "").strip()
+        if len(alt) >= 15 and re.search(r"[가-힣]", alt) and re.search(r"\d", alt):
+            im.replace_with(f" {alt} ")
+    return soup.get_text(" ", strip=True)
+
+
 def upbit_text(url: str) -> str:
     q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
     nid = (q.get("id") or [""])[0]
@@ -352,7 +361,7 @@ def upbit_text(url: str) -> str:
         if isinstance(a.get("body"), str):
             body = a["body"]
             break
-    return BeautifulSoup(body, "html.parser").get_text(" ", strip=True)
+    return soup_text(BeautifulSoup(body, "html.parser"))
 
 
 def detail_text(url: str, ex: str = "") -> str:
@@ -662,10 +671,14 @@ def ensure_logos() -> dict:
 
 def page_text(url: str) -> str:
     r = http_get(url)
+    d = os.environ.get("DEBUG_DIR")
+    if d:  # iMac에서만: 거래소별로 마지막에 읽은 화면 원본 1개를 남겨 규칙 점검에 씀 (저장소에는 안 올라감)
+        Path(d).mkdir(parents=True, exist_ok=True)
+        (Path(d) / f"raw-{urllib.parse.urlparse(url).netloc}.html").write_text(f"<!-- {url} -->\n{r.text[:600000]}", encoding="utf-8")
     soup = BeautifulSoup(r.text, "html.parser")
     for tag in soup(["script", "style", "noscript", "header", "footer", "nav"]):
         tag.decompose()
-    return soup.get_text(" ", strip=True)
+    return soup_text(soup)
 
 
 # ─────────────────────────────── 거래소별 수집 ───────────────────────────────
@@ -1070,7 +1083,7 @@ def src_gopax():
         if not a.get("title") or not a.get("id"):
             continue
         it = item("gopax", re.sub(r"^\[이벤트\]\s*", "", a["title"]), f"https://www.gopax.co.kr/notice/{a['id']}", str(a.get("createdAt") or "")[:10] or "2000-01-01")
-        it["body"] = BeautifulSoup(a.get("content") or "", "html.parser").get_text(" ", strip=True)[:20000]
+        it["body"] = soup_text(BeautifulSoup(a.get("content") or "", "html.parser"))[:20000]
         it["api_event"] = True
         out.append(it)
     return out

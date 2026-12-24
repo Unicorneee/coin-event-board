@@ -330,3 +330,10 @@ assert _c["end"] == "2026-12-31" and "시각 표기 없음" in _c["period_kst"],
 print("종료 시각만 있는 공지 통과")
 assert C.strip_links("Join: https://www.gate.com/announcements/article/103432 / Period 1") == "Join: / Period 1" and C.strip_links("see gate.com/candy-drop now") == "see now" and C.strip_links("BTC/USDT 1.5%") == "BTC/USDT 1.5%"
 print("발췌 주소 제거 통과")
+# 기간·보상이 그림에만 있는 국내 공지: 그림 설명문(alt)을 함께 읽음 (로고·아이콘 설명문은 제외)
+_sp = lambda h: C.soup_text(C.BeautifulSoup(h, "html.parser"))
+_t = _sp('<div><img alt="코인원 로고"><img alt="이벤트 기간 2026. 12. 24. (목) 11:00 ~ 2026. 12. 27. (일) 23:59 APEPE 5천 원 이상 거래하면 보상"><p>유의사항</p><img alt="share icon 24"></div>')
+assert "2026. 12. 27. (일) 23:59" in _t and "로고" not in _t and "icon" not in _t, _t
+_c = _f("coinone", _t, "[12월 4주 목요 코인 페스타] APEPE 5천 원 이상 거래하면 100% 혜택 드려요!")
+assert _c["period_kst"] == "2026-12-24 11:00 ~ 2026-12-27 23:59 (KST)", _c
+print("그림 설명문 읽기 통과")
