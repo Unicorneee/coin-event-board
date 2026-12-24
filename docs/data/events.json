@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 17:34"
+   "at": "2026-12-24 18:06"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 17:34"
+   "at": "2026-12-24 18:06"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3996,7 +3996,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,333명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,371명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4039,7 +4039,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 17:34"
+   "at": "2026-12-24 18:06"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4735,7 +4735,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,977명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,019명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4778,7 +4778,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 17:34"
+   "at": "2026-12-24 18:06"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -8362,7 +8362,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 17:34"
+   "at": "2026-12-24 18:06"
   },
   "api_ok": true,
   "api_strategy": {
@@ -8387,6 +8387,56 @@
    ]
   },
   "seen": "2026-12-24"
+ },
+ {
+  "summary": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event.",
+  "reward": "최대 100,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Holiday Season Carnival: Help Santa Unlock Up to 100,000 USDT in Cash",
+  "url": "https://www.gate.com/announcements/article/103475",
+  "posted": "2026-12-24",
+  "start": "2026-12-24",
+  "end": "2027-01-13",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-92c2da9e3a",
+  "cat": "기타",
+  "addedAt": "2026-12-24T17:34:53+09:00",
+  "brief": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event. Each stop unlocks a larger cash prize pool, up to 100,000 USDT. Your share depen...\n[중문 요약] Gate 双旦嘉年华，助力圣诞老人之旅，解锁最高 100,000 USDT 现金奖池 — 圣诞启程，新年同行。Gate 邀您参加双旦嘉年华，完成交易、邀请好友及分享活动等任务，为圣诞老人积累步数。与全球用户共同推进送礼之旅，逐站解...\n[공식 채널 12-24] 🎅 今年平安夜，换你送圣诞老人一程！ — Gate 双旦嘉年华正式开启 🎄 / 和全球用户一起点亮沿途 5 站，逐站解锁最高 100,000 USDT 现金奖池！ / 🛷 雪橇从礼物工坊出发，穿过雪林小镇和星光集市，途经极光驿站，奔向新年广场。 / 这趟旅程能走多远，由大家一起决定。 / 🎁 首站解锁 5,000 USDT，每到下一站，奖池就升一档。最终按个人有效步数占比瓜分，你走的每一步都算数！ / 🗓 活动时间 / 2026 年 12 月 24 日 16:00 至 2027 年 1 月 13 日 16:00（UTC+8） / 立即报名 → https://www.gate.com/competition/holiday-season-2026",
+  "excerpt": true,
+  "nkey_prev": [
+   "1591748521",
+   "3e2099c0ff"
+  ],
+  "bkey": "9072224c31",
+  "nkey": "6fc4b5bf06",
+  "ntext": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event. Each stop unlocks a larger cash prize pool, up to 100,000 USDT. Your share depen... [중문 요약] Gate 双旦嘉年华，助力圣诞老人之旅，解锁最高 100,000 USDT 现金奖池 — 圣诞启程，新年同行。Gate 邀您参加双旦嘉年华，完成交易、邀请好友及分享活动等任务，为圣诞老人积累步数。与全球用户共同推进送礼之旅，逐站解... [공식 채널 12-24] 🎅 今年平安夜，换你送圣诞老人一程！ — Gate 双旦嘉年华正式开启 🎄 / 和全球用户一起点亮沿途 5 站，逐站解锁最高 100,000 USDT 现金奖池！ / 🛷 雪橇从礼物工坊出发，穿过雪林小镇和星光集市，途经极光驿站，奔向新年广场。 / 这趟旅程能走多远，由大家一起决定。 / 🎁 首站解锁 5,000 USDT，每到下一站，奖池就升一档。最终按个人有效步数占比瓜分，你走的每一步都算数！ / 🗓 活动时间 / 2026 年 12 月 24 日 16:00 至 2027 年 1 月 13 日 16:00（UTC+8） / 立即报名 → https://www.gate.com/competition/holiday-season-2026",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 18:06",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-24T17:34:55+09:00",
+  "seen": "2026-12-24",
+  "period_kst": "2026-12-24 17:00 ~ 2027-01-13 17:00 (KST)",
+  "period_basis": "게이트 공식 중문 채널 글"
  },
  {
   "id": "binance-p2p-new-user",
@@ -10066,7 +10116,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T17:34:52+09:00",
+  "addedAt": "2026-12-24T18:06:04+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -10097,7 +10147,7 @@
   },
   "tries": 1,
   "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자",
-  "wait_from": "2026-12-24T17:34:55+09:00"
+  "wait_from": "2026-12-24T18:06:07+09:00"
  },
  {
   "rules": [],
@@ -11021,53 +11071,8 @@
    "at": "2026-12-24 17:34",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T17:34:55+09:00"
- },
- {
-  "summary": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event.",
-  "reward": "최대 100,000 USDT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Gate Holiday Season Carnival: Help Santa Unlock Up to 100,000 USDT in Cash",
-  "url": "https://www.gate.com/announcements/article/103475",
-  "posted": "2026-12-24",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-92c2da9e3a",
-  "cat": "기타",
-  "addedAt": "2026-12-24T17:34:53+09:00",
-  "brief": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event. Each stop unlocks a larger cash prize pool, up to 100,000 USDT. Your share depen...\n[중문 요약] Gate 双旦嘉年华，助力圣诞老人之旅，解锁最高 100,000 USDT 现金奖池 — 圣诞启程，新年同行。Gate 邀您参加双旦嘉年华，完成交易、邀请好友及分享活动等任务，为圣诞老人积累步数。与全球用户共同推进送礼之旅，逐站解...",
-  "excerpt": true,
-  "nkey_prev": [
-   "1591748521"
-  ],
-  "bkey": "41a1b2d1e5",
-  "nkey": "3e2099c0ff",
-  "ntext": "Join Gate users worldwide on Santa’s holiday journey. Earn steps by trading, inviting friends, and sharing the event. Each stop unlocks a larger cash prize pool, up to 100,000 USDT. Your share depen... [중문 요약] Gate 双旦嘉年华，助力圣诞老人之旅，解锁最高 100,000 USDT 现金奖池 — 圣诞启程，新年同行。Gate 邀您参加双旦嘉年华，完成交易、邀请好友及分享活动等任务，为圣诞老人积累步数。与全球用户共同推进送礼之旅，逐站解...",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
-   "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 18,
-   "at": "2026-12-24 17:34",
-   "note": "wait"
-  },
-  "wait_from": "2026-12-24T17:34:55+09:00"
+  "wait_from": "2026-12-24T17:34:55+09:00",
+  "seen": "2026-12-24"
  },
  {
   "summary": "Gate is proud to launch the 2026 VIP Futures Elite Challenge Year-End Celebration. This final competition of the year features a 50,000 USDT prize pool, you can also enter the daily Trade lucky draw f...",
@@ -11117,6 +11122,59 @@
    "at": "2026-12-24 17:34",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T17:34:55+09:00"
+  "wait_from": "2026-12-24T17:34:55+09:00",
+  "seen": "2026-12-24"
+ },
+ {
+  "summary": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT.",
+  "reward": "earn 10 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate ETF Apple Bonuses: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
+  "url": "https://www.gate.com/announcements/article/103479",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-a01fefaff6",
+  "cat": "기타",
+  "addedAt": "2026-12-24T18:06:05+09:00",
+  "brief": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT. Futures Points users, stock traders and VIP5+ users can earn more at higher ETF tradi...\n[중문 요약] Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约...",
+  "excerpt": true,
+  "nkey_prev": [
+   "f33e441e13"
+  ],
+  "bkey": "7f95ee2805",
+  "nkey": "2361370542",
+  "ntext": "Gate ETF Apple Bonuses are live. New ETF traders can register and trade at least 100 USDT in ETFs to earn 10 USDT. Futures Points users, stock traders and VIP5+ users can earn more at higher ETF tradi... [중문 요약] Gate ETF「苹」安加码礼：ETF 新人、合约积分、股票及 VIP5+ 用户专享奖励 — Gate ETF「苹」安加码礼开启，新人交易有礼，三重专享福利同步上线。活动期间，ETF 新用户报名后累计 ETF 交易量满 100 USDT，即可领取 10 USDT 奖励。合约...",
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 100 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 100 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 100 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 100 USDT"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 18:06",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-24T18:06:07+09:00"
  }
 ]
