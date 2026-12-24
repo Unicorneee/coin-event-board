@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T18:06:07+09:00",
+ "at": "2026-12-24T18:36:26+09:00",
  "notes": [
   {
    "id": "gate-fcfe4803ba",
@@ -54,15 +54,6 @@
    "cat": "거래량 이벤트",
    "period": "",
    "text": "Gate has launched pre-market trading for the DEEPSEEKUSDT (DeepSeek) perpetual futures (USDT-M). With a focus on the trending AI sector, the A-Share & HK Stocks Futures Challenge is now live. [중문 요약] A 股港股合约挑战：首单有礼，交易瓜分 50,000 USDT — Gate 已上线 DEEPSEEKUSDT (DeepSeek) 永续合约盘前交易（USDT 结算）。聚焦 AI 热门赛道，A 股 & 港股合约挑战同步开启。完成首单交易、每日打卡及累计交易量..."
-  },
-  {
-   "id": "gate-e3def69b5f",
-   "key": "e863c19e2c",
-   "title": "Gate CFD Update: Zero-Fee Mode Now Live With Self-Service Switching Between Zero-Fee and ECN Modes",
-   "ex": "gate",
-   "cat": "거래량 이벤트",
-   "period": "",
-   "text": "Zero-Fee Mode Now Live With Self-Service Switching Between Zero-Fee and ECN Modes [중문 요약] Gate CFD 功能升级公告：零费率模式正式上线，支持与 ECN 模式自助切换 — 零费率模式正式上线，支持与 ECN 模式自助切换"
   },
   {
    "id": "gate-92c2da9e3a",

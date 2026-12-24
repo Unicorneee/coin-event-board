@@ -2259,8 +2259,8 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 5.9% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.24% · 1인 최대 10 BTC",
+     "ETH 예치 풀 — 연 5.84% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.26% · 1인 최대 10 BTC",
      "XAUT 예치 풀 — 연 5.22% · 1인 최대 500 XAUT"
     ]
    },
@@ -2290,8 +2290,8 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.9%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.24%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 5.84%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.26%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
@@ -2302,8 +2302,8 @@
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.9% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.24% · 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀 연 5.84% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.26% · 최근 거래량 60,000 USDT 이상 필요",
     "XAUT 풀 연 5.22% · 거래량 조건 없음"
    ],
    "must": false,
@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:06"
+   "at": "2026-12-24 18:36"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2319,8 +2319,8 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.9%, 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀: 연 3.24%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 5.84%, 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀: 연 3.26%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
@@ -2331,8 +2331,8 @@
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.9% · 최근 거래량 6,000 USDT 이상 필요",
-    "BTC 풀 연 3.24% · 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀 연 5.84% · 최근 거래량 6,000 USDT 이상 필요",
+    "BTC 풀 연 3.26% · 최근 거래량 60,000 USDT 이상 필요",
     "XAUT 풀 연 5.22% · 거래량 조건 없음"
    ]
   },
@@ -2382,7 +2382,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:06"
+   "at": "2026-12-24 18:36"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3996,7 +3996,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,371명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,408명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4039,7 +4039,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:06"
+   "at": "2026-12-24 18:36"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4735,7 +4735,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,019명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 10,068명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4778,7 +4778,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:06"
+   "at": "2026-12-24 18:36"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -8309,9 +8309,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 6.51% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 3.34% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 1452.8% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 7.13% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 3.63% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 1399.83% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -8341,49 +8341,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 6.51%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 3.34%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 7.13%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 3.63%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1452.8%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1399.83%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 6.51% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 3.34% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1452.8% · 거래량 조건 없음"
+    "ETH 풀 연 7.13% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 3.63% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1399.83% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 18:06"
+   "at": "2026-12-24 18:36"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 6.51%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 3.34%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 7.13%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 3.63%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 1452.8%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 1399.83%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 6.51% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 3.34% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 1452.8% · 거래량 조건 없음"
+    "ETH 풀 연 7.13% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 3.63% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 1399.83% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-24"
@@ -10116,7 +10116,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T18:06:04+09:00",
+  "addedAt": "2026-12-24T18:36:23+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -10147,7 +10147,7 @@
   },
   "tries": 1,
   "title_ko": "비트겟 통합계정 USDGO 보유 시 USDT 대출 무이자",
-  "wait_from": "2026-12-24T18:06:07+09:00"
+  "wait_from": "2026-12-24T18:36:26+09:00"
  },
  {
   "rules": [],
@@ -11026,55 +11026,6 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "Zero-Fee Mode Now Live With Self-Service Switching Between Zero-Fee and ECN Modes",
-  "reward": "거래 수수료 무료 (대상 거래쌍·기간 한정)",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Gate CFD Update: Zero-Fee Mode Now Live With Self-Service Switching Between Zero-Fee and ECN Modes",
-  "url": "https://www.gate.com/announcements/article/103476",
-  "posted": "2026-12-24",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-e3def69b5f",
-  "cat": "거래량 이벤트",
-  "addedAt": "2026-12-24T17:34:53+09:00",
-  "brief": "Zero-Fee Mode Now Live With Self-Service Switching Between Zero-Fee and ECN Modes\n[중문 요약] Gate CFD 功能升级公告：零费率模式正式上线，支持与 ECN 模式自助切换 — 零费率模式正式上线，支持与 ECN 模式自助切换",
-  "excerpt": true,
-  "nkey_prev": [
-   "41f93a9137"
-  ],
-  "bkey": "e03c7579e6",
-  "nkey": "e863c19e2c",
-  "ntext": "Zero-Fee Mode Now Live With Self-Service Switching Between Zero-Fee and ECN Modes [중문 요약] Gate CFD 功能升级公告：零费率模式正式上线，支持与 ECN 模式自助切换 — 零费率模式正式上线，支持与 ECN 模式自助切换",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 18,
-   "at": "2026-12-24 17:34",
-   "note": "wait"
-  },
-  "wait_from": "2026-12-24T17:34:55+09:00",
-  "seen": "2026-12-24"
- },
- {
   "summary": "Gate is proud to launch the 2026 VIP Futures Elite Challenge Year-End Celebration. This final competition of the year features a 50,000 USDT prize pool, you can also enter the daily Trade lucky draw f...",
   "reward": "총 50,000 USDT",
   "eligibility": "",
@@ -11175,6 +11126,7 @@
    "at": "2026-12-24 18:06",
    "note": "wait"
   },
-  "wait_from": "2026-12-24T18:06:07+09:00"
+  "wait_from": "2026-12-24T18:06:07+09:00",
+  "seen": "2026-12-24"
  }
 ]
