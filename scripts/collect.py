@@ -1982,7 +1982,7 @@ if __name__ == "__main__":
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)
-    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR") and not Path(os.environ["DEBUG_DIR"], "news-probe.json").exists():  # 임시: 1회용 확인 (확인 뒤 제거)
+    if os.environ.get("RUNNER") == "imac" and os.environ.get("DEBUG_DIR") and not Path(os.environ["DEBUG_DIR"], "gate-channels2.json").exists():  # 임시: 1회용 확인 (확인 뒤 제거)
         try:
             import news_probe
             news_probe.run(os.environ["DEBUG_DIR"])
