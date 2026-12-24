@@ -165,12 +165,16 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "next"
     if cmd == "next":
         q = queue()[:int(sys.argv[2]) if len(sys.argv) > 2 else 15]
-        print(f"정리할 공지 {len(q)}건 (전체 대기 {len(queue())}건)")
+        old = load("notes.json", {})
+        print(f"정리할 공지 {len(q)}건 (전체 대기 {len(queue())}건) — 웹 페이지는 열지 않는다. 아래 발췌만 읽고, 발췌에 없는 내용은 '원문 확인'이라고 쓴다.")
         for i in q:
             print(f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(KST): {i.get('period') or '원문에 없음'}")
             if i.get("facts"):
                 print("공식 API 값: " + i["facts"])
             print("원문 발췌: " + i["text"])
+            if i["id"] in old:
+                print("이전 정리본(위 발췌에 새 내용이 더해짐 — 확인된 내용은 유지하고 새 내용만 반영): "
+                      + json.dumps({k: old[i["id"]].get(k) for k in ("title", "reward", "who", "how", "summary", "capital", "verdict")}, ensure_ascii=False))
     elif cmd == "save":
         ok, bad = save(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
         print(f"저장 {len(ok)}건 · 문제 {len(bad)}건")
