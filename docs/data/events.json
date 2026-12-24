@@ -2301,7 +2301,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 15:32"
+   "at": "2026-12-24 16:03"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2372,7 +2372,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 15:32"
+   "at": "2026-12-24 16:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3294,7 +3294,7 @@
    "v": 18,
    "at": "2026-12-24 14:31"
   },
-  "tries": 2,
+  "tries": 3,
   "seen": "2026-12-24",
   "api_ok": true,
   "summary": "등록 2026-12-24 10:00 꼭 알아두세요 - 해외 납세의무 정보(CARF) 미제출 또는 심사 진행 등의 사유로 거래 및 입출금이 제한된 회원은 이벤트 실적 인정 및 리워드 지급 대상에서 제외됩니다. 상세 내용은 [해외 납세 정보] 메뉴를 참고해 주시기 바랍니다.",
@@ -3985,7 +3985,7 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,196명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 5,222명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4028,7 +4028,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 15:32"
+   "at": "2026-12-24 16:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4724,7 +4724,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,803명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 9,825명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4767,7 +4767,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 15:32"
+   "at": "2026-12-24 16:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -5253,7 +5253,7 @@
    "v": 18,
    "at": "2026-12-24 08:55"
   },
-  "tries": 2,
+  "tries": 3,
   "nkey": "1324584a21",
   "title_ko": "빗썸 휴면 고객 — 100% 당첨 랜덤박스",
   "seen": "2026-12-24",
@@ -5380,12 +5380,14 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 17,
+   "v": 18,
    "at": "2026-12-24 08:55"
   },
-  "tries": 0,
+  "tries": 1,
   "title_ko": "비트겟 슈퍼 Earn 연장 — 순입금 3만 USDT부터 최대 연 6.8%",
   "api_ok": true,
+  "nkey": "efeb5dbba6",
+  "seen": "2026-12-24",
   "period_kst": "2026-12-09 01:00 ~ 2026-12-31 01:00 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
   "start": "2026-12-09",
   "end": "2026-12-31",
@@ -5426,9 +5428,7 @@
     ]
    }
   ],
-  "excerpt": true,
-  "nkey": "efeb5dbba6",
-  "seen": "2026-12-24"
+  "excerpt": true
  },
  {
   "id": "bybit-stock-buzz-ai",
@@ -6011,7 +6011,7 @@
    "v": 18,
    "at": "2026-12-24 14:55"
   },
-  "tries": 2,
+  "tries": 3,
   "nkey": "7a7678b351",
   "title_ko": "코인원 USDC 10만 원 매수 인증 — 최대 1.71 USDC",
   "seen": "2026-12-24",
@@ -8174,7 +8174,7 @@
    "rule": true,
    "api": true,
    "v": 18,
-   "at": "2026-12-24 15:32"
+   "at": "2026-12-24 16:03"
   },
   "api_ok": true,
   "api_strategy": {
@@ -8335,38 +8335,38 @@
   "rules": [],
   "strategy": {
    "verdict": "선택",
-   "must": false,
-   "summary": "토큰화 주식을 이미 갖고 있으면 Join만 누르기 — 보상 받으려고 새로 사면 주가 하락 위험이 더 큼",
+   "summary": "대상 코인을 이미 보유 중이면 그대로 두고 참여 — 보상 받으려고 새로 사는 건 가격 위험이 더 큼",
    "steps": [
-    "Flash Earn",
-    "Hold to Earn에서 Join",
-    "xNVDA·xTSLA·xQQQ 등 보유 유지",
-    "매일 직접 수령"
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
    ],
-   "capital": "최소 100달러 보유 · 보상은 전체 참여액에 따라 변동",
-   "reasons": [
-    "하루 중 가장 적었던 보유액으로 계산",
-    "가입 다음 날(UTC)부터 적립"
-   ],
+   "capital": "최소 보유 100 USD 이상 유지 · 1인 최대 650 USDT /일",
+   "must": false,
    "risks": [
-    "주식 토큰 가격 하락",
-    "매일 직접 받아야 함",
-    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "auto": false,
-   "rule": false,
-   "note": "ok",
-   "v": 17,
-   "at": "2026-12-24 08:55"
+   "reasons": [
+    "보유형: 최소 100 USD, 보상은 보유 비중으로 일별 분배"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 16:03",
+   "note": "wait"
   },
-  "tries": 0,
-  "title_ko": "OKX 토큰화 주식 보유 보상 — 총 50만 USDT",
+  "tries": 1,
+  "title_ko": "OKX 플래시 Earn 보유 보상 — 지정 토큰 보유로 50만 USDT",
+  "nkey": "eee58a29f1",
+  "seen": "2026-12-24",
   "period_kst": "2026-12-15 09:00 ~ 2027-01-14 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-15",
   "end": "2027-01-14",
   "period_basis": "공지 원문 (시각 포함)",
-  "reward": "총 500,000 USDT를 30일간 매일 보유 비율로 배분 (1인 하루 최대 650 USDT)",
-  "how": "Flash Earn → Hold to Earn에서 Join → xNVDA·xTSLA·xQQQ 등 보유 유지 → 매일 직접 수령",
+  "reward": "총 500,000 USDT",
+  "how": "Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign.",
   "summary": "OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT Published on Dec 15, 2026 9 min read Hold to Earn is a promotional rewards programme under Fl…",
   "detail": [
    {
@@ -8378,7 +8378,7 @@
    {
     "h": "보상",
     "items": [
-     "5 00,000 USDT Pool information Item Details Eligible assets xSPY xANT xSKHY xCRCL xMSTR xSPCX xSNDK xMU xQQQ xGOOGL xINTC xTSLA xNVDA xAMZN xAAPL xMETA Eligible…",
+     "500,000 USDT Pool information Item Details Eligible assets xSPY xANT xSKHY xCRCL xMSTR xSPCX xSNDK xMU xQQQ xGOOGL xINTC xTSLA xNVDA xAMZN xAAPL xMETA Eligible…",
      "Reward asset USDT Reward mode Share of a daily reward pool Minimum daily qualifying holding value USD 100 Maximum rewards per user per UTC day 650 USDT All elig…",
      "They are not separate subscription pools."
     ]
@@ -8394,9 +8394,7 @@
    }
   ],
   "excerpt": true,
-  "nkey": "8319494368",
-  "eligibility": "본인확인을 마친 회원 (대상 토큰 합계 100달러 이상)",
-  "seen": "2026-12-24"
+  "ntext": "OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT | OKX Support center Announcements Latest events Article OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT Published on Dec 15, 2026 9 min read Hold to Earn is a promotional rewards programme under Flash Earn where eligible users can join a campaign and hold its qualifying assets to share token rewards, without subscribing or staking those assets into a campaign pool. Join Now Flash Earn just got bigger. Flash Earn now offers three ways to earn: Stake to Earn: Stake tokens to earn crypto airdrops. Trade to Earn: Trade to share rewards. Hold to Earn: Hold selected tokens to share rewards. All three are available in Flash Earn, accessible from the Earn and Trade sections. Join one, two, or all three. Hold to Earn campaign details Campaign period: 15 December 2026, 00:00 – 14 January 2027, 00:00 (UTC) Total reward pool: 500,000 USDT Pool information Item Details Eligible assets xSPY xANT xSKHY xCRCL xMSTR xSPCX xSNDK xMU xQQQ xGOOGL xINTC xTSLA xNVDA xAMZN xAAPL xMETA Eligible accounts Funding Account Trading Account Simple Earn Flexible Flexible Loan Collaterals Dual Investment Accounts Borrowed tokenised stocks are excluded. Reward asset USDT Reward mode Share of a daily reward pool Minimum daily qualifying holding value USD 100 Maximum rewards per user per UTC day 650 USDT All eligible assets listed above are valued together within the specified account scope for this campaign. They are not separate subscription pools. How to join Open the campaign page through Flash Earn > Hold to Earn and click “Join Now” on the selected campaign. Enrollment must be successful before you can be considered for rewards; holding an eligible asset alone does not enroll you automatically. Rewards start from 00:00:00 UTC on the next UTC day after successful enrollment. No rewards accrue for the UTC day on which you enroll. Reward calculation is limited to the active campaign period. Hold the eligible assets within the eligible accounts during the campaign period. Once you qualify for rewards, you can view the eligible USD value of your holdings and your accumulated rewards on the campaign page. If you are not eligible for rewards, your accumulated rewards and the eligible USD value of your holdings will not be displayed on the campaign page. Rewards for each UTC campaign day become available to claim from 08:00 UTC on the following day, after daily settlement. Visit the campaign page to claim your available rewards. Eligibility You must complete identity verification to participate in this campaign. Participation is limited to the eligible account types listed in the campaign terms (limited to main accounts) that meet the campaign’s jurisdiction and OKX entity requirements. Sub-accounts, KYB users and institutional users are not eligible to participate. Important notes Daily calculation window: Each UTC campaign day runs from 00:00:00 to 23:59:59 (UTC). Random snapshots of y …(뒤쪽 조건) Sub-accounts are not eligible to participate. / Sub-accounts are not eligible to participate."
  },
  {
   "rules": [],
@@ -9432,11 +9430,47 @@
   "seen": "2026-12-24"
  },
  {
-  "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been…",
-  "reward": "",
-  "eligibility": "",
-  "how": "During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards.",
   "rules": [],
+  "ex": "okx",
+  "title": "Onchain Earn’s AAVE (X Layer) reward campaign extended",
+  "url": "https://www.okx.com/help/onchain-earns-aave-x-layer-reward-campaign-extended",
+  "posted": "2026-10-15",
+  "src": "공식 공지",
+  "id": "okx-a5e3a4463f",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-24T15:32:40+09:00",
+  "seen": "2026-12-24",
+  "nkey": "51face3ab5",
+  "ntext": "Onchain Earn’s AAVE (X Layer) reward campaign extended | OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been extended from 01:00 UTC on Dec 14, 2026 to 00:00 UTC on Feb 13, 2027. Campaign details Campaign period (extended) Subscription crypto Prize pool 0 :00 am UTC on December 15, 2026 - 0:00 am UTC on February 13, 2027 USDT, USDC, ETH 7 3,000 USDT Campaign rules How to participate : During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards. Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards. Distribution method : Bonus USDT rewards will be distributed daily, directly to your account. Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period. Reward calculation: Users receive daily USDT rewards based on the share of their staked amount relative to the total prize pool. The total prize pool is distributed evenly between eligible users each day. Participation eligibility This campaign is only available to users who have completed identity verification (KYC). Users may participate through the OKX App or the official website. How to subscribe to Onchain Earn App: Go to Explore and select Onchain Earn . Select USDT/USDC/ETH and choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Web: Go to Grow , Earn , then select Onchain Earn . Select USDT/USDC/ETH under Products. Choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Disclaimer Onchain Earn products may differ in staking mechanisms across projects. Carefully review and understand the relevant mechanisms before subscribing, including but not limited to the staking and yield generation strategies employed by the protocol, the minimum redemption amounts, interest start time, reward distribution time, principal redemption period, and estimated annualized yield. OKX only provides services related to product access and reward distribution. The platform does not bear responsibility for potential asset losses arising from protocol disputes, hacking incidents, project fraud, or other related risks. Terms and conditions The extended AAVE (X Layer) bonus reward campaign starts on December 15, 2026, 00:00 UTC and ends on February 13, 2027, 00:00 UTC (the “ campaign period” ). By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Conditions of this campaign as well as the On-Chain Earn user agreement . Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to cla",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "must": false,
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 16:03",
+   "note": "wait"
+  },
+  "tries": 1,
+  "period_kst": "2026-12-14 10:00 ~ 2027-02-13 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "start": "2026-12-14",
+  "end": "2027-02-13",
+  "period_basis": "공지 원문 (시각 포함)",
+  "how": "During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards.",
+  "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been…",
   "detail": [
    {
     "h": "기간",
@@ -9464,46 +9498,7 @@
     ]
    }
   ],
-  "ex": "okx",
-  "title": "Onchain Earn’s AAVE (X Layer) reward campaign extended",
-  "url": "https://www.okx.com/help/onchain-earns-aave-x-layer-reward-campaign-extended",
-  "posted": "2026-10-15",
-  "start": "2026-12-14",
-  "end": "2027-02-13",
-  "src": "공식 공지",
-  "period": "",
-  "id": "okx-a5e3a4463f",
-  "cat": "예치·Earn",
-  "addedAt": "2026-12-24T15:32:40+09:00",
-  "seen": "2026-12-24",
-  "period_kst": "2026-12-14 10:00 ~ 2027-02-13 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
-  "period_basis": "공지 원문 (시각 포함)",
-  "excerpt": true,
-  "nkey": "51face3ab5",
-  "ntext": "Onchain Earn’s AAVE (X Layer) reward campaign extended | OKX Support center Announcements Earn and Loan Article Onchain Earn’s AAVE (X Layer) reward campaign extended Published on Dec 15, 2026 7 min read Onchain Earn’s USDT, USDC and ETH AAVE (X Layer) reward campaign has been extended from 01:00 UTC on Dec 14, 2026 to 00:00 UTC on Feb 13, 2027. Campaign details Campaign period (extended) Subscription crypto Prize pool 0 :00 am UTC on December 15, 2026 - 0:00 am UTC on February 13, 2027 USDT, USDC, ETH 7 3,000 USDT Campaign rules How to participate : During the campaign, subscribe a minimum of 1 USDT/USDC or 0.001 ETH to the AAVE (X Layer) in Onchain Earn to qualify for bonus rewards. Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards. Distribution method : Bonus USDT rewards will be distributed daily, directly to your account. Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period. Reward calculation: Users receive daily USDT rewards based on the share of their staked amount relative to the total prize pool. The total prize pool is distributed evenly between eligible users each day. Participation eligibility This campaign is only available to users who have completed identity verification (KYC). Users may participate through the OKX App or the official website. How to subscribe to Onchain Earn App: Go to Explore and select Onchain Earn . Select USDT/USDC/ETH and choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Web: Go to Grow , Earn , then select Onchain Earn . Select USDT/USDC/ETH under Products. Choose AAVE (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Disclaimer Onchain Earn products may differ in staking mechanisms across projects. Carefully review and understand the relevant mechanisms before subscribing, including but not limited to the staking and yield generation strategies employed by the protocol, the minimum redemption amounts, interest start time, reward distribution time, principal redemption period, and estimated annualized yield. OKX only provides services related to product access and reward distribution. The platform does not bear responsibility for potential asset losses arising from protocol disputes, hacking incidents, project fraud, or other related risks. Terms and conditions The extended AAVE (X Layer) bonus reward campaign starts on December 15, 2026, 00:00 UTC and ends on February 13, 2027, 00:00 UTC (the “ campaign period” ). By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Conditions of this campaign as well as the On-Chain Earn user agreement . Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to cla",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "",
-   "must": false,
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 17,
-   "at": "2026-12-24 15:32",
-   "note": "wait"
-  },
-  "tries": 0
+  "excerpt": true
  },
  {
   "ex": "bybit",
@@ -9880,7 +9875,7 @@
   "api_ok": true,
   "id": "bitget-426076cec6",
   "cat": "기타",
-  "addedAt": "2026-12-24T15:32:34+09:00",
+  "addedAt": "2026-12-24T16:03:26+09:00",
   "ongoing": true,
   "period_basis": "공지 원문 (종료일 미정)",
   "excerpt": true,
@@ -10058,7 +10053,7 @@
    "v": 18,
    "at": "2026-12-24 08:55"
   },
-  "tries": 2,
+  "tries": 3,
   "nkey": "39888f75f4",
   "title_ko": "빗썸 '빠른체결' 이벤트 — 비싸게 사거나 싸게 팔면 차액 보상",
   "seen": "2026-12-24",
@@ -10106,7 +10101,7 @@
    "v": 18,
    "at": "2026-12-24 08:55"
   },
-  "tries": 2,
+  "tries": 3,
   "nkey": "5b821a606f",
   "title_ko": "코인원 신규 가입 미션 — 최대 30,000P",
   "seen": "2026-12-24",
@@ -10690,7 +10685,8 @@
    "v": 18,
    "at": "2026-12-24 15:32",
    "note": "wait"
-  }
+  },
+  "seen": "2026-12-24"
  },
  {
   "summary": "During the campaign, users who participate in on-chain swaps through Gate Web3 Swap and complete the specified trading tasks can unlock the New Year Treasure Hunt Gift, Multi-Chain Treasure Gift, and...",
@@ -10735,7 +10731,8 @@
    "v": 18,
    "at": "2026-12-24 15:32",
    "note": "wait"
-  }
+  },
+  "seen": "2026-12-24"
  },
  {
   "summary": "The New Year Trading Event Is Here—Take on the Futures Challenge. The Gate Web3 New Year Futures Championship Is Now Live.",
@@ -10782,6 +10779,115 @@
    "v": 18,
    "at": "2026-12-24 15:32",
    "note": "wait"
+  },
+  "seen": "2026-12-24"
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "korbit",
+  "title": "디지털엑스, 실물연계자산 서비스 개설 기념 7000만원 규모 이벤트 실시",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9FQVlKVDNMOTFaTU5telBMQkJVNVhfamlnZ2FNczdFeHZtNXY0ai1VdVIzd0p2N1N5MG40RWRROUpRRUpmU1o1Tm5hODNyRlhmZkthUDZrTHZaRFd0djdPZWxLSFZVQnBkWHA0Uk1R?oc=5",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(뉴스후플러스)",
+  "period": "",
+  "id": "korbit-4de6cf19bb",
+  "cat": "기타",
+  "addedAt": "2026-12-24T16:03:28+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 16:03"
+  }
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "korbit",
+  "title": "디지털엑스, RWA 섹션 출시 기념 금 토큰 지급 이벤트",
+  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE04ODFYU1k2X2NUZ1loQ0FUSU1IM2lCQ3k2Smx2X0dORGVCSFRqSG9uYUVsc1EzcHdZQWpZdndFYndSZTNwTVdIenZQMUhzMDcyWnhnSFNGSGNJUFN4cFJyQw?oc=5",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(아시아경제)",
+  "period": "",
+  "id": "korbit-a67e82dff7",
+  "cat": "기타",
+  "addedAt": "2026-12-24T16:03:28+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 16:03"
+  }
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "korbit",
+  "title": "디지털엑스, RWA 섹션 열고 금토큰 이벤트…총상금 7000만 규모",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jSDdwbm0xQm8ya01Tbk1OUGdrbnNPSGllajAzeXZBei1PU2tKS0xjaHNiZXpZdmFGanhCdEdUWDByU0VWRlZUaGJjN1BlcHpNa3E4Nmt0eWlIcjVPWnVMU0NuSXlnQnhObmfSAW5BVV95cUxQeS14UTl1T3V3UGJmSHdzcnhxVDRJX1Npek5HY2wteWd3UVF6TFFZdkRvcE1kaElBN29oeW9CeW0tY1ZPZ1poVVRTa2p0dHRMSERVOW9fVWpiMmNpMUNtcncza2thcjJlTEUybXZpUQ?oc=5",
+  "posted": "2026-12-24",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(파이낸셜투데이)",
+  "period": "",
+  "id": "korbit-1c8912466b",
+  "cat": "기타",
+  "addedAt": "2026-12-24T16:03:28+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 18,
+   "at": "2026-12-24 16:03"
   }
  }
 ]
