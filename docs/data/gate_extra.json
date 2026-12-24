@@ -1,5 +1,5 @@
 {
- "last": 25195,
+ "last": 25196,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -353,10 +353,16 @@
    "at": "2026-12-24T11:04:56",
    "text": "✨ How the New User Challenge Works?\nRegister & invite ➡️ Friends complete stages ➡️ Both open chests\n👉 Invite Now: https://www.gate.com/referral/newbie-challenge?gt_nav_bar=0\nFriends get 1 Basic Chest per stage\nInviters unlock chests when friends complete 1 / 3 / 6 stages\nFriends get an extra Growth / Ultimate Chest at 3 / 6 stages\n🎁 Rewards include spot tokens of varying values, trial funds, Trading Fee Rebate Vouchers, and more\nWin up to $1,000 per chest",
    "art": []
+  },
+  {
+   "id": 25196,
+   "at": "2026-12-24T11:31:59",
+   "text": "🎄 The Wait is Over — The Main Event is LIVE!\nCelebrate Christmas and the New Year with Gate Web3. Explore four exciting campaigns and unlock your share of 20,000 USDT in trading rewards, plus exclusive Earn benefits!\n⚡ Perps — 10,000 USDT\n🔄 Swap — 5,000 USDT\n🎉 Meme — 5,000 USDT\n💰 Earn — Exclusive holiday benefits\n📅 Dec 24 – Jan 7\nLet the onchain celebration begin! 🚀\nhttps://www.gatedex.com/campaigns/christmas",
+   "art": []
   }
  ],
- "at": "2026-12-24T20:07:49+09:00",
- "news_at": "2026-12-24T19:37:14+09:00",
+ "at": "2026-12-24T20:38:09+09:00",
+ "news_at": "2026-12-24T20:38:10+09:00",
  "zwait": [],
  "zlast": 8562
 }
