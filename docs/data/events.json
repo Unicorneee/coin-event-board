@@ -2334,7 +2334,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 14:23"
+   "at": "2026-12-25 14:53"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2406,7 +2406,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 14:23"
+   "at": "2026-12-25 14:53"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4251,7 +4251,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,352명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,377명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4294,7 +4294,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 14:23"
+   "at": "2026-12-25 14:53"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -5012,7 +5012,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 12,005명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 12,040명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -5055,7 +5055,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 14:23"
+   "at": "2026-12-25 14:53"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -10204,7 +10204,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 14:23"
+   "at": "2026-12-25 14:53"
   },
   "api_ok": true,
   "api_strategy": {
@@ -12665,6 +12665,52 @@
    "rule": true,
    "v": 20,
    "at": "2026-12-25 14:23"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "seen": "2026-12-25"
+ },
+ {
+  "summary": "Gate Live Mining Program now offers a 5,000 USDT weekly Streamer Rewards Pool and up to 20% in net trading fee commissions, rewarding streamers for consistent, high-quality content and eligible tradin...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Live Mining Upgrade: Earn Rewards and Trading Commissions",
+  "url": "https://www.gate.com/announcements/article/103489",
+  "posted": "2026-12-25",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-69da8a130d",
+  "cat": "기타",
+  "addedAt": "2026-12-25T14:53:30+09:00",
+  "brief": "Gate Live Mining Program now offers a 5,000 USDT weekly Streamer Rewards Pool and up to 20% in net trading fee commissions, rewarding streamers for consistent, high-quality content and eligible tradin...\n[중문 요약] Gate Live 直播挖矿全新升级：开播赢创作奖励，交易赚额外返佣 — 为进一步激励优质直播内容创作，拓宽主播收益渠道，Gate Live 直播挖矿计划现已全面升级。本次升级新增每周 5,000 USDT 创作奖池，根据主播的有效开播...",
+  "excerpt": true,
+  "nkey_prev": [
+   "aec61b0ea4"
+  ],
+  "bkey": "a362004ed7",
+  "nkey": "e5cf623064",
+  "ntext": "Gate Live Mining Program now offers a 5,000 USDT weekly Streamer Rewards Pool and up to 20% in net trading fee commissions, rewarding streamers for consistent, high-quality content and eligible tradin... [중문 요약] Gate Live 直播挖矿全新升级：开播赢创作奖励，交易赚额外返佣 — 为进一步激励优质直播内容创作，拓宽主播收益渠道，Gate Live 直播挖矿计划现已全面升级。本次升级新增每周 5,000 USDT 创作奖池，根据主播的有效开播...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 20,
+   "at": "2026-12-25 14:53"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
