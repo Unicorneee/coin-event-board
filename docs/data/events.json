@@ -2334,7 +2334,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 19:26"
+   "at": "2026-12-25 19:56"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2406,7 +2406,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 19:26"
+   "at": "2026-12-25 19:56"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4251,7 +4251,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,720명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,749명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4294,7 +4294,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 19:26"
+   "at": "2026-12-25 19:56"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -5012,7 +5012,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 12,453명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 12,506명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -5055,7 +5055,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 19:26"
+   "at": "2026-12-25 19:56"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7591,14 +7591,14 @@
   "excerpt": true
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 0명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 49명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
   "rules": [],
   "detail": [],
   "ex": "bybit",
-  "title": "Token Splash: MON 거래하고 MON 나눠 받기 (예정)",
+  "title": "Token Splash: MON 거래하고 MON 나눠 받기",
   "url": "https://www.bybit.com/en/trade/spot/token-splash?ev=MON-20261225",
   "posted": "2026-12-25",
   "start": "2026-12-25",
@@ -7652,8 +7652,9 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 19:26"
-  }
+   "at": "2026-12-25 19:56"
+  },
+  "seen": "2026-12-25"
  },
  {
   "rules": [],
@@ -10269,7 +10270,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 19:26"
+   "at": "2026-12-25 19:56"
   },
   "api_ok": true,
   "api_strategy": {
