@@ -1,5 +1,5 @@
 {
- "last": 25202,
+ "last": 25203,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -58,7 +58,8 @@
   "103482": "CFD 零费率模式上线体验礼：交易领 200 USDx，单人最高领 6,200 USDx 等值奖励 — Gate CFD 零费率模式正式上线。报名后体验 CFD 零费率模式，交易达标领 200 USDx 等值奖励，交易进阶最高再领 6,000 USDx 等值奖励。",
   "103481": "年终冲刺美股交易挑战赛：交易热门美股与 ETF，全年热门奖品一网打尽 — 年终交易冲刺开启。活动期间完成报名，交易活动页指定的美股或 ETF，完成任务即可获得抽奖机会。每次有效抽奖均可获得一项奖励：SPCX、NVDA、SKHY、S...",
   "103487": "Gate 事件市场足球 × 电竞跨年挑战赛：新人首单、Combo 打卡、交易冲榜，瓜... — 跨年足球与电竞热门赛事接连上演，报名参与 Gate 事件市场足球 × 电竞跨年挑战赛，新人首单达标可获 10 USDT，完成 7 天 Combo 交易打卡可获 50 USDT，新...",
-  "103489": "Gate Live 直播挖矿全新升级：开播赢创作奖励，交易赚额外返佣 — 为进一步激励优质直播内容创作，拓宽主播收益渠道，Gate Live 直播挖矿计划现已全面升级。本次升级新增每周 5,000 USDT 创作奖池，根据主播的有效开播..."
+  "103489": "Gate Live 直播挖矿全新升级：开播赢创作奖励，交易赚额外返佣 — 为进一步激励优质直播内容创作，拓宽主播收益渠道，Gate Live 直播挖矿计划现已全面升级。本次升级新增每周 5,000 USDT 创作奖池，根据主播的有效开播...",
+  "103491": "Gate 广场内容挖矿升级：持续优质创作，每周赚取多重奖励 — 为进一步激励优质内容创作，拓宽创作者收益渠道，Gate 广场内容挖矿现已全面升级。本次升级新增周度内容创作奖励池，平台将每周从手续费收入中划..."
  },
  "posts": {
   "103231": [
@@ -389,10 +390,16 @@
    "at": "2026-12-24T15:13:55",
    "text": "🎁 Open Your First Gate Card for a 2 USDT Cash Voucher!\n🤝 Register and successfully open your first Gate Card during the campaign to receive a 2 USDT cash voucher, with no spending requirement for the opening reward.\n • After opening, spend 120 USD on eligible purchases on a single card during the campaign to receive another 6 USDT cash voucher.\n • For users who have never held a Gate Card. The 100,000 USDT prize pool is first come, first served.\n • Cash vouchers are for Gate Card spending or top-ups. Terms apply.\n⏰ Campaign: Dec 23, 2026 00:00–Jan 4, 2027 00:00 UTC\nLearn More: https://www.gate.com/campaigns/7531",
    "art": []
+  },
+  {
+   "id": 25203,
+   "at": "2026-12-25T06:10:50",
+   "text": "🏁 Gate Red Bull Trading Tour | 5 Days Left in 2026’s Final Round\n👑 The Top 3 by Weekly Volume Win Red Bull Model Cars.\n🔥 First Place Also Wins F1 Tickets and Up to 2,100 $GT.\n⏰ Ends December 30, 08:00 AM (UTC)\n👉 See Your Rank: https://www.gate.com/competition/f1rb/s12",
+   "art": []
   }
  ],
- "at": "2026-12-25T14:53:27+09:00",
+ "at": "2026-12-25T15:23:43+09:00",
  "news_at": "2026-12-25T14:53:29+09:00",
  "zwait": [],
- "zlast": 8566
+ "zlast": 8567
 }
