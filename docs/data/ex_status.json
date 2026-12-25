@@ -8,7 +8,7 @@
  },
  "binance": {
   "level": "care",
-  "text": "2026년 10월 29일 해킹(약 63억 달러)으로 멈췄던 출금이 11월 26일 모두 재개됨. 이용자 보호기금(SAFU)은 목표 10억 달러의 절반 수준이므로 예치·보유형 이벤트는 금액을 나눠서 참여",
+  "text": "2026년 10월 29일 해킹(약 63억 달러)으로 멈췄던 출금이 11월 26일 모두 재개됨. 이용자 보호기금(SAFU)은 목표 10억 달러의 절반 수준이므로 예치·보유형 이벤트는 금액을 나눠서 참여. 이용 금지 국가 목록에는 한국이 없음(2026년 1월 5일 목록)",
   "url": "https://www.coindesk.com/business/2026/12/02/binance-ceo-teng-apologizes-for-usd6-3-billion-north-korea-hack-leaves-safety-fund-timeline-open",
   "src": "코인데스크 2026-12-02",
   "at": "2026-12-24"
@@ -19,5 +19,33 @@
   "url": "https://digitalx.miraeasset.com/",
   "src": "디지털엑스 공식 안내",
   "at": "2026-12-24"
+ },
+ "gate": {
+  "level": "stop",
+  "text": "한국은 게이트가 정한 이용 제한 지역이라 서비스 전부 또는 일부가 제한될 수 있음. 그래서 게이트 이벤트는 기본 목록에서 숨기고 판정하지 않음. 이미 넣은 돈이 있으면 출금이 되는지 먼저 확인",
+  "url": "https://www.gate.com/help/guide/faq/40959/restricted-locations",
+  "src": "게이트 도움말 '제한 지역'",
+  "at": "2026-12-25"
+ },
+ "okx": {
+  "level": "care",
+  "text": "한국 거주자에게는 선물 등 파생상품과 개인 간 거래(P2P)를 제한한다고 공시함. 현물·예치 이벤트만 볼 것",
+  "url": "https://www.okx.com/en-us/help/risk-compliance-disclosure",
+  "src": "OKX 공식 공시(2026-11-14)",
+  "at": "2026-12-25"
+ },
+ "bitget": {
+  "level": "info",
+  "text": "이용 금지 국가 목록에 한국이 없음 (2026년 11월 4일 약관을 정리한 자료 기준)",
+  "url": "https://www.coinperps.com/learn/bitget-restricted-countries",
+  "src": "coinperps",
+  "at": "2026-12-25"
+ },
+ "bybit": {
+  "level": "info",
+  "text": "이용 제한 국가로 한국을 적은 곳은 비교한 13개 거래소 가운데 게이트·WEEX이고 OKX는 일부 제한 — 바이빗은 해당 없음 (2026년 12월 비교 자료)",
+  "url": "https://kevin-wu.org/en/exchange-restricted-countries-en/",
+  "src": "거래소별 제한 국가 비교",
+  "at": "2026-12-25"
  }
 }

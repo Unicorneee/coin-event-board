@@ -84,7 +84,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
     else:
         today = now_kst().strftime("%Y-%m-%d")
         new = [e for e in events if e["id"] not in sent_new and not (e.get("end") and e["end"] < today)
-               and (e.get("strategy") or {}).get("must") and alert_ready(e)]  # 알림은 '강력추천' 중 원문 재확인을 통과한 것만
+               and (e.get("strategy") or {}).get("must") and not e.get("kr") and alert_ready(e)]  # 알림은 '강력추천' 중 원문 재확인을 통과한 것만
         sent_new.update(e["id"] for e in events if e.get("end") and e["end"] < today)
         if new:
             lines = [f"⭐ 강력추천 이벤트 {len(new)}건"]
@@ -106,7 +106,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
     tomorrow = (now + dt.timedelta(days=1)).strftime("%Y-%m-%d")
     if now.hour >= 9 and state.get("d1_day") != now.strftime("%Y-%m-%d"):
         sent = True
-        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"] and (e.get("strategy") or {}).get("must")]
+        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"] and (e.get("strategy") or {}).get("must") and not e.get("kr")]
         if due:
             lines = [f"⏰ 강력추천 이벤트 내일({tomorrow[5:]}) 마감 {len(due)}건"]
             for e in due:

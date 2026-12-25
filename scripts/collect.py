@@ -15,6 +15,8 @@ from pathlib import Path
 import requests
 
 import analyze as AZ
+import korea
+import pick
 from alerts import ensure_logos, notify
 from base import BODIES_FILE, DATA, debug_dump, ev_id, EVENTS_FILE, GATE_NEED_FILE, KEEP_ENDED_DAYS, load_json, MAX_AI_ENRICH, MAX_DETAIL_FETCH, MAX_OLD_CHECK, NEW_WINDOW_DAYS, now_kst, OLD_WINDOW_DAYS, QUEUE_FILE, save_json, SKIP_FILE, STATUS_FILE, today_str, url_key
 from ex_gate import GATE_LISTING, GATE_PART, gate_source, GATE_STATE, src_gate
@@ -398,8 +400,10 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     _settle_curated(events)
     dedupe_news(events)
     events = _drop_old(events, skip)
+    korea.mark(events)  # 한국에서 참여할 수 없는 이벤트 표시 — 아래 정리·대기열·알림·점검이 모두 이 표시를 본다
     apply_notes(events)
     close_registration(events)  # 정리본을 반영한 뒤에도 신청 마감이 우선
+    pick.mark(events)
     write_fetch_queue(events)  # 제외 처리 뒤에 만들어야 제외된 공지가 대기열에 안 들어감
     need = gate_need(events)
     save_json(GATE_NEED_FILE, need)

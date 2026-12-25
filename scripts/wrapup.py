@@ -144,7 +144,9 @@ def apply_notes(events: list) -> None:
         if not needs_note(e):
             continue
         n = notes.get(e["id"])
-        more = bool(n) and n.get("key") != e["nkey"]  # 원문에 내용이 더 붙었거나 바뀜: 이전 정리본을 보여 주면서 다시 정리 대기
+        if e.get("kr") and not n:
+            continue  # 한국에서 참여할 수 없는 이벤트는 새로 정리하지 않음
+        more = bool(n) and n.get("key") != e["nkey"] and not e.get("kr")  # 원문에 내용이 더 붙었거나 바뀜: 이전 정리본을 보여 주면서 다시 정리 대기
         changed = more and n.get("key") not in (e.get("nkey_prev") or [])
         if not n or (changed and n["verdict"] != "비추천" and AZ.KOREA_OUT.search(e.get("ntext") or "")):  # 바뀐 원문이 한국을 제외하면 초안(비추천)을 씀
             st["note"] = "wait"
@@ -192,7 +194,7 @@ def write_fetch_queue(events: list) -> None:
     """예약 작업이 처리할 목록: 원문을 읽고 정리할 공지(notes)와 한글 제목이 없는 공지(titles). 웹 접속은 필요 없다."""
     today = today_str()
     tko = load_json(DATA / "titles_ko.json", {})
-    live = [e for e in events if not e.get("curated") and not (e.get("end") and e["end"] < today)]
+    live = [e for e in events if not e.get("curated") and not e.get("kr") and not (e.get("end") and e["end"] < today)]
     wait = [e for e in live if (e.get("strategy") or {}).get("note") in ("wait", "more") and e.get("ntext") and not over_soon(e)]
     order = {"강력추천": 0, "추천": 1}
     wait.sort(key=lambda e: (e["strategy"]["note"] == "more", order.get(e["strategy"].get("verdict"), 2), e.get("addedAt") or ""))
@@ -210,7 +212,7 @@ def gate_need(events: list, limit: int = 12) -> list:
     bodies, today, out = load_json(BODIES_FILE, {}), today_str(), []
     for e in events:
         m = re.search(r"/announcements/article/(\d+)$", e.get("url") or "")
-        if not m or e.get("src") != "공식 API (Gate 공지)" or e.get("curated") or e.get("excluded") or e["url"] in bodies or (e.get("end") and e["end"] < today) or over_soon(e):
+        if not m or e.get("src") != "공식 API (Gate 공지)" or e.get("curated") or e.get("kr") or e.get("excluded") or e["url"] in bodies or (e.get("end") and e["end"] < today) or over_soon(e):
             continue
         out.append((bool(e.get("end") or e.get("ongoing")), -int(m[1])))
     return [-n for _, n in sorted(out)][:limit]

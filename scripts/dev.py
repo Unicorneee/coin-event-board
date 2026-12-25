@@ -27,6 +27,10 @@ S, D = ROOT / "scripts", ROOT / "docs" / "data"
 KST = dt.timezone(dt.timedelta(hours=9))
 
 
+sys.path.insert(0, str(S))
+import korea  # noqa: E402
+
+
 def load(name, default):
     return json.loads((D / name).read_text(encoding="utf-8")) if (D / name).exists() else default
 
@@ -46,9 +50,9 @@ def check() -> int:
     a, g, src = s.get("audit") or {}, s.get("gate") or {}, s.get("sources") or {}
     mins = (dt.datetime.now(KST) - dt.datetime.fromisoformat(s["lastRun"])).total_seconds() / 60
     bad = [f"마지막 수집이 {mins:.0f}분 전 — iMac이 꺼져 있거나 실행이 실패함"] if mins > 75 else []
-    bad += [f"{k} 목록 실패 {v.get('fails', 1)}회째: {cut(v.get('error'), 120)}" for k, v in src.items() if not v.get("ok")]
+    bad += [f"{k} 목록 실패 {v.get('fails', 1)}회째: {cut(v.get('error'), 120)}" for k, v in src.items() if not v.get("ok") and not korea.closed(k)]
     bad += [cut(x, 220) for x in a.get("issues") or []] + [f"게이트 보조 자료: {cut(x, 120)}" for x in g.get("errors") or []]
-    print(f"수집 {s['lastRun'][5:16].replace('T', ' ')} ({mins:.0f}분 전, {s.get('runner')}) · 목록 {sum(bool(v.get('ok')) for v in src.values())}/{len(src)} 정상 · 이벤트 {s.get('total')}건(진행 중 {a.get('live')}) · 새로 {s.get('added')}건")
+    print(f"수집 {s['lastRun'][5:16].replace('T', ' ')} ({mins:.0f}분 전, {s.get('runner')}) · 목록 {sum(bool(v.get('ok')) for v in src.values())}/{len(src)} 정상 · 이벤트 {s.get('total')}건(진행 중 {a.get('live')} · 한국 제한으로 숨김 {a.get('hidden', 0)}) · 새로 {s.get('added')}건")
     print(f"확인 기간 {a.get('period_ok')}/{a.get('auto')} · Claude 정리 {a.get('notes_ok')} · 공식 값만 {a.get('api_only')} · 정리 대기 {len(q.get('notes', []))} · 제목 대기 {len(q.get('titles', []))} · 게이트 본문 필요 {g.get('need', 0)}")
     for i in q.get("notes", [])[:6]:
         print(f"  대기 {i['id']} {cut(i['title'], 90)}")
@@ -88,8 +92,10 @@ def event(word: str, full: bool = False) -> int:
         st, src = e.get("strategy") or {}, source_of(e)
         print(f"## {e['id']} · {e['ex']} · {e.get('cat')} · {e.get('src')}\n{e['title']}" + (f"\n{e['title_ko']}" if e.get("title_ko") else "") + f"\n{e['url']}")
         print(f"기간 {e.get('period_kst') or e.get('period') or '모름'} [{e.get('period_basis') or '근거 없음'}] · 공지일 {e.get('posted')} · 수집 {e.get('addedAt', '')[:16]}")
+        if e.get("kr"):
+            print("한국 제한 — " + e["kr"])
         print(f"판정 {st.get('verdict')}{' ★강력추천' if st.get('must') else ''} · 정리 상태 {'수동' if e.get('curated') else st.get('note') or '규칙'}{' · 대기열에 있음' if e['id'] in wait else ''} — {st.get('summary')}")
-        print(f"할 일 {' → '.join(st.get('steps') or [])}\n비용 {st.get('capital')}\n근거 {' / '.join(st.get('reasons') or [])}\n위험 {' / '.join(st.get('risks') or [])}\n보상 {cut(e.get('reward'))} · 대상 {cut(e.get('eligibility'))}")
+        print(f"할 일 {' → '.join(st.get('steps') or [])}\n비용 {st.get('capital')}\n근거 {' / '.join(st.get('reasons') or [])}\n위험 {' / '.join(st.get('risks') or [])}\n보상 {cut(e.get('reward'))} [{e.get('pay') or '-'} · 오늘 할 것 점수 {e.get('pick') or '-'}] · 대상 {cut(e.get('eligibility'))}")
         print(f"원문({len(src)}자) " + (src if full else cut(src, 700)) + "\n")
     return 0
 

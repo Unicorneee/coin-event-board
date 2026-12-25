@@ -7,6 +7,8 @@ from __future__ import annotations
 import datetime as dt
 import re
 
+import korea
+
 
 def _hours_ago(now: str, h: int) -> str:
     return (dt.datetime.fromisoformat(now) - dt.timedelta(hours=h)).isoformat(timespec="seconds")
@@ -15,6 +17,8 @@ def _hours_ago(now: str, h: int) -> str:
 def run(events: list, status: dict, queue: dict, now: str) -> dict:
     today = now[:10]
     live = [e for e in events if not (e.get("end") and e["end"] < today)]
+    hidden = sum(bool(e.get("kr")) for e in live)  # 한국에서 참여할 수 없어 숨긴 이벤트는 점검하지 않는다
+    live = [e for e in live if not e.get("kr")]
     auto = [e for e in live if not e.get("curated")]
     issues: list[str] = []
     notes: list[str] = []  # 틀린 건 아니지만 사람이 한 번 볼 만한 것
@@ -22,7 +26,7 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     # 1) 수집 경로 실패
     bad = [k for k, v in (status.get("sources") or {}).items() if not v.get("ok")]
     src = status.get("sources") or {}
-    brief = [k for k in bad if k == "news" and src[k].get("fails", 1) < 6]  # 구글 뉴스 일시 제한(429)은 보조 경로라 참고로만
+    brief = [k for k in bad if (k == "news" and src[k].get("fails", 1) < 6) or korea.closed(k)]  # 구글 뉴스 일시 제한(429)과 한국을 제한하는 거래소는 참고로만
     if brief:
         notes.append("일시 실패(다음 회차 재시도): " + ", ".join(brief))
     bad = [k for k in bad if k not in brief]
@@ -32,12 +36,12 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     for k, v in src.items():
         h = sorted(v.get("hist") or [])
         mid = h[len(h) // 2] if len(h) >= 6 else 0
-        if v.get("ok") and mid >= 4 and v.get("seen", 0) < mid * 0.4:
+        if v.get("ok") and not korea.closed(k) and mid >= 4 and v.get("seen", 0) < mid * 0.4:
             issues.append(f"수집 건수 급감: {k} (평소 {mid}건 → {v.get('seen')}건)")
 
     # 1-2) 게이트 공식 채널을 하루 넘게 못 읽은 경우 (기간·조건 보충이 멈춤)
     ch = (status.get("gate") or {}).get("channel_at")
-    if ch and ch < _hours_ago(now, 24):
+    if ch and ch < _hours_ago(now, 24) and not korea.closed("gate"):
         issues.append(f"게이트 공식 채널을 하루 넘게 못 읽음 (마지막 {ch[5:16]})")
 
     # 2) 기간: 종료일과 기간 문자열 불일치, 시작 > 종료, 비정상적으로 먼 종료일
@@ -114,6 +118,7 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     return {
         "ok": not issues,
         "live": len(live),
+        "hidden": hidden,
         "auto": len(auto),
         "period_ok": len(auto) - len(no_period),
         "no_period": [(e.get("title_ko") or e["title"])[:40] for e in no_period][:10],
