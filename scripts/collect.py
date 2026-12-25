@@ -322,9 +322,14 @@ def _settle_curated(events):
                            [" ".join(d.get("items", [])) for d in e.get("detail") or []])
             r = AZ.build_strategy(e, txt)
             e["strategy"]["must"] = r.get("must", False)
+            own = [x for x in e["strategy"].get("reasons") or [] if not x.startswith("강력추천 기준 충족")]  # 지난 회차에 붙인 줄이 쌓이지 않게
             if r.get("must"):
                 e["strategy"]["verdict"] = "강력추천"
-                e["strategy"]["reasons"] = r["reasons"][:1] + (e["strategy"].get("reasons") or [])[:3]
+                e["strategy"]["reasons"] = r["reasons"][:1] + own[:3]
+            elif e["strategy"].get("reasons"):  # 조건에서 벗어나거나 끝나면 표시도 함께 내림
+                e["strategy"]["reasons"] = own
+                if e["strategy"].get("verdict") == "강력추천":
+                    e["strategy"]["verdict"] = "추천"
         if e.get("src") == "공식 API (Gate 공지)" and GATE_LISTING.search(e.get("title", "")):
             e["excluded"] = "게이트 런치풀은 전용 API로 수집"
 

@@ -49,8 +49,12 @@ def tg_send(text: str, post=requests.post) -> bool:
     if not token or not chat:
         return False
     for chunk in [text[i:i + 3800] for i in range(0, len(text), 3800)]:
-        r = post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
-                 json={"chat_id": chat, "text": chunk, "disable_web_page_preview": True})
+        try:
+            r = post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
+                     json={"chat_id": chat, "text": chunk, "disable_web_page_preview": True})
+        except requests.RequestException as e:  # 주소에 봇 토큰이 들어 있으므로 오류 내용은 찍지 않고 종류만 남김
+            print(f"텔레그램 전송 실패: {type(e).__name__}", file=sys.stderr)
+            return False
         if getattr(r, "status_code", 200) >= 400:
             print(f"텔레그램 전송 실패: {getattr(r, 'text', '')[:200]}", file=sys.stderr)
             return False
@@ -74,6 +78,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
     site_url = site_url or os.environ.get("SITE_URL", "")
     sent_new = set(state["new"])
     msgs = []
+    send = lambda m: tg_send(m + (f"\n\n📋 {site_url}" if site_url else ""), post=post)  # 보내기에 성공했을 때만 '알림' 기록을 남긴다 (실패하면 다음 회차에 다시)
     if first_run:  # 처음 실행: 기존 목록으로 알림 폭탄이 가지 않도록 '이미 알림'으로 표시만
         sent_new.update(e["id"] for e in events)
     else:
@@ -94,21 +99,25 @@ def notify(events, fresh, post=requests.post, site_url=None):
             if len(new) > 15:
                 lines.append(f"\n외 {len(new) - 15}건")
             msgs.append("\n".join(lines))
-            sent_new.update(e["id"] for e in new)
+            if send(msgs[-1]):
+                sent_new.update(e["id"] for e in new)
     # 마감 하루 전 알림: KST 09시 이후 그날 첫 실행에서 1회
     now = now_kst()
     tomorrow = (now + dt.timedelta(days=1)).strftime("%Y-%m-%d")
     if now.hour >= 9 and state.get("d1_day") != now.strftime("%Y-%m-%d"):
+        sent = True
         due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"] and (e.get("strategy") or {}).get("must")]
         if due:
             lines = [f"⏰ 강력추천 이벤트 내일({tomorrow[5:]}) 마감 {len(due)}건"]
             for e in due:
                 lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}\n{e['url']}")
             msgs.append("\n".join(lines))
-            state["d1"] = (state["d1"] + [e["id"] for e in due])[-500:]
-        state["d1_day"] = now.strftime("%Y-%m-%d")
-    for m in msgs:
-        tg_send(m + (f"\n\n📋 {site_url}" if site_url else ""), post=post)
-    state["new"] = sorted(sent_new)[-2000:]
+            sent = send(msgs[-1])
+            if sent:
+                state["d1"] = (state["d1"] + [e["id"] for e in due])[-500:]
+        if sent:
+            state["d1_day"] = now.strftime("%Y-%m-%d")
+    here = {e["id"] for e in events}
+    state["new"] = sorted(sent_new, key=lambda i: (i in here, i))[-2000:]  # 넘치면 목록에서 이미 사라진 것부터 버림
     save_json(STATE_FILE, state)
     return msgs

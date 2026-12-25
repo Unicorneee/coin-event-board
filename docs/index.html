@@ -167,7 +167,7 @@ async function load(manual){
 }
 function markSeen(){seen=Array.from(new Set([...(seen||[]),...events.map(e=>e.id)]));ls.set("seen",seen)}
 function chips(){
- const keys=["all","국내","해외",...Object.keys(EX).filter(k=>events.some(e=>e.ex===k)||(exst[k]||{}).level==="stop")];
+ const keys=["all","국내","해외",...Object.keys(EX).filter(k=>events.some(e=>e.ex===k)||(exst[k]||{}).level==="stop"||filt.ex===k)];
  $("#exChips").innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${filt.ex===k}">${k==="all"?"전체":EX[k]?EX[k][0]:k}</button>`).join("");
 }
 // 수집·검토 상태: 기간 / 본문 / 분석 각각 ok·mid·bad
@@ -190,7 +190,7 @@ const vdMatch=(e,v)=>{const st=e.strategy||{};if(v==="all")return true;if(v==="�
 function vdChips(){
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
  const cnt=k=>live.filter(e=>vdMatch(e,k)).length;
- const keys=["all",...VDORDER.filter(k=>cnt(k)>0)];
+ const keys=["all",...VDORDER.filter(k=>cnt(k)>0||filt.vd===k)];
  $("#vdChips").innerHTML=keys.map(k=>`<button class="chip" data-v="${k}" aria-pressed="${(filt.vd||"all")===k}">${k==="all"?"모든 판정":(k==="미검토"?"⚠ 아직 확인 중":k==="강력추천"?"⭐ 강력추천":k)} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
  const done=live.filter(e=>qa(e).done).length;
  $("#qsum").textContent=`확인 완료 ${done}/${live.length}건 · 기간 확인 ${live.filter(e=>qa(e).period[0]!=="bad").length} · 본문 ${live.filter(e=>qa(e).body[0]==="ok").length} · 원문 정리 ${live.filter(e=>qa(e).ana[0]==="ok").length}`;
@@ -199,7 +199,7 @@ const CATORDER=["런치풀","런치패드·청약","에어드롭·보유","거�
 function catChips(){
  const live=events.filter(e=>{const n=dleft(e);return n==null||n>=0});
  const cnt=k=>k==="강력추천"?live.filter(e=>(e.strategy||{}).must).length:live.filter(e=>e.cat===k).length;
- const keys=["all",...CATORDER.filter(k=>cnt(k)>0)];
+ const keys=["all",...CATORDER.filter(k=>cnt(k)>0||filt.cat===k)];
  $("#catChips").innerHTML=keys.map(k=>`<button class="chip" data-c="${k}" aria-pressed="${(filt.cat||"all")===k}">${k==="all"?"모든 유형":(k==="강력추천"?"⭐ ":"")+k} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
 }
 function shown(){
@@ -250,7 +250,7 @@ function tabHtml(e){
   ${(st.reasons||[]).length?`<div class="blk"><h4>판단 근거 (공지에서 읽은 조건)</h4><ul>${li(st.reasons)}</ul></div>`:""}
   ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}${st.daily&&dleft(e)>0?`<br>남은 ${dleft(e)}일 합계 약 ${(st.daily.amt*dleft(e)).toLocaleString(undefined,{maximumFractionDigits:2})} ${esc(st.daily.unit)} (단순 계산)`:""}</div>`:""}
   ${(st.risks||[]).length?`<div class="blk"><h4>리스크</h4><ul>${li(st.risks)}</ul></div>`:""}
-  <p class="src" style="margin-top:12px">${noted(st)?"공지 원문을 읽고 정리한 뒤, 적힌 숫자가 원문에 있는지 자동 검사한 내용입니다. 수수료는 가정값이니 내 등급 수수료로 확인하세요. 추천/비추천은 의견입니다.":st.api?"거래소 공식 API가 준 값(기간·이율·한도)으로 만든 전략입니다. 추천/비추천은 의견입니다.":st.rule?"공지 조건을 규칙으로 읽어 만든 자동 초안입니다. 잘못 읽었을 수 있으니 원문을 함께 확인하세요. 다음 정리 때(아침·저녁) 원문을 읽은 내용으로 바뀝니다.":st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
+  <p class="src" style="margin-top:12px">${noted(st)?"공지 원문을 읽고 정리한 뒤, 적힌 숫자가 원문에 있는지 자동 검사한 내용입니다. 수수료는 가정값이니 내 등급 수수료로 확인하세요. 추천/비추천은 의견입니다.":st.api?"거래소 공식 API가 준 값(기간·이율·한도)으로 만든 전략입니다. 추천/비추천은 의견입니다.":st.rule?"공지 조건을 규칙으로 읽어 만든 자동 초안입니다. 잘못 읽었을 수 있으니 원문을 함께 확인하세요. 다음 정리 때(매일 저녁 8시 46분) 원문을 읽은 내용으로 바뀝니다.":st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
 }
 function detail(id){
  const e=events.find(x=>x.id===id);if(!e)return;openId=id;

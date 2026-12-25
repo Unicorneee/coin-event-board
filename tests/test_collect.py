@@ -476,7 +476,7 @@ C.BODIES_FILE = _bf
 import datetime as _dt
 import notes as _NB
 _NB.DATA = tmp
-_d0 = _dt.date.today(); _en = lambda d: f"{d:%B} {d.day}, {d.year}"
+_d0 = C.now_kst().date(); _en = lambda d: f"{d:%B} {d.day}, {d.year}"
 _body = f"Period: {_en(_d0)}, 08:00 UTC to {_en(_d0 + _dt.timedelta(days=9))}, 08:00 UTC\nWho: Verified users who register with Join Now.\nWhat to do: Trade the listed futures pairs during the event.\nRewards: Total 50,000 USDT. 2,000 USDT of volume pays 10 USDT, first-come, first-served.\nNotes: Vouchers arrive within 14 business days after the event ends."
 C.save_json(tmp / "events.json", [_g(2, id="gate-x2", cat="거래량 이벤트")]); C.save_json(tmp / "gate_need.json", [2, 9]); C.save_json(tmp / "fetched_bodies.json", {}); C.save_json(tmp / "fetch_queue.json", {"notes": [{"id": "gate-x2", "key": "old", "title": "t", "text": "요약"}], "titles": []})
 assert [n for n, _ in _NB.gate_need()] == [2]

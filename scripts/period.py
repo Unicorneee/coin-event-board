@@ -19,12 +19,25 @@ def _d(y, m, d) -> str:
         return ""
 
 
-def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
-    """공지 본문에서 (시작일, 종료일) 추출. 못 찾으면 빈 문자열."""
+def _near(posted: str | None) -> dt.date:
+    """연도 없는 날짜의 기준일: 공지일, 모르면 오늘."""
+    try:
+        return dt.date.fromisoformat((posted or "")[:10])
+    except ValueError:
+        return now_kst().date()
+
+
+def _year_near(m, d, near: dt.date) -> int:
+    """연도 없는 월·일이 기준일과 가장 가까워지는 해 (12월 30일 공지의 '1월 2일'은 다음 해, 1월 3일 공지의 '12월 20일'은 지난해)."""
+    days = [x for x in (_d(near.year + k, m, d) for k in (-1, 0, 1)) if x]
+    return int(min(days, key=lambda x: abs((dt.date.fromisoformat(x) - near).days))[:4]) if days else near.year
+
+
+def extract_period(text: str, year_hint: int | None = None, posted: str | None = None) -> tuple[str, str]:
+    """공지 본문에서 (시작일, 종료일) 추출. 못 찾으면 빈 문자열. 연도가 없으면 year_hint, 그것도 없으면 공지일(posted)에 가까운 해로 본다."""
     if not text:
         return "", ""
     t = re.sub(r"\s+", " ", text)
-    year_hint = year_hint or now_kst().year
     # 1) 2026-12-10 08:00 (UTC) to 2026-12-23 23:59 (UTC) / 2026.12.14 ~ 2027.1.10
     m = re.search(r"(20\d\d)[-./년 ]\s?(\d{1,2})[-./월 ]\s?(\d{1,2})[^~–—]{0,40}?(?:~|–|—|\bto\b|\buntil\b|-)\s*"
                   r"(?:(20\d\d)[-./년 ]\s?)?(\d{1,2})[-./월 ]\s?(\d{1,2})", t, re.I)
@@ -93,8 +106,9 @@ def extract_period(text: str, year_hint: int | None = None) -> tuple[str, str]:
     m = re.search(r"(\d{1,2})월\s?(\d{1,2})일[^~]{0,20}?~\s*(?:(20\d\d)년\s?)?(\d{1,2})월\s?(\d{1,2})일", t)
     if m:
         m1, d1, y2, m2, d2 = m.groups()
-        y1 = year_hint
-        y2 = int(y2) if y2 else (y1 + (1 if int(m2) < int(m1) else 0))
+        turn = 1 if int(m2) < int(m1) else 0  # 12월 → 1월
+        y1 = int(y2) - turn if y2 else year_hint or _year_near(m1, d1, _near(posted))
+        y2 = int(y2) if y2 else y1 + turn
         s, e = _d(y1, m1, d1), _d(y2, m2, d2)
         if s and e and e >= s:
             return s, e
@@ -128,7 +142,7 @@ def fill_period(ev: dict, text: str) -> None:
 
 
 def _fill_dates(ev: dict, text: str) -> None:
-    s, e = extract_period(text)
+    s, e = extract_period(text, posted=ev.get("posted"))
     if not e:
         return
     ev["start"] = ev.get("start") or s or ""

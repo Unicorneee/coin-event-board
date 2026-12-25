@@ -121,7 +121,7 @@ def check_curated(events: list, fetch_detail, limit: int = 6) -> None:
         t = AZ.extract_times(AZ.clean_body(text, ""))
         end = t[1].date() if t else None
         if not end:
-            x = extract_period(AZ.clean_body(text, ""))[1]
+            x = extract_period(AZ.clean_body(text, ""), posted=e.get("start") or e.get("posted"))[1]
             end = dt.date.fromisoformat(x) if x else None
         if end and e.get("end") and abs((end - dt.date.fromisoformat(e["end"])).days) > 1:
             msg.append(f"종료일이 원문({end})과 다름")
