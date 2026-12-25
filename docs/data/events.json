@@ -2322,7 +2322,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 10:19"
+   "at": "2026-12-25 10:50"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2393,7 +2393,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 10:19"
+   "at": "2026-12-25 10:50"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4218,7 +4218,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,088명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,116명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4261,7 +4261,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 10:19"
+   "at": "2026-12-25 10:50"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4971,7 +4971,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 11,758명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 11,790명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -5014,7 +5014,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 10:19"
+   "at": "2026-12-25 10:50"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6380,11 +6380,11 @@
   "title_ko": "코인원 USDC 10만 원 매수 인증 — 최대 1.71 USDC",
   "seen": "2026-12-25",
   "api_ok": true,
-  "start": "",
+  "start": "2026-12-23",
   "end": "2026-12-31",
-  "period_basis": "공지 원문",
+  "period_basis": "코인원 공지 데이터 (시각 포함)",
   "period": "~ 2026-12-31 종료",
-  "period_kst": "시작일 미기재 ~ 2026-12-31 23:59 (KST)",
+  "period_kst": "2026-12-23 10:00 ~ 2026-12-31 23:59 (KST)",
   "reward": "총 25,000 USDC 균등 배분 · 1인 최대 1.71 USDC",
   "summary": "등록 2026-12-23 10:00 꼭 알아두세요 - 10만 원 이상 매수 체결된 거래는 거래 인증 화면에 99,999원으로 표시되어 인증하더라도 참여 대상으로 인정됩니다. - 이벤트 코드 등록과 거래 인증 글 작성을 모두 완료해야 혜택이 지급되며, 이벤트 코드 등록 시점과 매수·거래 인증 순서는 무관합니다.",
   "excerpt": true,
@@ -7557,10 +7557,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 12,
+  "tries": 13,
   "title_ko": "비트겟 × Banxa — 매주 100명 25 USDT, 상위권 아이폰·PS5",
   "nkey": "dce8ab57d3",
   "period_kst": "2026-12-14 01:00 ~ 2027-01-04 00:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -8349,10 +8349,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 5,
+  "tries": 6,
   "title_ko": "OKX VIP 전용 — USDC 보유하고 43만 8천 USDC",
   "nkey": "a5188fc3aa",
   "seen": "2026-12-25",
@@ -8484,10 +8484,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 12,
+  "tries": 13,
   "title_ko": "비트겟 월렛 카드 — 추가 10% 캐시백",
   "api_ok": true,
   "nkey": "0ae6b45ad4",
@@ -9114,11 +9114,12 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 23:12"
   },
   "seen": "2026-12-25",
-  "tries": 1,
+  "tries": 2,
+  "title_ko": "바이낸스 알파 카프리콘(APR) 거래대회 1·2차 — 매수량 상위 2,000명 보상",
   "period_kst": "2026-12-24 22:00 ~ 2027-01-07 22:00 (KST) · 1차 12-24 22:00~12-31 22:00, 2차 12-31 22:00~01-07 22:00 · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-24",
   "end": "2027-01-07",
@@ -9164,7 +9165,6 @@
    }
   ],
   "excerpt": true,
-  "title_ko": "바이낸스 알파 카프리콘(APR) 거래대회 1·2차 — 매수량 상위 2,000명 보상",
   "eligibility": "바이낸스 알파 토큰을 거래할 수 있는 이용자 (국가별 제한은 공지에 없음)"
  },
  {
@@ -9948,10 +9948,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 16,
+  "tries": 17,
   "title_ko": "바이낸스 언 KGST 자유 예치 — 최대 연 13%",
   "nkey": "579228be3a",
   "period_kst": "2026-12-12 09:00 ~ 2027-01-11 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -10110,7 +10110,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 10:19"
+   "at": "2026-12-25 10:50"
   },
   "api_ok": true,
   "api_strategy": {
@@ -10331,10 +10331,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 15,
+  "tries": 16,
   "title_ko": "바이빗 USDG/USDT 현물 수수료 0원 (1개월)",
   "nkey": "018380a99c",
   "seen": "2026-12-25",
@@ -10393,10 +10393,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 16:04"
   },
-  "tries": 2,
+  "tries": 3,
   "title_ko": "OKX 토큰화 주식 보유 보상 — 총 50만 USDT",
   "nkey": "eee58a29f1",
   "seen": "2026-12-25",
@@ -10662,10 +10662,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 7,
+  "tries": 8,
   "title_ko": "RLUSD 보유만 해도 매주 보상 — 총 25만 RLUSD",
   "nkey": "10d45bfbaa",
   "seen": "2026-12-25",
@@ -10808,10 +10808,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 5,
+  "tries": 6,
   "title_ko": "바이낸스 스타터 팩 신년판 — 신규 최대 200 USDC",
   "nkey": "876384b7a6",
   "seen": "2026-12-25",
@@ -10951,11 +10951,11 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
   "title_ko": "USDT→USDC 1:1 전환 + 연 4% 락업 예치 (100만 USDT부터)",
-  "tries": 5,
+  "tries": 6,
   "nkey": "97657dd947",
   "seen": "2026-12-25",
   "start": "",
@@ -11279,11 +11279,11 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
   "title_ko": "하위 제휴사 캠페인 — 최대 1,000 USDC",
-  "tries": 5,
+  "tries": 6,
   "nkey": "2551b09447",
   "seen": "2026-12-25",
   "period_kst": "2026-12-21 19:00 ~ 2027-01-20 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -11364,12 +11364,12 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
   "title_ko": "MTX 심플 언 자유 예치 — 최대 연 30%",
   "api_ok": true,
-  "tries": 5,
+  "tries": 6,
   "nkey": "2b672c3283",
   "seen": "2026-12-25",
   "period_kst": "2026-12-21 20:00 ~ 2027-01-20 20:00 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
@@ -11520,11 +11520,11 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
   "title_ko": "바이낸스 라이프스타일 연말 — 총 2만 USDT 나눠 받기",
-  "tries": 5,
+  "tries": 6,
   "nkey": "20fd20832e",
   "seen": "2026-12-25",
   "period_kst": "2026-12-22 09:00 ~ 2027-01-22 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -11601,10 +11601,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 5,
+  "tries": 6,
   "title_ko": "U 보유만 해도 매주 보상 — 총 150만 U",
   "nkey": "97fb17f5d8",
   "seen": "2026-12-25",
@@ -11683,10 +11683,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 5,
+  "tries": 6,
   "title_ko": "바이낸스 라이트 대출 — 수수료 1% → 0.5%",
   "nkey": "08e4bff81d",
   "seen": "2026-12-25",
@@ -11759,11 +11759,11 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
   "title_ko": "바이빗 연말 이벤트 — 첫 이용 보너스와 6주 추첨, 총 8만 USDT",
-  "tries": 5,
+  "tries": 6,
   "nkey": "f0cc92a0d1",
   "seen": "2026-12-25",
   "period_kst": "2026-12-17 19:00 ~ 2027-01-29 08:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -11785,8 +11785,7 @@
   ],
   "excerpt": true,
   "eligibility": "개인 본인확인 1단계 완료 회원",
-  "how": "행사 페이지 Register → 신규는 첫 입금(100 USDT 이상) 등 해당 과제, 기존 회원은 주간 과제로 응모권",
-  "period": "2026-12-18 09:00 ~ 2027-01-28 09:00 (KST)"
+  "how": "행사 페이지 Register → 신규는 첫 입금(100 USDT 이상) 등 해당 과제, 기존 회원은 주간 과제로 응모권"
  },
  {
   "rules": [],
@@ -11823,10 +11822,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 23:12"
   },
-  "tries": 2,
+  "tries": 3,
   "title_ko": "OKX 온체인 어닝 AAVE(X Layer) 보너스 이벤트 연장",
   "period_kst": "2026-12-14 10:00 ~ 2027-02-13 09:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-14",
@@ -11897,10 +11896,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 14,
+  "tries": 15,
   "title_ko": "바이빗 신규 — 첫 입금·거래하고 매주 8만 USDT 추첨",
   "nkey": "71f31c04a6",
   "seen": "2026-12-25",
@@ -11929,8 +11928,7 @@
    }
   ],
   "excerpt": true,
-  "eligibility": "행사 기간에 새로 가입한 신규 회원 중 Rewards Hub에 과제가 보이는 사람",
-  "period": "2026-11-12 22:00 ~ 2027-03-28 19:00 (KST)"
+  "eligibility": "행사 기간에 새로 가입한 신규 회원 중 Rewards Hub에 과제가 보이는 사람"
  },
  {
   "id": "digitalx-fee-free",
@@ -12023,11 +12021,11 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
   "title_ko": "모나드(MON) 락업 예치 — 총 3억 4,980만 MON",
-  "tries": 6,
+  "tries": 7,
   "nkey": "0079bfb695",
   "seen": "2026-12-25",
   "period_kst": "2026-12-18 09:00 ~ 2028-07-03 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -12351,10 +12349,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 5,
+  "tries": 6,
   "nkey": "39888f75f4",
   "title_ko": "빗썸 '빠른체결' 이벤트 — 비싸게 사거나 싸게 팔면 차액 보상",
   "seen": "2026-12-25",
@@ -12399,10 +12397,10 @@
    "auto": false,
    "rule": false,
    "note": "ok",
-   "v": 19,
+   "v": 20,
    "at": "2026-12-24 08:55"
   },
-  "tries": 5,
+  "tries": 6,
   "nkey": "5b821a606f",
   "title_ko": "코인원 신규 가입 미션 — 최대 30,000P",
   "seen": "2026-12-25",
@@ -12472,5 +12470,41 @@
   ],
   "addedAt": "2026-12-23T18:30:00+09:00",
   "curated": true
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "korbit",
+  "title": "디지털엑스, 실물연계자산 섹션 개설 및 이벤트 마련",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByR1VNM3RIelZjR25icHF6Zl91ekp0dnRQVnczVVN3a2pZaVhfc0d1Szk0NGhEelVkQVdSTTU1d2FQVnhSTXV5dUJoX2d1WUlYNjhBSUQ1czM4ZDJQcWtJYTI5RVBMbG5hRjBUMA?oc=5",
+  "posted": "2026-12-25",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(경향게임스)",
+  "period": "",
+  "id": "korbit-38dffd5a05",
+  "cat": "기타",
+  "addedAt": "2026-12-25T10:50:23+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 20,
+   "at": "2026-12-25 10:50"
+  }
  }
 ]
