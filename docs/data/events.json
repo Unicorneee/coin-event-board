@@ -2334,7 +2334,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 11:21"
+   "at": "2026-12-25 11:51"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2406,7 +2406,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 11:21"
+   "at": "2026-12-25 11:51"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -2678,9 +2678,7 @@
   },
   "title_ko": "게이트 Web3 크리스마스 첫 거래 선물 — 최대 30 USDT 체험금",
   "seen": "2026-12-24",
-  "ntext": "Period: December 17, 2026, 08:00 UTC to December 24, 2026, 08:00 UTC Who: New users of the product only: people who have never traded perpetual futures on Gate Perp DEX and who register on the event page. Subaccounts, institutions, market makers and affiliates excluded. What to do: Connect a wallet, register, then trade any perpetual pair on Gate Perp DEX. Volume before registering and API volume do not count. Rewards: Total 5,000 USDT, up to 30 USDT per person. First trade of 500 USDT or more pays 5 USDT (100 places); cumulative 10,000 USDT pays 10 (150 places); cumulative 50,000 USDT pays 30 (100 places). Only the highest one is paid. Notes: First-come, first-served. Paid as perpetual futures trial funds within 14 business days. Cannot be combined with the Perp First Trade Surprise event; only the larger reward is paid.",
   "body_src": "0adddf6061",
-  "wait_from": "2026-12-24T23:41:56+09:00",
   "period_kst": "2026-12-17 17:00 ~ 2026-12-24 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
   "start": "2026-12-17",
   "end": "2026-12-24",
@@ -4253,7 +4251,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,145명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,176명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4296,7 +4294,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 11:21"
+   "at": "2026-12-25 11:51"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -5014,7 +5012,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 11,820명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 11,861명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -5057,7 +5055,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 11:21"
+   "at": "2026-12-25 11:51"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -10206,7 +10204,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 11:21"
+   "at": "2026-12-25 11:51"
   },
   "api_ok": true,
   "api_strategy": {
