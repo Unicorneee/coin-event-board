@@ -327,14 +327,6 @@
  },
  "wait": [
   {
-   "id": 25179,
-   "at": "2026-12-23T10:13:27",
-   "text": "⏰ Only 2 Days Left! SOXL & SOXS Semiconductor Futures Challenge Ends Soon — Share 65,000 USDT!\n🎯 Three trading challenges are underway! Trade SOXL & SOXS futures and complete the daily check-in, dual-pair trading, and single-trade tasks to unlock multiple USDT rewards!\n👉 Join Now: https://gate.onelink.me/7pdk/de9b4e3ed7b754fc\n🏁 Daily Check-In: Complete the designated trading tasks to earn up to 50 USDT per user\n🔄 Dual-Pair Trading: Trade both SOXL & SOXS to earn up to 100 USDT per user\n🏆 Single-Trade Challenge: Meet the required single-trade volume to earn an additional 60 USDT per user\n🔥 Compete for a share of the 65,000 USDT prize pool! Complete the designated tasks and claim your rewards before the event ends!\n📢 Announcement: https://www.gate.com/announcements/article/103271",
-   "art": [
-    "103271"
-   ]
-  },
-  {
    "id": 25180,
    "at": "2026-12-23T10:45:42",
    "text": "Cross-exchange prediction markets let you trade event outcomes\nFees and settlement:\n🔹 0% Maker fee: Maker fills pay no fee\n🔹 Charged on fills: Fees settle in USDC on actual fills, without deducting shares\n🔹 Free transfers: USDC only, to and from the Unified Account (SPOT)\n🔹 No settlement fee: Paid trading fees are not refunded. Winning shares settle at 1 USDC each, credited to the funding account\nSee the Help Center for details. Open an account and try it: https://www.gate.com/crossex",
@@ -413,7 +405,7 @@
    "art": []
   }
  ],
- "at": "2026-12-25T18:55:56+09:00",
+ "at": "2026-12-25T19:26:14+09:00",
  "news_at": "2026-12-25T18:55:58+09:00",
  "zwait": [],
  "zlast": 8571
