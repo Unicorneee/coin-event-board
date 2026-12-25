@@ -2334,7 +2334,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 18:25"
+   "at": "2026-12-25 18:55"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2406,7 +2406,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 18:25"
+   "at": "2026-12-25 18:55"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4251,7 +4251,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,638명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 7,677명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4294,7 +4294,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 18:25"
+   "at": "2026-12-25 18:55"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -5012,7 +5012,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 12,357명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 12,406명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -5055,7 +5055,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 18:25"
+   "at": "2026-12-25 18:55"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -10204,7 +10204,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-25 18:25"
+   "at": "2026-12-25 18:55"
   },
   "api_ok": true,
   "api_strategy": {
@@ -12783,14 +12783,15 @@
   "id": "gate-4f3c29a890",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-25T17:25:07+09:00",
-  "brief": "The Convert New Year Rewards Boost is available for a limited time.\n[중문 요약] 闪兑新年福利：新人首兑领 2 USDT，交易打卡领 100 USDT — 闪兑新年福利限时开启。闪兑新人完成首次交易，即可获得 2 USDT 现货奖励。",
+  "brief": "The Convert New Year Rewards Boost is available for a limited time.\n[중문 요약] 闪兑新年福利：新人首兑领 2 USDT，交易打卡领 100 USDT — 闪兑新年福利限时开启。闪兑新人完成首次交易，即可获得 2 USDT 现货奖励。\n[공식 채널 12-25] 🎉 Convert New Year Gifts: 2 USDT First Trade, Max 100 USDT Check In / 🎁 New User Gift: New Convert Users First Trade 100 $USDT Get 2 $USDT. / 🗓 Daily Check In: Hit Daily Convert Goal, Unlock Up to 20 $USDT. / 🏆 Lucky Bonus: 10 Days of Qualified Volume Check In, 5 Winners Get 80 $USDT Each. / ✅ Limited Pool, First Come First Served / 👉 Join Now: https://gate.onelink.me/7pdk/ab66acf019802d8d",
   "excerpt": true,
   "nkey_prev": [
-   "230abd8a94"
+   "230abd8a94",
+   "bd2df3cb3f"
   ],
-  "bkey": "04c76a39ac",
-  "nkey": "bd2df3cb3f",
-  "ntext": "The Convert New Year Rewards Boost is available for a limited time. [중문 요약] 闪兑新年福利：新人首兑领 2 USDT，交易打卡领 100 USDT — 闪兑新年福利限时开启。闪兑新人完成首次交易，即可获得 2 USDT 现货奖励。",
+  "bkey": "6099bd3be5",
+  "nkey": "92ff0a26c8",
+  "ntext": "The Convert New Year Rewards Boost is available for a limited time. [중문 요약] 闪兑新年福利：新人首兑领 2 USDT，交易打卡领 100 USDT — 闪兑新年福利限时开启。闪兑新人完成首次交易，即可获得 2 USDT 现货奖励。 [공식 채널 12-25] 🎉 Convert New Year Gifts: 2 USDT First Trade, Max 100 USDT Check In / 🎁 New User Gift: New Convert Users First Trade 100 $USDT Get 2 $USDT. / 🗓 Daily Check In: Hit Daily Convert Goal, Unlock Up to 20 $USDT. / 🏆 Lucky Bonus: 10 Days of Qualified Volume Check In, 5 Winners Get 80 $USDT Each. / ✅ Limited Pool, First Come First Served / 👉 Join Now: https://gate.onelink.me/7pdk/ab66acf019802d8d",
   "strategy": {
    "verdict": "선택",
    "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
@@ -12802,15 +12803,65 @@
    "risks": [
     "거래 수수료가 보상보다 커질 수 있음",
     "가격 변동",
+    "선착순 소진",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
-   "reasons": [],
+   "reasons": [
+    "선착순 — 늦으면 보상 소진"
+   ],
    "auto": true,
    "rule": true,
    "v": 20,
-   "at": "2026-12-25 17:25"
+   "at": "2026-12-25 18:55"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
   "seen": "2026-12-25"
+ },
+ {
+  "summary": "The Gate Bots New User Campaign Is Live. The more you trade during the campaign, the more rewards you can earn.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Master Grid Bots in One Minute: 21 — Lucky Draw for New Bot Users",
+  "url": "https://www.gate.com/announcements/article/103500",
+  "posted": "2026-12-25",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-0fcc201d0e",
+  "cat": "기타",
+  "addedAt": "2026-12-25T18:55:59+09:00",
+  "brief": "The Gate Bots New User Campaign Is Live. The more you trade during the campaign, the more rewards you can earn.\n[중문 요약] 一分钟掌握网格机器人第二十一期，机器人新用户抽奖 — Gate Bots 新用户活动上线，活动期间，交易越多，奖励越多。",
+  "excerpt": true,
+  "nkey_prev": [
+   "5ca2fcd585"
+  ],
+  "bkey": "cbae62c077",
+  "nkey": "b982745ebc",
+  "ntext": "The Gate Bots New User Campaign Is Live. The more you trade during the campaign, the more rewards you can earn. [중문 요약] 一分钟掌握网格机器人第二十一期，机器人新用户抽奖 — Gate Bots 新用户活动上线，活动期间，交易越多，奖励越多。",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 20,
+   "at": "2026-12-25 18:55"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
 ]

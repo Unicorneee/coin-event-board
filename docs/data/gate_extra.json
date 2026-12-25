@@ -1,5 +1,5 @@
 {
- "last": 25208,
+ "last": 25209,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -60,7 +60,8 @@
   "103487": "Gate 事件市场足球 × 电竞跨年挑战赛：新人首单、Combo 打卡、交易冲榜，瓜... — 跨年足球与电竞热门赛事接连上演，报名参与 Gate 事件市场足球 × 电竞跨年挑战赛，新人首单达标可获 10 USDT，完成 7 天 Combo 交易打卡可获 50 USDT，新...",
   "103489": "Gate Live 直播挖矿全新升级：开播赢创作奖励，交易赚额外返佣 — 为进一步激励优质直播内容创作，拓宽主播收益渠道，Gate Live 直播挖矿计划现已全面升级。本次升级新增每周 5,000 USDT 创作奖池，根据主播的有效开播...",
   "103491": "Gate 广场内容挖矿升级：持续优质创作，每周赚取多重奖励 — 为进一步激励优质内容创作，拓宽创作者收益渠道，Gate 广场内容挖矿现已全面升级。本次升级新增周度内容创作奖励池，平台将每周从手续费收入中划...",
-  "103492": "闪兑新年福利：新人首兑领 2 USDT，交易打卡领 100 USDT — 闪兑新年福利限时开启。闪兑新人完成首次交易，即可获得 2 USDT 现货奖励。"
+  "103492": "闪兑新年福利：新人首兑领 2 USDT，交易打卡领 100 USDT — 闪兑新年福利限时开启。闪兑新人完成首次交易，即可获得 2 USDT 现货奖励。",
+  "103500": "一分钟掌握网格机器人第二十一期，机器人新用户抽奖 — Gate Bots 新用户活动上线，活动期间，交易越多，奖励越多。"
  },
  "posts": {
   "103231": [
@@ -263,6 +264,13 @@
     "at": "2026-12-24T14:03:38",
     "text": "🧤 Gate CFD Zero-Fee Mode is Live! Sign up and earn rewards worth up to 6,200 USDx!\n🎁 Trial bonus: Trade in Zero-Fee Mode to get 200 USDx\n📈 Trading bonus: Hit trading targets to earn up to 6,000 USDx\n👉 Join now: https://gate.onelink.me/7pdk/33d7ccb9bbf191e1"
    }
+  ],
+  "103492": [
+   {
+    "id": 25209,
+    "at": "2026-12-25T09:41:16",
+    "text": "🎉 Convert New Year Gifts: 2 USDT First Trade, Max 100 USDT Check In\n🎁 New User Gift: New Convert Users First Trade 100 $USDT Get 2 $USDT. \n🗓 Daily Check In: Hit Daily Convert Goal, Unlock Up to 20 $USDT. \n🏆 Lucky Bonus: 10 Days of Qualified Volume Check In, 5 Winners Get 80 $USDT Each.\n✅ Limited Pool, First Come First Served\n👉 Join Now: https://gate.onelink.me/7pdk/ab66acf019802d8d"
+   }
   ]
  },
  "news": {
@@ -318,12 +326,6 @@
   ]
  },
  "wait": [
-  {
-   "id": 25176,
-   "at": "2026-12-23T09:35:23",
-   "text": "🔥 CFD Golden Season Week 3: Gold & Silver Challenge is Back\n🏆 Dual leaderboards: Trade XAUUSD or XAGUSD CFDs to Share 5,000 $USDT\n💰 Season Leaderboard: Climb the Ranks and Unlock a Prize Pool Worth Up to 500,000 $USDT\n🎁 Exclusive Perks: New User, VIP, Trading and Daily Sharing Rewards\n📝 Stack Weekly and Season Rewards to Win Up to 81,200 $USDT!\n👉 Join Now: https://gate.onelink.me/Hls0/3z7n66lu",
-   "art": []
-  },
   {
    "id": 25179,
    "at": "2026-12-23T10:13:27",
@@ -411,8 +413,8 @@
    "art": []
   }
  ],
- "at": "2026-12-25T18:25:39+09:00",
- "news_at": "2026-12-25T17:55:24+09:00",
+ "at": "2026-12-25T18:55:56+09:00",
+ "news_at": "2026-12-25T18:55:58+09:00",
  "zwait": [],
- "zlast": 8570
+ "zlast": 8571
 }
