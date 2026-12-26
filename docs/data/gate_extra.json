@@ -327,12 +327,6 @@
  },
  "wait": [
   {
-   "id": 25186,
-   "at": "2026-12-24T03:35:03",
-   "text": "🧐 Why Do Gate IPO Access and Pre-IPO Have Different Lock-Up Periods When Both Offer Access Ahead of a Company's Public Listing?\nThe Key Difference Lies in Their Underlying Product Structures and The Assets Users Ultimately Receive:\n✅ Gate IPO Access: Users receive actual shares via the IPO allocation process. Once distributed to their Gate stock accounts, these shares can be traded on listing day without an additional lock-up under the product rules.\n✅ Gate Pre-IPO: Users receive Mirror Notes that track the target company's valuation without conferring shareholder status, voting rights or dividend rights.\n✅ Lock-Up Arrangements: Pre-IPO's lock-up determines when redemption and settlement become available, while pre-market trading follows a separate schedule. For the disclosed OpenAI project, the lock-up lasts six months from the company's listing date, although the duration may vary by project.\n✅ Regulatory Considerations and Redemption: Pre-IPO's lock-up references SEC Rule 144's holding-period requirements. Once the lock-up ends, users must manually redeem their Mirror Notes for Gate-arranged stock tokens or USDT based on the post-listing market price.\n✅ Subscription Fund Lock-Up: Funds locked during the subscription period for allocation weighting serve a different purpose from restrictions on assets after allocation. These two mechanisms should not be confused.\nUnderstanding these distinctions helps users better evaluate the ownership rights, trading arrangements and sett",
-   "art": []
-  },
-  {
    "id": 25187,
    "at": "2026-12-24T04:46:14",
    "text": "🎄 Christmas Eve Giveaway! Win Gate Merch & Up to 50 USDT\nCelebrate with Exclusive Gate Merch Mystery Boxes and Cash Rewards!\n👉 Invite Friends: Get a 7-Day VIP5 Trial for Friends' First Posts, Plus a Gate Merch Mystery Box When They Become Growing Creators!\n👉 Post & Earn: Get 0.1–10 $USDT for Your First Post and Win Up to 50 $USDT + 14 Days of Double Exposure!\n🎅 Bring Your Trading Buddies and Celebrate with Rewards!\n🔗 Invite Friends: https://www.gate.com/campaigns/7255\n🧲 Campaign Details: https://www.gate.com/campaigns/7407",
@@ -411,7 +405,7 @@
    "art": []
   }
  ],
- "at": "2026-12-26T12:07:15+09:00",
+ "at": "2026-12-26T12:37:31+09:00",
  "news_at": "2026-12-26T12:07:17+09:00",
  "zwait": [],
  "zlast": 8586
