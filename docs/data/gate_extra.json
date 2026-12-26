@@ -327,12 +327,6 @@
  },
  "wait": [
   {
-   "id": 25200,
-   "at": "2026-12-24T15:13:55",
-   "text": "🎁 Open Your First Gate Card for a 2 USDT Cash Voucher!\n🤝 Register and successfully open your first Gate Card during the campaign to receive a 2 USDT cash voucher, with no spending requirement for the opening reward.\n • After opening, spend 120 USD on eligible purchases on a single card during the campaign to receive another 6 USDT cash voucher.\n • For users who have never held a Gate Card. The 100,000 USDT prize pool is first come, first served.\n • Cash vouchers are for Gate Card spending or top-ups. Terms apply.\n⏰ Campaign: Dec 23, 2026 00:00–Jan 4, 2027 00:00 UTC\nLearn More: https://www.gate.com/campaigns/7531",
-   "art": []
-  },
-  {
    "id": 25203,
    "at": "2026-12-25T06:10:50",
    "text": "🏁 Gate Red Bull Trading Tour | 5 Days Left in 2026’s Final Round\n👑 The Top 3 by Weekly Volume Win Red Bull Model Cars.\n🔥 First Place Also Wins F1 Tickets and Up to 2,100 $GT.\n⏰ Ends December 30, 08:00 AM (UTC)\n👉 See Your Rank: https://www.gate.com/competition/f1rb/s12",
@@ -369,8 +363,8 @@
    "art": []
   }
  ],
- "at": "2026-12-26T23:44:39+09:00",
- "news_at": "2026-12-26T23:14:05+09:00",
+ "at": "2026-12-27T00:14:54+09:00",
+ "news_at": "2026-12-27T00:14:56+09:00",
  "zwait": [],
  "zlast": 8586
 }
