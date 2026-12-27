@@ -327,12 +327,6 @@
  },
  "wait": [
   {
-   "id": 25203,
-   "at": "2026-12-25T06:10:50",
-   "text": "🏁 Gate Red Bull Trading Tour | 5 Days Left in 2026’s Final Round\n👑 The Top 3 by Weekly Volume Win Red Bull Model Cars.\n🔥 First Place Also Wins F1 Tickets and Up to 2,100 $GT.\n⏰ Ends December 30, 08:00 AM (UTC)\n👉 See Your Rank: https://www.gate.com/competition/f1rb/s12",
-   "art": []
-  },
-  {
    "id": 25207,
    "at": "2026-12-25T07:59:02",
    "text": "🚀 What’s New on Gate This Week (Dec. 19–25)\nFrom zero-commission CFD trading to on-chain yield opportunities, explore the latest updates on Gate!\n🔄 Zero-fee CFD mode with flexible ECN switching\n💰 Aave V4 Vault launches with promotional minimum APRs of up to 6%\n🤖 DeepSeek pre-market perpetual futures go live\n🎁 Launchpool Phase 391: 143,670 STRATO in rewards\n📈 New spot listings: STRATO, STAR, and CLO\n🍬 STAR and CLO CandyDrop campaigns\n💵 302 stock and ETF dividend distribution records completed\n🔗 Read the Full Weekly Update: https://www.gate.com/blog/what-s-new-on-gate-this-week-december-19-25-zero-fee-cfd-staking-new-listings",
@@ -363,8 +357,8 @@
    "art": []
   }
  ],
- "at": "2026-12-27T14:54:30+09:00",
- "news_at": "2026-12-27T14:23:55+09:00",
+ "at": "2026-12-27T15:24:46+09:00",
+ "news_at": "2026-12-27T15:24:48+09:00",
  "zwait": [],
  "zlast": 8592
 }
