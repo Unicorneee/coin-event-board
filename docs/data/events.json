@@ -2239,7 +2239,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 11:07"
+   "at": "2026-12-28 11:37"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 11:07"
+   "at": "2026-12-28 11:37"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4155,7 +4155,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 9,977명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 9,985명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4198,7 +4198,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 11:07"
+   "at": "2026-12-28 11:37"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4385,7 +4385,7 @@
   },
   "title_ko": "CFD 골드 에어드롭: 64만 USDx 보상, 1인 최대 3,435 USDx",
   "body_src": "77da62acce",
-  "brief": "Sign up and trade CFDs during this limited-time gold airdrop to earn up to 0.121 XAUT across multiple tiers. We'll credit your XAUT automatically. Check in to earn additional rewards worth up to 3,000...\n[중문 요약] CFD 交易领黄金空投：640,000 USDx 等值奖励放送，最高得 3,435 USDx — CFD 黄金空投限时开启。报名交易逐档解锁最高 0.121 XAUT，奖励自动到账。累计打卡最高再领 3,000 USDx 等值奖励。\n[공식 채널 12-22] 🚀 Gold Volatility Rises. Is a Year-End Rebound Ahead? / Gold’s weekly price range exceeds 100 USD. Key US inflation data is due soon! / 🔥 CFD Gold Airdrop is live! Rewards worth 640,000 USDx! / 🎁 Gold Airdrop: Trade to unlock up to 0.121 XAUT, auto-credited. / 💰 Trading Check-ins: Earn up to 3,000 USDx worth of extra rewards. / Stack both rewards and earn up to 3,435 USDx per user! / 👉 Join now: https://gate.onelink.me/7pdk/2c6565c20db7af6b",
+  "brief": "Sign up and trade CFDs during this limited-time gold airdrop to earn up to 0.121 XAUT across multiple tiers. We'll credit your XAUT automatically. Check in to earn additional rewards worth up to 3,000...\n[중문 요약] CFD 交易领黄金空投：640,000 USDx 等值奖励放送，最高得 3,435 USDx — CFD 黄金空投限时开启。报名交易逐档解锁最高 0.121 XAUT，奖励自动到账。累计打卡最高再领 3,000 USDx 等值奖励。\n[공식 채널 12-22] 🚀 Gold Volatility Rises. Is a Year-End Rebound Ahead? / Gold’s weekly price range exceeds 100 USD. Key US inflation data is due soon! / 🔥 CFD Gold Airdrop is live! Rewards worth 640,000 USDx! / 🎁 Gold Airdrop: Trade to unlock up to 0.121 XAUT, auto-credited. / 💰 Trading Check-ins: Earn up to 3,000 USDx worth of extra rewards. / Stack both rewards and earn up to 3,435 USDx per user! / 👉 Join now: https://gate.onelink.me/7pdk/2c6565c20db7af6b\n[공식 채널 12-28] 🏆 Gate CFD 黄金双响 — XAUT 空投和 500,000 USDT 奖池放 / 活动 1：CFD 交易领黄金空投 / 📈 加码礼：交易达标最高解锁 0.121 XAUT，自动发放 / ✅ 打卡礼：累计打卡，最高再领 3,000 USDx 等值奖励 / 活动时间：2026 年 12 月 22 日 17:00 至 2026 年 12 月 29 日 17:00（UTC+8） / 立即参与：https://gate.onelink.me/7pdk/2c6565c20db7af6b / 活动 2：CFD 全球资产黄金赛季 / ⚔️ 周榜赛：黄金白银 PK 赛火热进行，每周瓜分 5,000 USDT，双榜奖励可叠加 / 🏆 总榜奖：交易量解锁最高 500,000 USDT 奖池 / 🎫 专属礼：新人、VIP 5、分享与交易均有专属奖励放送 / 活动时间：2026 年 12 月 9 日 16:00 至 2027 年 1 月 6 日 16:00（UTC+8） / 立即参与：https://gate.onelink.me/Hls0/3z7n66lu",
   "nkey": "d33e6f9745",
   "seen": "2026-12-28",
   "period_kst": "2026-12-22 18:00 ~ 2026-12-29 18:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
@@ -4917,7 +4917,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,301명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,325명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4960,7 +4960,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 11:07"
+   "at": "2026-12-28 11:37"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7499,7 +7499,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 4,726명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 4,756명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7560,7 +7560,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 11:07"
+   "at": "2026-12-28 11:37"
   },
   "seen": "2026-12-28"
  },
@@ -7861,7 +7861,8 @@
    "at": "2026-12-28 11:07",
    "note": "wait"
   },
-  "wait_from": "2026-12-28T11:07:33+09:00"
+  "wait_from": "2026-12-28T11:07:33+09:00",
+  "seen": "2026-12-28"
  },
  {
   "id": "gate-gen-launchpool",
@@ -10249,7 +10250,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 11:07"
+   "at": "2026-12-28 11:37"
   },
   "api_ok": true,
   "api_strategy": {
