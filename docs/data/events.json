@@ -2239,7 +2239,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 14:39"
+   "at": "2026-12-28 15:10"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 14:39"
+   "at": "2026-12-28 15:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4155,7 +4155,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 10,045명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 10,059명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4198,7 +4198,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 14:39"
+   "at": "2026-12-28 15:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4917,7 +4917,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,475명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,518명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4960,7 +4960,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 14:39"
+   "at": "2026-12-28 15:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7499,7 +7499,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 4,901명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 4,933명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7560,7 +7560,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 14:39"
+   "at": "2026-12-28 15:10"
   },
   "seen": "2026-12-28"
  },
@@ -10197,9 +10197,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 4.08% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.29% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 901.33% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 4.17% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.33% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 907.92% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10229,49 +10229,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.08%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.29%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.17%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.33%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 901.33%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 907.92%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.08% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.29% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 901.33% · 거래량 조건 없음"
+    "ETH 풀 연 4.17% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.33% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 907.92% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 14:39"
+   "at": "2026-12-28 15:10"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.08%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.29%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.17%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.33%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 901.33%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 907.92%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.08% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.29% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 901.33% · 거래량 조건 없음"
+    "ETH 풀 연 4.17% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.33% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 907.92% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-28",
@@ -11882,6 +11882,59 @@
   "eligibility": "본인확인을 마친 회원 (BTC 담보 필요)"
  },
  {
+  "summary": "Gate Square is launching the Creator Growth Program to support new creators, reward consistent contributors, and welcome returning creators. Create quality content to unlock traffic boosts, verificati...",
+  "reward": "총 $10,000 상당 Rewards",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Square Creator Growth Program: Share $10,000 in Rewards & Win Exclusive Merchandise",
+  "url": "https://www.gate.com/announcements/article/103513",
+  "posted": "2026-12-27",
+  "start": "2026-12-28",
+  "end": "2027-01-28",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-9c47ef8d4a",
+  "cat": "기타",
+  "addedAt": "2026-12-28T01:00:52+09:00",
+  "brief": "Gate Square is launching the Creator Growth Program to support new creators, reward consistent contributors, and welcome returning creators. Create quality content to unlock traffic boosts, verificati...\n[중문 요약] Gate 广场创作者成长计划：瓜分 $10,000 奖池，每月赢取精美周边 — 为助力优质创作者快速冷启动，并为持续深耕的活跃作者提供更长效的流量曝光与变现通道，Gate 广场正式升级推出「创作者成长扶持计划」。 无论你...\n[공식 채널 12-28] 🎉 Gate Square Creator Growth Program is Here / 💎 Share $10,000 in Rewards & Win Exclusive Merch! / Three ways to grow and earn 👇 / 🎁 New Creators: Get exposure boosts + up to $60 in Position Vouchers / 🏆 Active Creators: Earn up to $200 in Position Vouchers, featured exposure & exclusive merch / 🔥 Returning Creators: Get up to $70 in Position Vouchers + a welcome-back exposure boost / 🗓 Campaign Period: Dec 28, 2026 – Jan 28, 2027 / 📝 Create, grow, and earn more! / ✅ No sign-up needed! Just post on Gate Square to join automatically. / 👉 Post Now: https://www.gate.com/post",
+  "excerpt": true,
+  "nkey_prev": [
+   "21cebf36ed",
+   "584bfe8935"
+  ],
+  "bkey": "5f52f370d4",
+  "nkey": "29cc253e4d",
+  "ntext": "Gate Square is launching the Creator Growth Program to support new creators, reward consistent contributors, and welcome returning creators. Create quality content to unlock traffic boosts, verificati... [중문 요약] Gate 广场创作者成长计划：瓜分 $10,000 奖池，每月赢取精美周边 — 为助力优质创作者快速冷启动，并为持续深耕的活跃作者提供更长效的流量曝光与变现通道，Gate 广场正式升级推出「创作者成长扶持计划」。 无论你... [공식 채널 12-28] 🎉 Gate Square Creator Growth Program is Here / 💎 Share $10,000 in Rewards & Win Exclusive Merch! / Three ways to grow and earn 👇 / 🎁 New Creators: Get exposure boosts + up to $60 in Position Vouchers / 🏆 Active Creators: Earn up to $200 in Position Vouchers, featured exposure & exclusive merch / 🔥 Returning Creators: Get up to $70 in Position Vouchers + a welcome-back exposure boost / 🗓 Campaign Period: Dec 28, 2026 – Jan 28, 2027 / 📝 Create, grow, and earn more! / ✅ No sign-up needed! Just post on Gate Square to join automatically. / 👉 Post Now: https://www.gate.com/post",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "글·방송 등 콘텐츠 활동형 — 해당 활동을 하는 사람만 의미 있음, 거래로 노릴 이벤트 아님",
+   "steps": [
+    "참여 등록",
+    "공지의 게시·방송 조건(팔로워·조회수 등) 확인",
+    "보상 지급 방식(바우처·현금) 확인"
+   ],
+   "capital": "거래 자본 불필요 (활동 시간)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "콘텐츠 활동형"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 20,
+   "at": "2026-12-28 15:10"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "seen": "2026-12-28",
+  "period_kst": "2026-12-28 ~ 2027-01-28 (공지에 시각 표기 없음)",
+  "period_basis": "게이트 공식 채널 글"
+ },
+ {
   "rules": [],
   "ex": "bybit",
   "title": "The Great Holiday Unwrap: Your Way to Share the 80,000 USDT Reward Pool",
@@ -12875,56 +12928,6 @@
   "seen": "2026-12-28"
  },
  {
-  "summary": "Gate Square is launching the Creator Growth Program to support new creators, reward consistent contributors, and welcome returning creators. Create quality content to unlock traffic boosts, verificati...",
-  "reward": "총 $10,000 상당 Rewards",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Gate Square Creator Growth Program: Share $10,000 in Rewards & Win Exclusive Merchandise",
-  "url": "https://www.gate.com/announcements/article/103513",
-  "posted": "2026-12-27",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-9c47ef8d4a",
-  "cat": "기타",
-  "addedAt": "2026-12-28T01:00:52+09:00",
-  "brief": "Gate Square is launching the Creator Growth Program to support new creators, reward consistent contributors, and welcome returning creators. Create quality content to unlock traffic boosts, verificati...\n[중문 요약] Gate 广场创作者成长计划：瓜分 $10,000 奖池，每月赢取精美周边 — 为助力优质创作者快速冷启动，并为持续深耕的活跃作者提供更长效的流量曝光与变现通道，Gate 广场正式升级推出「创作者成长扶持计划」。 无论你...",
-  "excerpt": true,
-  "nkey_prev": [
-   "21cebf36ed"
-  ],
-  "bkey": "36d95bb189",
-  "nkey": "584bfe8935",
-  "ntext": "Gate Square is launching the Creator Growth Program to support new creators, reward consistent contributors, and welcome returning creators. Create quality content to unlock traffic boosts, verificati... [중문 요약] Gate 广场创作者成长计划：瓜分 $10,000 奖池，每月赢取精美周边 — 为助力优质创作者快速冷启动，并为持续深耕的活跃作者提供更长效的流量曝光与变现通道，Gate 广场正式升级推出「创作者成长扶持计划」。 无论你...",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "글·방송 등 콘텐츠 활동형 — 해당 활동을 하는 사람만 의미 있음, 거래로 노릴 이벤트 아님",
-   "steps": [
-    "참여 등록",
-    "공지의 게시·방송 조건(팔로워·조회수 등) 확인",
-    "보상 지급 방식(바우처·현금) 확인"
-   ],
-   "capital": "거래 자본 불필요 (활동 시간)",
-   "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "콘텐츠 활동형"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 20,
-   "at": "2026-12-28 01:00"
-  },
-  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
-  "seen": "2026-12-28"
- },
- {
   "summary": "OKX Support center Announcements Earn and Loan Article [Announcement] RLUSD yield boost campaign, earn up to 8% Published on Dec 28, 2026 3 min read Deposit more, hold RLUSD, and enjoy boosted rewards.",
   "reward": "최대 연 8%",
   "eligibility": "",
@@ -13039,6 +13042,43 @@
    "v": 20,
    "at": "2026-12-28 14:39"
   },
-  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "seen": "2026-12-28"
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "bithumb",
+  "title": "[단독] 빗썸, ‘이벤트 보상’ 과세 잇단 패소에 항소장 제출",
+  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9KRE02ZW95a1lZd1VaVkNaNkZWZ1BjaEtfTDEtWGVzd0VVcXB4NWpTMHEzdXJURDA1SDNXRHkwOExuWFZVZmE0ZU9JdU5mdVl2dVJCUkQ2WmhSQ1VoZ3VHVmZHSF9BM0lQNFM4?oc=5",
+  "posted": "2026-12-28",
+  "start": "",
+  "end": "",
+  "src": "언론 보도(더리브스)",
+  "period": "",
+  "id": "bithumb-cb74ed3458",
+  "cat": "기타",
+  "addedAt": "2026-12-28T15:10:31+09:00",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "국내 거래소 경품 5만원 초과 시 제세공과금 22%"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 20,
+   "at": "2026-12-28 15:10"
+  }
  }
 ]
