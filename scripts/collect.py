@@ -274,6 +274,8 @@ def _refill(events, budget, fetch_detail):
             if not ev.get("end") and not ev.get("ongoing"):  # 다시 읽어도 못 찾으면 예전 값 유지
                 for k, v in old.items():
                     ev.setdefault(k, v)
+            elif old.get("start") and not ev.get("start") and ev.get("end") == old.get("end"):  # 종료일은 같은데 본문에 시작일이 없으면 예전 기간 유지
+                ev.update(old)
             if not (ev.get("strategy") or {}).get("ai"):
                 ev["strategy"] = analyze(ev, text)
             debug_dump(ev, text)

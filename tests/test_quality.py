@@ -88,6 +88,13 @@ G.http_get = got
 new = G.src_binance_new()
 assert [W.classify(i["title"]) for i in new] == ["런치풀", "에어드롭·보유"] and all(W.is_event(i["title"]) for i in new), new
 
+# 10) 규칙이 바뀌어 본문을 다시 읽어도, 거래소 데이터로 알던 시작일이 사라지지 않는다 (코인원 본문에는 종료일만 있음)
+old = {"id": "c", "ex": "coinone", "title": "USDC 거래 인증 이벤트", "url": "https://coinone.co.kr/info/notice/1", "posted": d(-5), "src": "공식 공지", "cat": "기타", "start": d(-5), "end": d(3), "tries": 6,
+       "period_kst": f"{d(-5)} 10:00 ~ {d(3)} 23:59 (KST)", "period_basis": "코인원 공지 데이터 (시각 포함)", "detail": [{"h": "기간", "items": ["x"]}], "strategy": {"v": 1}}
+e2 = dict(old)
+C._refill([e2], {"detail": 5, "ai": 0}, lambda u, x="": f"USDC 거래 인증 글을 {d(3).replace('-', '.')} 23:59까지 작성해 주세요. 조건을 채운 회원에게 보상을 드립니다. " * 2)
+assert all(e2.get(k) == old[k] for k in ("start", "end", "period_kst", "period_basis")), e2
+
 # 9) 화면을 고치고 버전을 안 바꾸면 켜 둔 앱이 새 화면을 못 받는다
 assert not dev.stamp(write=False), "python3 scripts/dev.py stamp"
 print("공지 거르기·날짜·강력추천·알림 글·화면 버전 통과")
