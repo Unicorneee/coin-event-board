@@ -2239,7 +2239,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 19:13"
+   "at": "2026-12-28 19:43"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 19:13"
+   "at": "2026-12-28 19:43"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4198,7 +4198,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 19:13"
+   "at": "2026-12-28 19:43"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4917,7 +4917,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,842명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,890명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4960,7 +4960,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 19:13"
+   "at": "2026-12-28 19:43"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7499,7 +7499,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 5,225명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 5,264명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7560,7 +7560,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 19:13"
+   "at": "2026-12-28 19:43"
   },
   "seen": "2026-12-28"
  },
@@ -10250,7 +10250,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 19:13"
+   "at": "2026-12-28 19:43"
   },
   "api_ok": true,
   "api_strategy": {
@@ -13084,7 +13084,7 @@
  },
  {
   "summary": "The SOXL & SOXS trading challenge featuring popular semiconductor assets is here. Participate in daily check-ins, dual-pair trading, and long-and-short trading challenges to earn exciting rewards by c...",
-  "reward": "65,000 USDT",
+  "reward": "총 65,000 USDT · 1인 최대 50 USDT",
   "eligibility": "",
   "how": "",
   "rules": [],
@@ -13100,14 +13100,15 @@
   "id": "gate-c96fb50487",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-28T16:11:06+09:00",
-  "brief": "The SOXL & SOXS trading challenge featuring popular semiconductor assets is here. Participate in daily check-ins, dual-pair trading, and long-and-short trading challenges to earn exciting rewards by c...\n[중문 요약] 半导体双向交易季：SOXL & SOXS 合约挑战，赢取 65,000 USDT — 半导体热门标的 SOXL & SOXS 双向交易挑战来袭。参与每日打卡、双向交易及多空交易接力，完成指定交易任务即可赢取丰厚奖励。三重福利齐发，总奖池...",
+  "brief": "The SOXL & SOXS trading challenge featuring popular semiconductor assets is here. Participate in daily check-ins, dual-pair trading, and long-and-short trading challenges to earn exciting rewards by c...\n[중문 요약] 半导体双向交易季：SOXL & SOXS 合约挑战，赢取 65,000 USDT — 半导体热门标的 SOXL & SOXS 双向交易挑战来袭。参与每日打卡、双向交易及多空交易接力，完成指定交易任务即可赢取丰厚奖励。三重福利齐发，总奖池...\n[공식 채널 12-28] 🚀 Semiconductor Long & Short Trading Season: Trade SOXL & SOXS to Share 65,000 USDT / 📈 Focus on popular semiconductor assets! The SOXL & SOXS futures trading challenge is officially live. / Complete three types of trading tasks to unlock exciting rewards! / 👉 Join Now: https://gate.onelink.me/7pdk/bc0d5b593bee5baf / 🎯 Daily Check-In: Complete the designated trading tasks to earn up to 50 USDT per user / ⚔️ Dual-Pair Trading: Trade both SOXL & SOXS to earn up to 100 USDT per user / 🔥 Long & Short Trading Relay: Complete the required number of valid trades to earn an additional 60 USDT per user / 💰 Three reward pools are up for grabs, with a total prize pool of 65,000 USDT! / 📢 Announcement: https://www.gate.com/announcements/article/103522",
   "excerpt": true,
   "nkey_prev": [
-   "db31bd3620"
+   "db31bd3620",
+   "8e94c4d215"
   ],
-  "bkey": "db6a2d8f98",
-  "nkey": "8e94c4d215",
-  "ntext": "The SOXL & SOXS trading challenge featuring popular semiconductor assets is here. Participate in daily check-ins, dual-pair trading, and long-and-short trading challenges to earn exciting rewards by c... [중문 요약] 半导体双向交易季：SOXL & SOXS 合约挑战，赢取 65,000 USDT — 半导体热门标的 SOXL & SOXS 双向交易挑战来袭。参与每日打卡、双向交易及多空交易接力，完成指定交易任务即可赢取丰厚奖励。三重福利齐发，总奖池...",
+  "bkey": "d6882e9a40",
+  "nkey": "ef26f25a04",
+  "ntext": "The SOXL & SOXS trading challenge featuring popular semiconductor assets is here. Participate in daily check-ins, dual-pair trading, and long-and-short trading challenges to earn exciting rewards by c... [중문 요약] 半导体双向交易季：SOXL & SOXS 合约挑战，赢取 65,000 USDT — 半导体热门标的 SOXL & SOXS 双向交易挑战来袭。参与每日打卡、双向交易及多空交易接力，完成指定交易任务即可赢取丰厚奖励。三重福利齐发，总奖池... [공식 채널 12-28] 🚀 Semiconductor Long & Short Trading Season: Trade SOXL & SOXS to Share 65,000 USDT / 📈 Focus on popular semiconductor assets! The SOXL & SOXS futures trading challenge is officially live. / Complete three types of trading tasks to unlock exciting rewards! / 👉 Join Now: https://gate.onelink.me/7pdk/bc0d5b593bee5baf / 🎯 Daily Check-In: Complete the designated trading tasks to earn up to 50 USDT per user / ⚔️ Dual-Pair Trading: Trade both SOXL & SOXS to earn up to 100 USDT per user / 🔥 Long & Short Trading Relay: Complete the required number of valid trades to earn an additional 60 USDT per user / 💰 Three reward pools are up for grabs, with a total prize pool of 65,000 USDT! / 📢 Announcement: https://www.gate.com/announcements/article/103522",
   "strategy": {
    "verdict": "선택",
    "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
@@ -13125,7 +13126,7 @@
    "auto": true,
    "rule": true,
    "v": 20,
-   "at": "2026-12-28 16:11"
+   "at": "2026-12-28 19:43"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
   "seen": "2026-12-28"
@@ -13324,6 +13325,7 @@
    "v": 20,
    "at": "2026-12-28 19:13"
   },
-  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "seen": "2026-12-28"
  }
 ]

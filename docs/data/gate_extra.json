@@ -1,5 +1,5 @@
 {
- "last": 25227,
+ "last": 25228,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -292,6 +292,13 @@
     "at": "2026-12-28T10:01:32",
     "text": "🎁 Invite Friends to Trade and Unlock Double Rewards\n👉 CFD Referral Rewards Phase 2 is live. Join now: https://gate.onelink.me/7pdk/29bbedccc9e3055c\n✅ Reward 1: When your friend completes the CFD trading task, draw for XAUT, CFD Trading Fee Rebate Vouchers, and more. Every draw wins a prize.\n✅ Reward 2: As your friend reaches higher trading targets, earn up to another $150 in XAUT."
    }
+  ],
+  "103522": [
+   {
+    "id": 25228,
+    "at": "2026-12-28T10:34:22",
+    "text": "🚀 Semiconductor Long & Short Trading Season: Trade SOXL & SOXS to Share 65,000 USDT\n📈 Focus on popular semiconductor assets! The SOXL & SOXS futures trading challenge is officially live. \nComplete three types of trading tasks to unlock exciting rewards!\n👉 Join Now: https://gate.onelink.me/7pdk/bc0d5b593bee5baf\n🎯 Daily Check-In: Complete the designated trading tasks to earn up to 50 USDT per user\n⚔️ Dual-Pair Trading: Trade both SOXL & SOXS to earn up to 100 USDT per user\n🔥 Long & Short Trading Relay: Complete the required number of valid trades to earn an additional 60 USDT per user\n💰 Three reward pools are up for grabs, with a total prize pool of 65,000 USDT!\n📢 Announcement: https://www.gate.com/announcements/article/103522"
+   }
   ]
  },
  "news": {
@@ -401,8 +408,8 @@
    "art": []
   }
  ],
- "at": "2026-12-28T19:13:03+09:00",
- "news_at": "2026-12-28T18:42:48+09:00",
+ "at": "2026-12-28T19:43:20+09:00",
+ "news_at": "2026-12-28T19:43:21+09:00",
  "zwait": [],
- "zlast": 8613
+ "zlast": 8617
 }
