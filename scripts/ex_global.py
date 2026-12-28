@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 from pathlib import Path
@@ -133,25 +134,35 @@ def src_bitget_promo():  # 공지센터 '진행 중 대회·프로모션' 섹션
     return items
 
 
-def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구조 변경 시 실패할 수 있음
-    hdr = {"clienttype": "web", "lang": "en", "Referer": "https://www.binance.com/en/support/announcement"}
-    params = {"type": 1, "catalogId": 93, "pageNo": 1, "pageSize": 20}
-    last = None
+BINANCE_HDR = {"clienttype": "web", "lang": "en", "Referer": "https://www.binance.com/en/support/announcement"}
+BINANCE_NEW = re.compile(r"launchpool|launchpad|megadrop|hodler|airdrop|token sale", re.I)
+
+
+def _binance_list(catalog: int) -> list:
+    params, last = {"type": 1, "catalogId": catalog, "pageNo": 1, "pageSize": 20}, None
     for u in ("https://www.binance.com/bapi/apex/v1/public/apex/cms/article/list/query",
               "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query"):
         try:
-            r = http_get(u, headers=hdr, params=params).json()
-            break
+            r = http_get(u, headers=BINANCE_HDR, params=params).json()
+            return [item("binance", a["title"], f"https://www.binance.com/en/support/announcement/detail/{a['code']}", ms_to_date(a.get("releaseDate") or a.get("publishDate")))
+                    for a in walk(r) if a.get("title") and isinstance(a.get("code"), str) and len(a["code"]) >= 16]
         except Exception as e:  # noqa: BLE001
             last = e
-    else:
-        raise last
-    out = []
-    for a in walk(r):
-        if a.get("code") and a.get("title") and isinstance(a.get("code"), str) and len(a["code"]) >= 16:
-            out.append(item("binance", a["title"], f"https://www.binance.com/en/support/announcement/detail/{a['code']}",
-                            ms_to_date(a.get("releaseDate") or a.get("publishDate"))))
-    return out
+    raise last
+
+
+def src_binance():  # 바이낸스 웹사이트 내부 피드(비공식) — 구조 변경 시 실패할 수 있음
+    return _binance_list(93)
+
+
+def src_binance_new():
+    """런치풀·런치패드·에어드롭은 '이벤트'(93)가 아니라 '신규 상장'(48)·'에어드롭'(128) 분류에 올라온다. 그 제목만 고른다."""
+    rows = _binance_list(48)
+    try:
+        rows += _binance_list(128)
+    except Exception as e:  # noqa: BLE001 — 한쪽이 없어도 다른 쪽은 쓴다
+        print(f"[binance_new] 에어드롭 분류 읽기 실패: {type(e).__name__}", file=sys.stderr)
+    return [i for i in rows if BINANCE_NEW.search(i["title"])]
 
 
 def src_okx():  # 공식 공지 API: 공지 종류 목록을 먼저 받아 이벤트성 종류만 조회

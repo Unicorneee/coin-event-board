@@ -20,7 +20,7 @@ import pick
 from alerts import ensure_logos, notify
 from base import BODIES_FILE, DATA, debug_dump, ev_id, EVENTS_FILE, GATE_NEED_FILE, KEEP_ENDED_DAYS, load_json, MAX_AI_ENRICH, MAX_DETAIL_FETCH, MAX_OLD_CHECK, NEW_WINDOW_DAYS, now_kst, OLD_WINDOW_DAYS, QUEUE_FILE, ROOT, save_json, SKIP_FILE, STATUS_FILE, today_str, url_key
 from ex_gate import GATE_LISTING, GATE_PART, gate_source, GATE_STATE, src_gate
-from ex_global import spotx_url, src_binance, src_bitget, src_bitget_promo, src_bybit, src_bybit_launchpool, src_bybit_puzzle, src_bybit_splash, src_okx
+from ex_global import spotx_url, src_binance, src_binance_new, src_bitget, src_bitget_promo, src_bybit, src_bybit_launchpool, src_bybit_puzzle, src_bybit_splash, src_okx
 from ex_korea import src_bithumb, src_coinone, src_digitalx, src_gopax, src_upbit
 from ex_news import dedupe_news, src_news
 from page import brief_detail, detail_text, fill_fields
@@ -30,7 +30,7 @@ from wrapup import ai_enrich, analyze, apply_notes, check_curated, close_registr
 
 
 SOURCES = {
-    "binance": src_binance, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bybit_splash": src_bybit_splash, "bybit_puzzle": src_bybit_puzzle, "bitget": src_bitget, "bitget_promo": src_bitget_promo, "gate": src_gate, "okx": src_okx,
+    "binance": src_binance, "binance_new": src_binance_new, "bybit": src_bybit, "bybit_launchpool": src_bybit_launchpool, "bybit_splash": src_bybit_splash, "bybit_puzzle": src_bybit_puzzle, "bitget": src_bitget, "bitget_promo": src_bitget_promo, "gate": src_gate, "okx": src_okx,
     "upbit": src_upbit, "bithumb": src_bithumb, "coinone": src_coinone, "digitalx": src_digitalx, "gopax": src_gopax, "news": src_news,
 }
 

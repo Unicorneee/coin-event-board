@@ -1,5 +1,5 @@
 """걸러야 할 공지, 새로 읽는 날짜 형식, 강력추천·오늘 할 것 고르기, 알림 글, 화면 버전 — 네트워크 없이 (2026-12-29 점검에서 나온 것)."""
-import datetime as dt, json, os, tempfile
+import datetime as dt, json, os, requests, tempfile
 from pathlib import Path
 from harness import C
 import alerts, analyze as AZ, dev, pick, words as W
@@ -77,6 +77,17 @@ C.EVENTS_FILE.write_text(json.dumps(e1), encoding="utf-8")
 _, fresh, _ = C.collect(src, body)
 assert not fresh and json.loads(C.EVENTS_FILE.read_text(encoding="utf-8"))[0]["addedAt"] == e1[0]["addedAt"], fresh
 
-# 8) 화면을 고치고 버전을 안 바꾸면 켜 둔 앱이 새 화면을 못 받는다
+# 8) 바이낸스 런치풀·에어드롭은 신규 상장·에어드롭 분류에서 가져온다 (일반 상장 공지는 빼고, 한쪽이 막혀도 다른 쪽은 쓴다)
+import ex_global as G
+def got(u, headers=None, params=None):
+    if params["catalogId"] == 128:
+        raise requests.ConnectionError("막힘")
+    rows = [("Introducing ABC (ABC) on Binance Launchpool! Farm ABC by Locking BNB and USDC", "a" * 32), ("Binance Will List XYZ (XYZ)", "b" * 32), ("Introducing DEF on Binance HODLer Airdrops! Earn DEF With Retroactive BNB Simple Earn Subscriptions", "c" * 32)]
+    return type("R", (), {"json": lambda s: {"data": {"catalogs": [{"articles": [{"title": t, "code": c, "releaseDate": 1798500000000} for t, c in rows]}]}}})()
+G.http_get = got
+new = G.src_binance_new()
+assert [W.classify(i["title"]) for i in new] == ["런치풀", "에어드롭·보유"] and all(W.is_event(i["title"]) for i in new), new
+
+# 9) 화면을 고치고 버전을 안 바꾸면 켜 둔 앱이 새 화면을 못 받는다
 assert not dev.stamp(write=False), "python3 scripts/dev.py stamp"
 print("공지 거르기·날짜·강력추천·알림 글·화면 버전 통과")
