@@ -2239,7 +2239,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 16:11"
+   "at": "2026-12-28 16:41"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2311,7 +2311,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 16:11"
+   "at": "2026-12-28 16:41"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4155,7 +4155,7 @@
   "eligibility": "본인확인을 마친 회원 (신규 전용 풀 별도)"
  },
  {
-  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 10,077명",
+  "summary": "바이빗 Token Splash — FIGHT 총 1,000,000개 배분. 현재 참여자 10,094명",
   "reward": "총 1,000,000 FIGHT",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -4198,7 +4198,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 16:11"
+   "at": "2026-12-28 16:41"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4917,7 +4917,7 @@
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,575명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 17,629명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4960,7 +4960,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 16:11"
+   "at": "2026-12-28 16:41"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7499,7 +7499,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 4,987명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 5,020명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7560,7 +7560,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 16:11"
+   "at": "2026-12-28 16:41"
   },
   "seen": "2026-12-28"
  },
@@ -10250,7 +10250,7 @@
    "rule": true,
    "api": true,
    "v": 20,
-   "at": "2026-12-28 16:11"
+   "at": "2026-12-28 16:41"
   },
   "api_ok": true,
   "api_strategy": {
@@ -13126,7 +13126,8 @@
    "v": 20,
    "at": "2026-12-28 16:11"
   },
-  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "seen": "2026-12-28"
  },
  {
   "summary": "Stock futures trading benefits are here. Enjoy three benefits covering trading care, lucky draws, and enhanced trading protection.",
@@ -13172,6 +13173,54 @@
    "rule": true,
    "v": 20,
    "at": "2026-12-28 16:11"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "seen": "2026-12-28"
+ },
+ {
+  "summary": "During the event, invite friends to register and complete the designated CFD trading task to earn draws, with a prize guaranteed on every draw. As your friends increase their trading volume, you can u...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "CFD Referral Rewards Phase 2: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
+  "url": "https://www.gate.com/announcements/article/103524",
+  "posted": "2026-12-28",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-50fae6a42f",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-28T16:41:23+09:00",
+  "brief": "During the event, invite friends to register and complete the designated CFD trading task to earn draws, with a prize guaranteed on every draw. As your friends increase their trading volume, you can u...\n[중문 요약] CFD 好友助攻计划二期：邀友交易，XAUT 等好礼 100% 有奖 — 活动期间，邀请好友注册并完成指定 CFD 交易任务，即可获得抽奖机会，多重好礼 100% 有奖。好友继续提升交易量，邀请人还可解锁阶梯奖励，最高再领...",
+  "excerpt": true,
+  "nkey_prev": [
+   "f1db7042ac"
+  ],
+  "bkey": "14a55ce9cc",
+  "nkey": "edf3ea7be1",
+  "ntext": "During the event, invite friends to register and complete the designated CFD trading task to earn draws, with a prize guaranteed on every draw. As your friends increase their trading volume, you can u... [중문 요약] CFD 好友助攻计划二期：邀友交易，XAUT 等好礼 100% 有奖 — 活动期间，邀请好友注册并完成指定 CFD 交易任务，即可获得抽奖机会，多重好礼 100% 有奖。好友继续提升交易量，邀请人还可解锁阶梯奖励，最高再领...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 20,
+   "at": "2026-12-28 16:41"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
