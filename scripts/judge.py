@@ -8,7 +8,7 @@ import re
 from facts import _fmt, reg_deadline, signals, STABLE
 from times import KST
 
-VERSION = 20  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
+VERSION = 21  # 규칙이 바뀌면 올림 → 기존 이벤트 재분석
 
 
 FOREIGN = {"binance", "bybit", "okx", "bitget", "gate"}

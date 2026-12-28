@@ -17,7 +17,7 @@
 | 이벤트인지, 유형, 같은 이벤트인지 | `words.py` |
 | 보상 금액·거래량·조건 읽기 → 판정·비용 문구 | `facts.py` → `judge.py` (`analyze.py`는 둘을 묶는 창구) |
 | 정리본 검사·저장 → 반영·대기열 | `notes.py` → `wrapup.py`, `notekey.py` |
-| 한국에서 참여할 수 있는지(거래소별 표) · '오늘 할 것' 고르기 | `korea.py` · `pick.py` |
+| 한국에서 참여할 수 있는지(거래소별 표) · '오늘 할 것'과 강력추천(알림) 고르기 | `korea.py` · `pick.py` |
 | 한 회차의 순서 | `collect.py`의 `collect()`와 단계 함수(`_gather`·`_add_new`·`_refill`·`_apply_files` …) |
 | 자동 점검 · 알림과 로고 · 공통 도구 · 작업 도구 | `audit.py` · `alerts.py` · `base.py` · `dev.py` |
 | 화면 | `docs/index.html` |
@@ -30,4 +30,5 @@
 - 공지 정리는 `python3 scripts/notes.py next` → `finish`로만 한다. `notes.json`을 손으로 고치지 않는다.
 - 코드를 고치면 `python3 scripts/dev.py test`를 통과시킨 뒤 올린다(빠진 import, 과거 공지 판정 변화, 500줄을 넘은 파일도 잡는다). 새 시험은 `tests/test_<주제>.py`로 따로 만든다. 다음 iMac 회차 뒤 `dev.py check`로 확인하기 전에는 '고쳤다'가 아니라 '확인 전'이라고 말한다.
 - 읽기 규칙을 바꾸면 `scripts/judge.py`의 `VERSION`을 올린다(기존 이벤트를 다시 읽게 하는 값).
+- `docs/index.html`을 고치면 `python3 scripts/dev.py stamp`를 돌린다(안 하면 시험이 실패한다).
 - 화면의 이모지·버튼은 최소로, 쉬운 우리말로 쓴다.

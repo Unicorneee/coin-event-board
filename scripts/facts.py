@@ -246,6 +246,7 @@ def signals(text: str, title: str = "") -> dict:
     big = [_num(x) for x in re.findall(r"minimum (?:conversion|subscription|investment|deposit) (?:size|amount)[:\s]*\$?([\d,]+)\s?(?:USDT|USDC|USD)", t, re.I)]
     big += [_num(x) for x in re.findall(r"net deposits?\)?[^.]{0,40}?USDT ([\d,]+)", t, re.I)]
     big += [_num(x) for x in re.findall(r"net deposit.{0,300}?≥ ?([\d,]+) USDT", t, re.I)]
+    big += [_num(x) for x in re.findall(r"net deposit (?:of )?(?:at least |a minimum of |over )\$?([\d,]+)\s?(?:USDT|USDC|USD)", t, re.I)]
     if big and min(big) >= 10_000:
         s["whale"] = min(big)
     s["selected"] = bool(re.search(r"only selected (?:eligible )?users|open only to specific user groups|invited users only|초대받은 (?:고객|회원)만", low))

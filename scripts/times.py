@@ -79,9 +79,18 @@ def extract_times(text: str):
     return (rows[0][1], rows[-1][2], rows[0][3]) if rows else _one_period(text)
 
 
+def _skip_signup(t: str) -> str:
+    """'신청 기간'이 '이벤트 기간'보다 먼저 적힌 국문 공지: 두 마감일이 다르면 신청 기간을 건너뛰고 이벤트 기간부터 읽는다(신청 마감은 reg_end로 따로 표시)."""
+    a, b = re.search(r"신청 ?기간\s?[:：]?\s?(?=20\d\d)", t), re.search(r"(?:이벤트|행사|진행) ?기간\s?[:：]?\s?(?=20\d\d)", t)
+    if not a or not b or b.start() < a.start():
+        return t
+    end = lambda x: (m := re.search(r"[~–—]\s*(?:20\d\d\s?[-./년]\s?)?(\d{1,2})\s?[-./월]\s?(\d{1,2})", t[x.end(): x.end() + 90])) and (int(m[1]), int(m[2]))
+    return t[b.start():] if end(a) != end(b) else t
+
+
 def _one_period(text: str):
     """(시작, 종료) datetime을 KST로 반환. 시각이 없는 날짜만 있으면 None."""
-    t = re.sub(r"\s+", " ", text or "")[:20000]
+    t = _skip_signup(re.sub(r"\s+", " ", text or "")[:20000])
     t = re.sub(r"\s+,", ",", t)
     ko = len(re.findall(r"[가-힣]", t[:4000])) >= 20  # 국문 공지
     t = _ko_dates(t)
@@ -110,7 +119,7 @@ def _one_period(text: str):
     pats = [
         _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+" + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ISO + r"(?:\s?\([^)]{1,3}\))?,?\s+)?" + _T,
         _ENG + r",? " + _T + r"[^~–—]{0,20}?" + _SEP + r"(?:" + _ENG + r",? )?" + _T,
-        r"(\d{1,2}) ([A-Z][a-z]{2,8}) (20\d\d),? " + _T + _SEP + r"(?:(\d{1,2}) ([A-Z][a-z]{2,8}) (20\d\d),? )?" + _T,
+        r"(\d{1,2}) ([A-Z][a-z]{2,8}) (20\d\d),? " + _T + r"[^~–—]{0,8}?" + _SEP + r"(?:(\d{1,2}) ([A-Z][a-z]{2,8}) (20\d\d),? )?" + _T,
     ]
     m1 = re.search(r"(?:streaming on|live on|airs on|stream time|ama time)[:\s]+" + _ENG + r",? " + _T, t, re.I)
     if m1:
@@ -181,7 +190,8 @@ def kst_period(text: str) -> str:
     rows = round_times(text)
     note = " · " + ", ".join(f"{n}차 {x:%m-%d %H:%M}~{y:%m-%d %H:%M}" for n, x, y, _ in rows) if rows else ""
     note += "" if tz == 9 else f" · 공지 {src} 기준을 한국 시간으로 환산"
-    m = re.search(_ENG + r"[^~]{0,30}?" + _SEP + _ENG, re.sub(r"\s+", " ", text or ""))
+    flat = re.sub(r"\b(\d{1,2}) ([A-Z][a-z]{2,8}) (20\d\d)", r"\2 \1, \3", re.sub(r"\s+", " ", text or ""))  # '28 Dec 2026' → 'Dec 28, 2026'
+    m = re.search(_ENG + r"[^~]{0,30}?" + _SEP + _ENG, flat)
     if m and m.group(3) == m.group(6) and MON.get(m.group(1)[:3].lower(), 0) >= 10 and 0 < MON.get(m.group(4)[:3].lower(), 0) <= 3:
         note += " · 원문의 종료 연도는 오타로 보고 다음 해로 계산"
     return f"{s:%Y-%m-%d %H:%M} ~ {e:%Y-%m-%d %H:%M} (KST){note}"

@@ -80,7 +80,7 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
 
     # 4-1) 이벤트가 아닌 공지, 같은 소식의 기사 중복
     for e in auto:
-        if re.search(r"share consolidation|reverse split|delist|maintenance|상장 폐지|점검 안내", e.get("title", ""), re.I):
+        if re.search(r"share consolidation|reverse split|delist|discontinu|maintenance|상장 폐지|점검 안내|소송|과세|판결", e.get("title", ""), re.I):
             issues.append(f"이벤트 아님 의심: {e['title'][:50]}")
     news = {}
     for e in auto:

@@ -17,6 +17,8 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match(key)));
     return;
   }
-  e.respondWith(fetch(e.request).then(r => keep(e.request, r))
+  // 화면은 항상 서버에 새것이 있는지 물어본다 (브라우저가 10분 동안 옛 화면을 쓰지 않게)
+  const q = e.request.mode === "navigate" ? new Request(u.href, { cache: "no-cache", credentials: "same-origin" }) : e.request;
+  e.respondWith(fetch(q).then(r => keep(e.request, r))
     .catch(() => caches.match(e.request)));
 });

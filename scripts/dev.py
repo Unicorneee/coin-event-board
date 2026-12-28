@@ -5,6 +5,7 @@
   python3 scripts/dev.py why 낱말             그 판정이 나온 규칙 줄만
   python3 scripts/dev.py map [파일]           파일 지도 / 그 파일의 함수 목록
   python3 scripts/dev.py show 이름 [이름…]     함수·값의 코드와 쓰는 곳
+  python3 scripts/dev.py stamp               화면(docs/index.html)을 고친 뒤 버전 갱신 — 켜 둔 앱이 새 화면을 스스로 받게
   python3 scripts/dev.py test                시험 전부, 실패한 곳만
 """
 from __future__ import annotations
@@ -13,6 +14,7 @@ import ast
 import builtins
 import datetime as dt
 import dis
+import hashlib
 import importlib
 import json
 import os
@@ -195,8 +197,21 @@ def missing_names() -> list:
     return sorted(set(bad))
 
 
+def stamp(write: bool = True) -> str:
+    """화면 파일의 버전(BUILD). 내용에서 계산하므로 고치면 바뀌고, 켜 둔 앱이 이 값을 보고 새 화면을 받는다. 어긋나 있으면 맞는 값을 돌려준다."""
+    p = ROOT / "docs" / "index.html"
+    t = p.read_text(encoding="utf-8")
+    now, want = re.search(r'BUILD="([^"]*)"', t)[1], hashlib.md5(re.sub(r'BUILD="[^"]*"', "", t).encode()).hexdigest()[:8]
+    if now != want and write:
+        p.write_text(t.replace(f'BUILD="{now}"', f'BUILD="{want}"'), encoding="utf-8")
+    return "" if now == want else want
+
+
 def test() -> int:
     bad = missing_names()
+    if stamp(write=False):
+        bad.append("화면 버전")
+        print("docs/index.html을 고쳤으면 python3 scripts/dev.py stamp")
     if bad:
         print("import가 빠진 이름\n" + "\n".join("  " + b for b in bad))
     for p in sorted((ROOT / "tests").glob("test_*.py")):
@@ -214,4 +229,4 @@ if __name__ == "__main__":
     if cmd in ("event", "why", "show") and len(a) < 2:
         cmd = ""
     sys.exit(check() if cmd == "check" else event(" ".join(a[1:]), "--full" in sys.argv) if cmd == "event" else why(" ".join(a[1:])) if cmd == "why"
-             else show(a[1:]) if cmd == "show" else fmap(*a[1:2]) if cmd == "map" else test() if cmd == "test" else print(__doc__))
+             else show(a[1:]) if cmd == "show" else fmap(*a[1:2]) if cmd == "map" else test() if cmd == "test" else print("화면 버전", stamp() or "그대로") if cmd == "stamp" else print(__doc__))

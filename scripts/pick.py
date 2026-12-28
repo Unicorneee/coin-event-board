@@ -1,18 +1,23 @@
-"""'오늘 할 것' 고르기: 보상 방식(pay)과 순서 점수(pick)를 매긴다. 원문 확인이 끝난 이벤트만 대상으로 하며 토큰을 쓰지 않는다."""
+"""'오늘 할 것'과 '강력추천' 고르기: 보상 방식(pay)·순서 점수(pick)·대상 조건(only)·강력추천(must)을 매긴다.
+원문 확인이 끝난 이벤트만 대상으로 하며 토큰을 쓰지 않는다. 강력추천은 텔레그램 알림이 가는 유일한 조건이다."""
 from __future__ import annotations
 
 import datetime as dt
 import re
 
-from base import now_kst
+from base import DATA, load_json, now_kst
 
 FAR = 45      # 이보다 오래 남았거나 상시인 혜택은 '오늘 할 것'에 넣지 않음
 SHOW = 30     # 이 점수 아래는 넣지 않음
 PAY = [("나눠 받기", r"나눠|균등|비례|비율대로|배분|참여자가 늘면"), ("확정", r"누구나|전원|100% 당첨"),
        ("추첨", r"추첨|랜덤|럭키|뽑기|당첨"), ("순위", r"순위|상위 ?\d|리더보드|랭킹|\d위"), ("선착순", r"선착순|선착 ?\d|소진")]
 POINT = {"확정": 30, "나눠 받기": 20, "선착순": 10, "추첨": 5, "순위": -20}
-FREE = re.compile(r"무료|돈이 들지 않|비용(?:이|은) 거의 (?:없|0)|거의 0원")
+FREE = re.compile(r"무료|돈이 들지 않|비용(?:이|은)? ?(?:거의 )?(?:없|0)|거의 0원")
 ONLY = re.compile(r"휴면|신규 (?:회원|가입|이용)|처음 (?:가입|이용|거래)|첫 (?:이용|거래|가입)|(?:거래|이력)[^,.]{0,14}(?:없는|없고)|복귀")
+# '적은 돈으로, 보상이 확실한' 것이 아닌 이벤트: 원금을 잃을 수 있거나, 돈이 묶이거나, 큰 금액을 거래·입금해야 함
+RISKY = re.compile(r"손실 ?가능|손실은 내 돈|원금 ?비보장|원금 보장 아님|락업|묶임|순입금|현금화[^.]{0,8}안 ?(?:되|됨)")
+BIG = re.compile(r"(?<![\d.])(?:[1-9]\d{2,}|[1-9],\d{3}|[1-9]\d,\d{3})만 ?원|\d ?억 ?원|(?<![\d,.])(?:[5-9],\d{3}|\d{2,3},\d{3}|\d{1,3}(?:,\d{3}){2,}) ?(?:USDT|USDC|USD|달러)[^.→·]{0,8}(?:이상|초과|거래|부터)")
+CLUB = re.compile(r"VIP|제휴사|스트리머|리드 트레이더|초대|추천인|선착")
 
 
 def pay_of(e: dict) -> str:
@@ -25,25 +30,61 @@ def pay_of(e: dict) -> str:
     return next((name for name, pat in PAY if re.search(pat, t)), "확정")
 
 
+def plan(e: dict) -> str:
+    """할 일과 드는 돈. 결론 문장은 '순입금 경쟁은 건너뛰기'처럼 하지 말라는 말이, 제목은 보상 총액이 섞이므로 보지 않는다."""
+    return f"{e.get('how') or ''} {(e.get('strategy') or {}).get('capital') or ''}"
+
+
+def risky(e: dict) -> bool:
+    return bool(RISKY.search(f"{e.get('title_ko') or e.get('title', '')} {plan(e)}"))
+
+
+def only_of(e: dict) -> bool:
+    """신규·휴면 고객처럼 아무나 할 수 없는 이벤트인지."""
+    return bool(ONLY.search(f"{e.get('title_ko') or ''} {e.get('eligibility') or ''}"))
+
+
+def strong(e: dict) -> str:
+    """강력추천이면 그 이유, 아니면 빈 문자열. 기존 회원 누구나 · 비용이 거의 없음 · 조건만 채우면 받음 · 받을 금액이 적혀 있음."""
+    s, t = e.get("strategy") or {}, plan(e)
+    reward = f"{e.get('title_ko') or e.get('title', '')} {e.get('reward') or ''}"
+    if s.get("verdict") not in ("추천", "강력추천") or only_of(e) or CLUB.search(f"{reward} {e.get('eligibility') or ''} {t}") or risky(e) or BIG.search(t):
+        return ""
+    apr = [float(x) for x in re.findall(r"연 ?(\d+(?:\.\d+)?) ?%", reward)]
+    if apr and max(apr) >= 8 and re.search(r"USDT|USDC|USD1|FDUSD|RLUSD", reward) and e.get("cat") in ("예치·Earn", "에어드롭·보유", "런치풀"):
+        return f"달러 코인을 언제든 뺄 수 있게 맡기고 최대 연 {max(apr):g}%"
+    sure = pay_of(e) == "확정" or (pay_of(e) == "나눠 받기" and re.search(r"1인당? ?(?:최대|약|당)?\s?[\d$]|100%", reward))
+    return "누구나 · 비용 거의 없음 · 조건만 채우면 받음" if sure and FREE.search(f"{s.get('summary') or ''} {s.get('capital') or ''}") and re.search(r"\d", reward) else ""
+
+
 def score(e: dict, today: dt.date) -> int:
     s = e.get("strategy") or {}
     left = (dt.date.fromisoformat(min(e["end"], e.get("reg_end") or e["end"])) - today).days
     t = " ".join([e.get("title_ko") or e.get("title", ""), s.get("summary") or "", s.get("capital") or ""])
     return ((100 if s.get("must") else 40 if s.get("verdict") == "추천" else 0) + POINT[pay_of(e)] + (15 if FREE.search(t) else 0)
-            - (40 if ONLY.search(f"{e.get('title_ko') or ''} {e.get('eligibility') or ''}") else 0)
+            - (50 if only_of(e) else 0) - (40 if risky(e) else 0) - (30 if BIG.search(plan(e)) else 0)
             + (15 if left <= 3 else 8 if left <= 7 else 0) + (10 if e["ex"] in ("upbit", "bithumb", "coinone", "korbit", "gopax") else 0))
 
 
 def mark(events: list) -> None:
     today = now_kst().date()
+    shut = {k for k, v in load_json(DATA / "ex_status.json", {}).items() if v.get("level") == "stop"}  # 거래가 멈춘 거래소
     for e in events:
         s = e.get("strategy") or {}
-        e.pop("pay", None), e.pop("pick", None)
-        if e.get("kr") or s.get("verdict") not in ("강력추천", "추천", "소액만") or not (e.get("curated") or s.get("api") or s.get("note") in ("ok", "more")):
+        for k in ("pay", "pick", "only"):
+            e.pop(k, None)
+        checked = e.get("curated") or s.get("api") or s.get("note") in ("ok", "more")
+        near = bool(e.get("end")) and (e.get("start") or "") <= today.isoformat() <= e["end"] <= (today + dt.timedelta(days=FAR)).isoformat()
+        why = strong(e) if checked and near and s.get("note") != "more" and not e.get("kr") and e["ex"] not in shut else ""
+        if why and not s.get("must"):
+            s.update(must=True, verdict="강력추천", reasons=[f"강력추천 기준 충족: {why}"] + list(s.get("reasons") or [])[:3])
+        if e.get("kr") or s.get("verdict") not in ("강력추천", "추천", "소액만") or not checked:
             continue
         e["pay"] = pay_of(e)
-        if not e.get("end") or (e.get("start") or "") > today.isoformat() or not today.isoformat() <= e["end"] <= (today + dt.timedelta(days=FAR)).isoformat():
+        if not near or e["ex"] in shut:
             continue
+        if only_of(e):
+            e["only"] = True
         p = score(e, today)
         if p >= SHOW:
             e["pick"] = p

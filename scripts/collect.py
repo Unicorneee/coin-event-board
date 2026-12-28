@@ -18,14 +18,14 @@ import analyze as AZ
 import korea
 import pick
 from alerts import ensure_logos, notify
-from base import BODIES_FILE, DATA, debug_dump, ev_id, EVENTS_FILE, GATE_NEED_FILE, KEEP_ENDED_DAYS, load_json, MAX_AI_ENRICH, MAX_DETAIL_FETCH, MAX_OLD_CHECK, NEW_WINDOW_DAYS, now_kst, OLD_WINDOW_DAYS, QUEUE_FILE, save_json, SKIP_FILE, STATUS_FILE, today_str, url_key
+from base import BODIES_FILE, DATA, debug_dump, ev_id, EVENTS_FILE, GATE_NEED_FILE, KEEP_ENDED_DAYS, load_json, MAX_AI_ENRICH, MAX_DETAIL_FETCH, MAX_OLD_CHECK, NEW_WINDOW_DAYS, now_kst, OLD_WINDOW_DAYS, QUEUE_FILE, ROOT, save_json, SKIP_FILE, STATUS_FILE, today_str, url_key
 from ex_gate import GATE_LISTING, GATE_PART, gate_source, GATE_STATE, src_gate
 from ex_global import spotx_url, src_binance, src_bitget, src_bitget_promo, src_bybit, src_bybit_launchpool, src_bybit_puzzle, src_bybit_splash, src_okx
 from ex_korea import src_bithumb, src_coinone, src_digitalx, src_gopax, src_upbit
 from ex_news import dedupe_news, src_news
 from page import brief_detail, detail_text, fill_fields
 from period import fill_period, given_period
-from words import base_title, classify, COIN_PROGRAM, DONE_WORDS, HARD_EXCLUDE, is_event, norm_title, OLD_CAT, REGION_RE, title_sim
+from words import base_title, classify, COIN_PROGRAM, DONE_WORDS, HARD_EXCLUDE, is_event, is_news_event, next_title, norm_title, OLD_CAT, REGION_RE, title_sim
 from wrapup import ai_enrich, analyze, apply_notes, check_curated, close_registration, gate_need, reader_run, stale, write_fetch_queue
 
 
@@ -39,7 +39,8 @@ def _saved():
     """저장된 이벤트를 불러와 지금 규칙으로 다시 거르고, 주소·제목 찾아보기 표를 만든다."""
     events = load_json(EVENTS_FILE, [])
     # 기존 자동 수집분도 현재 필터로 다시 거름 (수동 정리본은 유지)
-    events = [e for e in events if e.get("curated") or ((is_event(e["title"]) or (e.get("api_ok") and not any(w in e["title"].lower() for w in HARD_EXCLUDE))) and not stale(e))]
+    keep = lambda e: is_news_event(e["title"]) if str(e.get("src", "")).startswith("언론") else is_event(e["title"])
+    events = [e for e in events if e.get("curated") or ((keep(e) or (e.get("api_ok") and not any(w in e["title"].lower() for w in HARD_EXCLUDE))) and not stale(e))]
     for e in events:  # 게이트 공지 상대주소 저장분 보정
         if e.get("url", "").startswith("/"):
             e["url"] = urllib.parse.urljoin("https://www.gate.com", e["url"])
@@ -91,6 +92,7 @@ def _gather(sources, events, by_url, titles, skip, status):
                 i.pop("api_event", False) and not REGION_RE.search(" " + i["title"].lower() + " ")
                 and not any(w in i["title"].lower() for w in DONE_WORDS)))]
             status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got), "at": now_kst().isoformat(timespec="seconds"),
+                                       **({"out": [i["title"][:70] for i in items if i not in got][:12]} if name in ("digitalx", "upbit", "coinone") else {}),  # 이벤트가 아니라고 본 제목 (놓친 게 없는지 확인용)
                                        "hist": ((prev_status.get("sources", {}).get(name) or {}).get("hist") or [])[-47:] + [len(items)]}
         except Exception as e:  # noqa: BLE001
             pv = prev_status.get("sources", {}).get(name) or {}
@@ -141,7 +143,7 @@ def _add_new(events, fresh, skip, budget, fetch_detail):
     for i in fresh:
         cat = classify(i["title"])
         ev = {"summary": "", "reward": "", "eligibility": "", "how": "", "rules": [], "detail": [],
-              **i, "id": ev_id(i["ex"], i["url"]), "cat": i.get("cat") or cat, "addedAt": now_kst().isoformat(timespec="seconds")}
+              **i, "id": ev_id(i["ex"], i["url"]), "cat": i.get("cat") or cat, "addedAt": now_kst().isoformat(timespec="seconds"), "seen": today}  # seen이 없으면 오래된 상시 이벤트가 다음 회차에 지워졌다가 다시 들어오기를 되풀이함
         text, chan = ev.pop("body", ""), ev.pop("chan", None)
         if text and ev["src"] == "공식 API (Gate 공지)":
             text = ev["brief"] = text[:4000]
@@ -296,6 +298,11 @@ def _apply_files(events):
     for e in events:
         if tko.get(e.get("url")) and not e.get("curated"):
             e["title_ko"] = tko[e["url"]]
+    for e in events:  # 정리 전이라도 지난 회차가 있으면 한글 제목을 이어 쓴다
+        if not e.get("curated") and not e.get("title_ko") and not re.search(r"[가-힣]", e.get("title", "")):
+            ko = next_title(e["title"], [(x["title"], x["title_ko"]) for x in reversed(events) if x["ex"] == e["ex"] and x.get("title_ko")])
+            if ko:
+                e["title_ko"] = ko
 
     # 외부에서 읽어 온 본문(게이트 등 자동 접속이 막힌 공지) 반영 — docs/data/fetched_bodies.json {url: text}
     bodies = load_json(BODIES_FILE, {})
@@ -379,6 +386,8 @@ def _report(events, fresh, status, need):
     status["total"] = len(events)
     status["gate"] = {**GATE_STATE, "need": len(need)}
     status["reader"] = reader_run()
+    m = re.search(r'BUILD="([^"]+)"', (ROOT / "docs" / "index.html").read_text(encoding="utf-8"))
+    status["app"] = m[1] if m else ""  # 켜 둔 앱이 자기 버전과 다르면 스스로 새 화면을 받는다
     try:  # 자동 점검: 겉으로 성공했지만 내용이 틀린 경우를 잡아 상태에 남김
         import audit
         status["audit"] = audit.run(events, status, load_json(QUEUE_FILE, {}), now_kst().isoformat(timespec="seconds"))

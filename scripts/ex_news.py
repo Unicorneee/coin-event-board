@@ -9,7 +9,7 @@ import urllib.parse
 from bs4 import BeautifulSoup
 
 from base import http_get, item, KST, today_str
-from words import is_event
+from words import is_news_event
 
 
 NEWS_QUERIES = [("upbit", ["업비트"]), ("bithumb", ["빗썸"]), ("coinone", ["코인원"]), ("korbit", ["디지털엑스", "코빗"]), ("gopax", ["고팍스"])]
@@ -26,7 +26,7 @@ def src_news():
         for it in soup.find_all("item")[:15]:
             title = (it.title.get_text() if it.title else "").rsplit(" - ", 1)[0]
             strong = ("이벤트", "에어드랍", "에어드롭", "프로모션", "경품", "페이백", "랭킹전", "리워드", "캐시백", "증정")
-            if not any(n in title for n in names) or not is_event(title) or not any(w in title for w in strong):
+            if not any(n in title for n in names) or not is_news_event(title) or not any(w in title for w in strong):
                 continue
             link = it.link.get_text() if it.link else ""
             pub = it.pubDate.get_text() if it.pubDate else ""

@@ -62,10 +62,10 @@ def tg_send(text: str, post=requests.post) -> bool:
 
 
 def alert_ready(e: dict) -> bool:
-    """원문 정리 대기 중이면 알림을 미룬다. 단 14시간이 지났거나 마감이 하루 안이면 '원문 확인 전' 표시를 달아 보낸다."""
+    """원문 정리 대기 중이면 알림을 미룬다. 단 26시간(하루 한 번 정리하는 시각이 한 번은 지나는 시간)이 지났거나 마감이 하루 안이면 '원문 확인 전' 표시를 달아 보낸다."""
     if (e.get("strategy") or {}).get("note") != "wait":
         return True
-    old = (e.get("addedAt") or "") < (now_kst() - dt.timedelta(hours=14)).isoformat(timespec="seconds")
+    old = (e.get("addedAt") or "") < (now_kst() - dt.timedelta(hours=26)).isoformat(timespec="seconds")
     return old or bool(e.get("end") and e["end"] <= (now_kst() + dt.timedelta(days=1)).strftime("%Y-%m-%d"))
 
 
@@ -92,7 +92,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
                 pk = re.search(r"~ (\d{4}-(\d\d-\d\d \d\d:\d\d))", e.get("period_kst") or "")
                 end = f" · ~{pk.group(2)} KST" if pk else (f" · ~{e['end'][5:]}" if e.get("end") else "")
                 st = e.get("strategy") or {}
-                vd = f"\n{st['verdict']}: {st.get('summary', '')[:60]}" if st.get("verdict") and st.get("verdict") != "종료" else ""
+                vd = "".join(f"\n{k}: {v}" for k, v in (("보상", e.get("reward")), ("대상", e.get("eligibility")), ("할 일", e.get("how")), ("판단", st.get("summary"))) if v)
                 if st.get("note") == "wait":
                     vd += "\n⚠ 원문 확인 전 — 대상·최소 금액·묶이는 기간을 확인하세요"
                 lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}{vd}\n{e['url']}")

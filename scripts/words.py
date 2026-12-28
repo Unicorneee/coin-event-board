@@ -36,7 +36,7 @@ REGION_WORDS = [
 
 
 DONE_WORDS = ["이벤트 종료", "종료 및 결과", "결과 안내", "당첨자", "지급 완료", "지급완료", "오지급", "winners", "has concluded", "has ended",
-              "rewards distribution", "delist"]
+              "rewards distribution", "delist", "discontinu", "early termination", "조기 종료"]
 ALWAYS_WORDS = ["launchpool", "launchpad", "candydrop", "hodler", "megadrop", "airdrop", "에어드랍", "에어드롭"]
 REGION_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.strip(" ()]")) for w in REGION_WORDS) + r")(?![a-z])")
 
@@ -47,6 +47,14 @@ HARD_EXCLUDE = ["wealth radar", "share consolidation", "strategy series"]  # 프
 # 기능 변경 안내("Gate CFD Update: Zero-Fee Mode Now Live …")는 보상 낱말이 없으면 이벤트가 아님
 FEATURE_RE = re.compile(r"\bupdates?\s*:|^\s*update\b|\bupdate (?:on|to|regarding)\b|\bmode now live\b", re.I)
 GAIN_RE = re.compile(r"reward|\bwin\b|\bshare\b|prize|bonus|airdrop|up to|\bearn\b|voucher|gift|raffle|draw|campaign|challenge|competition|promotion", re.I)
+
+
+# 거래소 이벤트를 다룬 기사지만 참여할 이벤트가 아닌 것 (세금·소송·제재·사고)
+NEWS_BAD = re.compile(r"과세|세금|국세|조세|소송|항소|상고|판결|승소|패소|법원|검찰|경찰|기소|고발|제재|과징금|과태료|금감원|금융위|공정위|국감|논란|의혹|피해|해킹|사고|오류|먹통|실적|영업이익|순이익|점유율 (?:하락|급락)|칼럼|사설|인터뷰")
+
+
+def is_news_event(title: str) -> bool:
+    return is_event(title) and not NEWS_BAD.search(title)
 
 
 def is_event(title: str) -> bool:
@@ -105,6 +113,8 @@ def classify(title: str) -> str:
         return "거래량 이벤트"
     if re.search(r"referral|invite friends|친구 초대|추천인", t):
         return "추천인"
+    if re.search(r"\b(?:earn|enjoy|get) (?:up to )?\d+(?:\.\d+)?\s?%|\byield boost\b", t) and not re.search(r"cashback|\bfees?\b|\btrad(?:e|ing)\b|deposit cash|off\b", t):
+        return "예치·Earn"
     if re.search(r"\btrad(?:e|ing)\b.{0,40}\b(?:share|earn|win|airdrop|get|for|rewards?)\b", t) and not re.search(r"\bfees?\b", t):
         return "거래량 이벤트" if not re.search(r"leaderboard|tournament|competition|championship", t) else "거래대회(순위)"
     for cat, words in CATS:
@@ -160,6 +170,18 @@ def title_sim(a: str, b: str) -> float:
 def base_title(t: str) -> str:
     """회차 번호를 뺀 제목."""
     return re.sub(r"[\W_]+", "", ROUND.sub(" ", t or "").lower())
+
+
+def next_title(title: str, peers: list) -> str:
+    """같은 이벤트의 지난 회차에 붙인 한글 제목에서 회차만 바꾼 제목 ('캔디봄 카니발 25회 …' → '26회 …'). peers: [(영문 제목, 한글 제목)], 없으면 빈 문자열."""
+    now = rounds(title)
+    for en, ko in peers if len(now) == 1 else []:
+        old = rounds(en)
+        if len(old) == 1 and base_title(en) == base_title(title):
+            out, n = re.subn(rf"(?<!\d){min(old)}(?=\s?(?:회|기|차|탄|호))|(?<=시즌){min(old)}(?!\d)|(?<=시즌 ){min(old)}(?!\d)", str(min(now)), ko)
+            if n == 1:
+                return out
+    return ""
 
 
 def norm_title(t: str) -> str:
