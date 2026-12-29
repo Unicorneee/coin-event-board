@@ -17,6 +17,7 @@ import requests
 import analyze as AZ
 import korea
 import pick
+import worth
 from alerts import ensure_logos, notify
 from base import BODIES_FILE, DATA, debug_dump, ev_id, EVENTS_FILE, GATE_NEED_FILE, KEEP_ENDED_DAYS, load_json, MAX_AI_ENRICH, MAX_DETAIL_FETCH, MAX_OLD_CHECK, NEW_WINDOW_DAYS, now_kst, OLD_WINDOW_DAYS, QUEUE_FILE, ROOT, save_json, SKIP_FILE, STATUS_FILE, today_str, url_key
 from ex_gate import GATE_LISTING, GATE_PART, gate_source, GATE_STATE, src_gate
@@ -388,6 +389,7 @@ def _report(events, fresh, status, need):
     status["total"] = len(events)
     status["gate"] = {**GATE_STATE, "need": len(need)}
     status["reader"] = reader_run()
+    status["rates"] = {k: v for k, v in load_json(DATA / "rates.json", {}).items() if k != "won"}  # 최소 금액을 셈한 시세의 시각과 출처
     m = re.search(r'BUILD="([^"]+)"', (ROOT / "docs" / "index.html").read_text(encoding="utf-8"))
     status["app"] = m[1] if m else ""  # 켜 둔 앱이 자기 버전과 다르면 스스로 새 화면을 받는다
     try:  # 자동 점검: 겉으로 성공했지만 내용이 틀린 경우를 잡아 상태에 남김
@@ -425,6 +427,7 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
 
 
 if __name__ == "__main__":
+    worth.refresh()  # 강력추천의 최소 금액을 셈할 원화 시세
     evs, fresh, st = collect()
     print(json.dumps(st, ensure_ascii=False, indent=1))
     notify(evs, fresh)

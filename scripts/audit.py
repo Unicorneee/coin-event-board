@@ -44,6 +44,11 @@ def run(events: list, status: dict, queue: dict, now: str) -> dict:
     if ch and ch < _hours_ago(now, 24) and not korea.closed("gate"):
         issues.append(f"게이트 공식 채널을 하루 넘게 못 읽음 (마지막 {ch[5:16]})")
 
+    # 1-3) 원화 시세를 사흘 넘게 못 읽은 경우 (강력추천의 최소 금액을 옛 시세로 셈함)
+    rt = (status.get("rates") or {}).get("at")
+    if rt and rt < _hours_ago(now, 72):
+        issues.append(f"원화 시세를 사흘 넘게 못 읽음 (마지막 {rt[5:16]})")
+
     # 2) 기간: 종료일과 기간 문자열 불일치, 시작 > 종료, 비정상적으로 먼 종료일
     for e in live:
         pk = e.get("period_kst") or ""

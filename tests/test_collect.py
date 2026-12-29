@@ -82,7 +82,7 @@ C.notify(events2, [], post=post)
 assert not any("새 이벤트" in s for s in sent)
 def fake_more():
     return [C.item("bybit", "Legends Trading Challenge", "https://x/bybit/3", today),
-            C.item("bybit", "Word of the Day Quiz: Answer to get 1 USDT", "https://x/bybit/4", today)]
+            C.item("bybit", "Word of the Day Quiz: Answer to get 5 USDT", "https://x/bybit/4", today)]
 events3, fresh3, _ = C.collect({"bybit": fake_more}, fetch_detail=lambda u, ex="": "Answer the quiz. Period: 2099-01-01 08:00 (UTC) to 2099-01-03 08:00 (UTC)")
 C.notify(events3, fresh3, post=post)
 assert not any("강력추천 이벤트" in m for m in sent), sent  # 원문을 읽고 정리하기 전에는 보내지 않음

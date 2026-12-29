@@ -1,10 +1,11 @@
 """'오늘 할 것'과 '강력추천' 고르기: 보상 방식(pay)·순서 점수(pick)·대상 조건(only)·강력추천(must)을 매긴다.
-원문 확인이 끝난 이벤트만 대상으로 하며 토큰을 쓰지 않는다. 강력추천은 텔레그램 알림이 가는 유일한 조건이다."""
+원문 확인이 끝난 이벤트만 대상으로 하며 토큰을 쓰지 않는다. 강력추천은 텔레그램 알림이 가는 유일한 조건이고, 받을 금액이 `worth.FLOOR`원 이상이어야 한다."""
 from __future__ import annotations
 
 import datetime as dt
 import re
 
+import worth
 from base import DATA, load_json, now_kst
 
 FAR = 45      # 이보다 오래 남았거나 상시인 혜택은 '오늘 할 것'에 넣지 않음
@@ -53,7 +54,7 @@ def strong(e: dict) -> str:
     apr = [float(x) for x in re.findall(r"연 ?(\d+(?:\.\d+)?) ?%", reward)]
     if apr and max(apr) >= 8 and re.search(r"USDT|USDC|USD1|FDUSD|RLUSD", reward) and e.get("cat") in ("예치·Earn", "에어드롭·보유", "런치풀"):
         return f"달러 코인을 언제든 뺄 수 있게 맡기고 최대 연 {max(apr):g}%"
-    sure = pay_of(e) == "확정" or (pay_of(e) == "나눠 받기" and re.search(r"1인당? ?(?:최대|약|당)?\s?[\d$]|100%", reward))
+    sure = pay_of(e) == "확정" or (pay_of(e) == "나눠 받기" and re.search(r"1인당? ?(?:최대|약|당)?\s?[\d$]", reward))
     return "누구나 · 비용 거의 없음 · 조건만 채우면 받음" if sure and FREE.search(f"{s.get('summary') or ''} {s.get('capital') or ''}") and re.search(r"\d", reward) else ""
 
 
@@ -66,8 +67,21 @@ def score(e: dict, today: dt.date) -> int:
             + (15 if left <= 3 else 8 if left <= 7 else 0) + (10 if e["ex"] in ("upbit", "bithumb", "coinone", "korbit", "gopax") else 0))
 
 
+def floor(e: dict, why: str, won: dict) -> None:
+    """강력추천을 매기거나 내린다. 어느 규칙으로 올라왔든 1인당 받을 금액이 하한보다 적거나 적혀 있지 않으면 '추천'까지만."""
+    s = e["strategy"]
+    own = [x for x in s.get("reasons") or [] if not x.startswith(("강력추천 기준 충족", "알림 기준"))]
+    n, say = worth.worth(e, won, pay_of(e) == "나눠 받기")
+    if n is not None and n >= worth.FLOOR:
+        was = next((x.split(": ", 1)[-1].split(" · 1인 ")[0].split(" · 100만 원까지")[0] for x in s.get("reasons") or [] if x.startswith("강력추천 기준 충족")), "")
+        s.update(must=True, verdict="강력추천", worth=say, reasons=[f"강력추천 기준 충족: {why or was} · {say}"] + own[:3])
+    else:
+        low = f"{say} — {worth.FLOOR:,}원보다 적어" if say else "1인당 받을 금액이 확인되지 않아"
+        s.update(must=False, verdict="추천", reasons=own[:3] + [f"알림 기준: {low} 텔레그램으로는 알리지 않음"])
+
+
 def mark(events: list) -> None:
-    today = now_kst().date()
+    today, won = now_kst().date(), worth.rates()
     shut = {k for k, v in load_json(DATA / "ex_status.json", {}).items() if v.get("level") == "stop"}  # 거래가 멈춘 거래소
     for e in events:
         s = e.get("strategy") or {}
@@ -76,8 +90,9 @@ def mark(events: list) -> None:
         checked = e.get("curated") or s.get("api") or s.get("note") in ("ok", "more")
         near = bool(e.get("end")) and (e.get("start") or "") <= today.isoformat() <= e["end"] <= (today + dt.timedelta(days=FAR)).isoformat()
         why = strong(e) if checked and near and s.get("note") != "more" and not e.get("kr") and e["ex"] not in shut else ""
-        if why and not s.get("must"):
-            s.update(must=True, verdict="강력추천", reasons=[f"강력추천 기준 충족: {why}"] + list(s.get("reasons") or [])[:3])
+        s.pop("worth", None)
+        if why or s.get("must"):
+            floor(e, why, won)
         if e.get("kr") or s.get("verdict") not in ("강력추천", "추천", "소액만") or not checked:
             continue
         e["pay"] = pay_of(e)

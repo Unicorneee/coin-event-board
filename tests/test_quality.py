@@ -38,9 +38,9 @@ def ev(id, title, reward, who="본인확인을 마친 회원", how="신청", cap
             "strategy": {"verdict": v, "must": False, "summary": s, "capital": cap, "note": note, "reasons": ["근거"]}, **k}
 
 
-L = [ev("yes", "USDC 10만 원 매수 인증", "총 25,000 USDC 균등 배분 · 1인 최대 1.71 USDC"), ev("pool", "퀴즈", "총 14 BNB 나눠 받기"), ev("new", "가입 미션", "1만 원", who="신규 회원만"),
+L = [ev("yes", "USDC 10만 원 매수 인증", "총 25,000 USDC 균등 배분 · 1인 최대 5 USDC"), ev("pool", "퀴즈", "총 14 BNB 나눠 받기"), ev("new", "가입 미션", "1만 원", who="신규 회원만"),
      ev("lot", "무료 퀴즈", "추첨 100명 5 USDT"), ev("big", "거래 인증", "1인 5 USDC", how="1,000만 원 이상 거래"), ev("loss", "AI 전략 체험", "1인 5 USDT", cap="무료지만 투입 100 USDT(손실 가능)"),
-     ev("wait", "USDC 인증", "1인 5 USDC", note="wait"), ev("dep", "USDT 자유 예치 최대 연 9%", "최대 연 9% (USDT)", cat="예치·Earn", s="언제든 뺄 수 있음", cap="예치금"),
+     ev("wait", "USDC 인증", "1인 5 USDC", note="wait"), ev("dep", "USDT 자유 예치 최대 연 9%", "최대 연 9% (USDT)", cat="예치·Earn", s="언제든 뺄 수 있음", cap="예치금", end=d(30)),
      ev("lock", "USDT 락업 예치 최대 연 9%", "최대 연 9% (USDT)", cat="예치·Earn")]
 pick.mark(L)
 assert [e["id"] for e in L if e["strategy"]["must"]] == ["yes", "dep"], [(e["id"], e["strategy"]) for e in L]
@@ -48,7 +48,7 @@ assert L[0]["strategy"]["verdict"] == "강력추천" and L[0]["strategy"]["reaso
 assert L[2]["only"] and "only" not in L[0]
 assert all((L[1]["pick"]) > (e.get("pick") or 0) for e in L if e["id"] in ("big", "loss", "new")), {e["id"]: e.get("pick") for e in L}
 (pick.DATA / "ex_status.json").write_text(json.dumps({"coinone": {"level": "stop"}}), encoding="utf-8")
-L = [ev("yes", "USDC 10만 원 매수 인증", "1인 최대 1.71 USDC")]
+L = [ev("yes", "USDC 10만 원 매수 인증", "1인 최대 5 USDC")]
 pick.mark(L)
 assert not L[0]["strategy"]["must"] and "pick" not in L[0]  # 거래가 멈춘 거래소는 권하지 않음
 

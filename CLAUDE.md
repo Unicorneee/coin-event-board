@@ -17,7 +17,7 @@
 | 이벤트인지, 유형, 같은 이벤트인지 | `words.py` |
 | 보상 금액·거래량·조건 읽기 → 판정·비용 문구 | `facts.py` → `judge.py` (`analyze.py`는 둘을 묶는 창구) |
 | 정리본 검사·저장 → 반영·대기열 | `notes.py` → `wrapup.py`, `notekey.py` |
-| 한국에서 참여할 수 있는지(거래소별 표) · '오늘 할 것'과 강력추천(알림) 고르기 | `korea.py` · `pick.py` |
+| 한국에서 참여할 수 있는지(거래소별 표) · '오늘 할 것'과 강력추천(알림) 고르기 · 1인당 받을 금액의 원화 환산과 최소 금액 | `korea.py` · `pick.py` · `worth.py` |
 | 한 회차의 순서 | `collect.py`의 `collect()`와 단계 함수(`_gather`·`_add_new`·`_refill`·`_apply_files` …) |
 | 자동 점검 · 알림과 로고 · 공통 도구 · 작업 도구 | `audit.py` · `alerts.py` · `base.py` · `dev.py` |
 | 화면 | `docs/index.html` |

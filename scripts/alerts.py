@@ -92,7 +92,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
                 pk = re.search(r"~ (\d{4}-(\d\d-\d\d \d\d:\d\d))", e.get("period_kst") or "")
                 end = f" · ~{pk.group(2)} KST" if pk else (f" · ~{e['end'][5:]}" if e.get("end") else "")
                 st = e.get("strategy") or {}
-                vd = "".join(f"\n{k}: {v}" for k, v in (("보상", e.get("reward")), ("대상", e.get("eligibility")), ("할 일", e.get("how")), ("판단", st.get("summary"))) if v)
+                vd = "".join(f"\n{k}: {v}" for k, v in (("보상", e.get("reward")), ("받을 금액", st.get("worth")), ("대상", e.get("eligibility")), ("할 일", e.get("how")), ("판단", st.get("summary"))) if v)
                 if st.get("note") == "wait":
                     vd += "\n⚠ 원문 확인 전 — 대상·최소 금액·묶이는 기간을 확인하세요"
                 lines.append(f"\n[{EX_KO.get(e['ex'], e['ex'])}] {e.get('title_ko') or e['title']}{end}{vd}\n{e['url']}")
