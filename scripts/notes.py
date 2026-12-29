@@ -137,6 +137,8 @@ def check(item: dict, n: dict) -> list:
         p.append(f"why: 원문에 없는 숫자 {', '.join(bad[:5])}")
     if unknown_numbers(n["capital"], src) and not re.search(r"가정|약|≈", n["capital"]):
         p.append("capital: 직접 계산한 숫자에는 '약'·'≈'·'가정' 표시 필요")
+    if item.get("ex") == "upbit" and re.search(r"0\.1\d*%\s*가정", n["capital"]):
+        p.append("capital: 업비트 원화마켓 수수료는 0.05%로 계산")
     if any(CLOCK.search(x) for x in [n[k] for k in ("title", "reward", "who", "how", "summary", "capital")] + n["why"] + n["risks"]):
         p.append("시각은 한국 시간으로만 — 기간(KST)은 이미 한국 시간으로 바꾼 값이라 원문의 UTC 시각과 다른 것이 정상이니 UTC 시각·시간 차이는 적지 않는다")
     for say, need, name in WHO_ONLY:
@@ -168,6 +170,10 @@ def waiting() -> tuple[list, list]:
     return [i for i in q.get("notes", []) if not done(i)], [t for t in q.get("titles", []) if t["url"] not in ko]
 
 
+# 국내 거래소 원화마켓 수수료(비용 계산용). 해외 요율(0.1%)을 업비트에 넣어 비용이 두 배로 적힌 일이 있어 정해 둔다 (2026-08 언론 보도로 확인)
+FEE = {"upbit": "업비트 원화마켓 0.05%", "bithumb": "빗썸 원화마켓 0.04%(수수료 쿠폰 등록 시)"}
+
+
 def show(limit: int) -> str:
     """정리할 공지 목록. 건수(limit)와 글자 수(ROOM) 가운데 먼저 닿는 쪽에서 끊고, 남은 건수를 알려 준다."""
     (q, todo), old, out = waiting(), load("notes.json", {}), []
@@ -175,6 +181,8 @@ def show(limit: int) -> str:
         t = f"\n=== {i['id']}\n제목: {i['title']}\n유형: {i.get('cat', '')} · 기간(이미 한국 시간으로 바꾼 값): {i.get('period') or '원문에 없음'}"
         if i.get("facts"):
             t += "\n공식 API 값: " + i["facts"]
+        if i.get("ex") in FEE:
+            t += f"\n수수료 계산 기준: {FEE[i['ex']]}"
         t += "\n원문 발췌: " + i["text"]
         if i["id"] in old:
             t += ("\n이전 정리본(원문이 바뀌었거나 내용이 더해짐 — 위 발췌와 다른 부분은 발췌대로 고치고, 이전에 확인된 내용은 유지): "

@@ -27,3 +27,10 @@ assert st["sources"]["upbit"]["out"] == ["입출금 중단 안내"]  # 끝난 �
 assert o["closed"] == "2026-12-29" and o["end"] == "2026-12-29"
 assert pick.only_of({"eligibility": "카드 구매를 한 번도 안 한 회원"})
 print("제목 거르기·종료 판단 통과")
+
+# 업비트 비용을 해외 요율로 계산한 정리본은 돌려보낸다
+import notes
+src = {"id": "x", "ex": "upbit", "title": "T", "text": "1,000만 원 거래 100 A", "key": "k"}
+n = {"title": "업비트 거래 미션", "reward": "100 A", "who": "회원", "how": "거래", "summary": "소액만 해 볼 만함", "verdict": "소액만", "why": ["보상이 있음"], "risks": [], "capital": "약 1,000만 원 × {} 가정"}
+say = lambda f: [x for x in notes.check(src, {**n, "capital": n["capital"].format(f)}) if "업비트" in x]
+assert say("0.1%") and not say("0.05%")
