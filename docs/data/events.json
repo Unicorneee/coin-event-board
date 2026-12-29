@@ -2230,7 +2230,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 18:30"
+   "at": "2026-12-29 19:01"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2302,7 +2302,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 18:30"
+   "at": "2026-12-29 19:01"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4058,7 +4058,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 18:30"
+   "at": "2026-12-29 19:01"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4776,7 +4776,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 19,641명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 19,669명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4819,7 +4819,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 18:30"
+   "at": "2026-12-29 19:01"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7284,7 +7284,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 6,999명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 7,043명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7345,7 +7345,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 18:30"
+   "at": "2026-12-29 19:01"
   },
   "seen": "2026-12-29"
  },
@@ -10373,7 +10373,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 18:30"
+   "at": "2026-12-29 19:01"
   },
   "api_ok": true,
   "api_strategy": {
@@ -13876,6 +13876,56 @@
    "rule": true,
    "v": 21,
    "at": "2026-12-29 18:30"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "The Stock Newcomer Kickoff Challenge is here. During the campaign, eligible users who complete identity verification and register can earn 1, 2, and 3 draw chances",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Stock Newcomer Kickoff Challenge",
+  "url": "https://www.gate.com/announcements/article/103540",
+  "posted": "2026-12-29",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-4ea0a4ee3c",
+  "cat": "기타",
+  "addedAt": "2026-12-29T19:01:19+09:00",
+  "seen": "2026-12-29",
+  "brief": "The Stock Newcomer Kickoff Challenge is here. During the campaign, eligible users who complete identity verification and register can earn 1, 2, and 3 draw chances\n[중문 요약] 股票新客开局挑战赛：划转、首购、交易，抽热门股票 — 股票新客开局挑战开启。活动期间，从未完成过 Gate 股票交易的用户完成身份认证并报名后，向股票账户划转资金、完成首次股票买入及累计交易任务...",
+  "excerpt": true,
+  "nkey_prev": [
+   "24b215456e"
+  ],
+  "bkey": "5c32d77c51",
+  "nkey": "3d552242ae",
+  "ntext": "The Stock Newcomer Kickoff Challenge is here. During the campaign, eligible users who complete identity verification and register can earn 1, 2, and 3 draw chances [중문 요약] 股票新客开局挑战赛：划转、首购、交易，抽热门股票 — 股票新客开局挑战开启。活动期间，从未完成过 Gate 股票交易的用户完成身份认证并报名后，向股票账户划转资金、完成首次股票买入及累计交易任务...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-29 19:01"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
