@@ -2160,7 +2160,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 04:37"
+   "at": "2026-12-30 05:08"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2232,7 +2232,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 04:37"
+   "at": "2026-12-30 05:08"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3988,7 +3988,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 04:37"
+   "at": "2026-12-30 05:08"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4705,7 +4705,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,214명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,233명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4748,7 +4748,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 04:37"
+   "at": "2026-12-30 05:08"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7213,7 +7213,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 8,407명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 8,473명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7274,7 +7274,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 04:37"
+   "at": "2026-12-30 05:08"
   },
   "seen": "2026-12-30"
  },
@@ -9261,7 +9261,7 @@
   "id": "gate-fcfe4803ba",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-24T15:32:36+09:00",
-  "brief": "During the event, users who trade through Gate Web3 Meme Go can take on challenges for party entry gifts, multi-day trading check-ins, and a spot on the New Year's Eve celebration leaderboard to earn...\n[중문 요약] Gate Web3 Meme 跨年狂欢派对：交易热门 Meme，共享 5,000 USDT — 活动期间，用户通过 Gate Web3 Meme Go 参与交易，即可挑战派对入场礼、多日交易打卡及跨年狂欢排行榜，赢取多重交易福利。",
+  "brief": "Trade on Gate Web3 Meme Go for a chance to earn entry rewards, complete daily check-ins, and compete on the New Year’s Eve leaderboard.\n[중문 요약] Gate Web3 Meme 跨年狂欢派对：交易热门 Meme，共享 5,000 USDT — 活动期间，用户通过 Gate Web3 Meme Go 参与交易，即可挑战派对入场礼、多日交易打卡及跨年狂欢排行榜，赢取多重交易福利。",
   "excerpt": true,
   "nkey_prev": [
    "c81f0cd28f"
@@ -9359,7 +9359,7 @@
   "id": "gate-270cf6680d",
   "cat": "기타",
   "addedAt": "2026-12-24T15:32:36+09:00",
-  "brief": "During the campaign, users who participate in on-chain swaps through Gate Web3 Swap and complete the specified trading tasks can unlock the New Year Treasure Hunt Gift, Multi-Chain Treasure Gift, and...\n[중문 요약] Gate Web3 新年闪兑寻宝季：链上兑换，赢取 5,000 USDT 豪礼 — 活动期间，用户通过 Gate Web3 Swap 参与链上兑换，完成指定交易任务，即可解锁新年寻宝礼、多链宝藏礼及寻宝大师奖励。",
+  "brief": "Complete eligible on-chain swaps on Gate Web3 Swap during the event for a chance to earn New Year Treasure Hunt, Multichain Treasure, and Treasure Hunt Master rewards.\n[중문 요약] Gate Web3 新年闪兑寻宝季：链上兑换，赢取 5,000 USDT 豪礼 — 活动期间，用户通过 Gate Web3 Swap 参与链上兑换，完成指定交易任务，即可解锁新年寻宝礼、多链宝藏礼及寻宝大师奖励。",
   "excerpt": true,
   "nkey_prev": [
    "b7e740dc0f"
@@ -9457,7 +9457,7 @@
   "id": "gate-9d5f0db836",
   "cat": "거래량 이벤트",
   "addedAt": "2026-12-24T15:32:36+09:00",
-  "brief": "The New Year Trading Event Is Here—Take on the Futures Challenge. The Gate Web3 New Year Futures Championship Is Now Live.\n[중문 요약] Gate Web3 跨年合约巅峰赛：合约争锋，瓜分 10,000 USDT — 跨年交易盛宴重磅开启，合约巅峰等你挑战。Gate Web3 跨年合约巅峰赛正式上线。",
+  "brief": "Start the new year with a futures trading challenge. The Gate Web3 New Year Futures Challenge is live.\n[중문 요약] Gate Web3 跨年合约巅峰赛：合约争锋，瓜分 10,000 USDT — 跨年交易盛宴重磅开启，合约巅峰等你挑战。Gate Web3 跨年合约巅峰赛正式上线。",
   "excerpt": true,
   "nkey_prev": [
    "7276a1da28"
@@ -10450,9 +10450,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 5.06% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.89% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 961.13% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 5.12% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.93% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 959.31% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10482,49 +10482,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.06%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.89%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 5.12%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.93%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 961.13%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 959.31%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.06% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.89% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 961.13% · 거래량 조건 없음"
+    "ETH 풀 연 5.12% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.93% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 959.31% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 04:37"
+   "at": "2026-12-30 05:08"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 5.06%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.89%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 5.12%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.93%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 961.13%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 959.31%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 5.06% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.89% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 961.13% · 거래량 조건 없음"
+    "ETH 풀 연 5.12% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.93% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 959.31% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-30",
@@ -11223,7 +11223,7 @@
   },
   "title_ko": "VIP 전용 CFD 겨울 보상 — 매일 맥캘란 위스키 추첨, 100만 USDT 손실 보전",
   "body_src": "a3cdfad113",
-  "brief": "We’re launching the VIP CFD Winter Rewards event. During the event, complete designated CFD trades to unlock mystery box drawing opportunities. You’ll have a chance each day to take home a Macalla...\n[중문 요약] VIP 专属 CFD 冬日福利赏：每日抽麦卡伦威士忌礼盒，更有百万亏损补贴为您... — 为回馈广大尊贵客户，我们特别推出 VIP CFD 冬日福利赏活动。活动期间，完成指定 CFD 交易即可解锁盲盒抽奖机会，每日均有机会将麦卡伦威士忌礼盒收...\n[공식 채널 12-23] Winter Chills, Warm Rewards ❄️ / The Gate VIP CFD Winter Rewards is now LIVE! Position yourself across year-end cross-market opportunities with double exclusive perks: / 🥃 Daily Lucky Mystery Box | 100% Win Rate / VIP 5+ users hitting 10M USDx daily CFD volume unlock 1 draw/day for a chance to win a Macallan Whisky Gift Box! / 🛡️ 1,000,000 USDx Loss Protection Pool / Incur cumulative CFD losses of 10,000+ USDT to share 1M USDx in CFD Position Trial Vouchers, distributed in descending order of loss amount. Register anytime—full-period losses are tracked automatically. / ⏰ Dec 23, 2026, 08:00 – Jan 14, 2027, 15:59 (UTC) / 👉 Join now & trade with peace of mind: https://www.gate.com/campaigns/7519",
+  "brief": "Gate VIP CFD Winter Rewards is here. Complete qualifying CFD trades during the event to earn mystery box draws. You’ll have a chance each day to take home a Macallan whisky gift set. Eligible VIPs c...\n[중문 요약] VIP 专属 CFD 冬日福利赏：每日抽麦卡伦威士忌礼盒，更有百万亏损补贴为您... — 为回馈广大尊贵客户，我们特别推出 VIP CFD 冬日福利赏活动。活动期间，完成指定 CFD 交易即可解锁盲盒抽奖机会，每日均有机会将麦卡伦威士忌礼盒收...\n[공식 채널 12-23] Winter Chills, Warm Rewards ❄️ / The Gate VIP CFD Winter Rewards is now LIVE! Position yourself across year-end cross-market opportunities with double exclusive perks: / 🥃 Daily Lucky Mystery Box | 100% Win Rate / VIP 5+ users hitting 10M USDx daily CFD volume unlock 1 draw/day for a chance to win a Macallan Whisky Gift Box! / 🛡️ 1,000,000 USDx Loss Protection Pool / Incur cumulative CFD losses of 10,000+ USDT to share 1M USDx in CFD Position Trial Vouchers, distributed in descending order of loss amount. Register anytime—full-period losses are tracked automatically. / ⏰ Dec 23, 2026, 08:00 – Jan 14, 2027, 15:59 (UTC) / 👉 Join now & trade with peace of mind: https://www.gate.com/campaigns/7519",
   "nkey": "694463645b",
   "seen": "2026-12-30",
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
