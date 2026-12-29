@@ -39,6 +39,9 @@ def run(e):
 
 s = run(ev("1인 최대 1.71 USDC"))
 assert not s["must"] and s["verdict"] == "추천" and s["reasons"] == ["근거", "알림 기준: 1인 최대 약 2,560원 — 5,000원보다 적어 텔레그램으로는 알리지 않음"] and "worth" not in s, s
+s = run(ev("총 14 BNB 나눠 받기 · 1인 최대 0.01 BNB"))
+assert not s["must"] and "참여자가 늘면 줄어" in s["reasons"][-1], s  # 나눠 받는 상금의 '최대'는 장담할 수 없음
+assert run(ev("총 1,000 USDC 균등 배분 · 1인 최소 4 USDC"))["must"]
 s = run(ev("1인 최대 4 USDC"))
 assert s["must"] and s["worth"] == "1인 최대 약 6,000원" and len(s["reasons"]) == 2 and s["reasons"][0].endswith("받음 · 1인 최대 약 6,000원"), s
 s = run(ev("1인 5,000원"))

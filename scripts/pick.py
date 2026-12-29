@@ -54,7 +54,7 @@ def strong(e: dict) -> str:
     apr = [float(x) for x in re.findall(r"연 ?(\d+(?:\.\d+)?) ?%", reward)]
     if apr and max(apr) >= 8 and re.search(r"USDT|USDC|USD1|FDUSD|RLUSD", reward) and e.get("cat") in ("예치·Earn", "에어드롭·보유", "런치풀"):
         return f"달러 코인을 언제든 뺄 수 있게 맡기고 최대 연 {max(apr):g}%"
-    sure = pay_of(e) == "확정" or (pay_of(e) == "나눠 받기" and re.search(r"1인당? ?(?:최대|약|당)?\s?[\d$]", reward))
+    sure = pay_of(e) == "확정" or (pay_of(e) == "나눠 받기" and re.search(r"1인당? ?(?:최대|최소|약|당)?\s?[\d$]", reward))
     return "누구나 · 비용 거의 없음 · 조건만 채우면 받음" if sure and FREE.search(f"{s.get('summary') or ''} {s.get('capital') or ''}") and re.search(r"\d", reward) else ""
 
 
@@ -71,12 +71,14 @@ def floor(e: dict, why: str, won: dict) -> None:
     """강력추천을 매기거나 내린다. 어느 규칙으로 올라왔든 1인당 받을 금액이 하한보다 적거나 적혀 있지 않으면 '추천'까지만."""
     s = e["strategy"]
     own = [x for x in s.get("reasons") or [] if not x.startswith(("강력추천 기준 충족", "알림 기준"))]
-    n, say = worth.worth(e, won, pay_of(e) == "나눠 받기")
-    if n is not None and n >= worth.FLOOR:
+    shared = pay_of(e) == "나눠 받기"
+    n, say = worth.worth(e, won, shared)
+    melts = shared and say.startswith("1인 최대")  # 상금을 나눠 받으면 '최대'는 참여자가 적을 때의 금액이라 하한을 넘는다고 볼 수 없음
+    if n is not None and n >= worth.FLOOR and not melts:
         was = next((x.split(": ", 1)[-1].split(" · 1인 ")[0].split(" · 100만 원까지")[0] for x in s.get("reasons") or [] if x.startswith("강력추천 기준 충족")), "")
         s.update(must=True, verdict="강력추천", worth=say, reasons=[f"강력추천 기준 충족: {why or was} · {say}"] + own[:3])
     else:
-        low = f"{say} — {worth.FLOOR:,}원보다 적어" if say else "1인당 받을 금액이 확인되지 않아"
+        low = f"{say} — {worth.FLOOR:,}원보다 적어" if say and n < worth.FLOOR else f"{say}이지만 참여자가 늘면 줄어 {worth.FLOOR:,}원을 넘는다고 보기 어려워" if say else "1인당 받을 금액이 확인되지 않아"
         s.update(must=False, verdict="추천", reasons=own[:3] + [f"알림 기준: {low} 텔레그램으로는 알리지 않음"])
 
 
