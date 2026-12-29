@@ -1,5 +1,5 @@
 {
- "last": 25247,
+ "last": 25248,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -512,10 +512,16 @@
    "art": [
     "103372"
    ]
+  },
+  {
+   "id": 25248,
+   "at": "2026-12-29T13:00:31",
+   "text": "10% APR on 14-DAY USDT Fixed Terms, Then an Automatic Rollover Into GUSD 💎\n➡️Subscribe | Reach 100,000 USDT in net deposits to earn 10% total APR on up to 100,000 USDT in eligible principal.\nHold | Maintain the threshold. The bonus is paid after maturity and verification.\nAt maturity | Eligible principal rolls into GUSD Flexible US Treasury. Redeem anytime. See the product page for fees.\n⏰ Dec 21, 2026, 08:00 – Jan 4, 2027, 08:00 (UTC)\nJoin Now 👉 https://www.gate.com/earn/activity/rate-up/2",
+   "art": []
   }
  ],
- "at": "2026-12-29T21:33:17+09:00",
- "news_at": "2026-12-29T21:03:02+09:00",
+ "at": "2026-12-29T22:03:33+09:00",
+ "news_at": "2026-12-29T22:03:35+09:00",
  "zwait": [
   {
    "id": "zh8619",
@@ -526,5 +532,5 @@
    "ch": 1
   }
  ],
- "zlast": 8641
+ "zlast": 8642
 }
