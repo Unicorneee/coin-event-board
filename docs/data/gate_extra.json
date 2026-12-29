@@ -480,12 +480,6 @@
    "art": []
   },
   {
-   "id": 25237,
-   "at": "2026-12-29T07:32:18",
-   "text": "🔥 Gate CFD Zero-Fee Mode FAQ | Zero Trading Commissions at a Glance\nWhich Fees are Waived? How Do You Choose Between Zero-Fee Mode and ECN Mode? What Changes After Switching?\n📍 9 Frequently Asked Questions, All Answered in One Infographic!\n✔️ Trading Commissions and Fee Structures\n✔️ Eligibility Requirements and Switching Steps\n✔️ How to Switch Modes on the App and Web\n✔️ When Changes Take Effect and How to Access Your Trading History\n🖥 Explore Both Pricing Modes and Choose the One that Suits Your Trading Style!\n👉 View the Full Guide: https://www.gate.com/help/tradfi/cfd/103466\n🚨 Zero-Fee Mode Waives Trading Commissions. Variable Spreads, Swap Fees and Other Applicable Charges Still Apply According to the Relevant Trading Rules.",
-   "art": []
-  },
-  {
    "id": 25238,
    "at": "2026-12-29T08:05:09",
    "text": "🔈 Gate Learn's Top 10 Courses of 2026 | From Crypto to Global Finance\n🗓 In 2026, the growing convergence of blockchain technology, traditional finance, and artificial intelligence continued to reshape financial markets, trading practices, and the infrastructure that supports them.\n🔥 To round off the year, Gate Learn has selected 10 standout courses across five key areas, helping learners revisit important industry developments, broaden their investment perspectives, and build their financial knowledge ahead of 2027.\nWeb3 and On-Chain Finance\n✅ The Web3 Panorama Guide: From Beginner to Understanding How the Crypto World Operates\n✅ RWA Investing for Beginners: From Asset Tokenization to On-Chain Yield Mechanisms\nGlobal Multi-Asset Markets\n✅ Gate TradFi: From Cryptocurrency to Global Multi-Asset Trading\n✅ From Crypto to U.S. Stocks: How Digital Asset Investors Can Access Global Equity Markets\nEmerging Technologies and Industry Innovation\n✅ AI Agents and Blockchain Applications: Fundamental Concepts and Application Guide\n✅ Post-Quantum Cryptography and Blockchain Security: Digital Signatures, Quantum Threats, and Migration\nPrediction Markets and Information Pricing\n✅ Prediction Market Analysis: Probability Pricing, Information Aggregation, and Contract Settlement\n✅ Event Contracts Trading Strategies: Understanding Short-Term Events and Profit and Loss Settlement\nFinancial Knowledge in Practice\n✅ Sources of Returns in Digital Asset Finance: Capital Flows, Product Mechanisms, and R",
@@ -520,8 +514,8 @@
    "art": []
   }
  ],
- "at": "2026-12-30T00:35:16+09:00",
- "news_at": "2026-12-30T00:05:01+09:00",
+ "at": "2026-12-30T01:05:33+09:00",
+ "news_at": "2026-12-30T01:05:35+09:00",
  "zwait": [
   {
    "id": "zh8619",
@@ -532,5 +526,5 @@
    "ch": 1
   }
  ],
- "zlast": 8642
+ "zlast": 8646
 }
