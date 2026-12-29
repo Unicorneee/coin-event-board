@@ -1,5 +1,15 @@
 {
- "at": "2026-12-29T23:04:26+09:00",
- "notes": [],
+ "at": "2026-12-29T23:34:45+09:00",
+ "notes": [
+  {
+   "id": "bitget-74e6c919c1",
+   "key": "807aa62e32",
+   "title": "Cash Plus futures promotion extended: Earn up to 9% APR on margin",
+   "ex": "bitget",
+   "cat": "예치·Earn",
+   "period": "2026-12-30 01:00 ~ 2027-01-06 00:59 (KST) · 공지 UTC+8 기준을 한국 시간으로 환산",
+   "text": "Cash Plus futures promotion extended: Earn up to 9% APR on margin 2026-12-29 13:00 Bitget is extending its APR boost promotion to help Cash Plus users earn more on Cash+ and make better use of their funds. Cash Plus offers a base APR of 4.5%. Users who meet the futures trading volume requirements can earn up to +4.5% in additional APR, bringing the total APR to as much as 9%. Promotion period: 2026/12/30 00:00 - 2027/01/05 23:59 (UTC+8) No registration is required. The system automatically determines eligibility. Cash Plus base earnings will be distributed as usual. Why choose Cash+? Use it as margin in your unified trading account (UTA) while you earn: Cash+ converts to and from USDT at 1:1, with the same collateral ratio as USDC. While you hold Cash+ and keep earning, you can also use it as trading margin. In UTA mode, Cash+ is automatically transferred to your UTA. View announcement No conversion loss and daily compound interest with flexible Earn: Transfer USDT or USDC into Cash Plus to receive Cash+ at a 1:1 rate. When you transfer out, Cash+ converts back to the original currency at the same rate. Interest compounds daily, and the full balance earns the applicable APR. You can transfer out the corresponding assets at any time and receive them instantly. Backed by high-quality assets, including U.S. Treasuries: Cash Plus is fully backed by high-quality liquid assets, including short-term U.S. Treasuries, cash, and repurchase agreements, and offers a share of the risk-free yield from compliant stablecoins. 1. Promotion rules To qualify, you must hold Cash+ in your account and make a futures trade within the same daily calculation period. Tier Futures trading volume over the past 14 days (USDT) Additional APR Total APR Tier 1 50,000 (exclusive) to 100,000 (exclusive) 1.50% 6.00% Tier 2 100,000 (inclusive) to 800,000 (exclusive) 2.50% 7.00% Tier 3 800,000 (inclusive) to 5,000,000 (exclusive) 3.50% 8.00% Tier 4 5,000,000 or more 4.50% 9.00% Trading volume is assessed daily at 00:00, based on total futures trading volume across all trading pairs over the previous 14 full calendar days. Trades made that day count toward the next day's eligibility check. Only the highest tier you qualify for applies each day. Your tier can move up or down. The daily eligible amount is the lower of: The lowest Cash+ balance in your account that day; 5,000,000 USDT. Daily additional earnings = daily eligible amount × applicable additional APR ÷ 365. 2. Reward distribution • Rewards are calculated daily. All daily rewards from the promotion will be combined and distributed in a single payment within 14 working days after the promotion ends.You can view distribution records in your distribution history . • Rewards will be distributed in USDGO to users' spot accounts.If no users meet the requirements for the corresponding reward pool in a given week, that week's reward pool will not roll over or accumulate into subsequent periods. 3. How to enable Cash+ as collateral Vi"
+  }
+ ],
  "titles": []
 }
