@@ -9,6 +9,7 @@ import sys
 import requests
 
 from base import http_get, load_json, now_kst, QUEUE_FILE, ROOT, save_json, STATE_FILE, STATUS_FILE
+from wrapup import ended
 
 
 LOGO_DOMAINS = {"upbit": "upbit.com", "bithumb": "bithumb.com", "coinone": "coinone.co.kr", "korbit": "digitalx.miraeasset.com",
@@ -104,7 +105,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
     else:
         today = now_kst().strftime("%Y-%m-%d")
         new = [e for e in events if e["id"] not in sent_new and not (e.get("end") and e["end"] < today)
-               and (e.get("strategy") or {}).get("must") and not e.get("kr") and alert_ready(e)]  # 알림은 '강력추천' 중 원문 재확인을 통과한 것만
+               and (e.get("strategy") or {}).get("must") and not e.get("kr") and not ended(e) and alert_ready(e)]  # 알림은 '강력추천' 중 원문 재확인을 통과한 것만
         sent_new.update(e["id"] for e in events if e.get("end") and e["end"] < today)
         if new:
             lines = [f"⭐ 강력추천 이벤트 {len(new)}건"]
@@ -126,7 +127,7 @@ def notify(events, fresh, post=requests.post, site_url=None):
     tomorrow = (now + dt.timedelta(days=1)).strftime("%Y-%m-%d")
     if now.hour >= 9 and state.get("d1_day") != now.strftime("%Y-%m-%d"):
         sent = True
-        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"] and (e.get("strategy") or {}).get("must") and not e.get("kr")]
+        due = [e for e in events if e.get("end") == tomorrow and e["id"] not in state["d1"] and (e.get("strategy") or {}).get("must") and not e.get("kr") and not ended(e)]
         if due:
             lines = [f"⏰ 강력추천 이벤트 내일({tomorrow[5:]}) 마감 {len(due)}건"]
             for e in due:

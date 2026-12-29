@@ -179,6 +179,11 @@ def close_registration(events: list) -> None:
             e["strategy"] = {**st, "verdict": "신청 마감", "must": False, "summary": f"참여 신청이 {e['reg_end'][5:]}에 마감됨 — 이미 신청한 사람만 남은 과제 진행"}
 
 
+def ended(e: dict) -> bool:
+    """지금 끝난 이벤트인지. 종료 시각이 적혀 있으면 시각까지 보고, 거래소가 종료로 표시했으면(closed) 끝난 것으로 본다."""
+    return bool(e.get("closed")) or over_soon(e, 0)
+
+
 def over_soon(e: dict, hours: int = 3) -> bool:
     """이미 끝났거나 몇 시간 안에 끝나는 이벤트 (정리해도 쓸 시간이 없음)."""
     m = re.search(r"~ (20\d\d-\d\d-\d\d \d\d:\d\d)", e.get("period_kst") or "")

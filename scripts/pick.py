@@ -7,6 +7,7 @@ import re
 
 import worth
 from base import DATA, load_json, now_kst
+from wrapup import ended
 
 FAR = 45      # 이보다 오래 남았거나 상시인 혜택은 '오늘 할 것'에 넣지 않음
 SHOW = 30     # 이 점수 아래는 넣지 않음
@@ -14,7 +15,7 @@ PAY = [("나눠 받기", r"나눠|균등|비례|비율대로|배분|참여자가
        ("추첨", r"추첨|랜덤|럭키|뽑기|당첨"), ("순위", r"순위|상위 ?\d|리더보드|랭킹|\d위"), ("선착순", r"선착순|선착 ?\d|소진")]
 POINT = {"확정": 30, "나눠 받기": 20, "선착순": 10, "추첨": 5, "순위": -20}
 FREE = re.compile(r"무료|돈이 들지 않|비용(?:이|은)? ?(?:거의 )?(?:없|0)|거의 0원")
-ONLY = re.compile(r"휴면|신규 (?:회원|가입|이용)|처음 (?:가입|이용|거래)|첫 (?:이용|거래|가입)|(?:거래|이력)[^,.]{0,14}(?:없는|없고)|복귀")
+ONLY = re.compile(r"한 번도 .{0,12}(?:안|않|없)|휴면|신규 (?:회원|가입|이용)|처음 (?:가입|이용|거래)|첫 (?:이용|거래|가입)|(?:거래|이력)[^,.]{0,14}(?:없는|없고)|복귀")
 # '적은 돈으로, 보상이 확실한' 것이 아닌 이벤트: 원금을 잃을 수 있거나, 돈이 묶이거나, 큰 금액을 거래·입금해야 함
 RISKY = re.compile(r"손실 ?가능|손실은 내 돈|원금 ?비보장|원금 보장 아님|락업|묶임|순입금|현금화[^.]{0,8}안 ?(?:되|됨)")
 BIG = re.compile(r"(?<![\d.])(?:[1-9]\d{2,}|[1-9],\d{3}|[1-9]\d,\d{3})만 ?원|\d ?억 ?원|(?<![\d,.])(?:[5-9],\d{3}|\d{2,3},\d{3}|\d{1,3}(?:,\d{3}){2,}) ?(?:USDT|USDC|USD|달러)[^.→·]{0,8}(?:이상|초과|거래|부터)")
@@ -90,7 +91,7 @@ def mark(events: list) -> None:
         for k in ("pay", "pick", "only"):
             e.pop(k, None)
         checked = e.get("curated") or s.get("api") or s.get("note") in ("ok", "more")
-        near = bool(e.get("end")) and (e.get("start") or "") <= today.isoformat() <= e["end"] <= (today + dt.timedelta(days=FAR)).isoformat()
+        near = bool(e.get("end")) and not ended(e) and (e.get("start") or "") <= today.isoformat() <= e["end"] <= (today + dt.timedelta(days=FAR)).isoformat()
         why = strong(e) if checked and near and s.get("note") != "more" and not e.get("kr") and e["ex"] not in shut else ""
         s.pop("worth", None)
         if why or s.get("must"):

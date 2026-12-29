@@ -57,6 +57,16 @@ def is_news_event(title: str) -> bool:
     return is_event(title) and not NEWS_BAD.search(title)
 
 
+# 상장·보안 안내에 흔한 말이라 빼지만, 경품이 함께 적혀 있으면 이벤트다 ("원화 마켓 추가 기념 … 경품 받아가세요")
+SOFT = ("신규 거래지원", "원화 마켓 추가", "마켓 추가", "상장 안내", "보안", "new listing", "listing:", "lists ", "trading pairs", "now support", "will support")
+PRIZE_RE = re.compile(r"경품|받아가세요|드립니다|드려요|추첨|에어드|챌린지|랭킹|거래 미션|기념.{0,20}이벤트|trade to share|\bshare \$?\d|prize pool|giveaway|\bto win\b", re.I)
+# 거래소가 끝났다고 제목에 적은 것
+CLOSED_RE = re.compile(r"이벤트 ?종료|조기 ?종료|종료 및 결과|[\[(]종료[\])]|has (?:ended|concluded)|early termination|ended early", re.I)
+# 영어는 낱말 첫머리부터 맞춰 본다 (withdraw의 draw, learn의 earn, april의 apr에 걸리지 않게)
+EVENT_RE = re.compile("|".join((r"(?<![a-z])" if w[0].isascii() else "") + re.escape(w) for w in EVENT_WORDS))
+NOT_EVENT = re.compile(r"\bapril\b|\bshareholders?\b", re.I)
+
+
 def is_event(title: str) -> bool:
     t = " " + title.lower() + " "
     if REGION_RE.search(t):
@@ -67,9 +77,10 @@ def is_event(title: str) -> bool:
         return False
     if any(w in t for w in ALWAYS_WORDS):
         return True
-    if any(w in t for w in EXCLUDE_WORDS):
+    prize = bool(PRIZE_RE.search(title))
+    if any(w in t for w in EXCLUDE_WORDS if not (prize and w in SOFT)):
         return False
-    return any(w in t for w in EVENT_WORDS)
+    return bool(EVENT_RE.search(NOT_EVENT.sub(" ", t)))
 
 
 # 카테고리 (위에서부터 먼저 맞는 것). 이름은 화면 필터 칩에 그대로 쓰임

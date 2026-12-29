@@ -26,8 +26,8 @@ from ex_korea import src_bithumb, src_coinone, src_digitalx, src_gopax, src_upbi
 from ex_news import dedupe_news, src_news
 from page import brief_detail, detail_text, fill_fields
 from period import fill_period, given_period
-from words import base_title, classify, COIN_PROGRAM, DONE_WORDS, HARD_EXCLUDE, is_event, is_news_event, next_title, norm_title, OLD_CAT, REGION_RE, title_sim
-from wrapup import ai_enrich, analyze, apply_notes, check_curated, close_registration, gate_need, reader_run, stale, write_fetch_queue
+from words import base_title, classify, CLOSED_RE, COIN_PROGRAM, DONE_WORDS, HARD_EXCLUDE, is_event, is_news_event, next_title, norm_title, OLD_CAT, REGION_RE, title_sim
+from wrapup import ai_enrich, analyze, apply_notes, check_curated, close_registration, ended, gate_need, reader_run, stale, write_fetch_queue
 
 
 SOURCES = {
@@ -85,6 +85,12 @@ def _gather(sources, events, by_url, titles, skip, status):
                 Path(os.environ["DEBUG_DIR"]).mkdir(parents=True, exist_ok=True)
                 (Path(os.environ["DEBUG_DIR"]) / f"list-{name}.json").write_text(
                     json.dumps([{k: i.get(k) for k in ("title", "url", "posted", "end")} for i in items], ensure_ascii=False, indent=0), encoding="utf-8")
+            for i in items:  # 거래소가 제목에 '종료'라고 적은 이벤트는 공지된 기간이 남아 있어도 끝난 것 (선착순 소진·조기 종료)
+                old = by_url.get(i.get("url")) or by_url.get(url_key(i.get("url") or ""))
+                if old and not ended(old) and CLOSED_RE.search(i.get("title") or ""):
+                    old["closed"] = today
+                    if not old.get("end") or old["end"] > today:
+                        old["end"] = today
             for i in items:
                 if i.get("api_event") or i.get("api_detail"):
                     i["api_ok"] = True
@@ -93,7 +99,7 @@ def _gather(sources, events, by_url, titles, skip, status):
                 i.pop("api_event", False) and not REGION_RE.search(" " + i["title"].lower() + " ")
                 and not any(w in i["title"].lower() for w in DONE_WORDS)))]
             status["sources"][name] = {"ok": True, "seen": len(items), "events": len(got), "at": now_kst().isoformat(timespec="seconds"),
-                                       **({"out": [i["title"][:70] for i in items if i not in got][:12]} if name in ("digitalx", "upbit", "coinone") else {}),  # 이벤트가 아니라고 본 제목 (놓친 게 없는지 확인용)
+                                       **({"out": [i["title"][:70] for i in items if i not in got and not CLOSED_RE.search(i["title"])][:12]} if name in ("digitalx", "upbit", "coinone") else {}),  # 이벤트가 아니라고 본 제목 (놓친 게 없는지 확인용)
                                        "hist": ((prev_status.get("sources", {}).get(name) or {}).get("hist") or [])[-47:] + [len(items)]}
         except Exception as e:  # noqa: BLE001
             pv = prev_status.get("sources", {}).get(name) or {}
@@ -413,6 +419,9 @@ def collect(sources=SOURCES, fetch_detail=detail_text):
     _settle_curated(events)
     dedupe_news(events)
     events = _drop_old(events, skip)
+    for e in events:  # 본문을 다시 읽어 예전 기간이 돌아와도 '종료' 표시를 지킴
+        if e.get("closed") and (not e.get("end") or e["end"] > e["closed"]):
+            e["end"] = e["closed"]
     korea.mark(events)  # 한국에서 참여할 수 없는 이벤트 표시 — 아래 정리·대기열·알림·점검이 모두 이 표시를 본다
     apply_notes(events)
     close_registration(events)  # 정리본을 반영한 뒤에도 신청 마감이 우선

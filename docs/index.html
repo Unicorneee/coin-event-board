@@ -130,7 +130,7 @@ main{padding:12px 0 60px}
 
 <script>
 {
-const BUILD="ddb93577";  // 화면 버전 — 고친 뒤 python3 scripts/dev.py stamp
+const BUILD="e12b254b";  // 화면 버전 — 고친 뒤 python3 scripts/dev.py stamp
 const EX={upbit:["업비트","#093687","국내"],bithumb:["빗썸","#f37321","국내"],coinone:["코인원","#0062df","국내"],korbit:["디지털엑스","#f58220","국내"],gopax:["고팍스","#2a2a2a","국내"],binance:["바이낸스","#c99400","해외"],bybit:["바이빗","#1e2329","해외"],okx:["OKX","#000","해외"],bitget:["비트겟","#00a3b4","해외"],gate:["게이트","#2354e6","해외"]};
 const SRC={binance:"바이낸스",binance_new:"바이낸스 런치풀·런치패드·에어드롭",bybit:"바이빗 공지",bybit_launchpool:"바이빗 Launchpool API",bybit_splash:"바이빗 Token Splash API",bybit_puzzle:"바이빗 Puzzle Hunt API",bitget:"비트겟 공지 API",bitget_promo:"비트겟 진행 중 프로모션",gate:"게이트 (공식 API + 공식 텔레그램 채널)",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",digitalx:"디지털엑스(옛 코빗) 공식 API",gopax:"고팍스 공식 API",news:"국내 언론(업비트·빗썸·코인원·디지털엑스·고팍스)"};
 const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24","종료":"#666","신청 마감":"#666","강력추천":"#b8000f","확인 전":"#666","한국 제한":"#666"};
@@ -144,12 +144,12 @@ const today=()=>{const d=new Date(Date.now()+324e5);return new Date(d.getUTCFull
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
 // 종료 시각(KST)이 공지에 있으면 그 시각이 지나면 종료(-1)로 봄
 const endAt=e=>{const m=/~\s*(?:(20\d\d)-)?(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(e.period_kst||e.period||"");if(!m||!e.end)return null;const y=m[1]||e.end.slice(0,4);if(`${y}-${m[2]}-${m[3]}`!==e.end)return null;return new Date(`${y}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`)};
-const dleft=e=>{const d=pd(e.end);if(!d)return null;const t=endAt(e);if(t&&Date.now()>t.getTime())return -1;return Math.round((d-today())/864e5)};
+const dleft=e=>{if(e.closed)return -1;const d=pd(e.end);if(!d)return null;const t=endAt(e);if(t&&Date.now()>t.getTime())return -1;return Math.round((d-today())/864e5)};
 const ddTxt=(n,e)=>n==null?(e&&e.ongoing?"상시":"미확인"):n<0?"종료":n===0?"D-day":"D-"+n;
 // 신청 마감이 종료보다 빠르면 신청 마감까지 남은 날을 우선 표시
 const regLeft=e=>{const r=pd(e.reg_end),d=dleft(e);if(!r||(e.strategy||{}).verdict==="신청 마감")return null;const n=Math.round((r-today())/864e5);return n>=0&&(d==null||n<d)?n:null};
 const eff=e=>regLeft(e)??dleft(e);
-const effTxt=e=>{const r=regLeft(e);return r==null?ddTxt(dleft(e),e):"신청 "+(r===0?"오늘":"D-"+r)};
+const effTxt=e=>{const r=regLeft(e),t=endAt(e),h=t?(t-Date.now())/36e5:99;return r==null&&h>0&&h<24&&!e.closed?(h<1?"1시간 안":Math.floor(h)+"시간"):r==null?ddTxt(dleft(e),e):"신청 "+(r===0?"오늘":"D-"+r)};
 const noted=st=>st.note==="ok"||st.note==="more";
 // 원문 확인이 끝났는지 / 화면에 보일 판정 / 기본 목록에 넣을지 (kr = 한국에서 참여할 수 없는 이유, 수집기의 korea.py가 붙임)
 const tidy=e=>{const st=e.strategy||{};return !!(e.curated||noted(st)||st.api||/종료|마감/.test(st.verdict||""))};

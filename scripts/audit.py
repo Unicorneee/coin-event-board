@@ -8,6 +8,7 @@ import datetime as dt
 import re
 
 import korea
+from wrapup import ended
 
 
 def _hours_ago(now: str, h: int) -> str:
@@ -16,7 +17,7 @@ def _hours_ago(now: str, h: int) -> str:
 
 def run(events: list, status: dict, queue: dict, now: str) -> dict:
     today = now[:10]
-    live = [e for e in events if not (e.get("end") and e["end"] < today)]
+    live = [e for e in events if not (e.get("end") and e["end"] < today) and not ended(e)]
     hidden = sum(bool(e.get("kr")) for e in live)  # 한국에서 참여할 수 없어 숨긴 이벤트는 점검하지 않는다
     live = [e for e in live if not e.get("kr")]
     auto = [e for e in live if not e.get("curated")]
