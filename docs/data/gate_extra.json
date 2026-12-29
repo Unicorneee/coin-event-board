@@ -1,5 +1,5 @@
 {
- "last": 25234,
+ "last": 25235,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -439,10 +439,16 @@
    "at": "2026-12-29T04:15:16",
    "text": "💎 Gate Social Growth Points Round 28｜Only 3 Days Left\n🎁 Amazing Prizes are Waiting for You!\n🔈 Win JBL Bluetooth Speakers, Li-Ning Cooling Towels, 5,000 $USDT Position Vouchers and More!\n🔥 1 Lucky Draw for Every 300 Growth Points\n🎯 Up to 10 Draws Daily, with a 100% Win Rate\n💝 No Trading Required\n‼️ How to Earn Growth Points:\n🟢 Square Engagement: Up to 600 Points/Day\n🟢 Live Engagement: Up to 300 Points/Day\n🟢 Chat Engagement: Up to 90 Points/Day\n🟢 Exclusive Creator Tasks: Up to 300 Points/Task\n🍀 Draw Now & Try Your Luck 👉 https://www.gate.com/activities/pointprize?now_period=28",
    "art": []
+  },
+  {
+   "id": 25235,
+   "at": "2026-12-29T04:48:04",
+   "text": "💡 As 2026 draws to a close, we extend our heartfelt gratitude to our global team, industry partners, users, and community for being part of a remarkable year of innovation, growth, and new milestones.\n🤝 Gate's partnership with Oracle Red Bull Racing has showcased the power of cross-industry collaboration, driven by a shared passion for excellence and the ambition to push boundaries. With over 64 million users worldwide and an expanding ecosystem spanning digital and traditional assets, every milestone we have reached reflects what we can achieve together.\n✉️ Your trust, support, and feedback continue to inspire us to improve our offerings and create a better financial experience for users worldwide.\n🤩 As we look ahead to 2027, we are excited to embrace new opportunities, reach new milestones, and create even greater value together.\n💙 Thank You for Making 2026 a Year to Remember!",
+   "art": []
   }
  ],
- "at": "2026-12-29T13:27:44+09:00",
- "news_at": "2026-12-29T12:57:10+09:00",
+ "at": "2026-12-29T13:58:00+09:00",
+ "news_at": "2026-12-29T13:58:02+09:00",
  "zwait": [
   {
    "id": "zh8619",
@@ -453,5 +459,5 @@
    "ch": 1
   }
  ],
- "zlast": 8632
+ "zlast": 8633
 }
