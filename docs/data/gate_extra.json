@@ -1,5 +1,5 @@
 {
- "last": 25235,
+ "last": 25236,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -69,7 +69,8 @@
   "103524": "CFD 好友助攻计划二期：邀友交易，XAUT 等好礼 100% 有奖 — 活动期间，邀请好友注册并完成指定 CFD 交易任务，即可获得抽奖机会，多重好礼 100% 有奖。好友继续提升交易量，邀请人还可解锁阶梯奖励，最高再领...",
   "103525": "Gate ETF 跨年回归礼：老友专享三重好礼，回归交易最高领 160 USDT — Gate ETF 跨年回归礼限时开启。符合条件的老用户报名后，累计 ETF 交易量满 100 USDT 即可领取 10 USDT，每满 3,000 USDT 可再领 5 USDT，最多领取 10 次。累计交...",
   "103527": "闪兑幸运抽：100% 中奖狂欢，最高赢 0.01 BTC — 闪兑幸运抽限时开启，闪兑即有机会赢好礼，完成指定闪兑任务即可逐步解锁盲盒抽奖机会，有机会获得 BTC 代币或双币理财体验金。最低仅需 1 USDT 即...",
-  "103532": "共同赚币第 20 期：跨年好运开场，邀友共享 100,000 USDT 现金奖池 — 跨年好运开场，现金红包与好友共享。邀请好友加入 Gate 并完成指定任务，双方均可领取现金红包，单次最高开出 50 USDT。每邀一位达标好友，即可多开..."
+  "103532": "共同赚币第 20 期：跨年好运开场，邀友共享 100,000 USDT 现金奖池 — 跨年好运开场，现金红包与好友共享。邀请好友加入 Gate 并完成指定任务，双方均可领取现金红包，单次最高开出 50 USDT。每邀一位达标好友，即可多开...",
+  "103534": "Gate 事件市场 × 事件合约加密跨年交易挑战赛，瓜分 40,000 USDT — 每成功邀请一位好友完成指定交易任务可获 10 USDT，单人最高 50 USDT；符合条件的老用户回归并完成交易打卡，可获 50 USDT；新老用户还可参与加密交易..."
  },
  "posts": {
   "103231": [
@@ -445,9 +446,15 @@
    "at": "2026-12-29T04:48:04",
    "text": "💡 As 2026 draws to a close, we extend our heartfelt gratitude to our global team, industry partners, users, and community for being part of a remarkable year of innovation, growth, and new milestones.\n🤝 Gate's partnership with Oracle Red Bull Racing has showcased the power of cross-industry collaboration, driven by a shared passion for excellence and the ambition to push boundaries. With over 64 million users worldwide and an expanding ecosystem spanning digital and traditional assets, every milestone we have reached reflects what we can achieve together.\n✉️ Your trust, support, and feedback continue to inspire us to improve our offerings and create a better financial experience for users worldwide.\n🤩 As we look ahead to 2027, we are excited to embrace new opportunities, reach new milestones, and create even greater value together.\n💙 Thank You for Making 2026 a Year to Remember!",
    "art": []
+  },
+  {
+   "id": 25236,
+   "at": "2026-12-29T06:00:57",
+   "text": "🎁 Team Up for New Year Gift Coins and Earn Together\n💎 Share Your Exclusive Referral Link. When Your Friends Register and Complete the Designated Tasks, You can Both Claim Gift Coins\n👉 Join Now: https://www.gate.com/referral/earn-together?gt_nav_bar=0\n💰 100,000 $USDT Cash Prize Pool\n🧧 Win Up to 50 $USDT Per Gift Coin\n📈 Each Qualifying Friend Unlocks Another Gift Coin, with No Reward Cap",
+   "art": []
   }
  ],
- "at": "2026-12-29T14:58:34+09:00",
+ "at": "2026-12-29T15:28:53+09:00",
  "news_at": "2026-12-29T14:58:36+09:00",
  "zwait": [
   {
@@ -459,5 +466,5 @@
    "ch": 1
   }
  ],
- "zlast": 8633
+ "zlast": 8635
 }
