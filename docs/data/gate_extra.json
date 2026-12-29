@@ -1,5 +1,5 @@
 {
- "last": 25241,
+ "last": 25242,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -74,7 +74,8 @@
   "103535": "Gate Web3 TradFi 开年盛典：交易热门科技股，最高享 30% 手续费返现 — Gate Web3 全球科技股热浪活动正式开启，聚焦全球热门科技资产，解锁链上科技股交易专属福利。 活动期间，用户参与 Gate Perp DEX 指定科技股永续合约交...",
   "103538": "CFD 交易领黄金空投：跨年攒 XAUT，开年再领 2,027 USDx — 年末攒黄金，开年迎 2027。 报名交易 CFD，逐档解锁最高 0.18 XAUT，奖励自动到账。完成跨年接力，再领 2,027 USDx 等值奖励。",
   "103537": "Gate ETF 网格交易挑战赛：运行网格赢好礼，交易冲榜瓜分 10,000 USDT — Gate ETF 网格交易挑战赛限时开启，体验智能网格交易，灵活布局多空行情。活动期间，使用现货网格机器人交易 Gate ETF，新人最高领 20 USDT 体验金，网...",
-  "103540": "股票新客开局挑战赛：划转、首购、交易，抽热门股票 — 股票新客开局挑战开启。活动期间，从未完成过 Gate 股票交易的用户完成身份认证并报名后，向股票账户划转资金、完成首次股票买入及累计交易任务..."
+  "103540": "股票新客开局挑战赛：划转、首购、交易，抽热门股票 — 股票新客开局挑战开启。活动期间，从未完成过 Gate 股票交易的用户完成身份认证并报名后，向股票账户划转资金、完成首次股票买入及累计交易任务...",
+  "103496": "Gate 上线 COIN/USDT 股票代币统一市场及整合 COING/USDT、COINON/USDT、COINX/USDT 流动... — 为提升股票代币现货市场的流动性与交易体验，Gate 将上线股票代币统一市场 COIN/USDT，并与 COING/USDT、COINON/USDT、COINX/USDT 共享流动性。"
  },
  "posts": {
   "103231": [
@@ -319,6 +320,13 @@
     "at": "2026-12-28T14:11:45",
     "text": "🎁 Convert Lucky Draw Live: 100% Win, Up to 0.01 BTC\n🎯 Unlock Box: Convert 500 USDT cumulative, up to 6 draws. \n🏆 Box Rewards: Guaranteed BTC or Dual Investment Trial Funds.\nDaily pool updates regularly, limited spots, first come first served.\n👉 Join Now: https://gate.onelink.me/7pdk/abc25040ee4b2a66"
    }
+  ],
+  "103534": [
+   {
+    "id": 25242,
+    "at": "2026-12-29T10:34:58",
+    "text": "🎉 Gate Prediction Markets × Event Contracts Crypto New Year Trading Challenge is Live!\n40,000 USDT in total rewards, with three exciting ways to earn!\n🎁 Refer Friends: Earn 10 USDT per qualifying referral, up to 50 USDT\n🔥 Returning Users: Complete 5 days of trading check-ins to earn 50 USDT\n🏆 Trading Leaderboard: New and existing users compete for a share of 25,000 USDT\n⏰ Campaign Period: Dec 29, 2026, 08:00 – Jan 12, 2027, 08:00 (UTC)\n👉 Join Now: https://www.gate.com/campaigns/7579"
+   }
   ]
  },
  "news": {
@@ -484,8 +492,8 @@
    ]
   }
  ],
- "at": "2026-12-29T19:31:33+09:00",
- "news_at": "2026-12-29T19:01:14+09:00",
+ "at": "2026-12-29T20:02:04+09:00",
+ "news_at": "2026-12-29T20:02:06+09:00",
  "zwait": [
   {
    "id": "zh8619",
