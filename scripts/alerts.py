@@ -8,7 +8,7 @@ import sys
 
 import requests
 
-from base import http_get, load_json, now_kst, ROOT, save_json, STATE_FILE
+from base import http_get, load_json, now_kst, QUEUE_FILE, ROOT, save_json, STATE_FILE, STATUS_FILE
 
 
 LOGO_DOMAINS = {"upbit": "upbit.com", "bithumb": "bithumb.com", "coinone": "coinone.co.kr", "korbit": "digitalx.miraeasset.com",
@@ -69,6 +69,26 @@ def alert_ready(e: dict) -> bool:
     return old or bool(e.get("end") and e["end"] <= (now_kst() + dt.timedelta(days=1)).strftime("%Y-%m-%d"))
 
 
+TIDY_AT = (20, 46)     # 공지 정리 예약 시각 (Claude 예약 작업의 시각을 바꾸면 함께 바꾼다)
+TIDY_WAIT = 44         # 이만큼(분) 기다려도 정리 기록이 없으면 빠진 것으로 본다
+
+
+def tidy_missed(events: list, queue: dict, reader: dict, now: dt.datetime) -> tuple[str, str]:
+    """공지 정리가 빠졌으면 (예정일, 알림 글), 아니면 ("", ""). 그 시각에 정리할 공지가 없었으면 기록이 없는 것이 정상이다."""
+    due = now.replace(hour=TIDY_AT[0], minute=TIDY_AT[1], second=0, microsecond=0)
+    if now < due + dt.timedelta(minutes=TIDY_WAIT):
+        due -= dt.timedelta(days=1)
+    mark, ids = due.isoformat(timespec="seconds"), {i["id"] for i in queue.get("notes", [])}
+    left = [e for e in events if e["id"] in ids and (e.get("wait_from") or e.get("addedAt") or mark) < mark]
+    if not left or (reader.get("at") or "") >= mark:
+        return "", ""
+    left.sort(key=lambda e: e.get("end") or "9999")
+    rows = [f"- [{EX_KO.get(e['ex'], e['ex'])}] {(e.get('title_ko') or e['title'])[:60]}" + (f" · ~{e['end'][5:]}" if e.get("end") else "") for e in left[:5]]
+    more = f"\n외 {len(left) - 5}건" if len(left) > 5 else ""
+    return due.strftime("%Y-%m-%d"), (f"⚠ 공지 정리 누락 — {due:%m/%d %H:%M} 실행 기록이 없음\n정리 못 한 공지 {len(left)}건 (마감 빠른 순)\n" + "\n".join(rows) + more
+                                      + "\n\n사용량 한도에 걸렸을 때 주로 생깁니다. 그대로 두면 다음 20:46 실행이 이어서 처리합니다. 급하면 Claude 예약 작업 '이벤트 보드 새 공지 정리'를 직접 실행하세요.")
+
+
 def notify(events, fresh, post=requests.post, site_url=None):
     if not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
         return []  # 알림 설정이 없는 실행기는 알림 기록을 건드리지 않음 (다른 실행기가 보낼 수 있게)
@@ -117,6 +137,12 @@ def notify(events, fresh, post=requests.post, site_url=None):
                 state["d1"] = (state["d1"] + [e["id"] for e in due])[-500:]
         if sent:
             state["d1_day"] = now.strftime("%Y-%m-%d")
+    if not first_run:  # 공지 정리(Claude 예약 작업)가 빠졌으면 그날 한 번 알림
+        day, text = tidy_missed(events, load_json(QUEUE_FILE, {}), (load_json(STATUS_FILE, {}) or {}).get("reader") or {}, now)
+        if day and state.get("tidy") != day:
+            msgs.append(text)
+            if send(text):
+                state["tidy"] = day
     here = {e["id"] for e in events}
     state["new"] = sorted(sent_new, key=lambda i: (i in here, i))[-2000:]  # 넘치면 목록에서 이미 사라진 것부터 버림
     save_json(STATE_FILE, state)
