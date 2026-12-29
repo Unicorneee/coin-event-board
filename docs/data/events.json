@@ -2230,7 +2230,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 17:30"
+   "at": "2026-12-29 18:00"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2302,7 +2302,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 17:30"
+   "at": "2026-12-29 18:00"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4058,7 +4058,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 17:30"
+   "at": "2026-12-29 18:00"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4776,7 +4776,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 19,576명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 19,613명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4819,7 +4819,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 17:30"
+   "at": "2026-12-29 18:00"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7284,7 +7284,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 6,925명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 6,965명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7345,7 +7345,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 17:30"
+   "at": "2026-12-29 18:00"
   },
   "seen": "2026-12-29"
  },
@@ -10144,6 +10144,94 @@
   "how": "Join Now 등록·본인확인 → 거래량·수익·보유 순위 경쟁"
  },
  {
+  "summary": "Binance Futures is launching a new promotion for all eligible returning, new, and active Binance Futures users !",
+  "reward": "총 200 BNB",
+  "eligibility": "",
+  "how": "Step 1 : Visit the Activity page . Step 2 : Complete eligible tasks during the Activity Period to receive a corresponding number of Activity Attempts.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-29 08:00 (UTC) to 2027-01-11 23:59 (UTC)"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Step 1 : Visit the Activity page .",
+     "Step 2 : Complete eligible tasks during the Activity Period to receive a corresponding number of Activity Attempts.",
+     "Each Activity Attempt gives you a chance to win a reward.",
+     "Please note that only tasks you are eligible for will be visible."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "All tasks are only available to users who are eligible for Binance Futures trading and may not be available or may be restricted in certain jurisdictions or reg…",
+     "Binance reserves the right, at any time and in its sole and absolute discretion, to restrict, suspend, or withdraw the availability of any promotion in any juri…",
+     "Activity Period: 2026-12-29 08:00 to 2027-01-11 23:59 (UTC) Users are responsible for informing themselves about and observing any restrictions and/or requireme…",
+     "Binance reserves the right to change, modify or impose additional restrictions with respect to the access to and use of the Binance Futures trading services fro…"
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All rewards except for the BNB Token Pool will be distributed to the user’s Spot Account within 72 hours of completing the attempt.",
+     "BNB Token Pool Reward Distribution: The 20 BNB Token Pool rewards will be distributed as token vouchers by 2027-01-25 23:59 (UTC).",
+     "Users may log in and redeem their voucher rewards via Account > Rewards Hub .",
+     "All voucher rewards will expire within 30 days after distribution."
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
+  "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
+  "posted": "2026-12-29",
+  "start": "2026-12-29",
+  "end": "2027-01-12",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-0b2c4c60c1",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-29T18:00:40+09:00",
+  "seen": "2026-12-29",
+  "period_kst": "2026-12-29 17:00 ~ 2027-01-12 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "8d4828057a",
+  "ntext": "This is a general announcement. Products and services referred to here may not be available in your region. Binance Futures is launching a new promotion for all eligible* returning, new, and active Binance Futures users ! Eligible users who complete the Futures tasks mentioned below will have a chance to share a total prize pool of 200 BNB Rewards. Activity Period: 2026-12-29 08:00 (UTC) to 2027-01-11 23:59 (UTC) How to Get Started Step 1 : Visit the Activity page . Step 2 : Complete eligible tasks during the Activity Period to receive a corresponding number of Activity Attempts. Each Activity Attempt gives you a chance to win a reward. Please note that only tasks you are eligible for will be visible. Visit the Activity page to view your available tasks. Step 3 : To make an Activity Attempt, click “GO” on the landing page. The cursor will rotate and settle on a square that represents the outcome of the attempt and the corresponding reward. Possible Rewards from Each Activity Attempt 0.0006 BNB 0.0012 BNB 0.006 BNB 0.012 BNB 0.024 BNB 0.12 BNB 0.24 BNB BNB Token Pool - Collect more Activity Attempt(s) to unlock your proportional share of 20 BNB in token vouchers Notes: All rewards will be distributed within 72 hours of completing an Activity Attempt except for the BNB Token Pool Reward, which will be distributed by 2027-01-25 23:59 (UTC) . For the BNB Token Pool Reward category, users can receive a maximum of 0.06 BNB each. Rewards are limited and issued on a first-come, first-served basis; once the total quota of 200 BNB Rewards is reached, no further rewards will be granted for that category. Each reward has a daily limit. Once reached, no more rewards of that category will be issued that day. The limit is refreshed each day and users can return the next day to claim rewards again. The probability of winning a particular possible reward varies, with higher rewards having a lower win probability and smaller rewards having a higher win probability. “ Eligible Users ” means users who are eligible for Binance Futures trading and meet the applicable eligibility requirements set out in the Terms and Conditions, excluding sub-accounts and market makers. Binance Futures Tasks Eligible users who complete any or all of the tasks below will receive the number of Activity Attempts corresponding to that task as set out in the table below. Each Activity Attempt gives eligible users the chance to win a share of a total of 200 BNB rewards on a first-come, first-served basis. Eligibility Task Number of Activity Attempts (spins) Returning Futures Traders : Users whose last Futures trading dates are between 2026-08-23 00:00 (UTC) and 2026-11-22 23:59 (UTC), inclusive. Trade a minimum cumulative amount of 120 USDT equivalent on USDⓈ-M Contracts. 3 Activity Attempts New Futures Traders : Users who have not traded on Binance Futures prior to joining this campaign. Trade a minimum cumulative amount of 100 USDT equivalent on USDⓈ-M Contracts. 3 Activity Attempts Trade  …(뒤쪽 조건) Sub-accounts and market makers are not eligible to participate in the Activity. / Sub-accounts and market makers are not eligible to participate in the Activity.",
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "[첫 이용자 전용] 최소 과제 100 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 100 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 100 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해당 상품을 이미 써 봤다면 대상 아님",
+    "선착순 소진",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 100 USDT",
+    "해당 상품을 처음 쓰는 사람만 (기존 회원도 안 써 봤으면 가능)",
+    "선착순 — 늦으면 보상 소진"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-29 18:00",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-29T18:00:41+09:00"
+ },
+ {
   "summary": "2026-11-30 16:00 Bitget Stock PoolX is open for a limited time! During the promotion, eligible new users who stake the designated stock rToken have a chance to share a total of 100 rSPCX in rewards!",
   "reward": "share a 100 rSPCX",
   "eligibility": "This PoolX promotion features an rSPCX pool for new users, open only to new users who register on Bitget on or after December 15, 2026 at 00:00 (UTC+8).",
@@ -10285,7 +10373,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-29 17:30"
+   "at": "2026-12-29 18:00"
   },
   "api_ok": true,
   "api_strategy": {
@@ -13692,6 +13780,98 @@
    "rule": true,
    "v": 21,
    "at": "2026-12-29 15:59"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "Wrap up the year with gold and ring in 2027. Sign up and trade CFDs to earn up to 0.18 XAUT across all tiers.",
+  "reward": "up to 0.18 XAUT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "New Year Gold Airdrop: Trade CFDs to Earn XAUT and a 2,027 USDx Voucher",
+  "url": "https://www.gate.com/announcements/article/103538",
+  "posted": "2026-12-29",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-af89164fcf",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-29T18:00:41+09:00",
+  "seen": "2026-12-29",
+  "brief": "Wrap up the year with gold and ring in 2027. Sign up and trade CFDs to earn up to 0.18 XAUT across all tiers. Rewards are credited automatically. Complete the New Year Relay to earn a 2,027 USDx CFD P...",
+  "excerpt": true,
+  "nkey_prev": [],
+  "bkey": "85402b7e5c",
+  "nkey": "8aaefbb5f2",
+  "ntext": "Wrap up the year with gold and ring in 2027. Sign up and trade CFDs to earn up to 0.18 XAUT across all tiers. Rewards are credited automatically. Complete the New Year Relay to earn a 2,027 USDx CFD P...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-29 18:00"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "The Gate ETF Grid Trading Challenge is live for a limited time. Trade long and short ETFs with a Spot Grid Bot.",
+  "reward": "최대 20 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate ETF Grid Trading Challenge: Earn Grid Bot Rewards and Compete for 10,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103537",
+  "posted": "2026-12-29",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-5ad68bd8ea",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-29T18:00:41+09:00",
+  "seen": "2026-12-29",
+  "brief": "The Gate ETF Grid Trading Challenge is live for a limited time. Trade long and short ETFs with a Spot Grid Bot. New users can earn up to 20 USDT in trial funds. Meet investment and runtime targets to...",
+  "excerpt": true,
+  "nkey_prev": [],
+  "bkey": "0ba4990034",
+  "nkey": "7c4e070f04",
+  "ntext": "The Gate ETF Grid Trading Challenge is live for a limited time. Trade long and short ETFs with a Spot Grid Bot. New users can earn up to 20 USDT in trial funds. Meet investment and runtime targets to...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-29 18:00"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
