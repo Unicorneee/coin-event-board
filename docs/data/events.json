@@ -2160,7 +2160,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 12:43"
+   "at": "2026-12-30 13:13"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2232,7 +2232,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 12:43"
+   "at": "2026-12-30 13:13"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3988,7 +3988,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 12:43"
+   "at": "2026-12-30 13:13"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4705,7 +4705,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,459명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,470명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4748,7 +4748,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 12:43"
+   "at": "2026-12-30 13:13"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7213,7 +7213,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,154명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,182명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7274,7 +7274,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 12:43"
+   "at": "2026-12-30 13:13"
   },
   "seen": "2026-12-30"
  },
@@ -9103,10 +9103,10 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2026-12-30 12:43",
+   "at": "2026-12-30 13:13",
    "note": "wait"
   },
-  "tries": 2,
+  "tries": 3,
   "wait_from": "2026-12-30T12:13:13+09:00"
  },
  {
@@ -10497,9 +10497,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 4.94% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.87% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 889.63% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 4.96% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.89% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 875.13% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10529,49 +10529,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.94%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.87%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.96%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.89%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 889.63%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 875.13%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.94% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.87% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 889.63% · 거래량 조건 없음"
+    "ETH 풀 연 4.96% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.89% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 875.13% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 12:43"
+   "at": "2026-12-30 13:13"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.94%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.87%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.96%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.89%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 889.63%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 875.13%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.94% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.87% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 889.63% · 거래량 조건 없음"
+    "ETH 풀 연 4.96% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.89% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 875.13% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-30",
@@ -14247,5 +14247,88 @@
    "at": "2026-12-30 12:43"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more USDGO HodlerYield holding rewards promotion extended through January 31 and APR adjustment Latest news New…",
+  "reward": "",
+  "eligibility": "",
+  "how": "No registration is required. Hold USDGO in any of the supported accounts below to earn rewards automatically.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "VIP campaigns KCGI Delisting information Security Institutional Services API trading Fiat Maintenance or system updates USDGO HodlerYield holding rewards promot…",
+     "Simply hold USDGO in your Bitget account to earn rewards automatically."
+    ]
+   },
+   {
+    "h": "기간",
+    "items": [
+     "Holdings calculation starts: January 1, 2027, 00:00 (UTC+8) Holdings calculation ends: January 31, 2027, 23:59 (UTC+8) USDGO HodlerYield holding reward structur…",
+     "Refer to the product page for the latest rates.",
+     "Notes"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "No registration is required.",
+     "Hold USDGO in any of the supported accounts below to earn rewards automatically.",
+     "Supported account types: Classic account mode: spot, margin, and futures accounts UTA account mode: funding account, unified trading account, and Crypto Loans a…",
+     "If your balance drops at any hourly snapshot, the whole day's rewards are based on that lower balance."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Minimum holding requirement: Your account must hold USDGO worth at least 1 USDT.",
+     "Maximum eligible holdings: 20,000,000 USDGO.",
+     "If the promotion pool is fully distributed ahead of schedule, the promotion will end automatically.",
+     "Users must complete identity verification to participate in the promotion."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "USDGO HodlerYield holding rewards promotion extended through January 31 and APR adjustment",
+  "url": "https://www.bitget.com/support/articles/12560603904621",
+  "posted": "2026-12-30",
+  "src": "공식 공지",
+  "api_event": true,
+  "posted_approx": true,
+  "api_ok": true,
+  "id": "bitget-c3ecbf49bf",
+  "cat": "에어드롭·보유",
+  "addedAt": "2026-12-30T13:13:47+09:00",
+  "seen": "2026-12-30",
+  "excerpt": true,
+  "nkey": "f51ac468a4",
+  "ntext": "USDGO HodlerYield holding rewards promotion extended through January 31 and APR adjustment | Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more USDGO HodlerYield holding rewards promotion extended through January 31 and APR adjustment Latest news New listings Product updates Competitions and promotions Ongoing competitions and promotions Previous competitions and promotions Reward distribution VIP campaigns KCGI Delisting information Security Institutional Services API trading Fiat Maintenance or system updates USDGO HodlerYield holding rewards promotion extended through January 31 and APR adjustment 2026-12-30 04:00 To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users and adjust the promotion APRs for each VIP tier. Simply hold USDGO in your Bitget account to earn rewards automatically. Promotion period: Holdings calculation starts: January 1, 2027, 00:00 (UTC+8) Holdings calculation ends: January 31, 2027, 23:59 (UTC+8) USDGO HodlerYield holding reward structure and APR: Asset VIP tier APR Maximum eligible holdings (per user) Promotion link USDGO 0 3.3% 20,000,000 USDGO >>> View details 1–2 3.75% 3–7 4.0% *Promotion APRs will be adjusted in real time based on market conditions. Refer to the product page for the latest rates. Notes: How to participate: No registration is required. Hold USDGO in any of the supported accounts below to earn rewards automatically. Supported account types: Classic account mode: spot, margin, and futures accounts UTA account mode: funding account, unified trading account, and Crypto Loans account Snapshot and reward distribution rules: We take hourly snapshots to record the lowest token balance in your account each day (UTC+8) and calculate your rewards based on it. If your balance drops at any hourly snapshot, the whole day's rewards are based on that lower balance. USDGO transferred in during the day starts earning full rewards from the next day. Since November 5, 2026, 00:00 (UTC+8), the maximum interest-bearing leverage multiplier for effective USDGO holdings in UTA trading accounts has been 3x. The calculation logic is as follows: Effective USDGO holdings in UTA trading account = MIN(3 × UTA trading account equity ÷ USDGO/USD index price, USDGO quantity held in UTA trading account). Daily rewards will be distributed to your spot account or funding account after 10:00 AM (UTC+8) the next day. Estimates are for reference only. The actual amount distributed is final. Eligible assets held in main accounts, regular sub-accounts, and virtual sub-accounts can earn rewards. Rewards will be distributed to the spot or funding account of whichever main or sub-account holds the assets. Terms and conditions: Minimum holding requirement: Your account must hold USDGO worth at least 1 USDT. Maximum eligible holdings: 20,000,000 USDGO. If the promotion pool is fully distributed ahead of schedule, th",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신청 없이 평소 거래만 해도 자동 참여 — 이벤트 때문에 거래를 늘릴 필요는 없음",
+   "steps": [
+    "대상 기능·종목으로 평소 거래",
+    "보상 지급일 확인"
+   ],
+   "capital": "추가 비용 없음 (평소 거래 기준)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "자동 참여형: 별도 신청 불필요"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 13:13",
+   "note": "wait"
+  },
+  "tries": 1,
+  "start": "",
+  "end": "",
+  "period": "",
+  "wait_from": "2026-12-30T13:13:51+09:00"
  }
 ]
