@@ -75,7 +75,8 @@
   "103538": "CFD 交易领黄金空投：跨年攒 XAUT，开年再领 2,027 USDx — 年末攒黄金，开年迎 2027。 报名交易 CFD，逐档解锁最高 0.18 XAUT，奖励自动到账。完成跨年接力，再领 2,027 USDx 等值奖励。",
   "103537": "Gate ETF 网格交易挑战赛：运行网格赢好礼，交易冲榜瓜分 10,000 USDT — Gate ETF 网格交易挑战赛限时开启，体验智能网格交易，灵活布局多空行情。活动期间，使用现货网格机器人交易 Gate ETF，新人最高领 20 USDT 体验金，网...",
   "103540": "股票新客开局挑战赛：划转、首购、交易，抽热门股票 — 股票新客开局挑战开启。活动期间，从未完成过 Gate 股票交易的用户完成身份认证并报名后，向股票账户划转资金、完成首次股票买入及累计交易任务...",
-  "103496": "Gate 上线 COIN/USDT 股票代币统一市场及整合 COING/USDT、COINON/USDT、COINX/USDT 流动... — 为提升股票代币现货市场的流动性与交易体验，Gate 将上线股票代币统一市场 COIN/USDT，并与 COING/USDT、COINON/USDT、COINX/USDT 共享流动性。"
+  "103496": "Gate 上线 COIN/USDT 股票代币统一市场及整合 COING/USDT、COINON/USDT、COINX/USDT 流动... — 为提升股票代币现货市场的流动性与交易体验，Gate 将上线股票代币统一市场 COIN/USDT，并与 COING/USDT、COINON/USDT、COINX/USDT 共享流动性。",
+  "103549": "打金狗惊喜刮刮乐第五期：开年刮好运，最高赢 100 USDT — 打金狗惊喜刮刮乐第五期开启。活动期间，完成报名并交易打金狗专区 BSC 链代币，达到对应交易量要求，即可解锁刮卡机会，参与瓜分 20,000 USDT 空投..."
  },
  "posts": {
   "103231": [
@@ -408,12 +409,6 @@
  },
  "wait": [
   {
-   "id": 25216,
-   "at": "2026-12-28T03:15:08",
-   "text": "🎆 Welcome 2027 with Gate | Trade & Win GT Rewards\n🥳 Welcome the New Year with Gate!\n🔥 A New Year Means New Goals, Fresh Opportunities and A New Trading Journey! Celebrate the New Year with the Gate Community. Trade Spot and/or Futures, Share Your Trading Results and Tell Us Your New Year Wishes for a Chance to Win $GT Rewards!\n🎁 Rewards: 10 Selected Participants × $5 $GT Each\n⏰ Event Period: December 28, 2026 – January 7, 2027 (UTC)\n🚀 How to Participate:\n1️⃣ Trade on Gate\n— Accumulate a Combined Trading Volume of at Least $5,000 on Spot and/or Futures During the Event Period.\n2️⃣ Complete the Registration Form\n— Submit Your Gate UID and Required Information Through the Official Registration Form to Enter the Reward Draw.\n👉 Registration Form: https://www.gate.com/questionnaire/10096\n3️⃣ Share Your Trading Results & New Year Wishes\n— Take a Screenshot of Your Spot and/or Futures Trading Activity.\n— Share Your Trading Screenshot in the Gate English Community.\n— Add the Hashtag “#Gate2027NewYear”;\n— Tell Us Your New Year Wishes, Trading Goals, or What You Hope to Achieve in the Crypto Market in 2027!\n🎉 Example:\n\"My New Year's goal is to improve my trading skills, explore more crypto opportunities, and make 2027 a year of growth! 🚀\"\n💡 Event Notes:\n- Only trading volume generated during the event period will count toward the $5,000 requirement.\n- Spot and Futures trading volumes can be combined to meet the required trading volume.\n- Participants must complete the registration form ",
-   "art": []
-  },
-  {
    "id": 25217,
    "at": "2026-12-28T04:10:03",
    "text": "🏆 Gate CFD Double Gold Gifts\n💎 $XAUT Airdrops and 500,000 USDT Prize Pool Now Live\nEvent 1: Trade CFD for Gold Airdrop\n📈 Boost Gift: Hit trade goal for max 0.121 $XAUT, auto credited.\n✅ Daily Streak: Stack check ins for up to 3,000 #USDx more.\nEvent Period: December 22, 2026, 09:00 to December 29, 2026, 09:00 (UTC)\n👉 Join Now: https://gate.onelink.me/7pdk/2c6565c20db7af6b\nEvent 2: CFD Global Assets Golden Season\n⚔️ Weekly Race: Gold and Silver CFD Challenge live, share 5,000 $USDT pool weekly, dual leaderboard rewards combine.\n🏆 Grand Board: Trading volume unlocks up to 500,000 $USDT prize pool.\n🎫 Exclusive Gift: Dedicated rewards for CFD new users, VIP 5, sharing, and trading.\nEvent Period: December 9, 2026, 08:00 to January 6, 2027, 08:00 (UTC)\n👉 Join Now: https://gate.onelink.me/Hls0/3z7n66lu",
@@ -502,7 +497,7 @@
    "art": []
   }
  ],
- "at": "2026-12-30T12:13:09+09:00",
+ "at": "2026-12-30T12:43:27+09:00",
  "news_at": "2026-12-30T12:13:10+09:00",
  "zwait": [
   {
@@ -514,5 +509,5 @@
    "ch": 1
   }
  ],
- "zlast": 8651
+ "zlast": 8652
 }
