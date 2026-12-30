@@ -2160,7 +2160,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:46"
+   "at": "2026-12-30 17:16"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2232,7 +2232,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:46"
+   "at": "2026-12-30 17:16"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3988,7 +3988,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:46"
+   "at": "2026-12-30 17:16"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4705,7 +4705,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,543명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,553명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4748,7 +4748,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:46"
+   "at": "2026-12-30 17:16"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7213,7 +7213,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,481명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,530명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7274,7 +7274,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:46"
+   "at": "2026-12-30 17:16"
   },
   "seen": "2026-12-30"
  },
@@ -9110,6 +9110,98 @@
   "wait_from": "2026-12-30T12:13:13+09:00"
  },
  {
+  "summary": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 1,000,000 GENIUS (Genius Terminal) in token vouchers !",
+  "reward": "총 1,000,000 GENIUS",
+  "eligibility": "All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Broker…",
+  "how": "Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-30 10:00 (UTC) to 2027-01-06 10:00 (UTC) Join Now"
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "All verified new, regular users and Binance VIP 1-3 users can participate.",
+     "Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Brokers are not eligible to participate.",
+     "Eligible Trading Pair(s) Trading pair(s): ZEC/USDC, NEAR/USDC, GENIUS/USDT"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click the [Join Now] button on the landing page to register.",
+     "Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair(s) on Binance Spot during the Promotion Period.",
+     "Users who do not meet this threshold will not qualify for any reward under this Trading Volume Tournament.",
+     "Main Reward Structure: Statistical Period: 2026-12-30 10:00 (UTC) to 2027-01-06 10:00 (UTC) Rankings Based on the Cumulative Trading Volume Reward per Eligible…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Activity Terms”) govern users’ participation in the activity above (“Activity”).",
+     "By participating in this Activity, users agree to these Activity Terms, and the following additional terms: (a) Binance Terms and Conditions for Prize Promotion…",
+     "In the case of any inconsistency or conflict between these Activity Terms, and any other incorporated terms, the provisions of these Activity Terms shall prevai…",
+     "Only verified users who complete the aforementioned criteria for the tournament by the end of the Promotion Period may receive rewards."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "All token voucher rewards will be distributed to eligible, winning users by 2027-01-20.",
+     "Users will be able to login and redeem their token voucher rewards via Profile > Rewards Hub .",
+     "All token voucher rewards will expire within 21 days after distribution.",
+     "Winning users should claim their vouchers before the expiration date, and no replacement reward will be provided."
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
+  "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
+  "posted": "2026-12-30",
+  "start": "2026-12-30",
+  "end": "2027-01-06",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-eea1eb6454",
+  "cat": "거래대회(순위)",
+  "addedAt": "2026-12-30T17:16:45+09:00",
+  "seen": "2026-12-30",
+  "period_kst": "2026-12-30 19:00 ~ 2027-01-06 19:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "05c5fcc0ec",
+  "ntext": "This is a general announcement and marketing communication. Products and services referred to here may not be available in your region. Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 1,000,000 GENIUS (Genius Terminal) in token vouchers ! In addition, Binance is introducing a “Sprint Reward” for a limited period – the more you trade, the higher your extra rewards! Promotion Period: 2026-12-30 10:00 (UTC) to 2027-01-06 10:00 (UTC) Join Now Eligibility: All verified new, regular users and Binance VIP 1-3 users can participate. Liquidity providers in the Binance Spot Liquidity Provider Program and Binance Brokers are not eligible to participate. Eligible Trading Pair(s) Trading pair(s): ZEC/USDC, NEAR/USDC, GENIUS/USDT How to Participate : Click the [Join Now] button on the landing page to register. Total Trading Volume reaches at least 500 USD equivalent in any of the aforementioned eligible pair(s) on Binance Spot during the Promotion Period. Users who do not meet this threshold will not qualify for any reward under this Trading Volume Tournament. Main Reward Structure: Statistical Period: 2026-12-30 10:00 (UTC) to 2027-01-06 10:00 (UTC) Rankings Based on the Cumulative Trading Volume Reward per Eligible Participant (in GENIUS Token Vouchers) 1st Place 10,000 GENIUS 2nd Place 8,000 GENIUS 3rd Place 5,000 GENIUS 4th Place 4,000 GENIUS 5th Place 3,000 GENIUS 6th - 20th Places An equal split of 40,000 GENIUS 21st - 50th Places An equal split of 60,000 GENIUS 51st - 200th Places An equal split of 240,000 GENIUS 201st - 1,000th Places An equal split of 400,000 GENIUS All Remaining Eligible Participants A proportional share* of 200,000 GENIUS, capped at 300 GENIUS per user Proportional Share Rewards Calculation Logic*: Your Final Allocation = (Your Trading Volume / Total Trading Volume of All Eligible Participants Ranked after the 1,000th) * Proportional Share Prize Pool Sprint Reward Structure: Binance is introducing a “Sprint Reward”. For a limited period, users will receive extra rewards based on their ranking by cumulative trading volume. The more one trades during the respective Statistical Periods, the higher the extra rewards can be. Please note that users can earn from both the \"Sprint Reward\" and the \"Main Reward\" pools at the same time. Rankings Based on the Cumulative Trading Volume Round 1 Statistical Period: 2026-12-30 10:00 (UTC) to 2027-01-01 10:00 (UTC) Round 2 Statistical Period: 2027-01-01 10:01 (UTC) to 2027-01-03 10:00 (UTC) Reward per Eligible Participant (in GENIUS Token Vouchers) 1st Place 5,000 GENIUS 5,000 GENIUS 2nd Place 4,000 GENIUS 4,000 GENIUS 3rd Place 3,000 GENIUS 3,000 GENIUS 4th Place 2,000 GENIUS 2,000 GENIUS 5th Place 1,000 GENIUS 1,000 GENIUS Promotion Rules: Trading volume of any zero-fee trading pairs is excluded from the final trading volume calculation. Transaction or gas fees will be excluded from the final trading volume calculation ",
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 500 USD 거래만 채우기 — 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 500 USD만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 500 USD × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가) / 1인 최대 보상 300 GENIUS",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 500 USD"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 17:16",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-30T17:16:46+09:00"
+ },
+ {
   "rules": [],
   "ex": "gate",
   "title": "Gate to List Clovis Network (CLO) for Spot Trading , Convert Trading and Launch CandyDrop",
@@ -10546,9 +10638,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 4.89% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.83% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 871.06% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 4.87% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.82% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 859.67% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10578,49 +10670,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.89%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.83%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.87%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.82%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 871.06%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 859.67%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.89% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.83% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 871.06% · 거래량 조건 없음"
+    "ETH 풀 연 4.87% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.82% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 859.67% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:46"
+   "at": "2026-12-30 17:16"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.89%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.83%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.87%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.82%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 871.06%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 859.67%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.89% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.83% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 871.06% · 거래량 조건 없음"
+    "ETH 풀 연 4.87% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.82% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 859.67% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-30",
@@ -14466,7 +14558,7 @@
  },
  {
   "summary": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi...",
-  "reward": "",
+  "reward": "최대 연 100%",
   "eligibility": "",
   "how": "",
   "rules": [],
@@ -14483,14 +14575,69 @@
   "cat": "기타",
   "addedAt": "2026-12-30T13:44:07+09:00",
   "seen": "2026-12-30",
-  "brief": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi...\n[중문 요약] 疯狂星期三金运迎新年：解锁 XRP、年度鎏金臻礼及高息理财 — 新年金运开启，年度鎏金臻礼惊喜登场。珀斯一盎司金条、卡地亚 18K 黄金腕表、宝格丽 Serpenti Viper 黄金手镯等高价值好礼等您来拿。参与 USDT 理财最...",
+  "brief": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi...\n[중문 요약] 疯狂星期三金运迎新年：解锁 XRP、年度鎏金臻礼及高息理财 — 新年金运开启，年度鎏金臻礼惊喜登场。珀斯一盎司金条、卡地亚 18K 黄金腕表、宝格丽 Serpenti Viper 黄金手镯等高价值好礼等您来拿。参与 USDT 理财最...\n[공식 채널 12-30] 🎉 Crazy Wednesday Golden Fortune / 🧲 Unlock $XRP, Year-End Golden Treasures and High-Yield Plans / 👉 Join Now: https://gate.onelink.me/7pdk/a6319720b46468c8 / 🏆 Win a Perth Mint 1oz Gold Bar, Cartier 18K Gold Watch, Bvlgari Gold Bracelet, and More Exclusive Prizes! / ⚡️ Complete Trading, Deposits, Referrals, Simple Earn, Staking, or VIP Tasks to Unlock Even More Mystery Box Draw Chances. / 🪖 Limited-Time Earn Offers are Now Available: Enjoy Up to 100% APR on $USDT Earn Products and Earn Up to 16% APR Through Staking! / Details: https://www.gate.com/announcements/article/103551",
   "excerpt": true,
   "nkey_prev": [
-   "f2ec134970"
+   "f2ec134970",
+   "aab9874609"
   ],
-  "bkey": "b7e8eaf678",
-  "nkey": "aab9874609",
-  "ntext": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi... [중문 요약] 疯狂星期三金运迎新年：解锁 XRP、年度鎏金臻礼及高息理财 — 新年金运开启，年度鎏金臻礼惊喜登场。珀斯一盎司金条、卡地亚 18K 黄金腕表、宝格丽 Serpenti Viper 黄金手镯等高价值好礼等您来拿。参与 USDT 理财最...",
+  "bkey": "ec63ed283a",
+  "nkey": "1ddb8149e9",
+  "ntext": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi... [중문 요약] 疯狂星期三金运迎新年：解锁 XRP、年度鎏金臻礼及高息理财 — 新年金运开启，年度鎏金臻礼惊喜登场。珀斯一盎司金条、卡地亚 18K 黄金腕表、宝格丽 Serpenti Viper 黄金手镯等高价值好礼等您来拿。参与 USDT 理财最... [공식 채널 12-30] 🎉 Crazy Wednesday Golden Fortune / 🧲 Unlock $XRP, Year-End Golden Treasures and High-Yield Plans / 👉 Join Now: https://gate.onelink.me/7pdk/a6319720b46468c8 / 🏆 Win a Perth Mint 1oz Gold Bar, Cartier 18K Gold Watch, Bvlgari Gold Bracelet, and More Exclusive Prizes! / ⚡️ Complete Trading, Deposits, Referrals, Simple Earn, Staking, or VIP Tasks to Unlock Even More Mystery Box Draw Chances. / 🪖 Limited-Time Earn Offers are Now Available: Enjoy Up to 100% APR on $USDT Earn Products and Earn Up to 16% APR Through Staking! / Details: https://www.gate.com/announcements/article/103551",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치 — 공지 최대 연 100% · 가격이 변하는 코인이라 이자보다 시세 손실이 클 수 있음",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "예치금 × 100% × 일수/365 (공지 최대 이율 기준)",
+   "must": false,
+   "risks": [
+    "예치 코인 자체의 가격 하락",
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최대 연이율 100% (상한은 공지 확인)",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 17:16"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "During the event, new and existing Gate users who sign up and incur cumulative net losses of more than 50 USDT from USDT-margined Perpetual Futures trading can participate in the loss subsidy.",
+  "reward": "총 200,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Futures Loss Support: Share a 200,000 USDT Reward Pool",
+  "url": "https://www.gate.com/announcements/article/103555",
+  "posted": "2026-12-30",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-4ab50190e2",
+  "cat": "기타",
+  "addedAt": "2026-12-30T17:16:46+09:00",
+  "seen": "2026-12-30",
+  "brief": "During the event, new and existing Gate users who sign up and incur cumulative net losses of more than 50 USDT from USDT-margined Perpetual Futures trading can participate in the loss subsidy.\n[중문 요약] Gate 合约亏损暖心补贴，共享 200,000 USDT 奖池 — 活动期间，报名参加的 Gate 新老用户在 USDT 本位永续合约交易中累计净亏损超过 50 USDT，即可参与亏损补贴。",
+  "excerpt": true,
+  "nkey_prev": [
+   "7530d5cae1"
+  ],
+  "bkey": "de547378a8",
+  "nkey": "4b7f8d3253",
+  "ntext": "During the event, new and existing Gate users who sign up and incur cumulative net losses of more than 50 USDT from USDT-margined Perpetual Futures trading can participate in the loss subsidy. [중문 요약] Gate 合约亏损暖心补贴，共享 200,000 USDT 奖池 — 活动期间，报名参加的 Gate 新老用户在 USDT 本位永续合约交易中累计净亏损超过 50 USDT，即可参与亏损补贴。",
   "strategy": {
    "verdict": "선택",
    "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
@@ -14506,8 +14653,59 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2026-12-30 13:44"
+   "at": "2026-12-30 17:16"
   },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "The Gate USDT Staking new user promotion is now live. First-time users can earn up to 100% APR on USDT staking.",
+  "reward": "최대 연 100%",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Staking New User Rewards Phase 12: Enjoy 100% APR on USDT",
+  "url": "https://www.gate.com/announcements/article/103554",
+  "posted": "2026-12-30",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-6b4cf9be81",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-30T17:16:46+09:00",
+  "seen": "2026-12-30",
+  "brief": "The Gate USDT Staking new user promotion is now live. First-time users can earn up to 100% APR on USDT staking. No complex steps—start earning crypto yield with just one click.\n[중문 요약] 链上赚币新人福利第 12 期：USDT 质押限时享 100% 年化 — Gate USDT 质押新人限时奖励上线，链上赚币新用户当前质押年化高达 100%。无需复杂操作，一键质押即可赚取收益。",
+  "excerpt": true,
+  "nkey_prev": [
+   "6a58ede387"
+  ],
+  "bkey": "43ab0c7ac8",
+  "nkey": "0bcaade794",
+  "ntext": "The Gate USDT Staking new user promotion is now live. First-time users can earn up to 100% APR on USDT staking. No complex steps—start earning crypto yield with just one click. [중문 요약] 链上赚币新人福利第 12 期：USDT 质押限时享 100% 年化 — Gate USDT 质押新人限时奖励上线，链上赚币新用户当前质押年化高达 100%。无需复杂操作，一键质押即可赚取收益。",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 가입자 전용 미션 — 기존 회원은 대상 아님. 신규라면 저비용 미션부터",
+   "steps": [
+    "대상(가입 시점·1인 1회) 확인",
+    "미션 시작 버튼을 누르면 개인별 참여 기간이 시작되므로 시간 여유 있을 때 시작",
+    "포인트·쿠폰 유효기간 안에 사용"
+   ],
+   "capital": "소액 입금·첫 거래 수수료",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "신규 회원 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 17:16"
+  },
+  "title_ko": "스테이킹 신규 이용자 12기 — 500 USDT까지 연 100%",
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
 ]
