@@ -411,12 +411,6 @@
  },
  "wait": [
   {
-   "id": 25221,
-   "at": "2026-12-28T07:02:50",
-   "text": "📊 US Stock Market Outlook (Dec 28–Jan 3)\nWith Just Four Trading Sessions Left in 2026, Can the S&P 500 Break Above 7,500 and Extend Its Rally Into 2027?\n🗓 Key Events This Week:\n⏺ Fed Minutes and the 2027 Rate Outlook\n⏺ $183 Billion in Treasury Auctions\n⏺ US AI Chip Export Controls\n⏺ Santa Claus Rally and Year-End Rebalancing\n⏺ Tesla Q4 Vehicle Deliveries\n🔥 Top Stocks to Watch: $TSLA, $NVDA, $MU, $ANT, $MP\n👀 Will the Year-End Rally Continue? Which Stocks Could Benefit From Upcoming Catalysts?\n👉 Read the Full Market Outlook: https://www.gate.com/blog/us-stock-market-outlook-this-week-december-28-jan-3-fed-minutes-chip-export-controls-and-year-end-rally",
-   "art": []
-  },
-  {
    "id": 25224,
    "at": "2026-12-28T08:34:03",
    "text": "🛡 Basic, Growth, or Ultimate: Which Chest Have You Unlocked?\n⏰ Only 2 Days Left in the New User Challenge! The More Stages Your Friends Complete, The Higher the Chest Tiers You CAN Both Unlock\n👉 Join Now: https://www.gate.com/referral/newbie-challenge?gt_nav_bar=0\n🎯 Unlock the Corresponding Chests When Your Friends Complete 1 / 3 / 6 Stages\n🎁 Win Up to $1,000 in Rewards From a Single Chest",
@@ -499,8 +493,8 @@
    "art": []
   }
  ],
- "at": "2026-12-30T15:45:37+09:00",
- "news_at": "2026-12-30T15:15:20+09:00",
+ "at": "2026-12-30T16:15:52+09:00",
+ "news_at": "2026-12-30T16:15:54+09:00",
  "zwait": [
   {
    "id": "zh8619",
@@ -511,5 +505,5 @@
    "ch": 1
   }
  ],
- "zlast": 8654
+ "zlast": 8672
 }
