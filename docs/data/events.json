@@ -2160,7 +2160,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 13:13"
+   "at": "2026-12-30 13:44"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2232,7 +2232,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 13:13"
+   "at": "2026-12-30 13:44"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3988,7 +3988,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 13:13"
+   "at": "2026-12-30 13:44"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4705,7 +4705,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,470명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,484명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4748,7 +4748,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 13:13"
+   "at": "2026-12-30 13:44"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7213,7 +7213,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,182명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,217명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7274,7 +7274,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 13:13"
+   "at": "2026-12-30 13:44"
   },
   "seen": "2026-12-30"
  },
@@ -9103,10 +9103,10 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2026-12-30 13:13",
+   "at": "2026-12-30 13:44",
    "note": "wait"
   },
-  "tries": 3,
+  "tries": 4,
   "wait_from": "2026-12-30T12:13:13+09:00"
  },
  {
@@ -10550,7 +10550,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 13:13"
+   "at": "2026-12-30 13:44"
   },
   "api_ok": true,
   "api_strategy": {
@@ -14322,13 +14322,59 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2026-12-30 13:13",
+   "at": "2026-12-30 13:44",
    "note": "wait"
   },
-  "tries": 1,
+  "tries": 2,
+  "wait_from": "2026-12-30T13:13:51+09:00",
   "start": "",
   "end": "",
+  "period": ""
+ },
+ {
+  "summary": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Crazy Wednesday Golden Fortune: Unlock XRP, Year-End Golden Treasures and High-Yield Earn Plans",
+  "url": "https://www.gate.com/announcements/article/103551",
+  "posted": "2026-12-30",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
   "period": "",
-  "wait_from": "2026-12-30T13:13:51+09:00"
+  "id": "gate-d14748d501",
+  "cat": "기타",
+  "addedAt": "2026-12-30T13:44:07+09:00",
+  "seen": "2026-12-30",
+  "brief": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi...\n[중문 요약] 疯狂星期三金运迎新年：解锁 XRP、年度鎏金臻礼及高息理财 — 新年金运开启，年度鎏金臻礼惊喜登场。珀斯一盎司金条、卡地亚 18K 黄金腕表、宝格丽 Serpenti Viper 黄金手镯等高价值好礼等您来拿。参与 USDT 理财最...",
+  "excerpt": true,
+  "nkey_prev": [
+   "f2ec134970"
+  ],
+  "bkey": "b7e8eaf678",
+  "nkey": "aab9874609",
+  "ntext": "Welcome the New Year with golden fortune and exclusive luxury prizes. Join this event to unlock exciting rewards, including the Perth Mint 1oz gold bar, Cartier 18K gold watch, and Bvlgari Serpenti Vi... [중문 요약] 疯狂星期三金运迎新年：解锁 XRP、年度鎏金臻礼及高息理财 — 新年金运开启，年度鎏金臻礼惊喜登场。珀斯一盎司金条、卡地亚 18K 黄金腕表、宝格丽 Serpenti Viper 黄金手镯等高价值好礼等您来拿。参与 USDT 理财最...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 13:44"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
 ]
