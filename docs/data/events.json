@@ -2160,7 +2160,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 21:19"
+   "at": "2026-12-30 21:49"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2232,7 +2232,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 21:19"
+   "at": "2026-12-30 21:49"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3988,7 +3988,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 21:19"
+   "at": "2026-12-30 21:49"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4748,7 +4748,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 21:19"
+   "at": "2026-12-30 21:49"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7212,7 +7212,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 10,073명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 10,167명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7273,7 +7273,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 21:19"
+   "at": "2026-12-30 21:49"
   },
   "seen": "2026-12-30"
  },
@@ -8328,6 +8328,60 @@
   "excerpt": true,
   "title_ko": "비트겟 캔디밤 26회 — 거래하고 총 110,000 USDT 나눠 받기",
   "eligibility": "본인인증 회원. 일부 풀은 신규 전용, 부계정·기관·PRO 제외"
+ },
+ {
+  "summary": "The Trenches Surprise Scratch Card Phase 5 is now live. During the campaign, register and trade BSC tokens in the Trenches zone.",
+  "reward": "최대 100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Trenches Surprise Scratch Card Phase 5: Scratch for New Year Luck, Win Up to 100 USDT",
+  "url": "https://www.gate.com/announcements/article/103549",
+  "posted": "2026-12-30",
+  "start": "",
+  "end": "2027-01-05",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-d57987ed33",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-30T12:43:29+09:00",
+  "seen": "2026-12-30",
+  "brief": "The Trenches Surprise Scratch Card Phase 5 is now live. During the campaign, register and trade BSC tokens in the Trenches zone. Reach the required trading volume to unlock scratch card chances and sh...\n[중문 요약] 打金狗惊喜刮刮乐第五期：开年刮好运，最高赢 100 USDT — 打金狗惊喜刮刮乐第五期开启。活动期间，完成报名并交易打金狗专区 BSC 链代币，达到对应交易量要求，即可解锁刮卡机会，参与瓜分 20,000 USDT 空投...\n[공식 채널 12-30] 🎉 Trenches Surprise Scratch Card Phase 5 is Live / 🔥 Scratch for New Year Luck and Trade BSC Tokens to Share 20,000 $USDT in Airdrops / 🎟 Get 1 Scratch Per 1,000 $USDT Traded, Up to 2 Per Day and 14 During the Event / 💯 100% Win Rate with Instant Rewards / 🏆 Prizes Worth Up to 100 $USDT Await / ⚡️ Limited Prizes, First Come, First Served / ⏰ Ends at January 5, 2027, 06:00 AM (UTC) / 👉 Register First, Then Trade. Scratch to Claim Your Rewards: https://www.gate.com/campaigns/7597Trenches",
+  "excerpt": true,
+  "nkey_prev": [
+   "e4421a72eb",
+   "9924683a3b"
+  ],
+  "bkey": "09c859d5be",
+  "nkey": "9b959b0065",
+  "ntext": "The Trenches Surprise Scratch Card Phase 5 is now live. During the campaign, register and trade BSC tokens in the Trenches zone. Reach the required trading volume to unlock scratch card chances and sh... [중문 요약] 打金狗惊喜刮刮乐第五期：开年刮好运，最高赢 100 USDT — 打金狗惊喜刮刮乐第五期开启。活动期间，完成报名并交易打金狗专区 BSC 链代币，达到对应交易量要求，即可解锁刮卡机会，参与瓜分 20,000 USDT 空投... [공식 채널 12-30] 🎉 Trenches Surprise Scratch Card Phase 5 is Live / 🔥 Scratch for New Year Luck and Trade BSC Tokens to Share 20,000 $USDT in Airdrops / 🎟 Get 1 Scratch Per 1,000 $USDT Traded, Up to 2 Per Day and 14 During the Event / 💯 100% Win Rate with Instant Rewards / 🏆 Prizes Worth Up to 100 $USDT Await / ⚡️ Limited Prizes, First Come, First Served / ⏰ Ends at January 5, 2027, 06:00 AM (UTC) / 👉 Register First, Then Trade. Scratch to Claim Your Rewards: https://www.gate.com/campaigns/7597Trenches",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "선착순 소진",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "선착순 — 늦으면 보상 소진"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 21:49"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "period_kst": "시작일 미기재 ~ 2027-01-05 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "게이트 공식 채널 글"
  },
  {
   "rules": [],
@@ -10857,7 +10911,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 21:19"
+   "at": "2026-12-30 21:49"
   },
   "api_ok": true,
   "api_strategy": {
@@ -14832,54 +14886,6 @@
    "rule": true,
    "v": 21,
    "at": "2026-12-29 19:01"
-  },
-  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
- },
- {
-  "summary": "The Trenches Surprise Scratch Card Phase 5 is now live. During the campaign, register and trade BSC tokens in the Trenches zone.",
-  "reward": "최대 100 USDT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Trenches Surprise Scratch Card Phase 5: Scratch for New Year Luck, Win Up to 100 USDT",
-  "url": "https://www.gate.com/announcements/article/103549",
-  "posted": "2026-12-30",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-d57987ed33",
-  "cat": "거래량 이벤트",
-  "addedAt": "2026-12-30T12:43:29+09:00",
-  "seen": "2026-12-30",
-  "brief": "The Trenches Surprise Scratch Card Phase 5 is now live. During the campaign, register and trade BSC tokens in the Trenches zone. Reach the required trading volume to unlock scratch card chances and sh...\n[중문 요약] 打金狗惊喜刮刮乐第五期：开年刮好运，最高赢 100 USDT — 打金狗惊喜刮刮乐第五期开启。活动期间，完成报名并交易打金狗专区 BSC 链代币，达到对应交易量要求，即可解锁刮卡机会，参与瓜分 20,000 USDT 空投...",
-  "excerpt": true,
-  "nkey_prev": [
-   "e4421a72eb"
-  ],
-  "bkey": "f31bbe17aa",
-  "nkey": "9924683a3b",
-  "ntext": "The Trenches Surprise Scratch Card Phase 5 is now live. During the campaign, register and trade BSC tokens in the Trenches zone. Reach the required trading volume to unlock scratch card chances and sh... [중문 요약] 打金狗惊喜刮刮乐第五期：开年刮好运，最高赢 100 USDT — 打金狗惊喜刮刮乐第五期开启。活动期间，完成报名并交易打金狗专区 BSC 链代币，达到对应交易量要求，即可解锁刮卡机会，参与瓜分 20,000 USDT 空投...",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 21,
-   "at": "2026-12-30 12:43"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },
