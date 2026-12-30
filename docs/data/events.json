@@ -2160,7 +2160,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:15"
+   "at": "2026-12-30 16:46"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2232,7 +2232,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:15"
+   "at": "2026-12-30 16:46"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3988,7 +3988,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:15"
+   "at": "2026-12-30 16:46"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4705,7 +4705,7 @@
   "how": "라이브 방송 시청·출석·공유 → 열기 점수 80점마다 추첨 1회"
  },
  {
-  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,538명",
+  "summary": "바이빗 Puzzle Hunt — USDT 총 20,000개 배분. 현재 참여자 20,543명",
   "reward": "총 20,000 USDT",
   "eligibility": "",
   "how": "출석처럼 비용 없는 과제부터 조각 모으기",
@@ -4748,7 +4748,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:15"
+   "at": "2026-12-30 16:46"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7213,7 +7213,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,428명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,481명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7274,7 +7274,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:15"
+   "at": "2026-12-30 16:46"
   },
   "seen": "2026-12-30"
  },
@@ -9859,6 +9859,55 @@
   "how": "캔디드롭 페이지에서 Join Now → STAR 현물을 하루에 사고팔아 합계 1,500 USDT → 캔디 1개 → 종료 후 배분"
  },
  {
+  "summary": "Ring in 2027 and start the new year with good fortune on Gate",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Social New Year Carnival: Ring in 2027 with Exciting Rewards",
+  "url": "https://www.gate.com/announcements/article/103553",
+  "posted": "2026-12-30",
+  "start": "2026-12-30",
+  "end": "2027-01-08",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-e224a1f75c",
+  "cat": "기타",
+  "addedAt": "2026-12-30T15:15:23+09:00",
+  "seen": "2026-12-30",
+  "brief": "Ring in 2027 and start the new year with good fortune on Gate\n[중문 요약] Gate 社交元旦狂欢季：多重好礼迎新年 — 辞旧迎新，2027 年的第一份好运，从 Gate 开始。 参与社交互动、分享开年交易笔记、冲击新年人气主播榜，赢取飞利浦电动牙刷、Gate × Red Bull 联名双肩...\n[공식 채널 12-30] 🎉 Gate Social New Year Carnival | Ring in 2027 with Rewards / Kick Off 2027 with a Little Luck From Gate! 🧧 / 💬 New Year Social Stars — Watch Livestreams, Like, And Comment for a Chance to Share Up to 1,000 $USDT! / 📝 New Year Trading Notes — Post with #Gate2027NewYearTradingNotes to Earn Points and Get Bonus Points for Posting Streaks! / 🎙 New Year Top Streamers — Go Live and Compete for the TOP 20 to Win Philips Electric Toothbrushes, $USDT Cash Rewards and More! / 🎁 Join All Three Activities and Stack Your Rewards! / 🗓 December 30 – January 8 / 👉 Sign Up Now: https://www.gate.com/campaigns/7602",
+  "excerpt": true,
+  "nkey_prev": [
+   "eee4380ee2",
+   "2568c3bf8a"
+  ],
+  "bkey": "2b6123330a",
+  "nkey": "4403c7be83",
+  "ntext": "Ring in 2027 and start the new year with good fortune on Gate [중문 요약] Gate 社交元旦狂欢季：多重好礼迎新年 — 辞旧迎新，2027 年的第一份好运，从 Gate 开始。 参与社交互动、分享开年交易笔记、冲击新年人气主播榜，赢取飞利浦电动牙刷、Gate × Red Bull 联名双肩... [공식 채널 12-30] 🎉 Gate Social New Year Carnival | Ring in 2027 with Rewards / Kick Off 2027 with a Little Luck From Gate! 🧧 / 💬 New Year Social Stars — Watch Livestreams, Like, And Comment for a Chance to Share Up to 1,000 $USDT! / 📝 New Year Trading Notes — Post with #Gate2027NewYearTradingNotes to Earn Points and Get Bonus Points for Posting Streaks! / 🎙 New Year Top Streamers — Go Live and Compete for the TOP 20 to Win Philips Electric Toothbrushes, $USDT Cash Rewards and More! / 🎁 Join All Three Activities and Stack Your Rewards! / 🗓 December 30 – January 8 / 👉 Sign Up Now: https://www.gate.com/campaigns/7602",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 16:46"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "period_kst": "2026-12-30 ~ 2027-01-08 (공지에 시각 표기 없음)",
+  "period_basis": "게이트 공식 채널 글"
+ },
+ {
   "id": "bybit-holiday-referral",
   "ex": "bybit",
   "cat": "추천인",
@@ -10550,7 +10599,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 16:15"
+   "at": "2026-12-30 16:46"
   },
   "api_ok": true,
   "api_strategy": {
@@ -14458,52 +14507,6 @@
    "rule": true,
    "v": 21,
    "at": "2026-12-30 13:44"
-  },
-  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
- },
- {
-  "summary": "Ring in 2027 and start the new year with good fortune on Gate",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Gate Social New Year Carnival: Ring in 2027 with Exciting Rewards",
-  "url": "https://www.gate.com/announcements/article/103553",
-  "posted": "2026-12-30",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-e224a1f75c",
-  "cat": "기타",
-  "addedAt": "2026-12-30T15:15:23+09:00",
-  "seen": "2026-12-30",
-  "brief": "Ring in 2027 and start the new year with good fortune on Gate\n[중문 요약] Gate 社交元旦狂欢季：多重好礼迎新年 — 辞旧迎新，2027 年的第一份好运，从 Gate 开始。 参与社交互动、分享开年交易笔记、冲击新年人气主播榜，赢取飞利浦电动牙刷、Gate × Red Bull 联名双肩...",
-  "excerpt": true,
-  "nkey_prev": [
-   "eee4380ee2"
-  ],
-  "bkey": "a9c76df971",
-  "nkey": "2568c3bf8a",
-  "ntext": "Ring in 2027 and start the new year with good fortune on Gate [중문 요약] Gate 社交元旦狂欢季：多重好礼迎新年 — 辞旧迎新，2027 年的第一份好运，从 Gate 开始。 参与社交互动、分享开年交易笔记、冲击新年人气主播榜，赢取飞利浦电动牙刷、Gate × Red Bull 联名双肩...",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
-   "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
-   "v": 21,
-   "at": "2026-12-30 15:15"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
