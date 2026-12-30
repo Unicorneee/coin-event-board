@@ -2160,7 +2160,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 18:17"
+   "at": "2026-12-30 18:47"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2232,7 +2232,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 18:17"
+   "at": "2026-12-30 18:47"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3988,7 +3988,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 18:17"
+   "at": "2026-12-30 18:47"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4748,7 +4748,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 18:17"
+   "at": "2026-12-30 18:47"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7213,7 +7213,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,628명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 9,684명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7274,7 +7274,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 18:17"
+   "at": "2026-12-30 18:47"
   },
   "seen": "2026-12-30"
  },
@@ -9202,6 +9202,84 @@
   "wait_from": "2026-12-30T17:16:46+09:00"
  },
  {
+  "summary": "2026-12-30 06:00 Activity: CandyBomb — trade to share 20,000 USDT",
+  "reward": "총 20,000 USDT",
+  "eligibility": "",
+  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 30, 2026, 6:00 – January 6, 2027, 6:00 (UTC) Join Now Promotion details: Total XAUT campaign pool 20,000 USDT S pot tra ding campaign pool (new users o…"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the CandyBomb page and use the Join button.",
+     "Bitget will start calculating your valid activity data upon successful join.",
+     "Spot trading volumes with zero transaction fees will not be calculated towards candy allocation.",
+     "Eligible spot trades: XAUT/USDT, BTC/USDT, ETH/USDT Eligible futures trades: all futures pairs Base candy rewards corresponding to users' valid trading volume w…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Participants must complete identity verification to be eligible for the rewards.",
+     "All participants must strictly comply with Bitget's terms and conditions.",
+     "Users must complete identity verification to participate in the promotion.",
+     "Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
+  "url": "https://www.bitget.com/support/articles/12560603904400",
+  "posted": "2026-12-30",
+  "start": "2026-12-30",
+  "end": "2027-01-06",
+  "src": "공식 공지",
+  "period": "",
+  "api_event": true,
+  "api_ok": true,
+  "id": "bitget-c33ee05711",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-30T18:47:34+09:00",
+  "seen": "2026-12-30",
+  "period_kst": "2026-12-30 15:00 ~ 2027-01-06 15:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "7a9bf303fb",
+  "ntext": "CandyBomb x XAUT: Trade to share 20,000 USDT 2026-12-30 06:00 Activity: CandyBomb — trade to share 20,000 USDT Promotion period: December 30, 2026, 6:00 – January 6, 2027, 6:00 (UTC) Join Now Promotion details: Total XAUT campaign pool 20,000 USDT S pot tra ding campaign pool (new users only) 10,000 USDT Futures trading pool (new futures users only) 10,000 USDT How to participate: Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join. Spot trading volumes with zero transaction fees will not be calculated towards candy allocation. Eligible spot trades: XAUT/USDT, BTC/USDT, ETH/USDT Eligible futures trades: all futures pairs Base candy rewards corresponding to users' valid trading volume will be time-weighted based on the actual trade execution time. Earlier trades receive higher weighting coefficients. Please refer to the CandyBomb activity page for details. Notes: 1. Participants must complete identity verification to be eligible for the rewards. 2. All participants must strictly comply with Bitget's terms and conditions. 3. Users must complete identity verification to participate in the promotion. Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate. 4. Bitget reserves the right to disqualify any user from participating in the promotion and confiscate their airdrop if any fraudulent conduct, illegal activities (e.g., using multiple accounts to claim airdrop), or other violations are found. 5. If a user engages in wash trading or any other fraudulent trading activity (including, but not limited to, self-trading and improper matched orders) to obtain promotional rewards, Bitget reserves the right to exclude such trading activity from the promotion's eligible trading volume. In serious cases, Bitget may disqualify the user from the promotion and reclaim or forfeit any rewards already granted. 6. Bitget reserves the right to amend, revise, or cancel this promotion at any time without prior notice, at its sole discretion. 7. Bitget reserves the right to the final interpretation of the promotion. Contact customer service if you have any questions. 8. Rewards will be automatically distributed within one to three working days after the promotion ends. Disclaimer Cryptocurrencies are subject to high market risk and volatility despite high growth potential. Users are strongly advised to do their research as they invest at their own risk. Thank you for supporting Bitget. *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent re",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "[신규 전용] 거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "must": false,
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "기존 회원은 대상이 아닐 수 있음 — 대상 여부부터 확인",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 사용자 전용 조건 있음"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-30 18:47",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-30T18:47:36+09:00"
+ },
+ {
   "rules": [],
   "ex": "gate",
   "title": "Gate to List Clovis Network (CLO) for Spot Trading , Convert Trading and Launch CandyDrop",
@@ -10691,7 +10769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-30 18:17"
+   "at": "2026-12-30 18:47"
   },
   "api_ok": true,
   "api_strategy": {
