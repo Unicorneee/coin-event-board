@@ -1681,7 +1681,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 02:39"
+   "at": "2027-01-01 03:10"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -1753,7 +1753,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 02:39"
+   "at": "2027-01-01 03:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3509,7 +3509,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 02:39"
+   "at": "2027-01-01 03:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4269,7 +4269,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 02:39"
+   "at": "2027-01-01 03:10"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6790,7 +6790,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 02:39"
+   "at": "2027-01-01 03:10"
   },
   "seen": "2027-01-01"
  },
@@ -10507,9 +10507,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 3.8% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.33% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 752.01% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 3.77% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.31% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 751.18% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10539,49 +10539,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.8%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.33%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 3.77%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.31%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 752.01%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 751.18%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.8% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.33% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 752.01% · 거래량 조건 없음"
+    "ETH 풀 연 3.77% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.31% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 751.18% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 02:39"
+   "at": "2027-01-01 03:10"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.8%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.33%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 3.77%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.31%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 752.01%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 751.18%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.8% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.33% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 752.01% · 거래량 조건 없음"
+    "ETH 풀 연 3.77% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.31% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 751.18% · 거래량 조건 없음"
    ]
   },
   "seen": "2027-01-01",
@@ -13739,7 +13739,7 @@
   "api_ok": true,
   "id": "bitget-2973b2b84f",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T02:39:58+09:00",
+  "addedAt": "2027-01-01T03:10:35+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "eee569a99c",
@@ -13761,14 +13761,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 02:40",
+   "at": "2027-01-01 03:10",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T02:40:09+09:00"
+  "wait_from": "2027-01-01T03:10:46+09:00"
  },
  {
   "summary": "2025-06-23 09:00 We are excited to announce an upcoming update to the Bitget Liquidity Incentive Program . The following adjustments will take effect at 09:00 (UTC+ 8 ) on July 02 , 2025 .",
@@ -13785,7 +13785,7 @@
   "api_ok": true,
   "id": "bitget-9efb4eb9c6",
   "cat": "기타",
-  "addedAt": "2027-01-01T02:39:56+09:00",
+  "addedAt": "2027-01-01T03:10:33+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "e1151c6801",
@@ -13805,14 +13805,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 02:40",
+   "at": "2027-01-01 03:10",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T02:40:09+09:00"
+  "wait_from": "2027-01-01T03:10:46+09:00"
  },
  {
   "summary": "2025-08-26 08:00 To better adapt to market conditions, Bitget will adjust the Weighted Maker Volume Weight and Market Making Score Weight in the Market Maker assessment rules under Liquidity Incentive Program.",
@@ -13829,7 +13829,7 @@
   "api_ok": true,
   "id": "bitget-fe0f01e4ac",
   "cat": "기타",
-  "addedAt": "2027-01-01T02:39:55+09:00",
+  "addedAt": "2027-01-01T03:10:32+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d6f08e5073",
@@ -13849,14 +13849,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 02:40",
+   "at": "2027-01-01 03:10",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T02:40:09+09:00"
+  "wait_from": "2027-01-01T03:10:46+09:00"
  },
  {
   "summary": "2026-02-12 16:00 To better adapt to market conditions and enhance your trading experience, Bitget will adjust the interest rate discounts for Crypto Loans and Margin Trading and expand the borrowing limits for Crypto Loa…",
@@ -13873,7 +13873,7 @@
   "api_ok": true,
   "id": "bitget-524e1c5070",
   "cat": "기타",
-  "addedAt": "2027-01-01T02:39:53+09:00",
+  "addedAt": "2027-01-01T03:10:31+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "cc03a03ff6",
@@ -13893,14 +13893,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 02:40",
+   "at": "2027-01-01 03:10",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T02:40:09+09:00"
+  "wait_from": "2027-01-01T03:10:46+09:00"
  },
  {
   "summary": "2026-03-16 00:08 Rank by volume Weekly Reward (USDT) 1 200 2 100 3 - 5 50 6 - 10 25 Long term campaign! Rewards will be distributed every week!",
@@ -13928,7 +13928,7 @@
   "api_ok": true,
   "id": "bitget-c9fa642c6d",
   "cat": "기타",
-  "addedAt": "2027-01-01T02:39:52+09:00",
+  "addedAt": "2027-01-01T03:10:29+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d3ec4dad65",
@@ -13954,14 +13954,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 02:40",
+   "at": "2027-01-01 03:10",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T02:40:09+09:00"
+  "wait_from": "2027-01-01T03:10:46+09:00"
  },
  {
   "summary": "2026-04-30 10:00 The Bitget Futures Rush is now officially live! Introducing our new three-stage task system: start from beginner level and work your way up to advanced volume targets.",
@@ -14016,7 +14016,7 @@
   "api_ok": true,
   "id": "bitget-4164c2cb1c",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T02:39:50+09:00",
+  "addedAt": "2027-01-01T03:10:28+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "920af84a30",
@@ -14042,14 +14042,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 02:40",
+   "at": "2027-01-01 03:10",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T02:40:09+09:00"
+  "wait_from": "2027-01-01T03:10:46+09:00"
  },
  {
   "summary": "2026-07-14 11:00 The zero-fee spot margin trading promotion for USDGO/USDT and USDC/USDT is now live on Bitget. Start time: Upon publication of this announcement End time: TBD Details: Enjoy zero transaction fees on both…",
@@ -14077,7 +14077,7 @@
   "api_ok": true,
   "id": "bitget-d056940aaf",
   "cat": "수수료",
-  "addedAt": "2027-01-01T02:39:49+09:00",
+  "addedAt": "2027-01-01T03:10:26+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "18541f0612",
@@ -14100,14 +14100,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 02:40",
+   "at": "2027-01-01 03:10",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T02:40:09+09:00"
+  "wait_from": "2027-01-01T03:10:46+09:00"
  },
  {
   "id": "digitalx-welcome",
