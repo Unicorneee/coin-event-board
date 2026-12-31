@@ -130,7 +130,7 @@ details>div{padding-bottom:16px}details h3{margin:12px 0 4px;font-size:14.5px}
 
 <script>
 {
-const BUILD="37b5bcfb";  // 화면 버전 — 고친 뒤 python3 scripts/dev.py stamp
+const BUILD="f3e4b381";  // 화면 버전 — 고친 뒤 python3 scripts/dev.py stamp
 const EX={upbit:"업비트",bithumb:"빗썸",coinone:"코인원",korbit:"디지털엑스",gopax:"고팍스",binance:"바이낸스",bybit:"바이빗",okx:"OKX",bitget:"비트겟",gate:"게이트"};
 const SRC={binance:"바이낸스",binance_new:"바이낸스 런치풀·에어드롭",bybit:"바이빗 공지",bybit_launchpool:"바이빗 런치풀",bybit_splash:"바이빗 토큰 스플래시",bybit_puzzle:"바이빗 퍼즐 헌트",bitget:"비트겟 공지",bitget_promo:"비트겟 프로모션",gate:"게이트",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",digitalx:"디지털엑스(옛 코빗)",gopax:"고팍스",news:"국내 언론"};
 const PAY={"확정":"조건을 채우면 받음","나눠 받기":"참여자끼리 나눔","추첨":"추첨","선착순":"선착순","순위":"순위 안에 들어야 함"};
@@ -223,7 +223,7 @@ function pageDo(){
  const last=main.filter(e=>eff(e)===0).length,d=today();
  if(!main.some(e=>e.id===openDo)&&openDo!=="")openDo=main[0]?.id??null;
  const one=e=>{const o=openDo===e.id;return `<div class="${o?"open":""}">${row(e,{act:"exp",open:o,wide:1,sub:o?esc(EX[e.ex]||e.ex)+(e.only?", 대상이 정해져 있음":""):esc(S(e).summary||"")})}${o?`<div class="body">${gets(e)}${steps(e)}${acts(e)}<div class="links"><button class="t" data-set="skip" data-id="${esc(e.id)}">관심 없음</button><button class="t" data-see="${esc(e.id)}">자세히 보기</button></div></div>`:""}</div>`};
- return head(main.length?(last?`오늘 끝나는 것 ${last}개`:`오늘 할 것 ${main.length}개`):done.length?"오늘 할 것을 끝냈어요":"지금은 할 것이 없어요","","do")
+ return head(main.length?(last?`오늘 끝나는 것 ${last}개`:`오늘 할 것 ${main.length}개`):done.length?"오늘 할 것을 끝냈어요":ready?"지금은 할 것이 없어요":"오늘 할 것","","do")
  +`<div class="card"><span>${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일</span>${main.length+done.length?done.map(()=>'<i class="on">✓</i>').join("")+main.map(()=>"<i></i>").join(""):""}</div>`
  +`<div class="sheetlist">${main.map(one).join("")}${done.map(e=>`<div class="off${just===e.id?" just":""}">${row(e,{stamp:1,sub:"보상 지급일은 공지에서 확인"})}</div>`).join("")}${main.length+done.length?"":`<div class="empty"><b>${ready?"새 이벤트가 정리되면 여기에 올라옵니다":"불러오는 중입니다"}</b>${ready?"공지는 매일 저녁 8시 46분에 읽고 판정합니다.":""}</div>`}</div>`
  +(rest.length?`<h2 class="cap">여유 있으면 더 볼 것 <small>보상이 작거나 순서가 뒤인 것</small></h2><div class="sheetlist">${(extra?rest:rest.slice(0,2)).map(e=>row(e)).join("")}${rest.length>2?`<button class="more" data-extra>${extra?"접기":`${rest.length-2}개 더 보기`}</button>`:""}</div>`:"");
