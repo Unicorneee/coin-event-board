@@ -1941,7 +1941,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:33"
+   "at": "2026-12-31 19:03"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2013,7 +2013,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:33"
+   "at": "2026-12-31 19:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3769,7 +3769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:33"
+   "at": "2026-12-31 19:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4529,7 +4529,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:33"
+   "at": "2026-12-31 19:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7054,7 +7054,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:33"
+   "at": "2026-12-31 19:03"
   },
   "seen": "2026-12-31"
  },
@@ -10746,7 +10746,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:33"
+   "at": "2026-12-31 19:03"
   },
   "api_ok": true,
   "api_strategy": {
@@ -13295,6 +13295,90 @@
   "wait_from": "2026-12-31T18:03:09+09:00"
  },
  {
+  "summary": "Terms and conditions apply. Binance is thrilled to launch the January Affiliate Dual-Star Program , featuring two complementary reward tracks and a total prize pool worth 450,000 USDC for both affiliates and new invited…",
+  "reward": "총 450,000 USDC",
+  "eligibility": "",
+  "how": "During the Promotion A Period, eligible Binance Affiliates can participate by completing the following steps: Step 1: Confirm your participation by clicking the…",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) Promotion A: Affiliate Rewards – Earn Up to 2,000 USDC Promotion A Period: 2027-01-01 00:00 (UTC) to 2027-01-31…"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "During the Promotion A Period, eligible Binance Affiliates can participate by completing the following steps: Step 1: Confirm your participation by clicking the…",
+     "Step 2: Invite new friends via your Referral Pro Link/ID to register on Binance.",
+     "Step 3: Generate qualifying Spot , Margin or Futures trading volume from your new and existing Regular to VIP 2 referrals.",
+     "Join Promotion A Now Reward Structure: Tiers Reward per Eligible Participant (in USDC Token Vouchers) Criteria Minimum Spot, Margin and Futures Trading Volume G…"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Promotion A is open to eligible Binance Affiliates, while Promotion B is open to eligible new users referred by Binance Affiliates during the Promotion Period.",
+     "Only users in certain regions are eligible to join the Promotions.",
+     "Users in restricted regions are disqualified from participating in the Binance Referral Program as referrers or referred users.",
+     "All affiliates are bound by the Affiliate Program Terms and are specifically reminded to follow the Code of Conduct when carrying out any activities in the capa…"
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "Eligible users must complete account verification (KYC) during the applicable Promotion Period to receive the corresponding rewards.",
+     "Rewards for Promotion A will be distributed in token vouchers by 2027-02-26 .",
+     "Users will be able to log in and redeem their token voucher rewards via Profile > Rewards Hub .",
+     "Rewards for Promotion B will be distributed in token vouchers by 2027-02-26 on a first-come, first-served basis, determined by the time eligible users finish th…"
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "January Affiliate Dual-Star Program: 450,000 USDC in Rewards for Affiliates and New Invited Users!",
+  "url": "https://www.binance.com/en/support/announcement/detail/5522c0040e334568a3466d0875c84f53",
+  "posted": "2026-12-31",
+  "start": "2027-01-01",
+  "end": "2027-02-01",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-2e8be33950",
+  "cat": "기타",
+  "addedAt": "2026-12-31T19:03:44+09:00",
+  "seen": "2026-12-31",
+  "period_kst": "2027-01-01 09:00 ~ 2027-02-01 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "82673242c2",
+  "ntext": "Binance is thrilled to launch the January Affiliate Dual-Star Program , featuring two complementary reward tracks and a total prize pool worth 450,000 USDC for both affiliates and new invited users. Eligible affiliates can earn up to 2,000 USDC in token voucher rewards by achieving the required performance tiers. Additionally, eligible new invited users can win up to 10 USDC each in token voucher rewards by meeting the required criteria. Join Now Promotion Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) Promotion A: Affiliate Rewards – Earn Up to 2,000 USDC Promotion A Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) During the Promotion A Period, eligible Binance Affiliates who reach the trading volume and first-time trader* criteria under any one of the target combinations in the table below can earn up to 2,000 USDC in token voucher tier-based rewards. How to Participate: During the Promotion A Period, eligible Binance Affiliates can participate by completing the following steps: Step 1: Confirm your participation by clicking the [ Join Now ] button on the Promotion page . Step 2: Invite new friends via your Referral Pro Link/ID to register on Binance. Step 3: Generate qualifying Spot , Margin or Futures trading volume from your new and existing Regular to VIP 2 referrals. Join Promotion A Now Reward Structure: Tiers Reward per Eligible Participant (in USDC Token Vouchers) Criteria Minimum Spot, Margin and Futures Trading Volume Generated by All New and Existing Regular to VIP 2 Referrals During the Promotion Period (USD) AND Minimum Number of First-Time* Spot, Margin, and Futures Referrals During the Promotion Period 1 2,000 180,000,000 0 90,000,000 5 45,000,000 10 25,000,000 30 10,000,000 60 2 1,000 100,000,000 0 50,000,000 4 25,000,000 8 15,000,000 20 6,000,000 40 3 500 24,000,000 3 12,000,000 6 8,000,000 15 3,000,000 25 4 250 12,000,000 2 6,000,000 4 4,000,000 10 2,000,000 15 5 100 6,000,000 1 3,000,000 3 2,000,000 5 1,500,000 10 Note: Eligible affiliates may qualify for Tier 1 or Tier 2 rewards based on trading volume alone, without any minimum first-time trader requirement. Promotion B: New Invited User Rewards – Earn Up to 10 USDC Promotion B Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) How to Participate: During the Promotion B Period, the first 10,000 eligible new invited users who complete the following steps and pass Binance’s risk assessment will each receive a reward valued up to 10 USDC , distributed on a first-come, first-served basis. Step 1: Register a Binance account using an eligible Binance Affiliate referral link and log in to your verified Binance account. Step 2: Make at least 30 USD equivalent in cumulative net deposits via Fiat deposit , Buy Crypto or P2P . Step 3: Reach at least 50 USD equivalent in cumulative trading volume via eligible Spot , Margin or Futures trades. Rules: Promotion A : A total prize pool of 400,000 USDC is rewarded to eligible participants who meet the applicable tier",
+  "strategy": {
+   "verdict": "비추천",
+   "summary": "[첫 이용자 전용] 제휴사(어필리에이트) 전용 — 일반 이용자는 대상이 아님",
+   "steps": [
+    "제휴사로 등록된 계정일 때만 원문 조건 확인"
+   ],
+   "capital": "해당 없음",
+   "must": false,
+   "risks": [
+    "해당 상품을 이미 써 봤다면 대상 아님",
+    "선착순 소진",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "제휴사 전용",
+    "해당 상품을 처음 쓰는 사람만 (기존 회원도 안 써 봤으면 가능)",
+    "선착순 — 늦으면 보상 소진"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 19:03",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-31T19:03:45+09:00"
+ },
+ {
   "rules": [],
   "ex": "okx",
   "title": "Onchain Earn’s AAVE (X Layer) reward campaign extended",
@@ -15430,14 +15514,15 @@
   "cat": "예치·Earn",
   "addedAt": "2026-12-31T17:02:18+09:00",
   "seen": "2026-12-31",
-  "brief": "Gate has announced a partnership with Plume, the Open Finance platform for institutional assets, to bring the BlackOpal LiquidStone II vault (nOPAL) to Gate Earn.\n[중문 요약] Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。",
+  "brief": "Gate has announced a partnership with Plume, the Open Finance platform for institutional assets, to bring the BlackOpal LiquidStone II vault (nOPAL) to Gate Earn.\n[중문 요약] Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。\n[공식 채널 12-31] 📣 Gate has Partnered with Plume · The Open Finance platform for Institutional Assets, to Introduce the BlackOpal LiquidStone II Vault (nOPAL) to Gate Earn / Backed by Brazilian Credit Card Receivables, nOPAL Brings Access to a Credit Market Traditionally Dominated by Institutional Investors Through On-Chain Financial Infrastructure. / Key Highlights Include: / 💎 Diversified Yield Sources: Returns are primarily generated from the difference between the discounted purchase price of credit card receivables and their full repayment value at maturity. / 💎 Professional Asset Management Structure: Supported by a regulated fund structure and third-party custody, with underlying currency exposure hedged back to USD. / 💎 Simplified Access: Eligible users can subscribe directly using $USDT held in their Gate accounts, without setting up a separate on-chain wallet, bridging assets, or managing gas fees. / 🔥 Thr",
   "excerpt": true,
   "nkey_prev": [
-   "bf30f5cf7e"
+   "bf30f5cf7e",
+   "7c7b229d52"
   ],
-  "bkey": "dc0551d25e",
-  "nkey": "7c7b229d52",
-  "ntext": "Gate has announced a partnership with Plume, the Open Finance platform for institutional assets, to bring the BlackOpal LiquidStone II vault (nOPAL) to Gate Earn. [중문 요약] Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。",
+  "bkey": "fc6af0ecb1",
+  "nkey": "55767a6564",
+  "ntext": "Gate has announced a partnership with Plume, the Open Finance platform for institutional assets, to bring the BlackOpal LiquidStone II vault (nOPAL) to Gate Earn. [중문 요약] Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。 [공식 채널 12-31] 📣 Gate has Partnered with Plume · The Open Finance platform for Institutional Assets, to Introduce the BlackOpal LiquidStone II Vault (nOPAL) to Gate Earn / Backed by Brazilian Credit Card Receivables, nOPAL Brings Access to a Credit Market Traditionally Dominated by Institutional Investors Through On-Chain Financial Infrastructure. / Key Highlights Include: / 💎 Diversified Yield Sources: Returns are primarily generated from the difference between the discounted purchase price of credit card receivables and their full repayment value at maturity. / 💎 Professional Asset Management Structure: Supported by a regulated fund structure and third-party custody, with underlying currency exposure hedged back to USD. / 💎 Simplified Access: Eligible users can subscribe directly using $USDT held in their Gate accounts, without setting up a separate on-chain wallet, bridging assets, or managing gas fees. / 🔥 Thr",
   "strategy": {
    "verdict": "선택",
    "summary": "보너스 이율 구간 상한까지만 단기 예치",
@@ -15457,7 +15542,7 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2026-12-31 17:02"
+   "at": "2026-12-31 19:03"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  },

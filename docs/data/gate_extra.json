@@ -1,5 +1,5 @@
 {
- "last": 25271,
+ "last": 25273,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -89,7 +89,8 @@
   "103572": "开包集章，赢取 5,000 USDT 现金奖励 — 在 Gate 实体收藏卡牌开包，集章达标最高可得 17 USDT。",
   "103571": "Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。",
   "103570": "合约跟单徽章冲榜赛，双榜前 10 瓜分 1,000 USDT — 为了让更多带单员和跟单用户的实力被看见，“合约跟单徽章冲榜赛”正式开启。活动分别设置跟单员榜单（合约跟单者盈利榜）和带单员榜单（合约...",
-  "103569": "美股 × 美股期权第三期：55,000 USDT 奖池来袭，最高领 140 USDT 股票体验金 — 美股 × 美股期权第三期重磅开启，55,000 USDT 奖池来袭。活动期间，完成美股买入或美股期权交易，即可解锁体验好礼，双市场达标最高领取 30 USDT 股票..."
+  "103569": "美股 × 美股期权第三期：55,000 USDT 奖池来袭，最高领 140 USDT 股票体验金 — 美股 × 美股期权第三期重磅开启，55,000 USDT 奖池来袭。活动期间，完成美股买入或美股期权交易，即可解锁体验好礼，双市场达标最高领取 30 USDT 股票...",
+  "103576": "Gate Live 直播挖矿计划-收益发放通知（12.21-12.27） — 2026 年 12 月 21 日至 2026 年 12 月 27 日期间，Gate Live 主播专享直播挖矿返佣及策略返佣已结算，发放奖励已以 USDT 的形式发放到各主播【资产】-【现货】..."
  },
  "posts": {
   "103231": [
@@ -390,6 +391,13 @@
     "at": "2026-12-31T06:31:34",
     "text": "🔥 Trenches Solana Lucky Mystery Box Phase 4 is On\n🎁 Start the Year by Unboxing Prizes! Trade Solana Tokens to Share the 20,000 $USDT Prize Pool\n🎲 Get 1 Premium Mystery Box Draw Per 500 $USDT Traded, 100% Win Rate, Instant Rewards\n🏆 Prizes Worth Up to 100 $USDT Waiting to be Unboxed\n🆕 New to Gate Trenches? Start with a Low-Barrier Bonus: Reach 100 $USDT in Cumulative Volume to Get 10 $USDT, Plus Join the Mystery Box Draws\n⚡️ Limited Prizes, First Come, First Served\n⏰ Ends at January 3, 2027, 08:00 AM (UTC)\n👉 Register First, Then Trade · Kick Off the New Year by Unboxing Big Prizes: https://www.gate.com/campaigns/7571Trenches"
    }
+  ],
+  "103571": [
+   {
+    "id": 25273,
+    "at": "2026-12-31T10:02:16",
+    "text": "📣 Gate has Partnered with Plume · The Open Finance platform for Institutional Assets, to Introduce the BlackOpal LiquidStone II Vault (nOPAL) to Gate Earn\nBacked by Brazilian Credit Card Receivables, nOPAL Brings Access to a Credit Market Traditionally Dominated by Institutional Investors Through On-Chain Financial Infrastructure.\nKey Highlights Include:\n💎 Diversified Yield Sources: Returns are primarily generated from the difference between the discounted purchase price of credit card receivables and their full repayment value at maturity.\n💎 Professional Asset Management Structure: Supported by a regulated fund structure and third-party custody, with underlying currency exposure hedged back to USD.\n💎 Simplified Access: Eligible users can subscribe directly using $USDT held in their Gate accounts, without setting up a separate on-chain wallet, bridging assets, or managing gas fees.\n🔥 Thr"
+   }
   ]
  },
  "news": {
@@ -531,10 +539,16 @@
    "art": [
     "103372"
    ]
+  },
+  {
+   "id": 25272,
+   "at": "2026-12-31T09:33:59",
+   "text": "📍 Gate CFD | Choose Your Pricing Mode\nExplore Gold, Forex, Indices, Stocks and Commodities with a Choice Between Zero-Fee and ECN Modes:\n🤔 Zero-Fee: Eligible Accounts Pay No Trading Commissions with All-In Spreads\n🤔 ECN: Spreads and Commissions are Calculated Separately, with Fees Visible Per Trade\n✅ Switch Modes on The App or Website; Your Setting Syncs Across Both\n👉 Explore Gate CFD: https://www.gate.com/cfd\n⚠️ Zero-Fee Waives Trading Commissions Only. Variable Spreads and Applicable Overnight Fees Still Apply. CFDs are High-Risk Leveraged Products and Do Not Confer Ownership of the Underlying Assets. Understand the Trading Rules and Manage Position Sizes Carefully.",
+   "art": []
   }
  ],
- "at": "2026-12-31T18:33:24+09:00",
+ "at": "2026-12-31T19:03:42+09:00",
  "news_at": "2026-12-31T18:33:26+09:00",
  "zwait": [],
- "zlast": 8712
+ "zlast": 8714
 }
