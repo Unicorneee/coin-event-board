@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b5d63">
+<meta name="theme-color" content="#edf2f1" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101a1b" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,339 +13,337 @@
 <meta name="apple-mobile-web-app-title" content="이벤트보드">
 <title>코인 거래소 이벤트 보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#93a1a3);--rule:light-dark(#e3e6e8,#22302f);--teal:light-dark(#0b5d63,#4fb3b9);--card:light-dark(#f6f8f8,#131d1f);--hot:light-dark(#c1121f,#ff6b6b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+--ground:light-dark(#edf2f1,#101a1b);--paper:light-dark(#fff,#182526);--ink:light-dark(#1b2c2d,#e4eded);--soft:light-dark(#566869,#9db0b0);--line:light-dark(#d9e2e1,#2a3a3b);
+--teal:light-dark(#0b5d63,#62c0c4);--on-teal:light-dark(#fff,#0c1a1b);--stamp:light-dark(#c8321f,#ff8068);--good:light-dark(#0b6e42,#63cf98);--wash:light-dark(#e2ecea,#213233)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:var(--teal)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+a{color:var(--teal)}h1,h2,h3,p,ol,ul,dl,dd{margin:0}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.page{max-width:680px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
+.small{font-size:13px;color:var(--soft)}
+/* 머리말 */
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 4px 14px}
+.head h1{font-size:25px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.head p{margin-top:4px;font-size:14px;color:var(--soft)}
+.icon{flex:none;width:44px;height:44px;display:grid;place-items:center;margin:-6px -8px 0 0;color:var(--soft)}
+.icon svg,.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.warn{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--paper);border-left:4px solid var(--stamp);font-size:14px}
+/* 도장판: 오늘 할 것 개수만큼 칸, 하면 도장이 찍힌다 */
+.head.do{margin-bottom:6px}
+.card{display:flex;align-items:center;gap:6px;margin:0 4px 12px;font-size:14px;color:var(--soft)}.card span{margin-right:auto}
+.card i{width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--soft);opacity:.55}
+.card i.on{border:2px solid var(--stamp);opacity:1;display:grid;place-items:center;color:var(--stamp);font-style:normal;font-size:12px;font-weight:700;transform:rotate(-10deg)}
+/* 목록 */
+.sheetlist{background:var(--paper);border-radius:14px;overflow:hidden}
+.sheetlist>*+*{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 14px;min-height:60px}
+.logo{width:32px;height:32px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;overflow:hidden;font-size:11px;font-weight:700;color:#333}
+.logo img{width:24px;height:24px;object-fit:contain}
+.row b{display:block;font-size:15.5px;font-weight:500;line-height:1.38}
+.row .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;margin-top:2px;font-size:13px;color:var(--soft);line-height:1.4}
+.good{color:var(--good);font-weight:700}
+.when{font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap;text-align:end}
+.when.hot{color:var(--stamp);font-weight:700}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--stamp);margin-inline-start:6px;vertical-align:middle}
+.off .row{opacity:.62}
+/* 펼친 이벤트 */
+.open>.row b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.body{padding:2px 14px 16px}
+.gets{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;font-size:15px;line-height:1.45}
+.gets dt{color:var(--soft);font-size:14px;padding-top:1px}
+.gets .main{font-weight:700}
+.steps{list-style:none;padding:0;margin:12px 0 0;border-radius:10px;background:var(--ground)}
+.steps button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;width:100%;min-height:44px;padding:10px 12px;font-size:15px;line-height:1.45;align-items:start}
+.steps li+li{border-top:1px solid var(--line)}
+.box{width:20px;height:20px;margin-top:1px;border:1.6px solid var(--soft);border-radius:5px;display:grid;place-items:center;font-size:13px;line-height:1;color:transparent}
+[aria-pressed=true]>.box{border-color:var(--teal);background:var(--teal);color:var(--on-teal)}
+.steps [aria-pressed=true] span+span{color:var(--soft);text-decoration:line-through}
+.acts{display:flex;gap:8px;margin-top:14px}
+.b{display:grid;place-items:center;flex:1;min-height:48px;padding:0 12px;border-radius:10px;font-size:15.5px;font-weight:700;text-align:center;text-decoration:none;border:1.5px solid var(--teal);color:var(--teal)}
+.b.fill{background:var(--teal);color:var(--on-teal)}
+.b.ink{border-color:var(--stamp);color:var(--stamp)}
+.b.ink[aria-pressed=true]{background:var(--stamp);color:var(--paper)}
+.b[aria-pressed=true]:not(.ink){background:var(--wash)}
+.links{display:flex;justify-content:space-between;margin-top:4px}.body .links{margin-bottom:-12px}
+.t{min-height:44px;padding:0 4px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+/* 도장 */
+.mark{width:42px;height:42px;border:2.5px solid var(--stamp);border-radius:50%;display:grid;place-items:center;color:var(--stamp);font-size:13px;font-weight:700;transform:rotate(-12deg)}
+.just .mark{animation:press .32s cubic-bezier(.2,1.4,.5,1)}
+@keyframes press{from{transform:rotate(-26deg) scale(1.9);opacity:0}}
+h2.cap{margin:26px 4px 10px;font-size:17px;font-weight:700}h2.cap small{font-size:13px;font-weight:400;color:var(--soft);margin-left:6px}
+.more{width:100%;min-height:50px;padding:0 14px;color:var(--teal);font-size:15px;font-weight:500}
+/* 둘러보기 */
+.find{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;border-radius:10px;background:var(--wash);padding:3px}
+.seg button{min-height:40px;border-radius:8px;text-align:center;font-size:15px;color:var(--soft)}
+.seg [aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
+.fold{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:10px;align-items:center;width:100%;min-height:58px;padding:9px 14px}
+.fold b{display:block;font-size:16px;font-weight:500}.fold .small{display:block}
+.fold .n{font-size:16px;font-weight:700}.fold svg{width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2;transition:transform .15s}
+.fold[aria-expanded=true]{background:var(--wash)}.fold[aria-expanded=true] b{font-weight:700}.fold[aria-expanded=true] svg{transform:rotate(180deg)}
+.empty{padding:28px 18px;font-size:15px;color:var(--soft)}.empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}.empty .b{margin-top:14px;width:100%}
+/* 아래 메뉴 */
+.nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.nav button{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:12px;color:var(--soft)}
+.nav [aria-current=page]{color:var(--teal);font-weight:700}
+.toast{position:fixed;inset:auto 16px calc(82px + env(safe-area-inset-bottom));z-index:30;max-width:648px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:0 8px 0 16px;border-radius:10px;background:var(--ink);color:var(--ground);font-size:15px}
+.toast button{min-height:44px;padding:0 10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 자세히 */
+dialog{border:0;padding:0;color:inherit;background:var(--paper);width:100%;max-width:680px;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(10 25 26/.5)}
+@media(min-width:900px){dialog{margin:auto;border-radius:18px;max-height:86dvh}}
+.top{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;align-items:center;gap:10px;padding:10px 8px 8px 16px;font-size:14px;color:var(--soft)}
+.top .icon{margin:0 0 0 auto}
+.in{padding:0 16px 20px}
+.in h2{font-size:21px;line-height:1.35;letter-spacing:-.015em}
+.in h3{margin:22px 0 8px;font-size:16px}
+.say{margin:10px 0 16px;font-size:16px;line-height:1.55}
+.in ul:not(.plain){padding-left:18px}.in li{margin:4px 0;font-size:15px}.steps li{margin:0!important}
+.kr{margin:12px 0;padding:10px 14px;border-left:4px solid var(--stamp);background:var(--ground);border-radius:8px;font-size:14px}
+details{border-top:1px solid var(--line);margin-top:18px}details+details{margin-top:0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"열기";font-size:13px;color:var(--soft);font-weight:400}details[open]>summary::after{content:"닫기"}
+details>div{padding-bottom:16px}details h3{margin:12px 0 4px;font-size:14.5px}
+.foot{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.foot .acts{margin:0}
+.sw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;font-size:15.5px}
+.sw::after{content:"";margin-left:auto;flex:none;width:46px;height:28px;border-radius:14px;background:radial-gradient(circle at 14px 50%,#fff 10.5px,transparent 11px),var(--soft)}
+.sw[aria-checked=true]::after{background:radial-gradient(circle at 32px 50%,#fff 10.5px,transparent 11px),light-dark(#0b5d63,#2f8f94)}
+.plain{list-style:none;padding:0}.plain li+li{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--teal);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 18px}
-header h1{font:400 clamp(30px,7vw,44px)/1.05 "Libre Caslon Text","Noto Sans KR",serif;margin:0 0 6px}
-header p{margin:0;opacity:.9;font-size:14px}
-.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
-.btn.main{background:#fff;color:#0b5d63;border-color:#fff;font-weight:700}
-.btn:disabled{opacity:.55}
-#status{font-size:13px;opacity:.9}
-.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.kpi div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px}
-.kpi b{display:block;font-size:24px;line-height:1.1}
-.kpi span{font-size:12px;opacity:.85}
-.warn{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff;color:#9a1b24;font-size:13px;font-weight:500}
-.warn[hidden]{display:none}
-</style>
-<header><div class="wrap">
-<h1>거래소 이벤트 보드</h1>
-<p>국내 · 해외 거래소 진행 중 이벤트 — 마감 임박순</p>
-<div class="kpi"><div><b id="kAll">–</b><span>진행 중</span></div><div><b id="kSoon">–</b><span>3일 내 마감</span></div><div><b id="kNew">–</b><span>새로 올라옴</span></div></div>
-<div class="qsum" id="qsum"></div><div class="warn" id="warn" hidden></div>
-<div class="top"><button class="btn main" id="refresh">새로고침</button><button class="btn" id="health">수집 상태</button><span id="status">불러오는 중…</span></div>
-</div></header>
-
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px 0}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.chip{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--rule);background:var(--bg);font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.row2{display:flex;gap:8px;margin-top:6px;align-items:center}
-.row2 input{flex:1;min-height:40px;font-size:16px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink)}
-.row2 select{min-height:40px;font-size:15px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);padding:0 8px}
-</style>
-<div class="bar"><div class="wrap">
-<div class="chips" id="exChips"></div>
-<div class="chips" id="catChips" style="margin-top:6px"></div>
-<div class="chips" id="vdChips" style="margin-top:6px"></div>
-<div class="row2"><input id="q" type="search" placeholder="이벤트·코인 검색" aria-label="검색">
-<select id="sort" aria-label="정렬"><option value="end">마감순</option><option value="vd">추천순</option><option value="new">최신순</option></select>
-<select id="hide" aria-label="표시"><option value="act">진행 중</option><option value="new">새로 올라온 것</option><option value="mine">참여 중</option><option value="all">전체(종료·숨김 포함)</option></select></div>
-</div></div>
-
-<style>
-main{padding:12px 0 60px}
-.list{display:grid;gap:10px}
-.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;width:100%;padding:12px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
-.ex{width:56px;display:grid;justify-items:center;gap:3px;color:var(--mute);font-size:10.5px;font-weight:500;letter-spacing:-.3px;white-space:nowrap}
-.ex i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px var(--rule);overflow:hidden;font-style:normal;font-size:13px;font-weight:700;color:#fff}
-.ex i img{width:30px;height:30px;object-fit:contain}
-.ev h3{margin:0;font-size:15px;line-height:1.35;font-weight:500}
-.meta{font-size:12.5px;color:var(--mute);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
-.vd{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid currentColor}
-.qa{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:4px;font-size:11px;color:var(--mute)}
-.qa i{font-style:normal;display:inline-flex;flex:none;align-items:center;gap:3px;white-space:nowrap}
-.qa i::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--qc,#999)}
-.qok{--qc:#1a8f4a}.qmid{--qc:#d49a00}.qbad{--qc:#c8323c}
-.qtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-.qtab th,.qtab td{padding:5px 4px;border-bottom:1px solid var(--rule);text-align:right}
-.qtab th:first-child,.qtab td:first-child{text-align:left}
-.qsum{margin-top:8px;font-size:12.5px;opacity:.9}
-.dd{font-weight:700;font-size:14px;text-align:end;white-space:nowrap}
-.dd.hot{color:var(--hot)}
-.ev.new h3::after{content:"NEW";margin-left:6px;font-size:10px;color:var(--hot);vertical-align:2px}
-.ev.done{opacity:.5}
-.sec{margin:6px 0 0;font-size:16px;font-weight:700}.sec small{margin-left:6px;font-size:12.5px;font-weight:400;color:var(--mute)}
-.why{display:block;margin-top:3px;font-size:13px;line-height:1.45}
-.empty{padding:40px 0;text-align:center;color:var(--mute)}
-.exst{font-size:13px;line-height:1.55;margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card)}.exst.stop{border-color:#c8323c}.exst.care{border-color:#b58900}.exst a{color:inherit}
-.note{font-size:12.5px;color:var(--mute);margin-top:18px;line-height:1.6}
-</style>
-<main><div class="wrap">
-<div class="list" id="list"></div>
-<p class="note">이벤트를 누르면 요약·공지 상세·공략 전략 탭과 원문 링크가 열립니다. 목록은 30분마다 자동 수집되고, 새 공지는 매일 저녁 8시 46분에 원문을 읽고 판정합니다. 그 전에는 '확인 전'으로 표시됩니다. 한국을 제한하는 거래소의 이벤트는 기본 목록에서 숨기며, 위 거래소 버튼을 누르면 볼 수 있습니다. 전략은 공지 기반 의견입니다. 보상 조건·대상 국가는 원문 공지가 우선합니다. 해외 거래소는 국내 미신고 사업자일 수 있어 접속 제한·입출금 리스크를 함께 고려하세요. 이벤트 보상 5만원 초과분은 국내 거래소 기준 제세공과금 22% 대상인 경우가 많습니다.</p>
-</div></main>
-
-<style>
-.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.45)}
-.sheet.on{display:block}
-.panel{position:absolute;inset:auto 0 0 0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 18px 40px}
-@media(min-width:760px){.panel{inset:0 0 0 auto;width:580px;max-height:none;border-radius:0}}
-.panel h2{font-size:20px;line-height:1.3;margin:8px 0 6px}
-.close{float:right;min-width:44px;min-height:44px;border:0;background:none;font-size:24px}
-.tag{display:inline-block;padding:3px 10px;border-radius:8px;color:#fff;font-size:12px;font-weight:700}
-.per{font-size:14px;color:var(--mute);margin:0 0 10px}
-.per b{color:var(--hot)}
-.open{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;margin:8px 0 4px}
-.mine{display:flex;gap:6px;margin:8px 0}
-.mine button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--card);font-size:14px}
-.mine button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs{display:flex;border-bottom:1px solid var(--rule);margin-top:10px;position:sticky;top:-16px;background:var(--bg);z-index:1}
-.tabs button{flex:1;min-height:46px;border:0;background:none;font-size:15px;color:var(--mute);border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--teal)}
-.tp{padding-top:12px;font-size:14.5px}
-.kv{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 10px;margin:0}
-.kv dt{color:var(--mute)}.kv dd{margin:0}
-.blk{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:10px}
-.blk h4{margin:0 0 6px;font-size:14.5px}
-.blk ul,.blk ol{margin:0;padding-left:20px}.blk li{margin:3px 0}
-.ghost{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--teal);background:none;color:var(--teal);margin-top:14px}
-.src{font-size:12.5px;color:var(--mute)}
-</style>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+<main class="page" id="page"></main>
+<nav class="nav" aria-label="화면"><div>
+<button data-go="do"><svg viewBox="0 0 24 24"><path d="M4 6.5l1.8 1.8L9 5M4 16.5l1.8 1.8L9 15M13 7h7M13 17h7"/></svg>오늘 할 것</button>
+<button data-go="all"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>둘러보기</button>
+<button data-go="my"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.5 2.5 4.6-5"/></svg><span id="myN">내 참여</span></button>
+</div></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-label="자세히"></dialog>
 
 <script>
 {
-const BUILD="e12b254b";  // 화면 버전 — 고친 뒤 python3 scripts/dev.py stamp
-const EX={upbit:["업비트","#093687","국내"],bithumb:["빗썸","#f37321","국내"],coinone:["코인원","#0062df","국내"],korbit:["디지털엑스","#f58220","국내"],gopax:["고팍스","#2a2a2a","국내"],binance:["바이낸스","#c99400","해외"],bybit:["바이빗","#1e2329","해외"],okx:["OKX","#000","해외"],bitget:["비트겟","#00a3b4","해외"],gate:["게이트","#2354e6","해외"]};
-const SRC={binance:"바이낸스",binance_new:"바이낸스 런치풀·런치패드·에어드롭",bybit:"바이빗 공지",bybit_launchpool:"바이빗 Launchpool API",bybit_splash:"바이빗 Token Splash API",bybit_puzzle:"바이빗 Puzzle Hunt API",bitget:"비트겟 공지 API",bitget_promo:"비트겟 진행 중 프로모션",gate:"게이트 (공식 API + 공식 텔레그램 채널)",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",digitalx:"디지털엑스(옛 코빗) 공식 API",gopax:"고팍스 공식 API",news:"국내 언론(업비트·빗썸·코인원·디지털엑스·고팍스)"};
-const VC={"추천":"#0b7a3b","선택":"#0b5d63","소액만":"#8a6d00","비추천":"#9a1b24","종료":"#666","신청 마감":"#666","강력추천":"#b8000f","확인 전":"#666","한국 제한":"#666"};
-const MS={join:"참여 중",done:"완료",skip:"관심 없음"};
+const BUILD="37b5bcfb";  // 화면 버전 — 고친 뒤 python3 scripts/dev.py stamp
+const EX={upbit:"업비트",bithumb:"빗썸",coinone:"코인원",korbit:"디지털엑스",gopax:"고팍스",binance:"바이낸스",bybit:"바이빗",okx:"OKX",bitget:"비트겟",gate:"게이트"};
+const SRC={binance:"바이낸스",binance_new:"바이낸스 런치풀·에어드롭",bybit:"바이빗 공지",bybit_launchpool:"바이빗 런치풀",bybit_splash:"바이빗 토큰 스플래시",bybit_puzzle:"바이빗 퍼즐 헌트",bitget:"비트겟 공지",bitget_promo:"비트겟 프로모션",gate:"게이트",okx:"OKX",upbit:"업비트",bithumb:"빗썸",coinone:"코인원",digitalx:"디지털엑스(옛 코빗)",gopax:"고팍스",news:"국내 언론"};
+const PAY={"확정":"조건을 채우면 받음","나눠 받기":"참여자끼리 나눔","추첨":"추첨","선착순":"선착순","순위":"순위 안에 들어야 함"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okUrl=u=>/^https:\/\//.test(u||"")?u:"";
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let events=[],status=null,exst={},mine=ls.get("mine",{}),seen=ls.get("seen",null),filt=ls.get("filt",{ex:"all"}),tab=ls.get("tab","sum"),openId=null;
-const today=()=>{const d=new Date(Date.now()+324e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};  // 한국 날짜 (해외에서 열어도 D-day가 같게)
+const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+let events=[],status=null,exst={},ready=false,failed="",mine=ls.get("mine",{}),ticks=ls.get("ticks",{}),doneAt=ls.get("doneAt",{}),hide=ls.get("hideEx",["gate"]),seen=ls.get("seen",null),by=ls.get("by","kind");
+let go="do",openDo=null,fold=null,q="",extra=false,just=null,sheet=null,fresh="";
+
+/* 날짜 — 해외에서 열어도 한국 날짜로 센다 */
+const today=()=>{const d=new Date(Date.now()+324e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
-// 종료 시각(KST)이 공지에 있으면 그 시각이 지나면 종료(-1)로 봄
 const endAt=e=>{const m=/~\s*(?:(20\d\d)-)?(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(e.period_kst||e.period||"");if(!m||!e.end)return null;const y=m[1]||e.end.slice(0,4);if(`${y}-${m[2]}-${m[3]}`!==e.end)return null;return new Date(`${y}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`)};
 const dleft=e=>{if(e.closed)return -1;const d=pd(e.end);if(!d)return null;const t=endAt(e);if(t&&Date.now()>t.getTime())return -1;return Math.round((d-today())/864e5)};
-const ddTxt=(n,e)=>n==null?(e&&e.ongoing?"상시":"미확인"):n<0?"종료":n===0?"D-day":"D-"+n;
-// 신청 마감이 종료보다 빠르면 신청 마감까지 남은 날을 우선 표시
-const regLeft=e=>{const r=pd(e.reg_end),d=dleft(e);if(!r||(e.strategy||{}).verdict==="신청 마감")return null;const n=Math.round((r-today())/864e5);return n>=0&&(d==null||n<d)?n:null};
+const regLeft=e=>{const r=pd(e.reg_end),d=dleft(e);if(!r||(e.strategy||{}).verdict==="신청 마감")return null;const n=Math.round((r-today())/864e5);return n>=0&&(d==null||n<d)?n:null};  // 신청이 먼저 닫히면 그날까지
+const dkey=()=>{const d=today();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const eff=e=>regLeft(e)??dleft(e);
-const effTxt=e=>{const r=regLeft(e),t=endAt(e),h=t?(t-Date.now())/36e5:99;return r==null&&h>0&&h<24&&!e.closed?(h<1?"1시간 안":Math.floor(h)+"시간"):r==null?ddTxt(dleft(e),e):"신청 "+(r===0?"오늘":"D-"+r)};
-const noted=st=>st.note==="ok"||st.note==="more";
-// 원문 확인이 끝났는지 / 화면에 보일 판정 / 기본 목록에 넣을지 (kr = 한국에서 참여할 수 없는 이유, 수집기의 korea.py가 붙임)
-const tidy=e=>{const st=e.strategy||{};return !!(e.curated||noted(st)||st.api||/종료|마감/.test(st.verdict||""))};
-const vdOf=e=>e.kr?"한국 제한":!tidy(e)?"확인 전":(e.strategy||{}).verdict||"";
-const inPool=e=>!e.kr||filt.ex===e.ex||mine[e.id]==="join";
-const liveEv=()=>events.filter(e=>{const n=dleft(e);return (n==null||n>=0)&&inPool(e)});
-const picks=()=>liveEv().filter(e=>e.pick&&!e.kr&&!mine[e.id]&&(eff(e)??0)>=0).sort((a,b)=>b.pick-a.pick).slice(0,5);
-const exNote=k=>{const s=exst[k];if(!s)return "";const u=okUrl(s.url);return `<p class="exst ${esc(s.level)}">${s.level==="stop"?"⛔":s.level==="care"?"⚠️":"ℹ️"} <b>${esc((EX[k]||[k])[0])}</b> ${esc(s.text)} <span class="src">(${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.src||"출처")}</a>`:esc(s.src||"")} · ${esc((s.at||"").slice(5))} 확인)</span></p>`};
-const logo=(k,x)=>`<span class="ex"><i style="background:${x[1]}"><img src="logos/${k}.png" alt="" onload="this.parentNode.style.background='#fff'" onerror="this.remove();this.parentNode.textContent='${x[0].slice(0,2)}'"></i>${esc(x[0])}</span>`;
-const isNew=e=>seen?!seen.includes(e.id):false;
-const title=e=>e.title_ko||e.title;
+const waits=e=>{const s=pd(e.start);return s&&s>today()?Math.round((s-today())/864e5):0};
+const when=e=>{const r=regLeft(e),n=r??dleft(e),t=r==null&&endAt(e),h=t?(t-Date.now())/36e5:99,p=r==null?"":"신청 ";
+ return n==null?(e.ongoing?"상시":"기간 미확인"):n<0?"종료":h<1?"1시간 안":h<12?Math.floor(h)+"시간 남음":n===0?p+"오늘까지":n===1?p+"내일까지":n>60?`${+e.end.slice(5,7)}월 ${+e.end.slice(8)}일`+(e.end.slice(0,4)>String(today().getFullYear())&&n>300?` (${e.end.slice(0,4)})`:""):p+"D-"+n};
 
-async function load(manual){
- const s=$("#status");s.textContent="불러오는 중…";
- try{
-  const [a,b]=await Promise.all([fetch("data/events.json?t="+Date.now(),{cache:"no-store"}),fetch("data/status.json?t="+Date.now(),{cache:"no-store"})]);
-  if(!a.ok)throw new Error(a.status);
-  events=await a.json();status=b.ok?await b.json():null;
-  try{const c=await fetch("data/ex_status.json?t="+Date.now(),{cache:"no-store"});if(c.ok)exst=await c.json()}catch(e){}
-  if(seen===null){seen=events.map(e=>e.id);ls.set("seen",seen)}
-  const d=status&&status.lastRun?new Date(status.lastRun):null;
-  s.textContent=d?"마지막 수집 "+d.toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Seoul"}):"";
-  if(manual)s.textContent+=" · 최신 상태";
-  render();
-  fresh=status&&status.app&&status.app!==BUILD?status.app:"";renew();
- }catch(e){s.textContent=navigator.onLine?"불러오기 실패 — 잠시 후 다시":"오프라인 — 마지막 저장본 표시";render()}
+/* 이벤트 상태 */
+const S=e=>e.strategy||{},noted=e=>S(e).note==="ok"||S(e).note==="more";
+const tidy=e=>!!(e.curated||noted(e)||S(e).api||/종료|마감/.test(S(e).verdict||""));  // 원문을 읽고 판정했는지
+const vd=e=>e.kr?"한국 제한":!tidy(e)?"확인 전":S(e).must?"강력추천":S(e).verdict||"";
+const alive=e=>(dleft(e)??0)>=0;
+const pool=()=>events.filter(e=>alive(e)&&(mine[e.id]==="join"||!hide.includes(e.ex)&&(!e.kr||e.ex==="gate")));
+const skipIt=e=>/비추천|신청 마감|한국 제한/.test(vd(e));
+const isNew=e=>seen?!seen.includes(e.id):false;
+const name=e=>e.title_ko||e.title;
+const RANK=["강력추천","추천","소액만","확인 전","선택","비추천","신청 마감","한국 제한"];
+const order=(a,b)=>RANK.indexOf(vd(a))-RANK.indexOf(vd(b))||(eff(a)??9999)-(eff(b)??9999);
+// 오늘 할 것: 하루 안에 끝나는 것 먼저, 대상이 정해진 것은 뒤로, 그다음은 점수 순
+const urge=e=>(eff(e)??99)<=1?0:1;
+const picks=()=>pool().filter(e=>e.pick&&!e.kr&&mine[e.id]!=="skip"&&!waits(e)).sort((a,b)=>urge(a)-urge(b)||!!a.only-!!b.only||b.pick-a.pick);
+
+// 메뉴 이름만 있는 토막(Grow → Onchain Earn → …)은 다음 단계에 붙여 한 줄로
+const stepsOf=e=>{const out=[];let path=[];for(const s of S(e).steps||[]){path.push(s);if(/[가-힣]/.test(s)){out.push(path.join(" > "));path=[]}}if(path.length)out.push(path.join(" > "));return out};
+
+/* 묶는 법 세 가지: 하는 일 · 마감 · 거래소 */
+const KIND=[["퀴즈·게임·글쓰기","돈이 거의 들지 않음"],["사거나 입금하고 받기","카드·환전·첫 매수"],["거래하고 받기","수수료와 비교할 것"],["맡기거나 갖고 있으면 받기","이자·에어드롭"],["수수료 할인·무료","한 번 신청해 두면 됨"],["처음이거나 오랜만인 회원만","조건이 맞을 때만"],["순위 경쟁·친구 초대","상위권만 받음"],["그 밖",""]];
+const CAT={"퀴즈·출석":0,"예측":0,"거래량 이벤트":2,"예치·Earn":3,"런치풀":3,"런치패드·청약":3,"에어드롭·보유":3,"수수료":4,"신규·복귀":5,"추천인":6,"거래대회(순위)":6};
+function kind(e){
+ const t=name(e)+" "+e.title,w=e.eligibility||"";
+ if(e.only||/신규 회원만|새로 가입|처음 가입|처음 이용|이력이? 없|한 번도/.test(w)||/신규 웰컴|신규 회원|첫 가입|휴면/.test(t))return 5;
+ if(/제휴|초대|추천인/.test(t))return 6;
+ if(CAT[e.cat]===4&&!/수수료|대출/.test(t))return /카드/.test(t)?1:/전략|봇/.test(t)?2:4;
+ if(e.cat in CAT)return CAT[e.cat];
+ return /눈싸움|쿠키|퀴즈|후기|글|출석|게임|퍼즐|snow|quiz/i.test(t)?0:/대출/.test(t)?4:/보유|Earn|hold/i.test(t)?3:/카드|구매|매수|입금|Banxa|라이프스타일|첫 이용/i.test(t)?1:/거래|주문|trade/i.test(t)?2:7;
 }
-// 앱을 떠날 때 보던 목록을 적어 두고, 30분 넘게 지나 돌아오면 그 목록을 '본 것'으로 친다 (아이폰은 앱을 닫아도 알려 주지 않으므로 떠날 때 적음)
-function leave(){if(events.length&&!ls.get("away",null))ls.set("away",{t:Date.now(),ids:events.map(e=>e.id)})}
-function back(){const a=ls.get("away",null);if(!a)return;if(Date.now()-a.t>18e5){seen=a.ids;ls.set("seen",seen)}ls.set("away",null)}
-// 새 화면이 올라왔으면 스스로 다시 연다 (상세 창을 보는 중이면 닫을 때)
-let fresh="";
-function renew(){if(!fresh||$("#sheet").classList.contains("on"))return;try{if(sessionStorage.getItem("app")===fresh)return;sessionStorage.setItem("app",fresh)}catch(e){return}location.reload()}
-// 수집이 멈췄거나 못 읽은 거래소가 있으면 첫 화면에서 바로 보이게
-function trouble(){
- if(!status||!status.lastRun)return "";
- const m=(Date.now()-new Date(status.lastRun))/6e4,s=status.sources||{},shut=k=>k==="news"||(exst[k]||{}).level==="stop";
- const bad=Object.keys(s).filter(k=>!s[k].ok&&!shut(k));
- return m>90?`수집이 ${m<1440?Math.floor(m/60)+"시간":Math.floor(m/1440)+"일"}째 멈춤 — 아래 목록은 옛 내용일 수 있음`:bad.length?`지금 못 읽는 곳: ${bad.map(k=>SRC[k]||k).join(", ")}`:"";
+function groups(){
+ const a=pool().filter(e=>!mine[e.id]||mine[e.id]==="join"),ok=a.filter(e=>!skipIt(e)),no=a.filter(skipIt),out=[];
+ const add=(id,label,sub,list,sort=order)=>{if(list.length)out.push({id,label,sub,list:list.sort(sort)})};
+ const soon=(x,y)=>(eff(x)??9999)-(eff(y)??9999)||order(x,y);
+ add("new","새로 올라온 것","지난번에 본 뒤로",ok.filter(isNew));
+ if(by==="kind")KIND.forEach(([l,s],i)=>add("k"+i,l,s,ok.filter(e=>kind(e)===i)));
+ if(by==="end")[["오늘·내일까지",0,1],["일주일 안",2,7],["한 달 안",8,31],["그 뒤·상시",32,1e9]].forEach(([l,f,t],i)=>add("e"+i,l,"",ok.filter(e=>{const n=eff(e)??1e8;return n>=f&&n<=t}),soon));
+ if(by==="ex")Object.keys(EX).forEach(k=>add("x"+k,EX[k],"",ok.filter(e=>e.ex===k)));
+ add("no","안 해도 되는 것","큰돈이 필요하거나 대상이 아님",no);
+ return out;
 }
-function chips(){
- const off=k=>{const a=events.filter(e=>e.ex===k);return a.length>0&&a.every(e=>e.kr)};  // 한국을 제한하는 거래소는 맨 뒤로
- const keys=["all","국내","해외",...Object.keys(EX).filter(k=>events.some(e=>e.ex===k)||(exst[k]||{}).level==="stop"||filt.ex===k)].sort((a,b)=>off(a)-off(b));
- $("#exChips").innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${filt.ex===k}">${k==="all"?"전체":EX[k]?EX[k][0]+(off(k)?" · 한국 제한":""):k}</button>`).join("");
+
+/* 조각 */
+const logo=k=>`<span class="logo"><img src="logos/${esc(k)}.png" alt="${esc(EX[k]||k)}" onerror="this.parentNode.textContent='${esc((EX[k]||k).slice(0,2))}'"></span>`;
+const hot=e=>{const n=eff(e);return n!=null&&n>=0&&n<=1?" hot":""};
+const tag=e=>{const v=vd(e);return v==="강력추천"||v==="추천"?`<span class="good">${v}</span>`:v==="선택"||v==="종료"?"":esc(v)};
+function row(e,o={}){
+ const w=waits(e),t=[tag(e),mine[e.id]==="join"&&!o.my?"참여 중":"",w?`${w}일 뒤 시작`:"",e.only&&!o.wide?"조건 있음":""].filter(Boolean).join(", ");
+ const sub=o.sub??[esc(EX[e.ex]||e.ex),t].filter(Boolean).join(", ");
+ return `<button class="row" data-${o.act||"see"}="${esc(e.id)}"${o.act==="exp"?` aria-expanded="${!!o.open}"`:""}>${logo(e.ex)}<span><b>${esc(name(e))}${isNew(e)?'<span class="dot" title="새로 올라옴"></span>':""}</b><span class="sub">${sub}</span></span>${o.stamp?'<span class="mark" aria-label="했어요">했음</span>':`<span class="when${hot(e)}">${when(e)}</span>`}</button>`;
 }
-// 수집·검토 상태: 기간 / 본문 / 분석 각각 ok·mid·bad
-function qa(e){
- const st=e.strategy||{};
- const pk=e.period_kst||(/\d\d:\d\d/.test(e.period||"")?e.period:"");
- const period=e.ongoing?["ok","상시"]:pk&&/\(KST\)/.test(pk)?["ok","시각"]:e.end?["mid","날짜"]:["bad","미확인"];
- const brief=e.src==="공식 API (Gate 공지)"&&!(e.detail||[]).length;  // 게이트는 본문이 막혀 목록 요약만 있는 경우
- const body=e.curated||(e.detail||[]).length||(noted(st)&&!brief)?["ok","읽음"]:st.api?["ok","공식값"]:(e.summary&&!/^자동 수집된 공지/.test(e.summary))?["mid","요약"]:["bad","없음"];
- const ana=e.curated?["ok","직접"]:noted(st)?["ok",brief?"요약 정리":"원문 정리"]:st.api?["ok","공식값"]:st.summary?["mid","자동 초안"]:["bad","없음"];
- return {period,body,ana,done:(period[0]!=="bad"||st.verdict==="비추천")&&body[0]!=="bad"&&ana[0]==="ok"};  // 비추천은 할 필요가 없으니 기간이 없어도 확인 완료로 봄
-}
-const qaHtml=e=>{const q=qa(e);return `<span class="qa"><i class="q${q.period[0]}">기간 ${q.period[1]}</i><i class="q${q.body[0]}">본문 ${q.body[1]}</i><i class="q${q.ana[0]}">분석 ${q.ana[1]}</i></span>`};
-const VDORDER=["강력추천","추천","소액만","선택","비추천","신청 마감","미검토"];
-// 판정 필터 (강력추천은 별도 칩, '확인 전'은 기간·본문·분석 중 빠진 것이 있는 이벤트)
-const VDNOTE=`<p class="src" style="margin:0">아직 원문을 읽지 않아 판정하지 않은 이벤트입니다. 매일 저녁 8시 46분에 읽고 판정합니다. 급하면 이벤트를 눌러 '원문 공지 열기'로 바로 확인하세요.</p>`;
-const vdMatch=(e,v)=>{const st=e.strategy||{};if(v==="all")return true;if(v==="강력추천")return !!st.must&&!e.kr&&tidy(e);if(v==="미검토")return !e.kr&&!qa(e).done;return !(st.must&&tidy(e))&&vdOf(e)===v};
-function vdChips(){
- const live=liveEv();
- const cnt=k=>live.filter(e=>vdMatch(e,k)).length;
- const keys=["all",...VDORDER.filter(k=>cnt(k)>0||filt.vd===k)];
- $("#vdChips").innerHTML=keys.map(k=>`<button class="chip" data-v="${k}" aria-pressed="${(filt.vd||"all")===k}">${k==="all"?"모든 판정":(k==="미검토"?"확인 전":k==="강력추천"?"⭐ 강력추천":k)} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
- const done=live.filter(e=>qa(e).done).length;
- $("#qsum").textContent=`확인 완료 ${done}/${live.length}건 · 기간 확인 ${live.filter(e=>qa(e).period[0]!=="bad").length} · 본문 ${live.filter(e=>qa(e).body[0]==="ok").length} · 원문 정리 ${live.filter(e=>qa(e).ana[0]==="ok").length}${(h=>h?` · 한국 제한으로 숨김 ${h}`:"")(events.filter(e=>!inPool(e)&&(dleft(e)??0)>=0).length)}`;
-}
-const CATORDER=["런치풀","런치패드·청약","에어드롭·보유","거래량 이벤트","거래대회(순위)","예치·Earn","퀴즈·출석","신규·복귀","추천인","수수료","예측","기타"];
-function catChips(){
- const live=liveEv();
- const cnt=k=>k==="강력추천"?live.filter(e=>(e.strategy||{}).must).length:live.filter(e=>e.cat===k).length;
- const keys=["all",...CATORDER.filter(k=>cnt(k)>0||filt.cat===k)];
- $("#catChips").innerHTML=keys.map(k=>`<button class="chip" data-c="${k}" aria-pressed="${(filt.cat||"all")===k}">${k==="all"?"모든 유형":(k==="강력추천"?"⭐ ":"")+k} ${k==="all"?"":`<small>${cnt(k)}</small>`}</button>`).join("");
-}
-function shown(){
- const q=($("#q").value||"").trim().toLowerCase(),h=$("#hide").value;
- let a=events.filter(e=>{
-  const x=EX[e.ex]||[],m=mine[e.id];
-  if(filt.ex!=="all"&&(filt.ex==="국내"||filt.ex==="해외"?x[2]!==filt.ex:e.ex!==filt.ex))return false;
-  const v=filt.vd||"all";
-  if(h!=="all"&&!inPool(e))return false;
-  if(!vdMatch(e,v))return false;
-  const c=filt.cat||"all";
-  if(c!=="all"&&(c==="강력추천"?!(e.strategy||{}).must:e.cat!==c))return false;
-  const n=dleft(e);
-  if((h==="act"||h==="new")&&((n!=null&&n<0)||m==="skip"||m==="done"))return false;
-  if(h==="new"&&!isNew(e))return false;
-  if(h==="mine"&&m!=="join")return false;
-  if(q&&!(title(e)+" "+e.title+" "+(e.summary||"")+" "+(e.reward||"")).toLowerCase().includes(q))return false;
-  return true});
- const s=$("#sort").value;
- const vr=e=>{const t=e.strategy||{},i=["추천","소액만","선택","확인 전","신청 마감","비추천","한국 제한","종료"].indexOf(vdOf(e));return t.must&&!e.kr&&tidy(e)?-1:i<0?3:i};
- a.sort((x,y)=>s==="vd"&&vr(x)!==vr(y)?vr(x)-vr(y):s==="new"?String(y.posted||"").localeCompare(String(x.posted||"")):((eff(x)??9999)-(eff(y)??9999)));
- return a;
-}
-function render(){
- chips();catChips();vdChips();
- const w=trouble();$("#warn").hidden=!w;$("#warn").textContent=w;
- const live=liveEv();
- $("#kAll").textContent=live.length;
- $("#kSoon").textContent=live.filter(e=>{const n=eff(e);return n!=null&&n<=3}).length;
- $("#kNew").textContent=events.filter(e=>isNew(e)&&inPool(e)).length;
- // 거르지 않은 첫 화면에서만 '오늘 할 것'을 맨 위에 보여 준다 (참여 중·완료·관심 없음으로 표시하면 다음 것이 올라옴)
- const home=filt.ex==="all"&&(filt.vd||"all")==="all"&&(filt.cat||"all")==="all"&&$("#hide").value==="act"&&!$("#q").value.trim();
- const top=home?picks():[],a=shown().filter(e=>!top.includes(e));
- $("#list").innerHTML=(EX[filt.ex]?exNote(filt.ex):"")+(filt.vd==="미검토"?VDNOTE:"")+(top.length?`<h2 class="sec">오늘 할 것 <small>적은 돈으로, 보상이 확실한 순서</small></h2>${top.map(e=>card(e,true)).join("")}<h2 class="sec">나머지 이벤트 <small>${a.length}건</small></h2>`:"")+(a.length?a.map(e=>card(e)).join(""):`<p class="empty">${events.length?"조건에 맞는 이벤트가 없습니다":"이벤트 데이터가 아직 없습니다"}</p>`);
-}
-function card(e,why){
- const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),st=e.strategy||{},m=mine[e.id],v=vdOf(e);
- return `<button class="ev${isNew(e)?" new":""}${n!=null&&n<0||e.kr?" done":""}" data-id="${esc(e.id)}">${logo(e.ex,x)}<span><h3>${esc(title(e))}</h3>${why?`<span class="why">${e.only&&e.eligibility?`<b>조건</b> ${esc(e.eligibility)}<br>`:""}${esc(st.summary||"")}</span>`:""}<span class="meta"><span>${esc(e.cat||"")}</span>${v?`<span class="vd" style="color:${VC[v]||"#666"}">${esc(v)}</span>`:""}${e.pay&&!e.kr?`<span class="vd">${e.pay==="확정"?"보상 확정":esc(e.pay)}</span>`:""}${m?`<span class="vd">${MS[m]}</span>`:""}</span>${why?"":qaHtml(e)}</span><span class="dd${n!=null&&n>=0&&eff(e)<=3?" hot":""}">${effTxt(e)}</span></button>`;
-}
-const per=e=>e.period_kst||e.period||(e.end?((e.start||"")+" ~ "+e.end):e.ongoing?"상시 · 개인별 참여기간 또는 종료일 미정":"");
-const basis=e=>e.curated?"직접 정리":e.period_basis||(e.src==="공식 API (Gate 공지)"&&!e.end?"게이트 공개 목록에는 요약만 있어 기간을 아직 모름 — '원문 공지 열기'에서 확인":"")||(e.end?"공지 원문":(e.ongoing?"공지 원문 (상시)":"공지 본문에 기간 문구 없음 — 이미지 공지일 수 있음, 원문 확인"));
+const gets=(e,full)=>`<dl class="gets">${[["받는 것",e.reward,"main"],["드는 것",S(e).capital],["대상",full||e.only?e.eligibility:""],["받는 방식",full&&!e.kr?PAY[e.pay]||e.pay:""],["기간",full?(e.period_kst||e.period||(e.end?`${e.start||""} ~ ${e.end}`:e.ongoing?"상시":"공지에서 확인")).replace(/ · 공지 .*환산/,""):""],["신청 마감",full&&e.reg_end&&e.reg_end!==e.end?e.reg_end:""]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd class="${r[2]||""}">${esc(r[1])}</dd>`).join("")}</dl>`;
+const steps=e=>{const a=stepsOf(e),t=ticks[e.id]||[];return a.length?`<ol class="steps">${a.map((s,i)=>`<li><button data-tick="${esc(e.id)}" data-i="${i}" aria-pressed="${t.includes(i)}"><span class="box">✓</span><span>${esc(s)}</span></button></li>`).join("")}</ol>`:""};
+const acts=e=>{const u=okUrl(e.url),m=mine[e.id];return `<div class="acts">${u?`<a class="b fill" href="${esc(u)}" target="_blank" rel="noopener">공지 열기</a>`:""}<button class="b ink" data-set="done" data-id="${esc(e.id)}" aria-pressed="${m==="done"}">했어요</button></div>`};
 const li=a=>(a||[]).map(s=>`<li>${esc(s)}</li>`).join("");
-function tabHtml(e){
- const st=e.strategy||{};
- if(tab==="sum")return `<dl class="kv">${[["기간",per(e)],["신청 마감",e.reg_end&&e.reg_end!==e.end?e.reg_end+"까지 신청":""],["기간 근거",basis(e)],["대상",e.eligibility],["보상",e.reward],["보상 방식",e.pay&&!e.kr?({"확정":"조건을 채우면 받음","나눠 받기":"참여자끼리 나눠 받음 (사람이 늘면 줄어듦)","추첨":"추첨 (못 받을 수 있음)","선착순":"선착순 (늦으면 못 받음)","순위":"순위 안에 들어야 받음"}[e.pay]||e.pay):""],["참여",e.how],["공지일",e.posted]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
-  <p class="src" style="margin-top:8px">검토 상태 ${qaHtml(e)}${e.curated?"":noted(st)?` · ✅ ${qa(e).body[1]==="요약"?"거래소가 공개한 요약만 읽고 정리함":"원문을 읽고 정리함"} (${esc(st.at||"")})${st.note==="more"?" · 공지 내용이 달라져 다음 정리 때 다시 확인":""}`:st.api?" · ✅ 거래소 공식 API 값":" · ⏳ 자동 초안 — 원문 정리 대기 중"}</p>
-  ${!e.eligibility&&!e.reward&&!e.how?`<p class="src" style="margin-top:8px">공지에 대상·보상·참여 방법이 따로 적혀 있지 않습니다. '공지 상세' 탭에서 원문 단락을 확인하세요.</p>`:""}
-  ${e.title_ko&&e.title_ko!==e.title?`<p class="src" style="margin-top:8px">원제: ${esc(e.title)}</p>`:""}
-  ${e.summary?`<div class="blk"><h4>${/[가-힣]/.test(e.summary)?"한눈에 보기":"공지 원문 요약 (영문)"}</h4>${esc(e.summary)}</div>`:""}
-  ${(e.rules||[]).length?`<div class="blk"><h4>꼭 알아둘 점</h4><ul>${li(e.rules)}</ul></div>`:""}`;
- if(tab==="det")return ((e.detail||[]).length?e.detail.map(s=>`<div class="blk"><h4>${esc(s.h)}</h4><ul>${li(s.items)}</ul></div>`).join(""):`<p class="src">이 공지는 본문을 아직 읽지 못했습니다(다음 수집 때 재시도). 위 '원문 공지 열기'로 확인하세요.</p>`)+`<p class="src" style="margin-top:12px">${e.excerpt?(EX[e.ex]&&EX[e.ex][2]==="해외"?"원문(영문) 단락을 그대로 발췌했습니다. ":"원문 단락을 그대로 발췌했습니다. "):""}조건 해석이 갈리면 원문이 우선합니다. 출처: ${esc(e.src||"")}</p>`;
- const v=vdOf(e);
- return `${v==="확인 전"?`<p class="src">아직 원문을 읽기 전이라 판정하지 않았습니다. 아래는 규칙으로 읽은 참고용 초안입니다.</p>`:v==="한국 제한"?`<p class="src">${esc(e.kr)}. 아래 내용은 참고용입니다.</p>`:""}${st.summary?`<div class="blk"><h4><span class="tag" style="background:${VC[v]||"#666"}">${esc(v)}</span> ${esc(st.summary)}</h4></div>`:""}
-  ${(st.steps||[]).length?`<div class="blk"><h4>실행 순서</h4><ol>${li(st.steps)}</ol></div>`:""}
-  ${(st.reasons||[]).length?`<div class="blk"><h4>판단 근거 (공지에서 읽은 조건)</h4><ul>${li(st.reasons)}</ul></div>`:""}
-  ${st.capital?`<div class="blk"><h4>필요 자본 · 비용 vs 보상</h4>${esc(st.capital)}${st.daily&&dleft(e)>0?`<br>남은 ${dleft(e)}일 합계 약 ${(st.daily.amt*dleft(e)).toLocaleString(undefined,{maximumFractionDigits:2})} ${esc(st.daily.unit)} (단순 계산)`:""}</div>`:""}
-  ${(st.risks||[]).length?`<div class="blk"><h4>리스크</h4><ul>${li(st.risks)}</ul></div>`:""}
-  <p class="src" style="margin-top:12px">${noted(st)?"공지 원문을 읽고 정리한 뒤, 적힌 숫자가 원문에 있는지 자동 검사한 내용입니다. 수수료는 가정값이니 내 등급 수수료로 확인하세요. 추천/비추천은 의견입니다.":st.api?"거래소 공식 API가 준 값(기간·이율·한도)으로 만든 전략입니다. 추천/비추천은 의견입니다.":st.rule?"공지 조건을 규칙으로 읽어 만든 자동 초안입니다. 잘못 읽었을 수 있으니 원문을 함께 확인하세요. 다음 정리 때(매일 저녁 8시 46분) 원문을 읽은 내용으로 바뀝니다.":st.auto?"이벤트 유형별 자동 템플릿입니다. 공지 수치를 반영한 맞춤 전략이 필요하면 아래 버튼을 쓰세요.":st.ai?"Claude API가 공지 본문을 읽고 작성한 전략입니다.":"공지 기반 의견입니다."}${st.at?" 작성 "+esc(st.at):""}</p>`;
+
+/* 화면 */
+function trouble(){
+ if(failed)return failed;
+ if(!status||!status.lastRun)return "";
+ const m=(Date.now()-new Date(status.lastRun))/6e4,s=status.sources||{},bad=Object.keys(s).filter(k=>!s[k].ok&&k!=="news"&&(exst[k]||{}).level!=="stop"&&!hide.includes(k));
+ return m>90?`수집이 ${m<1440?Math.floor(m/60)+"시간":Math.floor(m/1440)+"일"}째 멈췄습니다. 목록이 옛 내용일 수 있습니다.`:bad.length?`지금 못 읽는 곳: ${bad.map(k=>SRC[k]||k).join(", ")}. 다음 수집 때 다시 시도합니다.`:"";
 }
-function detail(id){
- const e=events.find(x=>x.id===id);if(!e)return;openId=id;
- const x=EX[e.ex]||[e.ex,"#555",""],n=dleft(e),u=okUrl(e.url),m=mine[id],p=$("#panel"),top=p.scrollTop;
- p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button>
- <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px"><span class="ex" style="width:auto"><i style="background:${x[1]}"><img src="logos/${e.ex}.png" alt="" onload="this.parentNode.style.background='#fff'" onerror="this.remove();this.parentNode.textContent='${x[0].slice(0,2)}'"></i></span><b>${esc(x[0])}</b><span class="src">· ${esc(e.cat||"")}</span></span>
- <h2>${esc(title(e))}</h2>
- <p class="per"><b>${effTxt(e)==="미확인"?"기간 미확인":effTxt(e)}</b>${per(e)?" · "+esc(per(e)):""}</p>
- ${exst[e.ex]&&exst[e.ex].level!=="info"?exNote(e.ex):""}${e.kr&&(exst[e.ex]||{}).level!=="stop"?`<p class="exst stop">⛔ ${esc(e.kr)}</p>`:""}
- ${u?`<a class="open" href="${esc(u)}" target="_blank" rel="noopener">원문 공지 열기 ↗</a>`:""}
- <div class="mine">${Object.entries(MS).map(([k,v])=>`<button data-m="${k}" aria-pressed="${m===k}">${v}</button>`).join("")}</div>
- <div class="tabs" role="tablist">${[["sum","요약"],["det","공지 상세"],["str","공략 전략"]].map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${v}</button>`).join("")}</div>
- <div class="tp">${tabHtml(e)}</div>
- <button class="ghost" id="ask">Claude에게 물어보기 (질문 복사)</button> <span class="src" id="asks">복사 후 Claude 앱에 붙여넣기 — 누를 때만 사용량 소모</span>`;
- p.scrollTop=top;$("#sheet").classList.add("on");
- $("#cl").onclick=close;
- p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;ls.set("tab",tab);detail(id)});
- p.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mine[id]===b.dataset.m?delete mine[id]:mine[id]=b.dataset.m;ls.set("mine",mine);detail(id);render()});
- $("#ask").onclick=async()=>{
-  const q=`아래 거래소 이벤트의 원문 공지를 확인해서 (1) 대상·기간(KST)·과제·보상표·유의사항을 정리하고 (2) 한국 거주 개인투자자 기준으로 수수료 대비 보상 기대값을 숫자로 계산한 공략 전략을 알려줘.\n거래소: ${x[0]}\n제목: ${e.title}\n공지: ${e.url}`;
-  try{await navigator.clipboard.writeText(q);$("#asks").textContent="복사됨 — Claude 앱에 붙여넣으세요"}catch(err){$("#asks").textContent="복사 실패 — 길게 눌러 복사: "+q}
- };
+const head=(h,p,c="")=>`<header class="head ${c}"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div><button class="icon" data-set-open aria-label="설정과 수집 상태"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>${(w=>w?`<p class="warn">${esc(w)}</p>`:"")(trouble())}`;
+function pageDo(){
+ // 하루 다섯 칸. 오늘 도장을 찍은 만큼 남은 칸이 줄어 끝이 보인다
+ const done=events.filter(e=>mine[e.id]==="done"&&doneAt[e.id]===dkey()),left=picks().filter(e=>mine[e.id]!=="done"),main=left.filter(e=>/추천/.test(vd(e))).slice(0,Math.max(0,5-done.length)),rest=left.filter(e=>!main.includes(e));
+ const last=main.filter(e=>eff(e)===0).length,d=today();
+ if(!main.some(e=>e.id===openDo)&&openDo!=="")openDo=main[0]?.id??null;
+ const one=e=>{const o=openDo===e.id;return `<div class="${o?"open":""}">${row(e,{act:"exp",open:o,wide:1,sub:o?esc(EX[e.ex]||e.ex)+(e.only?", 대상이 정해져 있음":""):esc(S(e).summary||"")})}${o?`<div class="body">${gets(e)}${steps(e)}${acts(e)}<div class="links"><button class="t" data-set="skip" data-id="${esc(e.id)}">관심 없음</button><button class="t" data-see="${esc(e.id)}">자세히 보기</button></div></div>`:""}</div>`};
+ return head(main.length?(last?`오늘 끝나는 것 ${last}개`:`오늘 할 것 ${main.length}개`):done.length?"오늘 할 것을 끝냈어요":"지금은 할 것이 없어요","","do")
+ +`<div class="card"><span>${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일</span>${main.length+done.length?done.map(()=>'<i class="on">✓</i>').join("")+main.map(()=>"<i></i>").join(""):""}</div>`
+ +`<div class="sheetlist">${main.map(one).join("")}${done.map(e=>`<div class="off${just===e.id?" just":""}">${row(e,{stamp:1,sub:"보상 지급일은 공지에서 확인"})}</div>`).join("")}${main.length+done.length?"":`<div class="empty"><b>${ready?"새 이벤트가 정리되면 여기에 올라옵니다":"불러오는 중입니다"}</b>${ready?"공지는 매일 저녁 8시 46분에 읽고 판정합니다.":""}</div>`}</div>`
+ +(rest.length?`<h2 class="cap">여유 있으면 더 볼 것 <small>보상이 작거나 순서가 뒤인 것</small></h2><div class="sheetlist">${(extra?rest:rest.slice(0,2)).map(e=>row(e)).join("")}${rest.length>2?`<button class="more" data-extra>${extra?"접기":`${rest.length-2}개 더 보기`}</button>`:""}</div>`:"");
 }
-function qtab(){
- const live=liveEv();
- const exs=Object.keys(EX).filter(k=>live.some(e=>e.ex===k));
- const r=(a,name)=>{const n=a.length,f=fn=>a.filter(fn).length,pc=(x)=>`<span class="${x===n?"qok":x>=n*.7?"qmid":"qbad"}" style="color:var(--qc)">${x}</span>`;
-  return `<tr><td>${name}</td><td>${n}</td><td>${pc(f(e=>qa(e).period[0]!=="bad"))}</td><td>${pc(f(e=>qa(e).body[0]==="ok"))}</td><td>${pc(f(e=>qa(e).ana[0]==="ok"))}</td><td>${pc(f(e=>qa(e).done))}</td></tr>`};
- const hid=events.filter(e=>e.kr&&(dleft(e)??0)>=0).length;
- return exs.map(k=>r(live.filter(e=>e.ex===k),EX[k][0])).join("")+r(live,"<b>합계</b>")+(hid?`<tr><td colspan="6" style="text-align:left">한국 제한으로 숨긴 이벤트 ${hid}건은 세지 않음</td></tr>`:"");
+function pageAll(){
+ const n=pool().filter(e=>!skipIt(e)).length;
+ return head("둘러보기",`지금 참여할 수 있는 이벤트 ${n}개`)+`<input class="find" id="q" type="search" placeholder="이벤트나 코인 이름으로 찾기" aria-label="찾기" value="${esc(q)}"><div id="res">${results()}</div>`;
 }
-function health(){
- const p=$("#panel");const src=(status&&status.sources)||{};
- const rows=Array.from(new Set([...Object.keys(SRC),...Object.keys(src)])).map(k=>{const s=src[k];return `<li><b>${SRC[k]||k}</b> — ${!s?"아직 실행 전":s.ok?`정상 (공지 ${s.seen}건 중 이벤트 ${s.events}건)`:`실패: ${esc(s.error)}`}</li>`}).join("");
- p.innerHTML=`<button class="close" id="cl" aria-label="닫기">×</button><h2>수집 상태</h2>
- <p class="per">${status&&status.lastRun?"마지막 실행 "+esc(new Date(status.lastRun).toLocaleString("ko-KR",{timeZone:"Asia/Seoul"})):"실행 기록 없음"} · 전체 ${events.length}건</p>
- ${(()=>{const a=(status||{}).audit;if(!a)return "";const ok=a.ok;return `<div class="blk"><h4>${ok?"✅ 자동 점검 통과":"⚠️ 자동 점검 — 확인 필요 "+(a.issues||[]).length+"건"}</h4>
-  <p class="src">기간 확인 ${a.period_ok}/${a.auto}건 · 원문 정리 완료 ${a.notes_ok||0}건 · 공식 API ${a.api_only||0}건 · 정리 대기 ${a.notes_wait||0}건</p>
-  ${(r=>r&&r.at?`<p class="src">마지막 원문 정리 ${esc(new Date(r.at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Seoul"}))}${r.n!=null?` · ${r.n}건`:""}${r.gate!=null?` · 게이트 본문 ${r.gate}건`:""}${r.ask!=null?` · 승인 요청 ${r.ask}회`:""}</p>`:"")(status.reader)}
-  ${(a.issues||[]).length?`<ul>${li(a.issues)}</ul>`:""}${(a.notes||[]).length?`<p class="src">참고: ${esc(a.notes.join(" / "))}</p>`:""}
-  ${(a.no_period||[]).length?`<p class="src">기간 미확인 ${a.auto-a.period_ok}건 — 공지에서 기간을 읽지 못함. 원문 공지에서 확인: ${esc(a.no_period.join(" / "))}${a.auto-a.period_ok>a.no_period.length?` 외 ${a.auto-a.period_ok-a.no_period.length}건`:""}</p>`:""}</div>`})()}
- <div class="blk"><h4>거래소별 검토 상태 (진행 중 이벤트)</h4><table class="qtab"><tr><th>거래소</th><th>건수</th><th>기간</th><th>본문</th><th>정리</th><th>완료</th></tr>${qtab()}</table>
- <p class="src" style="margin-top:6px">카드 표시 — 기간: 시각(시각까지 확인)·날짜(날짜만)·상시 / 본문: 읽음·요약(목록 요약만) / 분석: 원문 정리(원문을 읽고 숫자까지 검사)·공식값(거래소 API)·직접(직접 정리)·자동 초안(규칙으로 읽은 임시본). 초록=확인, 노랑=부분, 빨강=없음.<br>표 기준 — 기간: 시각까지 확인·날짜만·상시를 확인으로 셈 · 본문: 공지 본문을 읽어 상세를 만든 건 · 분석: 자동 초안을 뺀 건 · 완료: 셋 모두 충족</p></div>
- ${Object.keys(exst).length?`<div class="blk"><h4>거래소 상태</h4>${Object.keys(exst).map(exNote).join("")}</div>`:""}
- <div class="blk"><h4>수집 경로</h4><ul>${rows}</ul></div>
- <p class="src" style="margin-top:12px">실패한 거래소는 다음 실행에서 자동 재시도합니다. 계속 실패하면 해당 거래소가 서버 접속을 막은 것이므로, 그 거래소는 언론 보도 경로로만 수집됩니다.</p>`;
- $("#sheet").classList.add("on");$("#cl").onclick=close;openId=null;
+function results(){
+ const k=q.trim().toLowerCase();
+ if(k){const a=pool().filter(e=>[name(e),e.title,e.reward,e.summary,EX[e.ex]].join(" ").toLowerCase().includes(k)).sort(order);
+  return `<h2 class="cap">찾은 이벤트 <small>${a.length}개</small></h2><div class="sheetlist">${a.map(e=>row(e)).join("")||`<div class="empty"><b>맞는 이벤트가 없습니다</b>영어 이름이나 코인 기호로도 찾아보세요.</div>`}</div>`}
+ const g=groups();
+ return `<div class="seg" role="group" aria-label="묶는 방법">${[["kind","하는 일"],["end","마감"],["ex","거래소"]].map(([v,l])=>`<button data-by="${v}" aria-pressed="${by===v}">${l}</button>`).join("")}</div>
+ <div class="sheetlist">${g.map(x=>{const o=fold===x.id,r=x.list.filter(e=>/추천$/.test(vd(e))&&vd(e)!=="비추천").length;return `<div><button class="fold" data-fold="${x.id}" aria-expanded="${o}"><span><b>${x.label}</b>${x.sub||r?`<span class="small">${[r?`<span class="good">추천 ${r}개</span>`:"",x.sub].filter(Boolean).join(", ")}</span>`:""}</span><span class="n">${x.list.length}</span>${DOWN}</button></div>${o?(EX[x.id.slice(1)]&&exst[x.id.slice(1)]?`<div style="padding:0 14px">${note(x.id.slice(1))}</div>`:"")+x.list.map(e=>row(e,by==="ex"&&x.id[0]==="x"?{sub:[tag(e),esc(KIND[kind(e)][0])].filter(Boolean).join(", ")}:{})).join(""):""}`}).join("")||`<div class="empty"><b>${ready?"보여 줄 이벤트가 없습니다":"불러오는 중입니다"}</b>${ready?"오른쪽 위 설정에서 숨긴 거래소를 켤 수 있습니다.":""}</div>`}</div>`;
 }
-function close(){$("#sheet").classList.remove("on");openId=null;renew()}
-$("#sheet").addEventListener("click",ev=>{if(ev.target.id==="sheet")close()});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape")close()});
-$("#list").addEventListener("click",ev=>{const b=ev.target.closest(".ev");if(b){$("#panel").scrollTop=0;detail(b.dataset.id)}});
-$("#vdChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.vd=b.dataset.v;ls.set("filt",filt);render()});
-$("#catChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.cat=b.dataset.c;ls.set("filt",filt);render()});
-$("#exChips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;filt.ex=b.dataset.k;ls.set("filt",filt);render()});
-["q","sort","hide"].forEach(i=>$("#"+i).addEventListener("input",render));
-$("#refresh").onclick=()=>load(true);
-$("#health").onclick=health;
-$("#kNew").parentElement.style.cursor="pointer";
-$("#kNew").parentElement.onclick=()=>{$("#hide").value="new";render()};
+function pageMy(){
+ const of=m=>events.filter(e=>mine[e.id]===m),j=of("join").sort((a,b)=>alive(b)-alive(a)||(eff(a)??9999)-(eff(b)??9999)),d=of("done"),s=of("skip").filter(alive);
+ const part=(t,a,o)=>a.length?`<h2 class="cap">${t} <small>${a.length}개</small></h2><div class="sheetlist">${a.map(e=>`<div class="${alive(e)?"":"off"}">${row(e,o)}</div>`).join("")}</div>`:"";
+ const nx=e=>{const a=stepsOf(e),t=ticks[e.id]||[],i=a.findIndex((_,i)=>!t.includes(i));return a.length?(i<0?"단계를 모두 마침 — '했어요'를 눌러 주세요":"다음: "+esc(a[i])):""};
+ return head("내 참여",j.length?`진행 중인 것 ${j.length}개`:"단계를 체크하면 여기에 모입니다")
+ +(j.length?`<div class="sheetlist">${j.map(e=>`<div class="${alive(e)?"":"off"}">${row(e,{my:1,sub:nx(e)||undefined})}</div>`).join("")}</div>`:`<div class="sheetlist"><div class="empty"><b>참여 중인 이벤트가 없습니다</b>'오늘 할 것'에서 첫 단계를 체크해 보세요.<button class="b fill" data-go="do">오늘 할 것 보기</button></div></div>`)
+ +part("마친 것",d,{stamp:1})+part("관심 없음",s,{});
+}
+function draw(){
+ $("#page").innerHTML=go==="do"?pageDo():go==="all"?pageAll():pageMy();
+ document.querySelectorAll(".nav [data-go]").forEach(b=>b.dataset.go===go?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ const n=events.filter(e=>mine[e.id]==="join"&&alive(e)).length;$("#myN").textContent="내 참여"+(n?" "+n:"");just=null;
+}
+
+/* 자세히 */
+const note=k=>{const s=exst[k];if(!s)return "";const u=okUrl(s.url);return `<p class="kr"><b>${esc(EX[k]||k)}</b> ${esc(s.text)} ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.src||"출처")}</a>`:esc(s.src||"")} (${esc((s.at||"").slice(5))} 확인)</p>`};
+function seeHtml(e){
+ const st=S(e),v=vd(e),ko=/[가-힣]/.test(e.summary||""),mv=mine[e.id];
+ return `<div class="top">${logo(e.ex)}<span>${esc(EX[e.ex]||e.ex)}</span><span class="when${hot(e)}">${when(e)}</span><button class="icon" data-x aria-label="닫기">${X}</button></div><div class="in">
+ <h2>${esc(name(e))}</h2>
+ <p class="say">${v==="확인 전"?"아직 원문을 읽지 않아 판정하지 않았습니다. 오늘 저녁 8시 46분에 읽습니다. 아래는 자동으로 뽑은 초안이니 공지를 먼저 보세요.":`${v?`<b class="${/^(강력)?추천$/.test(v)?"good":""}">${esc(v)}</b> `:""}${esc(st.summary||"")}`}</p>
+ ${e.kr?`<p class="kr">${esc(e.kr)}</p>`:""}${exst[e.ex]&&exst[e.ex].level!=="info"?note(e.ex):""}
+ ${gets(e,1)}
+ ${stepsOf(e).length?`<h3>하는 순서</h3>${steps(e)}`:e.how?`<h3>하는 방법</h3><p>${esc(e.how)}</p>`:""}
+ ${(st.risks||[]).length?`<h3>조심할 것</h3><ul>${li(st.risks)}</ul>`:""}
+ ${(st.reasons||[]).length?`<h3>이렇게 본 이유</h3><ul>${li(st.reasons)}</ul>`:""}
+ ${(e.rules||[]).length?`<h3>꼭 알아둘 점</h3><ul>${li(e.rules)}</ul>`:""}
+ ${(e.detail||[]).length||e.summary&&ko?`<details><summary>공지 내용</summary><div>${e.curated&&ko?`<p>${esc(e.summary)}</p>`:""}${(e.detail||[]).map(s=>`<h3>${esc(s.h)}</h3><ul>${li(s.items)}</ul>`).join("")}</div></details>`:""}
+ <details><summary>출처와 확인 상태</summary><div class="small"><p>${esc([e.src,e.posted?e.posted+" 공지":""].filter(Boolean).join(", "))}</p>${name(e)!==e.title?`<p>원제: ${esc(e.title)}</p>`:""}<p>기간 근거: ${esc(e.curated?"직접 정리":e.period_basis||"공지 본문")}</p><p>${e.curated?"직접 정리한 내용입니다.":noted(e)?`원문을 읽고 정리했습니다 (${esc(st.at||"")}).`:st.api?"거래소 공식 API 값입니다.":"규칙으로 읽은 초안입니다."} 수수료는 가정값이고 추천은 의견입니다. 조건은 원문이 우선합니다.</p><button class="t" data-ask="${esc(e.id)}">Claude에게 물어볼 질문 복사</button></div></details>
+ <div class="links"><button class="t" data-set="join" data-id="${esc(e.id)}">${mv==="join"?"참여 중 표시 지우기":"참여 중으로 표시"}</button><button class="t" data-set="skip" data-id="${esc(e.id)}">${mv==="skip"?"관심 없음 취소":"관심 없음"}</button></div>
+ </div><div class="foot">${acts(e)}</div>`;
+}
+function setHtml(){
+ const s=(status||{}).sources||{},a=(status||{}).audit||{},f=t=>t?new Date(t).toLocaleString("ko-KR",{month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Seoul"}):"기록 없음",bad=Object.keys(s).filter(k=>!s[k].ok);
+ return `<div class="top"><span>설정</span><button class="icon" data-x aria-label="닫기">${X}</button></div><div class="in">
+ <h2>볼 거래소</h2><p class="small" style="margin:4px 0 8px">쓰지 않는 거래소를 끄면 모든 화면에서 빠집니다.</p>
+ <ul class="plain">${Object.keys(EX).filter(k=>events.some(e=>e.ex===k)).map(k=>`<li><button class="sw" role="switch" data-ex="${k}" aria-checked="${!hide.includes(k)}">${logo(k)}<span>${EX[k]}<span class="small"> ${k==="gate"?"한국에서 참여할 수 없음":events.filter(e=>e.ex===k&&alive(e)&&!e.kr).length+"개"}</span></span></button></li>`).join("")}</ul>
+ <h3>수집 상태</h3><p>${bad.length?`못 읽은 곳: ${bad.map(k=>esc(SRC[k]||k)).join(", ")}`:"모든 곳을 정상으로 읽었습니다."}</p>
+ <p class="small">마지막 수집 ${f((status||{}).lastRun)}, 마지막 정리 ${f(((status||{}).reader||{}).at)}${a.notes_wait?`, 정리를 기다리는 공지 ${a.notes_wait}건`:""}</p>
+ ${(a.issues||[]).length?`<ul>${li(a.issues)}</ul>`:""}
+ <div class="acts"><button class="b" data-load>새로 불러오기</button></div>
+ <details><summary>읽는 곳별 결과</summary><div><ul>${Object.keys(s).map(k=>`<li>${esc(SRC[k]||k)}: ${s[k].ok?`정상, 공지 ${s[k].seen}건 중 이벤트 ${s[k].events}건`:"실패, 다음 수집 때 다시 시도"}</li>`).join("")}</ul></div></details>
+ ${Object.keys(exst).length?`<details><summary>거래소 안내</summary><div>${Object.keys(exst).map(note).join("")}</div></details>`:""}
+ <details><summary>이 앱을 볼 때 알아둘 점</summary><div class="small"><p>목록은 약 30분마다 모으고, 새 공지는 매일 저녁 8시 46분에 원문을 읽고 판정합니다. 추천은 공지를 읽고 쓴 의견이며 보상 조건과 대상 국가는 원문이 우선합니다.</p><p>해외 거래소는 국내 미신고 사업자일 수 있어 접속이나 입출금이 제한될 수 있습니다. 국내 거래소는 5만 원을 넘는 경품에 제세공과금 22%를 떼는 경우가 많습니다.</p></div></details></div>`;
+}
+const dlg=$("#dlg");
+function paint(){const y=dlg.scrollTop,o=[...dlg.querySelectorAll("details")].map(d=>d.open),e=events.find(x=>x.id===sheet);if(sheet!=="set"&&!e)return;dlg.innerHTML=sheet==="set"?setHtml():seeHtml(e);dlg.querySelectorAll("details").forEach((d,i)=>d.open=!!o[i]);dlg.scrollTop=y}
+function show(id){sheet=id;dlg.innerHTML="";paint();if(!dlg.open){dlg.showModal();history.pushState({s:1},"");document.documentElement.style.overflow="hidden"}dlg.scrollTop=0}
+function shut(){if(dlg.open)history.state&&history.state.s?history.back():gone()}
+function gone(){if(dlg.open)dlg.close();sheet=null;document.documentElement.style.overflow="";draw();renew()}
+addEventListener("popstate",()=>{if(dlg.open)gone()});  // 휴대폰 뒤로 가기로도 닫힘
+dlg.addEventListener("cancel",ev=>{ev.preventDefault();shut()});
+
+/* 누르기 */
+let tm;
+function toast(t,undo){const b=$("#toast");b.innerHTML=`<span>${esc(t)}</span>${undo?"<button>되돌리기</button>":""}`;b.hidden=false;(dlg.open?dlg:document.body).append(b);if(undo)b.querySelector("button").onclick=()=>{undo();b.hidden=true};clearTimeout(tm);tm=setTimeout(()=>b.hidden=true,5000)}
+function set(id,m){const old=mine[id],same=old===m;same?delete mine[id]:mine[id]=m;ls.set("mine",mine);if(m==="done"){doneAt[id]=dkey();ls.set("doneAt",doneAt)}
+ const undo=()=>{old?mine[id]=old:delete mine[id];ls.set("mine",mine);again()};
+ if(!same&&m==="done")just=id;
+ if(!same&&m!=="join"&&dlg.open){again();shut()}else again();
+ toast(same?"표시를 지웠습니다":m==="done"?"도장을 찍었습니다":m==="skip"?"목록에서 뺐습니다":"내 참여에 넣었습니다",undo)}
+function again(){const a=document.activeElement,k=a&&a!==document.body?[...a.attributes].filter(x=>x.name.startsWith("data-")).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join(""):"";if(dlg.open)paint();draw();const f=k&&(dlg.open?dlg:document).querySelector(k);if(f)f.focus({preventScroll:true})}
+document.addEventListener("click",async ev=>{
+ if(ev.target===dlg)return shut();
+ const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go){$("#toast").hidden=true;go=d.go;fold=null;draw();scrollTo(0,0)}
+ else if("x" in d)shut();
+ else if("setOpen" in d)show("set");
+ else if(d.see)show(d.see);
+ else if(d.exp){openDo=openDo===d.exp?"":d.exp;again()}
+ else if(d.tick){const t=new Set(ticks[d.tick]||[]),i=+d.i;t.has(i)?t.delete(i):t.add(i);ticks[d.tick]=[...t];ls.set("ticks",ticks);if(t.size&&!mine[d.tick]){mine[d.tick]="join";ls.set("mine",mine);toast("내 참여에 넣었습니다")}again()}
+ else if(d.set)set(d.id,d.set);
+ else if("extra" in d){extra=!extra;again()}
+ else if(d.by){by=d.by;ls.set("by",by);fold=null;again()}
+ else if(d.fold){fold=fold===d.fold?null:d.fold;again();const f=$(`[data-fold="${d.fold}"]`);if(f&&f.getBoundingClientRect().top<0)f.scrollIntoView()}
+ else if(d.ex){hide=hide.includes(d.ex)?hide.filter(x=>x!==d.ex):[...hide,d.ex];ls.set("hideEx",hide);again()}
+ else if("load" in d){b.textContent="불러오는 중";await load();toast(failed||"최신 목록입니다")}
+ else if(d.ask){const e=events.find(x=>x.id===d.ask);try{await navigator.clipboard.writeText(`아래 거래소 이벤트의 원문 공지를 확인해서 (1) 대상·기간(KST)·과제·보상표·유의사항을 정리하고 (2) 한국 거주 개인투자자 기준으로 수수료 대비 보상 기대값을 숫자로 계산한 공략 전략을 알려줘.\n거래소: ${EX[e.ex]||e.ex}\n제목: ${e.title}\n공지: ${e.url}`);toast("복사했습니다. Claude 앱에 붙여 넣으세요")}catch(x){toast("복사하지 못했습니다")}}
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="q"){q=ev.target.value;$("#res").innerHTML=results()}});
+
+/* 불러오기 */
+async function load(){
+ try{
+  const get=f=>fetch(`data/${f}.json?t=${Date.now()}`,{cache:"no-store"}),[a,b]=await Promise.all([get("events"),get("status")]);
+  if(!a.ok)throw new Error(a.status);
+  events=await a.json();status=b.ok?await b.json():null;failed="";
+  try{const c=await get("ex_status");if(c.ok)exst=await c.json()}catch(e){}
+  if(seen===null){seen=events.map(e=>e.id);ls.set("seen",seen)}
+  fresh=status&&status.app&&status.app!==BUILD?status.app:"";
+ }catch(e){failed=navigator.onLine?"목록을 불러오지 못했습니다. 잠시 뒤 설정에서 '새로 불러오기'를 눌러 주세요.":"인터넷이 끊겨 있습니다. 연결되면 다시 불러옵니다."}
+ ready=true;
+ if(document.activeElement?.id!=="q")again();
+ renew();
+}
+// 앱을 떠날 때 목록을 적어 두고, 30분 넘게 지나 돌아오면 그 목록을 '본 것'으로 친다 (아이폰은 앱을 닫아도 알려 주지 않음)
+function leave(){if(events.length&&!ls.get("away",null))ls.set("away",{t:Date.now(),ids:events.map(e=>e.id)})}
+function back(){const a=ls.get("away",null);if(!a)return;if(Date.now()-a.t>18e5){seen=a.ids;ls.set("seen",seen);openDo=null}ls.set("away",null)}
+// 새 화면이 올라왔으면 스스로 다시 연다 (자세히 보는 중이면 닫을 때)
+function renew(){if(!fresh||dlg.open)return;try{if(sessionStorage.getItem("app")===fresh)return;sessionStorage.setItem("app",fresh)}catch(e){return}location.reload()}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){back();load()}else leave()});
-window.addEventListener("pagehide",leave);
+addEventListener("pagehide",leave);addEventListener("online",load);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-back();load();
+back();draw();load();
 }
 </script>
 </body>

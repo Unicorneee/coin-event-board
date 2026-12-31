@@ -11,7 +11,7 @@
 
 | 경로 | 역할 |
 |---|---|
-| `docs/index.html` | 웹앱 화면 (GitHub Pages) |
+| `docs/index.html` | 웹앱 화면 (GitHub Pages). 오늘 할 것(하루 다섯 칸) · 둘러보기(하는 일/마감/거래소로 묶어 접어 둠) · 내 참여 |
 | `docs/data/events.json` | 이벤트 목록 |
 | `docs/data/notes.json` | 원문을 읽고 쓴 정리본 (검사 통과분) |
 | `docs/data/fetch_queue.json` | 정리할 공지와 원문 발췌 (수집기가 매번 새로 만듦) |

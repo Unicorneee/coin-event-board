@@ -34,3 +34,4 @@ src = {"id": "x", "ex": "upbit", "title": "T", "text": "1,000만 원 거래 100 
 n = {"title": "업비트 거래 미션", "reward": "100 A", "who": "회원", "how": "거래", "summary": "소액만 해 볼 만함", "verdict": "소액만", "why": ["보상이 있음"], "risks": [], "capital": "약 1,000만 원 × {} 가정"}
 say = lambda f: [x for x in notes.check(src, {**n, "capital": n["capital"].format(f)}) if "업비트" in x]
 assert say("0.1%") and not say("0.05%")
+assert not pick.only_of({"eligibility": "선물 이용 가능 회원(신규·복귀·기존)"}) and pick.only_of({"eligibility": "휴면 고객"})

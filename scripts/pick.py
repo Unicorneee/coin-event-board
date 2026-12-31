@@ -43,6 +43,8 @@ def risky(e: dict) -> bool:
 
 def only_of(e: dict) -> bool:
     """신규·휴면 고객처럼 아무나 할 수 없는 이벤트인지."""
+    if re.search(r"신규[·,/ ]+(?:복귀[·,/ ]+)?기존", e.get("eligibility") or ""):  # '신규·복귀·기존'은 누구나 되는 것
+        return False
     return bool(ONLY.search(f"{e.get('title_ko') or ''} {e.get('eligibility') or ''}"))
 
 
