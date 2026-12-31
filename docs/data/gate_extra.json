@@ -1,5 +1,5 @@
 {
- "last": 25274,
+ "last": 25275,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -405,6 +405,13 @@
     "at": "2026-12-31T10:58:37",
     "text": "🛡️ BTC vs. ETH: Ride the Market Momentum, Share $30,000 Worth of NVDAG!\n🏅 Join Your Team and Go for the Grand Prizes: https://www.gate.com/activities/crypto-team-battle/btc-vs-eth-perps-36\nTeam Battle Rewards — Up to $20,000 worth of NVDAG\nNew User Bonus — Claim $5 worth of NVDAG per User\nTrading Star — Up to $100 worth of NVDAG per User\n🔗 Announcement: https://www.gate.com/announcements/article/103568"
    }
+  ],
+  "103569": [
+   {
+    "id": 25275,
+    "at": "2026-12-31T12:11:17",
+    "text": "🚀 Gate Adds 29 U.S. Stock Options Underlyings, Now Covering 50\nThis expansion also adds broker quotes to further improve liquidity for U.S. stock options.\nWhich of the 29 new underlyings are worth watching? 👇\n🤖 AI And Semiconductors | TSM · ASML · CRWV · SMH\nFrom TSMC’s wafer foundry business and ASML’s lithography equipment to CoreWeave’s GPU cloud services, you can focus on the parts of the industry that interest you, or use SMH to track the semiconductor sector as a whole.\n₿ Crypto-Related | IBIT · CRCL · BMNR\nUse IBIT to follow the spot price of Bitcoin, CRCL to follow Circle’s stablecoin business, and BMNR to follow an Ethereum treasury.\n🌐 Macro And Precious Metals | TLT · SLV · GDX\nTLT focuses on long-term U.S. Treasuries, SLV tracks silver prices, and GDX offers a way to follow gold mining stocks.\n✅ USDT-Settled | Trade On App And Web\n👉 Go to “Stock Options” to view all 50 underly"
+   }
   ]
  },
  "news": {
@@ -546,8 +553,8 @@
    "art": []
   }
  ],
- "at": "2026-12-31T21:05:09+09:00",
- "news_at": "2026-12-31T20:34:35+09:00",
+ "at": "2026-12-31T21:35:25+09:00",
+ "news_at": "2026-12-31T21:35:27+09:00",
  "zwait": [],
  "zlast": 8714
 }
