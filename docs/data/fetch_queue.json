@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T01:38:35+09:00",
+ "at": "2027-01-01T02:09:12+09:00",
  "notes": [
   {
    "id": "bitget-d056940aaf",
@@ -63,6 +63,15 @@
    "cat": "기타",
    "period": "",
    "text": "Update to Bitget Liquidity Incentive Program 2025-06-23 09:00 We are excited to announce an upcoming update to the Bitget Liquidity Incentive Program . The following adjustments will take effect at 09:00 (UTC+ 8 ) on July 02 , 2025 . Key updates are: For spot trading, maker fees remain unchanged. Taker fees will now follow your PRO tier, allowing for lower rates. Tier Spot fee rates Maker (Unchanged) Taker (Updated) Tier1 −0.012% Follow your PRO tier fee Tier2 −0.010% Tier3 −0.008% Tier4 −0.005% Tier5 0.00% For futures trading , Group A and B will be combined . The original maker rebate will be further enhanced to -0.0065% from -0.005% and applied to all futures pairs . Taker fees will also follow your PRO tier . Tier Futures fee rates Maker (Original) Maker (Updated) Taker (Updated) Tier1 −0.005% −0.0065% Follow your PRO tier fee Tier2 −0.004% −0.0050% Tier3 −0.003% −0.003% Tier4 −0.001% −0.001% Tier5 0.0000 0.0000 New API rate limits will be implemented for UTA accounts and will vary according to your Market Maker level. There will be no changes to the parameters for classic accounts. Users will receive the rate limits corresponding to the higher of their spot or futures tiers. For benefits linked to PRO levels, the most advantageous parameters for the user will apply Tier API rate limit Spot Classic Accounts Futures Classic Accounts UTA Tier1 100/s 100/s 200/s Tier2 80/s 80/s 160/s Tier3 80/s 80/s 160/s Tier4 60/s 60/s 120/s Tier5 60/s 60/s 120/s These updates, aligned with the Bitget PRO Program , are designed to provide you with a more competitive and seamless trading experience. Join Bitget, the World's Leading Crypto Exchange and Web3 Company Sign up on Bitget now >>> Follow us on X >>> Join our Community >>> *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us on X Join our Community"
+  },
+  {
+   "id": "bitget-2973b2b84f",
+   "key": "eee569a99c",
+   "title": "Update on Market Maker Trading Pairs for Contract Group A",
+   "ex": "bitget",
+   "cat": "거래량 이벤트",
+   "period": "",
+   "text": "Update on Market Maker Trading Pairs for Contract Group A 2025-05-15 11:00 We're excited to announce an update to our trading pairs within our Contract Groups. The following pairs will be transitioned from Group B to Group A on 2025-05-21 08:00 UTC+0 : 1000SATSUSDT ADAUSDT ARCUSDT AUCTIONUSDT BGSCUSDT GUNUSDT HBARUSDT LAYERUSDT MOVEUSDT MUBARAKUSDT ORCAUSDT PARTIUSDT PIUSDT REZUSDT SAFEUSDT TAOUSDT TRUMPUSDT TUTUSDT VINEUSDT WIFUSDT The move to Group A allows Market Makers to benefit from a lower taker fee and a higher maker rebate, opening up enhanced trading opportunities. We hope this adjustment will further enhance your trading experience. Join Bitget, the World's Leading Crypto Exchange and Web 3 Company Sign up on Bitget now >>> Follow us on X >>> Join our Community >>> *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us on X Join our Community"
   }
  ],
  "titles": []
