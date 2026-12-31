@@ -1,5 +1,5 @@
 {
- "last": 25266,
+ "last": 25271,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -457,12 +457,6 @@
  },
  "wait": [
   {
-   "id": 25239,
-   "at": "2026-12-29T08:32:53",
-   "text": "🔥 Gate Event Contracts Now Offers Commodities\nTrade Prices Move on Gold, Silver, Crude Oil and Natural Gas:\n✅ 4 Popular Markets: Precious Metals and Energy\n✅ Multiple Timeframes: Trade Price Movements in 15-Minute and 1-Hour Intervals\n✅ Trade on Both the App and Web\n📱 Follow Global Macro Trends and Explore New Opportunities Across Diverse Asset Markets!\n👉 Try Now: https://www.gate.com/trade-events/xau-updown-15m?eventId=1629702&amp;outcome=Up",
-   "art": []
-  },
-  {
    "id": 25240,
    "at": "2026-12-29T09:03:54",
    "text": "🚨 Only 3 Days Left for Stock Futures Comeback Rewards! Get Back to Trading and Unlock NVDA Position Airdrops\nThree Exclusive Comeback Rewards are Up for Grabs:\n✅ Complete Your First Qualifying Trade to Get 10 $USDT\n🎯 Daily Trading Check-ins to Earn Up to 80 $USDT\n📈 Reach Cumulative Trading Milestones to Earn Up to 550 $USDT\n👉 Join Now: https://gate.onelink.me/7pdk/0d70d437cb0d7d50\n⏰ Enjoy Up to 640 $USDT in Total Rewards! Get Back Into Trading Before Time Runs Out and Claim Your Exclusive Comeback Perks!\n📣 Learn More: https://www.gate.com/announcements/article/103390",
@@ -531,9 +525,23 @@
    "at": "2026-12-31T07:34:04",
    "text": "🎆 At Midnight, You Say “Happy New Year!” I’ll Say “Open it!”\n🔥 Pick a Pack in the Gate App, Check the Card List and Make a Wish. Open It as the Fireworks Go Up.\n🎉 If You Pull Your Favorite, Who Sees It First?\n📱 Gate App 8.49.0+ → Exchange → Events → Recommended → Packs",
    "art": []
+  },
+  {
+   "id": 25268,
+   "at": "2026-12-31T08:33:51",
+   "text": "🤝 Trustlessness is crypto's ideal. Making trust verifiable is an exchange's responsibility.\n💎 Crypto technology will reshape global financial services, and Gate aims to bring its benefits to hundreds of millions of users over the next five years.\n🔥 The crypto industry is still evolving and growing. It's still the right time to be part of it.\n✔️ Gate Founder and CEO : Dr. Han",
+   "art": []
+  },
+  {
+   "id": 25271,
+   "at": "2026-12-31T09:01:13",
+   "text": "👻 Binder or Buyback?\nA Gate User pulled this 2004 Gengar ex from a Sapphire pack. PSA 8 · Then estimated at $9,999\n🟢 A · Keep it on page one\n🟢 B · Sell it back if the price is right\n📝 Gate App → Exchange → Events → Recommended → Packs\n👉 Learn More: https://www.gate.com/announcements/article/103372",
+   "art": [
+    "103372"
+   ]
   }
  ],
- "at": "2026-12-31T17:32:32+09:00",
+ "at": "2026-12-31T18:03:06+09:00",
  "news_at": "2026-12-31T17:32:34+09:00",
  "zwait": [],
  "zlast": 8711

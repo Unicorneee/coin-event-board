@@ -1941,7 +1941,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 17:32"
+   "at": "2026-12-31 18:03"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2013,7 +2013,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 17:32"
+   "at": "2026-12-31 18:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3769,7 +3769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 17:32"
+   "at": "2026-12-31 18:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4529,7 +4529,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 17:32"
+   "at": "2026-12-31 18:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6993,7 +6993,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 12,176명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 12,205명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7054,7 +7054,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 17:32"
+   "at": "2026-12-31 18:03"
   },
   "seen": "2026-12-31"
  },
@@ -10746,7 +10746,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 17:32"
+   "at": "2026-12-31 18:03"
   },
   "api_ok": true,
   "api_strategy": {
@@ -13113,6 +13113,93 @@
   "title_ko": "비트겟 USDGO 보유 이자 1월 31일까지 연장",
   "period_kst": "2027-01-01 01:00 ~ 2027-02-01 00:59 (KST)",
   "period_basis": "공지 원문 (읽고 확인)"
+ },
+ {
+  "summary": "Terms and conditions apply. Binance is excited to launch the January Referral Tournament !",
+  "reward": "최대 1,000 USDC",
+  "eligibility": "",
+  "how": "Click [Join Now] on the activity page . Invite new users to register for Binance using your Referral Pro Link or ID .",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) Join the Referral Tournament Now!",
+     "Promotion A: For All Users – Climb the Referral Points Leaderboard to Earn Up to 1,000 USDC in Token Vouchers!",
+     "Invite friends and earn Referral Points when your referred users complete key onboarding milestones.",
+     "Accumulate Referral Points to climb the leaderboard and unlock tiered rewards."
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Click [Join Now] on the activity page .",
+     "Invite new users to register for Binance using your Referral Pro Link or ID .",
+     "Your referrals complete the required tasks.",
+     "Accumulate Referral Points and climb the leaderboard to qualify for rewards."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Only users in certain regions are eligible to join this Promotion.",
+     "Users may refer to the activity page for their eligibility to participate.",
+     "Users in restricted regions are disqualified from participating in the Binance Referral Program as referrers or referred users.",
+     "Binance Affiliates are unable to access this promotion."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "Eligible users must complete account verification (KYC) during the Promotion Period to receive the corresponding rewards.",
+     "Rewards for Promotion A and Promotion B will be distributed in token vouchers by 2027-02-20 after the Promotions end.",
+     "Users will be able to log in and redeem their token voucher rewards via Profile > Rewards Hub .",
+     "The validity period to claim the token voucher is set at 14 days from the day of distribution."
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "January Referral Tournament: Invite Friends, Climb the Leaderboard and Earn Up to 1,000 USDC in Token Vouchers",
+  "url": "https://www.binance.com/en/support/announcement/detail/3b59c11dd366477682ae4c0dbff3d629",
+  "posted": "2026-12-31",
+  "start": "2027-01-01",
+  "end": "2027-02-01",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-e60c2b7353",
+  "cat": "추천인",
+  "addedAt": "2026-12-31T18:03:08+09:00",
+  "seen": "2026-12-31",
+  "period_kst": "2027-01-01 09:00 ~ 2027-02-01 08:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "8818575bd1",
+  "ntext": "Binance is excited to launch the January Referral Tournament ! Invite friends to join Binance and earn Referral Points as your referrals complete key onboarding milestones. Climb the leaderboard to earn up to 1,000 USDC in token vouchers. In addition, new users who register via a Referral Pro Link or ID and complete the required onboarding tasks can get up to 15 USDC in token vouchers. Promotion Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) Join the Referral Tournament Now! Promotion A: For All Users – Climb the Referral Points Leaderboard to Earn Up to 1,000 USDC in Token Vouchers! Invite friends and earn Referral Points when your referred users complete key onboarding milestones. Accumulate Referral Points to climb the leaderboard and unlock tiered rewards. How to Participate: Click [Join Now] on the activity page . Invite new users to register for Binance using your Referral Pro Link or ID . Your referrals complete the required tasks. Accumulate Referral Points and climb the leaderboard to qualify for rewards. Note: Deposits and trading milestones completed by referrals under Promotion B will also count toward Referral Points in Promotion A. A single referral's task completion contributes to both the referrer's Leaderboard standing and the referral's own reward eligibility. How to Earn Referral Points: Eligible referrers will earn Referral Points when their referred new users complete the following task(s) during the Promotion Period: Referee Tasks Referral Points Earned per Referee Cumulatively top up at least $30 equivalent via Fiat deposit , Buy Crypto or P2P . +1 Point Accumulate at least $100 equivalent in Convert or Spot trading volume (excluding zero-fee Spot trading pairs and bStocks trading volume). +1 Point Accumulate at least $200 equivalent in bStocks trading volume. +2 Points Accumulate at least $300 equivalent in Futures trading volume, including USDⓈ-M & COIN-M Futures. +2 Points Accumulate at least $2,000 equivalent in Spot trading volume. +4 Points Accumulate at least $5,000 equivalent in Futures trading volume, including USDⓈ-M & COIN-M Futures. +4 Points Notes: Each task can only be completed once per eligible new referral. Each eligible referred user may contribute a maximum of 14 Referral Points to their referrer during the Promotion Period. Referral Points are awarded separately for each completed task. All eligible milestones must be completed during the Promotion Period and are subject to Binance’s risk assessment. If the listed task is not available in users’ jurisdiction, they will not be able to earn the points for that task. Leaderboard & Milestone Reward Structure: To qualify for a Leaderboard Reward, an eligible referrer must satisfy both: The relevant leaderboard ranking requirement; and The minimum Referral Points requirement applicable to that ranking tier. Eligible Referrers’ Rankings Based on the Number of Referral Points Accumulated During the Promotion Period Reward per Eligible Referrer (in Toke",
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "친구가 가입·거래까지 해야 보상 — 실제로 초대할 사람이 있을 때만 의미 있음",
+   "steps": [
+    "이벤트 등록 후 내 추천 코드로 초대",
+    "친구의 인정 조건(본인확인·최소 거래액) 확인"
+   ],
+   "capital": "내 비용 없음 (친구 쪽 거래 필요)",
+   "must": false,
+   "risks": [
+    "친구가 조건을 못 채우면 보상 없음",
+    "선착순 소진",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "친구 초대형",
+    "선착순 — 늦으면 보상 소진"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 18:03",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-31T18:03:09+09:00"
  },
  {
   "rules": [],
