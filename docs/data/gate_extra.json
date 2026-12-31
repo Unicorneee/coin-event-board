@@ -1,5 +1,5 @@
 {
- "last": 25263,
+ "last": 25264,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -83,7 +83,8 @@
   "103554": "链上赚币新人福利第 12 期：USDT 质押限时享 100% 年化 — Gate USDT 质押新人限时奖励上线，链上赚币新用户当前质押年化高达 100%。无需复杂操作，一键质押即可赚取收益。",
   "103558": "CFD 交易重启：回归交易享亏损补贴，单人最高得 1,361 USDT — CFD 老友专享，回归双重福利限时开启。交易解锁最高 1,311 USDT，交易亏损最高补贴 50 USDT。",
   "103557": "网格机器人交易赛第十三期，100,000 USDT 奖池等您瓜分 — 网格机器人挑战赛开启 ， 100,000 USDT 奖池等您来拿，最高 50 名玩家可获奖，无论新用户还是老用户皆可参赛。",
-  "103567": "Gate ETF 交易夺宝 第十四期：单抽最高赢 1 SOL，交易进阶最高赢 900 USDT — Gate ETF 交易夺宝第十四期限时开启，完成交易或邀请好友任务即可参与抽奖，100% 中奖，单抽最高赢 1 SOL。VIP5+ 用户更享专属加码，解锁额外抽奖机会。..."
+  "103567": "Gate ETF 交易夺宝 第十四期：单抽最高赢 1 SOL，交易进阶最高赢 900 USDT — Gate ETF 交易夺宝第十四期限时开启，完成交易或邀请好友任务即可参与抽奖，100% 中奖，单抽最高赢 1 SOL。VIP5+ 用户更享专属加码，解锁额外抽奖机会。...",
+  "103568": "BTC vs. ETH：乘势争锋，瓜分 $30,000 等值 NVDAG — BTC vs. ETH 乘势争锋已开启。选择阵营，完成指定任务即可解锁多重奖励，总奖池高达 $30,000 等值 NVDAG。新用户与活跃交易者还有额外福利，立即加入阵..."
  },
  "posts": {
   "103231": [
@@ -519,10 +520,16 @@
    "at": "2026-12-31T06:06:45",
    "text": "🎆 The Weekly Futures Lead Trading Competition Continues Through New Year’s Day\n✅ Chase the Title or Share 20,000 $USDT Outside the Top 5!\n🏆 Weekly Champions Earn Up to 500 $USDT. Finish in the Top 5 for 3 Straight Weeks to Earn an Extra 100 $USDT.\n🎁 Missed the Top 5 All Four Weeks? Share 20,000 $USDT Based on Your Futures Lead Trading Volume.\n👉 Sign Up and Aim for This Week’s Top 5: https://gate.onelink.me/7pdk/a8dcad13789299a0",
    "art": []
+  },
+  {
+   "id": 25264,
+   "at": "2026-12-31T07:01:27",
+   "text": "🧧 Keep Opening New Year Gift Coins with Friends\n🎁 Win Up to 50 $USDT Per Gift Coin. Token Crew Rewards are Up for Grabs!\n👉 Join Now: https://www.gate.com/referral/earn-together?gt_nav_bar=0\n🧲 Invite More and Earn More, with No Individual Reward Cap.\n⚡️ Team Up to Share 100,000 $USDT.",
+   "art": []
   }
  ],
- "at": "2026-12-31T16:01:43+09:00",
- "news_at": "2026-12-31T15:31:26+09:00",
+ "at": "2026-12-31T16:31:59+09:00",
+ "news_at": "2026-12-31T16:32:01+09:00",
  "zwait": [],
  "zlast": 8709
 }
