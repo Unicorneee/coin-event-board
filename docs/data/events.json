@@ -1941,7 +1941,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:34"
+   "at": "2026-12-31 21:05"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2013,7 +2013,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:34"
+   "at": "2026-12-31 21:05"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3769,7 +3769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:34"
+   "at": "2026-12-31 21:05"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4529,7 +4529,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:34"
+   "at": "2026-12-31 21:05"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7054,7 +7054,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:34"
+   "at": "2026-12-31 21:05"
   },
   "seen": "2026-12-31"
  },
@@ -10057,9 +10057,9 @@
  },
  {
   "summary": "2026-12-31 11:00 Activity : Candybomb Carnival — Trade to Share 110,000 USDT!",
-  "reward": "총 110,000 USDT",
-  "eligibility": "",
-  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
+  "reward": "총 11만 USDT. 전체 이용자 몫은 현물 7만·마진 2만 USDT를 거래량 비중대로 분배",
+  "eligibility": "본인인증한 일반 이용자. 선물 몫은 선물 신규 전용. 하위계정·기관·PRO 제외",
+  "how": "CandyBomb에서 참여 누르기 → BTC·XRP·NEAR·PEPE·ENA·LINK 현물 거래 → 종료 후 1~3 영업일 지급 확인",
   "rules": [],
   "detail": [
    {
@@ -10105,33 +10105,33 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "nkey": "232ae287fd",
-  "ntext": "Candybomb Carnival (Episode 27): Trade to share 110,000 USDT 2026-12-31 11:00 Activity : Candybomb Carnival — Trade to Share 110,000 USDT! Promotion period: December 31 , 2026, 16:00 –January 7, 2027, 16:00 (UTC) CandyBomb Promotion details: Total Campaign Pool 110,000 USDT BTC,XRP,NEAR,PEPE,ENA and LINK spot trading pool (new users only) 10,000 USDT BTC,XRP,NEAR,PEPE,ENA and LINK spot trading pool (all users) 70,000 USDT BTC,XRP,NEAR,PEPE,ENA and LINK margin trading pool (all users) 20,000 USDT Futures trading pool (new futures users only) 10,000 USDT How to participate: 1. Go to the CandyBomb page and use the Join button. 2. Bitget will start calculating your valid activity data upon successful join. 3. Spot trading volumes with zero transaction fees will not be calculated towards candy allocation. 4. Eligible spot trades: BTC/USDT, XRP/USDT,NEAR/USDT,PEPE/USDT,ENA/USDT and LINK/USDT 5. Eligible margin trades: BTC/USDT, XRP/USDT,NEAR/USDT,PEPE/USDT,ENA/USDT and LINK/USDT 6. Eligible futures trades: all futures pairs 7. Base Candy rewards from eligible trading volume are weighted by trade timing and cumulative trading days. Earlier trades and more trading days receive higher multipliers. Please refer to the CandyBomb event page for details and final reward calculations. Notes: 1. Participants must complete identity verification to be eligible for the rewards. 2. All participants must strictly comply with Bitget's terms and conditions. 3. Users must complete identity verification to participate in the promotion. Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate. 4. Bitget reserves the right to disqualify any user from participating in the promotion and confiscate their airdrop if any fraudulent conduct, illegal activities (e.g., using multiple accounts to claim airdrop), or other violations are found. 5. If a user engages in wash trading or any other fraudulent trading activity (including, but not limited to, self-trading and improper matched orders) to obtain promotional rewards, Bitget reserves the right to exclude such trading activity from the promotion's eligible trading volume. In serious cases, Bitget may disqualify the user from the promotion and reclaim or forfeit any rewards already granted. 6. Bitget reserves the right to amend, revise, or cancel this promotion at any time without prior notice, at its sole discretion. 7. Bitget reserves the right to the final interpretation of the promotion. Contact customer service if you have any questions. 8. Rewards will be automatically distributed within one to three working days after the promotion ends. Disclaimer Cryptocurrencies are subject to high market risk and volatility despite high growth potential. Users are strongly advised to do their research as they invest at their own risk. Thank you for supporting Bitget. *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable ",
   "strategy": {
    "verdict": "선택",
-   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
-   "steps": [
-    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
-    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
-    "평소 거래를 대상 종목으로"
-   ],
-   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
    "must": false,
-   "risks": [
-    "수수료가 보상보다 클 수 있음",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "원래 이 코인들을 거래할 사람만. 최소 거래량과 1인당 보상이 정해져 있지 않음",
+   "steps": [
+    "CandyBomb에서 참여 누르기",
+    "BTC·XRP·NEAR·PEPE·ENA·LINK 현물 거래",
+    "종료 후 1~3 영업일 지급 확인"
    ],
+   "capital": "가정: 1,000 USDT 매수·매도(거래량 2,000)면 수수료 약 2 USDT(현물 0.1%). 보상은 비중에 따라 미정",
    "reasons": [
-    "거래량 비례 배분형 (순위 경쟁 아님)",
-    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)"
+    "참여 버튼을 누른 뒤의 거래만 계산",
+    "이른 거래와 거래일수가 많을수록 배수가 높음",
+    "수수료 0원 현물 거래는 계산에서 제외"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "보상을 늘리려 거래를 키우면 수수료와 가격 손실이 커짐",
+    "마진 거래는 빌린 돈이라 손실이 커질 수 있음",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2026-12-31 20:34",
-   "note": "wait"
+   "at": "2026-12-31 20:47"
   },
-  "title_ko": "비트겟 캔디밤 27회 — 거래하고 총 110,000 USDT 나눠 받기",
-  "wait_from": "2026-12-31T20:34:55+09:00"
+  "title_ko": "비트겟 캔디밤 27회: 거래하고 11만 USDT 나눠 받기"
  },
  {
   "id": "bybit-holiday-referral",
@@ -10824,7 +10824,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:34"
+   "at": "2026-12-31 21:05"
   },
   "api_ok": true,
   "api_strategy": {
@@ -11352,9 +11352,9 @@
  },
  {
   "summary": "Binance Wallet is excited to launch the ICNT Trading Competition on Binance Alpha! During the Promotion Periods, trade Impossible Cloud Network (ICNT) in your Binance Wallet (Keyless) or via Binance Alpha to receive excl…",
-  "reward": "총 $200K Worth of Rewards",
-  "eligibility": "",
-  "how": "Click [Join] on the Binance App event page to participate in the promotion. Only trading volume generated after successfully clicking [Join] will be counted as…",
+  "reward": "회차별 매수량 상위 2,000명에게 1인당 143 ICNT",
+  "eligibility": "바이낸스 알파 토큰을 거래할 수 있는 이용자",
+  "how": "바이낸스 알파 또는 월렛(Keyless)에서 ICNT 매수 → 누적 매수량 순위 올리기 → 상위 2,000위 유지",
   "rules": [],
   "detail": [
    {
@@ -11409,32 +11409,31 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "nkey": "107eee5b5d",
-  "ntext": "Binance Wallet is excited to launch the ICNT Trading Competition on Binance Alpha! During the Promotion Periods, trade Impossible Cloud Network (ICNT) in your Binance Wallet (Keyless) or via Binance Alpha to receive exclusive token rewards. Any user who is eligible to trade Binance Alpha tokens is eligible to participate in this trading competition. 1st ICNT Trading Competition Promotion Period: 2026-12-31 13:00 (UTC) to 2027-01-07 13:00 (UTC) 2nd ICNT Trading Competition Promotion Period: 2027-01-07 13:00 (UTC) to 2027-01-14 13:00 (UTC) General Rules​​: Participants will be ranked according to their total purchase volume on ICNT during the Promotion Period. The top 2,000 users by purchase volume of ICNT tokens during the Promotion Period will share 286,000 ICNT tokens equally (= 143 ICNT per user). Rewards will now place greater emphasis on early trading and consistent participation during the Promotion Period, making reward distribution fairer, returns clearer, and participation more accessible. To support this, we are introducing the Early Bird Boost Multiplier . To further encourage broader participation, we are also introducing the Rising Trader Boost Multiplier . Early Bird Boost Multiplier: Users can now trade earlier to earn more. In the Promotion Period, earlier trades will receive a higher multiplier, which boosts a user’s base trading volume. Daily Effective Trading Volume is calculated as follows: Daily Effective Trading Volume = Actual Trading Volume * Early Bird Boost Multiplier Note : Total trading volume for the competition is the sum of daily effective trading volume during the Promotion Period. Users’ base trading volume generated during the following days in the Promotion Period will receive the corresponding multiplier when calculating their rankings: Trading Day Eligible Date and Time (UTC) Multiplier Day 1 1st ICNT Trading Competition Promotion Period: 2026-12-31 13:00 to 2027-01-01 13:00 and 2nd ICNT Trading Competition Promotion Period: 2027-01-07 13:00 to 2027-01-08 13:00 3.0x Day 2 1st ICNT Trading Competition Promotion Period: 2027-01-01 13:00 to 2027-01-02 13:00 and 2nd ICNT Trading Competition Promotion Period: 2027-01-08 13:00 to 2027-01-09 13:00 3.0x Day 3 1st ICNT Trading Competition Promotion Period: 2027-01-02 13:00 to 2027-01-03 13:00 and 2nd ICNT Trading Competition Promotion Period: 2027-01-09 13:00 to 2027-01-10 13:00 2.5x Day 4 1st ICNT Trading Competition Promotion Period: 2027-01-03 13:00 to 2027-01-04 13:00 and 2nd ICNT Trading Competition Promotion Period: 2027-01-10 13:00 to 2027-01-11 13:00 2.0x Day 5 1st ICNT Trading Competition Promotion Period: 2027-01-04 13:00 to 2027-01-05 13:00 and 2nd ICNT Trading Competition Promotion Period: 2027-01-11 13:00 to 2027-01-12 13:00 1.8x Day 6 1st ICNT Trading Competition Promotion Period: 2027-01-05 13:00 to 2027-01-06 13:00 and 2nd ICNT Trading Competition Promotion Period: 2027-01-12 13:00 to 2027-01-13 13:00 1.3x Day 7 1st ICNT Trading Competition Promotion Per …(뒤쪽 조건) Token bridging transactions are not eligible for this Promotion.",
   "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 10,000 USDT 거래만 채우기 — 순위 경쟁은 피하기",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 10,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 10,000 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "비추천. 매수량 순위 경쟁이라 비용을 써도 보상이 보장되지 않음",
+   "steps": [
+    "바이낸스 알파 또는 월렛(Keyless)에서 ICNT 매수",
+    "누적 매수량 순위 올리기",
+    "상위 2,000위 유지"
    ],
+   "capital": "순위권 거래량은 미리 알 수 없음. 수수료·가격 차이·ICNT 가격 하락은 순위에 못 들어도 발생",
    "reasons": [
-    "공지 최소 거래량 10,000 USDT"
+    "순위 보상뿐임",
+    "초반 거래일수록 배수가 높아(첫 이틀 3배) 늦게 들어가면 불리함"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "알파 토큰은 가격 변동이 커 원금 손실 가능",
+    "토큰 브리지 거래는 인정 안 됨"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2026-12-31 20:04",
-   "note": "wait"
+   "at": "2026-12-31 20:47"
   },
-  "wait_from": "2026-12-31T20:04:19+09:00"
+  "title_ko": "바이낸스 알파 ICNT 거래대회 (2회, 총 20만 달러 상당)"
  },
  {
   "ex": "binance",
@@ -11744,9 +11743,9 @@
  },
  {
   "summary": "Binance Wallet’s basketball prediction points campaign is back with its second round, Baller Squad S2: NEW YEAR ! Predict NBA winners, build a winning streak, and team up with friends to complete tasks.",
-  "reward": "총 50,000 USDT",
-  "eligibility": "Only trades completed after joining the squad count toward its task progress. Members must be in the squad when a task is completed and must complete at least o…",
-  "how": "Users must tap “Join” on the campaign page and pass the eligibility check to participate.",
+  "reward": "개인 점수 상위 500명이 총 5만 USDT 상당 분배",
+  "eligibility": "참여 버튼을 누르고 자격 확인을 통과한 이용자",
+  "how": "참여 누르기 → 지정 NBA 승패 시장에 경기 전 10 USDT 이상 투입 → 정산까지 보유 → 팀·일일 과제로 점수 쌓기",
   "rules": [],
   "detail": [
    {
@@ -11808,32 +11807,32 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "nkey": "bbfb59cf4b",
-  "ntext": "Binance Wallet’s basketball prediction points campaign is back with its second round, Baller Squad S2: NEW YEAR ! Predict NBA winners, build a winning streak, and team up with friends to complete tasks. Climb into the top 500 on the individual leaderboard to share 50,000 USDT worth of rewards . Campaign Period: 2026-12-31 09:00 (UTC) to 2027-01-15 08:59 (UTC) Join Now How to Get Started Users must tap “Join” on the campaign page and pass the eligibility check to participate. Creating or joining a squad also completes campaign participation after the eligibility check is passed. Part One: Predict Winners and Earn More with Winning Streaks In the designated NBA moneyline markets on the campaign page, open positions totaling at least 10 USDT before tip-off and hold them until market settlement. Part Two: Squad Up with Friends for a Multiplier of up to ×2 Create or join a squad of 1 to 5 members , filling the PG, SG, SF, PF, and C positions. Note: More active members mean a higher moneyline points multiplier. With 5 active members, a winning streak can earn you up to 64 points per game . Each eligible member also receives points when the squad completes a task. Part Three: Complete Tasks and Climb the Individual Leaderboard This round has an individual leaderboard only. Each squad member can earn points by completing the following tasks and will be ranked based on their own points: Earn up to 14 points each day through daily tasks. Earn up to 60 points by completing the four Squad Tasks. Earn 5 points each round by subscribing to NBA game reminders. How to Earn Points Total Individual Points = {Sum of [Each Game’s Moneyline Points (Including Winning Streak Points) × That Game’s Squad Multiplier]} + Daily Task Points + Squad Task Points + Round Subscription Points 1. Moneyline Predictions and Winning Streaks: Up to 32 Points per Game Before the Multiplier Before the squad multiplier, a correct prediction earns 2 points and an incorrect prediction earns 1 point. With consecutive correct predictions, points per game increase to 2, 4, 8, 16, and 32 points . The fifth and subsequent consecutive correct predictions earn 32 points each . Note: Only moneyline markets count toward prediction results and winning streaks. Over/under and spread markets earn additional points through tasks. Winning streaks follow the game start order fixed on the campaign page. Games with the same start time follow the page’s fixed order, regardless of when orders are placed or markets settle. 2. Squad Multiplier: Activate Five Members for Up to 64 Points per Game Active Members at Tip-Off Moneyline Points Multiplier 0–1 active members / No squad ×1.0 2 members ×1.2 3 members ×1.6 4 members ×1.8 5 members ×2.0 Notes: Member activation: A member becomes active only after a moneyline prediction has been placed during the current round and after the member who joined the squad has settled and been confirmed as valid, regardless of whether the prediction is correct or incorrect. Only",
   "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 10 USDT 거래만 채우기 — 순위 경쟁은 피하기",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 10 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 10 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "비추천. 상위 500위에 들어야 받고, 예측에 건 돈은 잃을 수 있음",
+   "steps": [
+    "참여 누르기",
+    "지정 NBA 승패 시장에 경기 전 10 USDT 이상 투입",
+    "정산까지 보유",
+    "팀·일일 과제로 점수 쌓기"
    ],
+   "capital": "경기당 10 USDT 이상을 걸며 틀리면 손실 가능. 보상은 순위에 들 때만 있음",
    "reasons": [
-    "공지 최소 거래량 10 USDT"
+    "순위 보상뿐이라 참여만으로는 받는 것이 없음",
+    "연승과 5인 팀일수록 점수가 커 혼자서는 불리함"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "예측 베팅은 원금 손실 가능",
+    "국내에서 도박 관련 법 문제가 없는지 확인 필요"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2026-12-31 18:33",
-   "note": "wait"
+   "at": "2026-12-31 20:47"
   },
-  "wait_from": "2026-12-31T18:33:28+09:00"
+  "title_ko": "바이낸스 월렛 NBA 승부 예측 점수전 시즌2"
  },
  {
   "rules": [],
@@ -12544,9 +12543,9 @@
  },
  {
   "summary": "OKX Support center Announcements Earn and Loan Article Onchain Earn’s USDT Spark (X Layer) reward campaign extended Published on Dec 31, 2026 7 min read Onchain Earn’s USDT Spark (X Layer) reward campaign has been extend…",
-  "reward": "",
-  "eligibility": "",
-  "how": "During the campaign, subscribe a minimum of 1 USDT to the Spark (X Layer) in Onchain Earn to qualify for bonus rewards.",
+  "reward": "총 10만 USDT를 예치 비율대로 매일 나눠 지급(기본 수익과 별도)",
+  "eligibility": "본인인증(KYC)한 이용자. 일부 국가 제외 가능(제외 목록은 원문 확인)",
+  "how": "Onchain Earn 열기 → USDT의 Spark(X Layer) 선택 → 1 USDT 이상 예치 → 펀딩 계정에서 일일 보상 확인",
   "rules": [],
   "detail": [
    {
@@ -12591,30 +12590,33 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "nkey": "4861f199d1",
-  "ntext": "Onchain Earn’s USDT Spark (X Layer) reward campaign extended | OKX Support center Announcements Earn and Loan Article Onchain Earn’s USDT Spark (X Layer) reward campaign extended Published on Dec 31, 2026 7 min read Onchain Earn’s USDT Spark (X Layer) reward campaign has been extended from 00:00 UTC on Jan 1, 2027 to 00:00 UTC on Jan 21, 2027. Campaign details Campaign period (extended) Subscription crypto Prize pool 0:00 am UTC on January 1, 2027 - 0:00 am UTC on January 21, 2027 USDT 100,000 USDT Campaign rules How to participate : During the campaign, subscribe a minimum of 1 USDT to the Spark (X Layer) in Onchain Earn to qualify for bonus rewards. Reward details : Additional to your base rewards, your eligible subscription amounts will enjoy bonus USDT rewards. Distribution method : Bonus USDT rewards will be distributed daily, directly to your account. Rewards and distribution rules USDT rewards: Rewards will be distributed daily to users’ funding accounts during the campaign period. Reward calculation: Users receive daily USDT rewards based on the share of their staked amount relative to the total prize pool. The total prize pool is distributed evenly between eligible users each day. Participation eligibility This campaign is only available to users who have completed identity verification (KYC). Users may participate through the OKX App or the official website. How to subscribe to Onchain Earn App: Go to Explore and select Onchain Earn. Select USDT and choose Spark (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Web: Go to Grow, Earn, then select Onchain Earn. Select USDT under Products. Choose Spark (X Layer). Enter your subscription amount and confirm to start enjoying rewards. Disclaimer Onchain Earn products may differ in staking mechanisms across projects. Carefully review and understand the relevant mechanisms before subscribing, including but not limited to the staking and yield generation strategies employed by the protocol, the minimum redemption amounts, interest start time, reward distribution time, principal redemption period, and estimated annualized yield. OKX only provides services related to product access and reward distribution. The platform does not bear responsibility for potential asset losses arising from protocol disputes, hacking incidents, project fraud, or other related risks. Terms and conditions The extended USDT Spark (X Layer) bonus reward campaign starts on January 1, 2027, 00:00 UTC and ends on January 21, 2027, 00:00 UTC (the “ campaign period” ). By entering the campaign page and participating in this campaign, users shall be deemed to have read, understood, and agreed to be bound by the Terms and Conditions of this campaign as well as the On-Chain Earn user agreement . Users from the following countries or regions (subject to verification information) may not be eligible to participate in this campaign: please refer to clause 3 of OKX’s risk and compliance disclosure . OKX",
   "strategy": {
    "verdict": "선택",
-   "summary": "보너스 이율 구간 상한까지만 단기 예치",
-   "steps": [
-    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
-    "상한까지만 예치 — 초과분은 기본 이율",
-    "종료일에 해지·환매 일정 확인"
-   ],
-   "capital": "",
    "must": false,
-   "risks": [
-    "보너스 이율은 한도 소진 시 종료될 수 있음",
-    "보상 코인 가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "OKX에 놀고 있는 USDT가 있으면 고려. 수익률 미정이고 외부 프로토콜 위험이 있음",
+   "steps": [
+    "Onchain Earn 열기",
+    "USDT의 Spark(X Layer) 선택",
+    "1 USDT 이상 예치",
+    "펀딩 계정에서 일일 보상 확인"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "1 USDT부터 예치. 이미 USDT가 있으면 거래 수수료는 없음. 예상 수익률과 환매 조건은 원문 확인",
+   "reasons": [
+    "거래 없이 예치만 하면 되고 최소 금액이 1 USDT",
+    "1인당 보상은 전체 예치액에 따라 달라져 미리 알 수 없음"
+   ],
+   "risks": [
+    "외부 프로토콜 해킹·분쟁 손실은 OKX가 책임지지 않음",
+    "환매 조건과 이자 시작 시점 확인 필요",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2026-12-31 15:31",
-   "note": "wait"
+   "at": "2026-12-31 20:47"
   },
-  "wait_from": "2026-12-31T15:31:29+09:00"
+  "title_ko": "OKX 온체인 Earn USDT Spark(X Layer) 추가 보상 연장"
  },
  {
   "rules": [],
@@ -13213,9 +13215,9 @@
  },
  {
   "summary": "Disclaimer: In compliance with MiCA requirements, unauthorized stablecoins are subject to certain restrictions for EEA users. For more information, please click here .",
-  "reward": "총 5,000,000 USD1",
-  "eligibility": "",
-  "how": "",
+  "reward": "총 500만 USD1을 보유액 비율대로 매주 금요일 지급. 연 수익률은 분배 때 공개",
+  "eligibility": "USD1 0.01개 이상 보유한 적격 이용자. 브로커 계정 제외",
+  "how": "USD1 준비 → 현물·펀딩·선물·증거금·자유예치(Flexible) 중 한 곳에 0.01개 이상 보유 → 매주 지급 확인",
   "rules": [],
   "detail": [
    {
@@ -13262,26 +13264,33 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "nkey": "f90b6324b1",
-  "ntext": "Disclaimer: In compliance with MiCA requirements, unauthorized stablecoins are subject to certain restrictions for EEA users. For more information, please click here . This is a general announcement and marketing communication. Products and services referred to here may not be available in your region. From 2027-01-01 00:00 (UTC) , Binance will continue the airdrop campaign rewarding all eligible users who hold World Liberty Financial USD (USD1) on our platform. Eligible users will share rewards from a grand prize pool of 5 million USD1 tokens . Note: Under the previous campaign terms , users enrolled in Group A: First-Time USD1 User and Group B: Incremental USD1 Holding Increase vs. Prior 180 Days during the previous campaign’s Enrollment Period will still receive their additional USD1 rewards on payout days. Campaign Details: To qualify for the USD1 Rewards, eligible users must hold and maintain at least 0.01 USD1 in balance (net assets), in any of the following account categories on Binance: Spot Account; Funding Account; Margin Account (USD1 in Cross Margin, Isolated Margin, or Portfolio Margin); USDⓈ-M Futures Account (USD1 in USDⓈ-M Futures Accounts, Multi-Assets mode is included); Earn Account (USD1 in Flexible Savings) USD1 acquired through borrowing of other stablecoins will receive a haircut of 70%, after accounting for liabilities in Margin Accounts from other stablecoins, including USDT, USDC, U, RLUSD, and FDUSD. Distribution : Rewards will be airdropped directly to eligible users’ Binance Spot Accounts. Rewards of sub-accounts will be distributed to the Spot Account of the corresponding sub-accounts. Distribution Frequency : Weekly airdrops during the Campaign Period. Campaign Period : 2027-01-01 00:00 (UTC) - 2027-01-29 00:00 (UTC) Reward Distribution: Rewards start accruing from 2027-01-01 00:00 (UTC). Weekly rewards will be distributed by 18:00 (UTC) every Friday in USD1 tokens . Distribution records can be found in Distribution History . The Weekly Reward Amount will be roughly calculated as follows: Qualifying Balance of each day = Lowest USD1 balance captured during those hourly snapshots on each day. Weekly Rewards = (7-day average of the Qualifying Balance Effective APR on the distribution day 7) / 365 After each weekly distribution, the effective APR for that period will be updated in this announcement. In determining the effective APR on the distribution day, Binance will take into account a number of factors, including, without limitation: Lowest balance of the snapshots each day; The daily aggregated amount of Qualifying Balances across all eligible holders of USD1; 7-day average across all eligible holders of USD1 For USD1 acquired through borrowing other stablecoins in Margin Account: Eligible balance in Margin Account = USD1 Balance Before Leverage + Leveraged Amount * (1 - 70%): USD1 Balance before Leverage = MAX [USD1 Balance in Margin Account - Margin Account Liabilities of the Other Stablecoins, 0] Leveraged Amoun …(뒤쪽 조건) Broker accounts are not eligible for this campaign . / Broker accounts are not eligible for this campaign .",
   "strategy": {
    "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "USD1을 이미 갖고 있거나 달러 코인을 둘 사람만. 수익률이 미정이라 새로 사기는 애매함",
+   "steps": [
+    "USD1 준비",
+    "현물·펀딩·선물·증거금·자유예치(Flexible) 중 한 곳에 0.01개 이상 보유",
+    "매주 지급 확인"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "가정: 1,000 USDT어치를 사고팔면 수수료 약 2 USDT(현물 0.1%). 28일 보유로는 연 약 2.6%를 넘어야 남음",
+   "reasons": [
+    "0.01 USD1부터 참여되고 거래 과제가 없음",
+    "보상은 정해진 금액이 아니라 전체 보유량과 수익률에 따라 달라짐"
+   ],
+   "risks": [
+    "USD1 가격이 1달러에서 벗어날 수 있음",
+    "하루 중 가장 낮은 잔고로 계산",
+    "다른 스테이블코인을 빌려 얻은 USD1은 70% 깎아서 인정",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2026-12-30 20:49",
-   "note": "wait"
+   "at": "2026-12-31 20:47"
   },
-  "wait_from": "2026-12-30T20:49:03+09:00"
+  "title_ko": "USD1 보유하면 총 500만 USD1 나눠 받기 (1월)"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more USDGO HodlerYield holding rewards promotion extended through January 31 and APR adjustment Latest news New…",
@@ -13373,9 +13382,9 @@
  },
  {
   "summary": "Terms and conditions apply. Binance is excited to launch the January Referral Tournament !",
-  "reward": "최대 1,000 USDC",
-  "eligibility": "",
-  "how": "Click [Join Now] on the activity page . Invite new users to register for Binance using your Referral Pro Link or ID .",
+  "reward": "초대자: 순위 보상 최대 1,000 USDC 바우처. 초대받은 신규: 최대 15 USDC 바우처",
+  "eligibility": "친구를 초대하는 이용자. 15 USDC 바우처는 초대 링크로 가입한 신규만",
+  "how": "참여 버튼 누르기 → 추천 링크로 신규 가입 초대 → 친구가 입금·거래 과제 완료 → 점수로 순위 경쟁",
   "rules": [],
   "detail": [
    {
@@ -13431,38 +13440,37 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "nkey": "8818575bd1",
-  "ntext": "Binance is excited to launch the January Referral Tournament ! Invite friends to join Binance and earn Referral Points as your referrals complete key onboarding milestones. Climb the leaderboard to earn up to 1,000 USDC in token vouchers. In addition, new users who register via a Referral Pro Link or ID and complete the required onboarding tasks can get up to 15 USDC in token vouchers. Promotion Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) Join the Referral Tournament Now! Promotion A: For All Users – Climb the Referral Points Leaderboard to Earn Up to 1,000 USDC in Token Vouchers! Invite friends and earn Referral Points when your referred users complete key onboarding milestones. Accumulate Referral Points to climb the leaderboard and unlock tiered rewards. How to Participate: Click [Join Now] on the activity page . Invite new users to register for Binance using your Referral Pro Link or ID . Your referrals complete the required tasks. Accumulate Referral Points and climb the leaderboard to qualify for rewards. Note: Deposits and trading milestones completed by referrals under Promotion B will also count toward Referral Points in Promotion A. A single referral's task completion contributes to both the referrer's Leaderboard standing and the referral's own reward eligibility. How to Earn Referral Points: Eligible referrers will earn Referral Points when their referred new users complete the following task(s) during the Promotion Period: Referee Tasks Referral Points Earned per Referee Cumulatively top up at least $30 equivalent via Fiat deposit , Buy Crypto or P2P . +1 Point Accumulate at least $100 equivalent in Convert or Spot trading volume (excluding zero-fee Spot trading pairs and bStocks trading volume). +1 Point Accumulate at least $200 equivalent in bStocks trading volume. +2 Points Accumulate at least $300 equivalent in Futures trading volume, including USDⓈ-M & COIN-M Futures. +2 Points Accumulate at least $2,000 equivalent in Spot trading volume. +4 Points Accumulate at least $5,000 equivalent in Futures trading volume, including USDⓈ-M & COIN-M Futures. +4 Points Notes: Each task can only be completed once per eligible new referral. Each eligible referred user may contribute a maximum of 14 Referral Points to their referrer during the Promotion Period. Referral Points are awarded separately for each completed task. All eligible milestones must be completed during the Promotion Period and are subject to Binance’s risk assessment. If the listed task is not available in users’ jurisdiction, they will not be able to earn the points for that task. Leaderboard & Milestone Reward Structure: To qualify for a Leaderboard Reward, an eligible referrer must satisfy both: The relevant leaderboard ranking requirement; and The minimum Referral Points requirement applicable to that ranking tier. Eligible Referrers’ Rankings Based on the Number of Referral Points Accumulated During the Promotion Period Reward per Eligible Referrer (in Toke",
   "strategy": {
-   "verdict": "소액만",
-   "summary": "친구가 가입·거래까지 해야 보상 — 실제로 초대할 사람이 있을 때만 의미 있음",
-   "steps": [
-    "이벤트 등록 후 내 추천 코드로 초대",
-    "친구의 인정 조건(본인확인·최소 거래액) 확인"
-   ],
-   "capital": "내 비용 없음 (친구 쪽 거래 필요)",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "친구가 조건을 못 채우면 보상 없음",
-    "선착순 소진",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "비추천. 초대자는 신규 친구를 모아 순위에 들어야만 받음",
+   "steps": [
+    "참여 버튼 누르기",
+    "추천 링크로 신규 가입 초대",
+    "친구가 입금·거래 과제 완료",
+    "점수로 순위 경쟁"
    ],
+   "capital": "본인 비용은 없지만 친구가 입금·거래해야 점수가 쌓임(예: 현물 100달러 거래 1점)",
    "reasons": [
-    "친구 초대형",
-    "선착순 — 늦으면 보상 소진"
+    "순위와 최소 점수를 모두 채워야 보상",
+    "기존 회원 혼자 할 수 있는 과제가 없음"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "친구에게 거래를 권하게 되어 친구의 손실 위험이 있음"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2026-12-31 18:03",
-   "note": "wait"
+   "at": "2026-12-31 20:47"
   },
-  "wait_from": "2026-12-31T18:03:09+09:00"
+  "title_ko": "바이낸스 1월 친구초대 순위전"
  },
  {
   "summary": "Terms and conditions apply. Binance is thrilled to launch the January Affiliate Dual-Star Program , featuring two complementary reward tracks and a total prize pool worth 450,000 USDC for both affiliates and new invited…",
-  "reward": "총 450,000 USDC",
-  "eligibility": "",
-  "how": "During the Promotion A Period, eligible Binance Affiliates can participate by completing the following steps: Step 1: Confirm your participation by clicking the…",
+  "reward": "제휴사 최대 2,000 USDC, 초대 신규 최대 10 USDC 바우처(선착순 1만 명)",
+  "eligibility": "바이낸스 제휴사, 또는 제휴 링크로 새로 가입한 이용자. 기존 일반 회원은 대상 아님",
+  "how": "신규: 제휴 링크로 가입·인증 → 30달러 이상 순입금 → 50달러 이상 거래",
   "rules": [],
   "detail": [
    {
@@ -13515,32 +13523,30 @@
   "period_basis": "공지 원문 (시각 포함)",
   "excerpt": true,
   "nkey": "82673242c2",
-  "ntext": "Binance is thrilled to launch the January Affiliate Dual-Star Program , featuring two complementary reward tracks and a total prize pool worth 450,000 USDC for both affiliates and new invited users. Eligible affiliates can earn up to 2,000 USDC in token voucher rewards by achieving the required performance tiers. Additionally, eligible new invited users can win up to 10 USDC each in token voucher rewards by meeting the required criteria. Join Now Promotion Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) Promotion A: Affiliate Rewards – Earn Up to 2,000 USDC Promotion A Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) During the Promotion A Period, eligible Binance Affiliates who reach the trading volume and first-time trader* criteria under any one of the target combinations in the table below can earn up to 2,000 USDC in token voucher tier-based rewards. How to Participate: During the Promotion A Period, eligible Binance Affiliates can participate by completing the following steps: Step 1: Confirm your participation by clicking the [ Join Now ] button on the Promotion page . Step 2: Invite new friends via your Referral Pro Link/ID to register on Binance. Step 3: Generate qualifying Spot , Margin or Futures trading volume from your new and existing Regular to VIP 2 referrals. Join Promotion A Now Reward Structure: Tiers Reward per Eligible Participant (in USDC Token Vouchers) Criteria Minimum Spot, Margin and Futures Trading Volume Generated by All New and Existing Regular to VIP 2 Referrals During the Promotion Period (USD) AND Minimum Number of First-Time* Spot, Margin, and Futures Referrals During the Promotion Period 1 2,000 180,000,000 0 90,000,000 5 45,000,000 10 25,000,000 30 10,000,000 60 2 1,000 100,000,000 0 50,000,000 4 25,000,000 8 15,000,000 20 6,000,000 40 3 500 24,000,000 3 12,000,000 6 8,000,000 15 3,000,000 25 4 250 12,000,000 2 6,000,000 4 4,000,000 10 2,000,000 15 5 100 6,000,000 1 3,000,000 3 2,000,000 5 1,500,000 10 Note: Eligible affiliates may qualify for Tier 1 or Tier 2 rewards based on trading volume alone, without any minimum first-time trader requirement. Promotion B: New Invited User Rewards – Earn Up to 10 USDC Promotion B Period: 2027-01-01 00:00 (UTC) to 2027-01-31 23:59 (UTC) How to Participate: During the Promotion B Period, the first 10,000 eligible new invited users who complete the following steps and pass Binance’s risk assessment will each receive a reward valued up to 10 USDC , distributed on a first-come, first-served basis. Step 1: Register a Binance account using an eligible Binance Affiliate referral link and log in to your verified Binance account. Step 2: Make at least 30 USD equivalent in cumulative net deposits via Fiat deposit , Buy Crypto or P2P . Step 3: Reach at least 50 USD equivalent in cumulative trading volume via eligible Spot , Margin or Futures trades. Rules: Promotion A : A total prize pool of 400,000 USDC is rewarded to eligible participants who meet the applicable tier",
   "strategy": {
    "verdict": "비추천",
-   "summary": "[첫 이용자 전용] 제휴사(어필리에이트) 전용 — 일반 이용자는 대상이 아님",
-   "steps": [
-    "제휴사로 등록된 계정일 때만 원문 조건 확인"
-   ],
-   "capital": "해당 없음",
    "must": false,
-   "risks": [
-    "해당 상품을 이미 써 봤다면 대상 아님",
-    "선착순 소진",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "비추천. 제휴사와 초대받은 신규 전용",
+   "steps": [
+    "신규: 제휴 링크로 가입·인증",
+    "30달러 이상 순입금",
+    "50달러 이상 거래"
    ],
+   "capital": "신규 기준 30달러 입금과 50달러 거래(선물 0.05% 가정 수수료 약 0.03달러) → 최대 10 USDC",
    "reasons": [
-    "제휴사 전용",
-    "해당 상품을 처음 쓰는 사람만 (기존 회원도 안 써 봤으면 가능)",
-    "선착순 — 늦으면 보상 소진"
+    "기존 일반 회원이 받을 수 있는 보상이 없음",
+    "제휴사 보상은 추천 고객 거래량 150만 달러 이상이 필요"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "신규 보상은 선착순이며 위험 심사를 통과해야 함"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2026-12-31 19:03",
-   "note": "wait"
+   "at": "2026-12-31 20:47"
   },
-  "wait_from": "2026-12-31T19:03:45+09:00"
+  "title_ko": "바이낸스 1월 제휴사·초대 신규 보상 프로그램"
  },
  {
   "rules": [],
