@@ -1941,7 +1941,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:03"
+   "at": "2026-12-31 18:33"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2013,7 +2013,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:03"
+   "at": "2026-12-31 18:33"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3769,7 +3769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:03"
+   "at": "2026-12-31 18:33"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4529,7 +4529,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:03"
+   "at": "2026-12-31 18:33"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7054,7 +7054,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:03"
+   "at": "2026-12-31 18:33"
   },
   "seen": "2026-12-31"
  },
@@ -10693,9 +10693,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 3.86% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.33% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 818.55% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 3.96% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.38% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 766.73% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10725,49 +10725,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.86%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.33%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 3.96%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.38%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 818.55%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 766.73%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.86% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.33% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 818.55% · 거래량 조건 없음"
+    "ETH 풀 연 3.96% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.38% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 766.73% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 18:03"
+   "at": "2026-12-31 18:33"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.86%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.33%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 3.96%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.38%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 818.55%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 766.73%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.86% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.33% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 818.55% · 거래량 조건 없음"
+    "ETH 풀 연 3.96% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.38% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 766.73% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-31",
@@ -11577,6 +11577,99 @@
    "at": "2026-12-30 20:47"
   },
   "title_ko": "비트겟 Super Earn 연장: 순입금 조건 충족 시 최대 연 5%"
+ },
+ {
+  "summary": "Binance Wallet’s basketball prediction points campaign is back with its second round, Baller Squad S2: NEW YEAR ! Predict NBA winners, build a winning streak, and team up with friends to complete tasks.",
+  "reward": "총 50,000 USDT",
+  "eligibility": "Only trades completed after joining the squad count toward its task progress. Members must be in the squad when a task is completed and must complete at least o…",
+  "how": "Users must tap “Join” on the campaign page and pass the eligibility check to participate.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "2026-12-31 09:00 (UTC) to 2027-01-15 08:59 (UTC) Join Now"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Users must tap “Join” on the campaign page and pass the eligibility check to participate.",
+     "Creating or joining a squad also completes campaign participation after the eligibility check is passed.",
+     "Part One: Predict Winners and Earn More with Winning Streaks In the designated NBA moneyline markets on the campaign page, open positions totaling at least 10 U…",
+     "Part Two: Squad Up with Friends for a Multiplier of up to ×2 Create or join a squad of 1 to 5 members , filling the PG, SG, SF, PF, and C positions."
+    ]
+   },
+   {
+    "h": "대상",
+    "items": [
+     "Only trades completed after joining the squad count toward its task progress.",
+     "Members must be in the squad when a task is completed and must complete at least one valid moneyline prediction this round, regardless of whether it is correct…",
+     "New members cannot receive rewards for tasks completed before they joined.",
+     "Points already earned are retained if a member is removed."
+    ]
+   },
+   {
+    "h": "보상",
+    "items": [
+     "Eligible markets, game order, and deadlines are as shown on the campaign page.",
+     "Any changes to game schedules or market arrangements will be announced there.",
+     "Time (UTC) Schedule 2026-12-31 09:00 S2: NEW YEAR begins.",
+     "16:00 daily during the campaign Daily tasks reset."
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "These terms and conditions (“Promotion Terms”) govern users’ participation in the above campaign (“Promotion”).",
+     "By participating in this Promotion, users agree to be bound by these Promotion Terms and the following additional terms: (a) Binance Terms and Conditions for Pr…",
+     "These terms are incorporated into the Promotion Terms by reference.",
+     "In the event of any inconsistency or conflict between these Promotion Terms and any terms incorporated by reference, these Promotion Terms prevail to the extent…"
+    ]
+   }
+  ],
+  "ex": "binance",
+  "title": "BALLER SQUAD S2: NEW YEAR Is Coming — Team Up, Predict NBA, and Share 50,000 USDT!",
+  "url": "https://www.binance.com/en/support/announcement/detail/5f131a9fbacb407490ed1442e2dc2495",
+  "posted": "2026-12-31",
+  "start": "2026-12-31",
+  "end": "2027-01-15",
+  "src": "공식 공지",
+  "period": "",
+  "id": "binance-7300ce707a",
+  "cat": "예측",
+  "addedAt": "2026-12-31T18:33:26+09:00",
+  "seen": "2026-12-31",
+  "period_kst": "2026-12-31 18:00 ~ 2027-01-15 17:59 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "bbfb59cf4b",
+  "ntext": "Binance Wallet’s basketball prediction points campaign is back with its second round, Baller Squad S2: NEW YEAR ! Predict NBA winners, build a winning streak, and team up with friends to complete tasks. Climb into the top 500 on the individual leaderboard to share 50,000 USDT worth of rewards . Campaign Period: 2026-12-31 09:00 (UTC) to 2027-01-15 08:59 (UTC) Join Now How to Get Started Users must tap “Join” on the campaign page and pass the eligibility check to participate. Creating or joining a squad also completes campaign participation after the eligibility check is passed. Part One: Predict Winners and Earn More with Winning Streaks In the designated NBA moneyline markets on the campaign page, open positions totaling at least 10 USDT before tip-off and hold them until market settlement. Part Two: Squad Up with Friends for a Multiplier of up to ×2 Create or join a squad of 1 to 5 members , filling the PG, SG, SF, PF, and C positions. Note: More active members mean a higher moneyline points multiplier. With 5 active members, a winning streak can earn you up to 64 points per game . Each eligible member also receives points when the squad completes a task. Part Three: Complete Tasks and Climb the Individual Leaderboard This round has an individual leaderboard only. Each squad member can earn points by completing the following tasks and will be ranked based on their own points: Earn up to 14 points each day through daily tasks. Earn up to 60 points by completing the four Squad Tasks. Earn 5 points each round by subscribing to NBA game reminders. How to Earn Points Total Individual Points = {Sum of [Each Game’s Moneyline Points (Including Winning Streak Points) × That Game’s Squad Multiplier]} + Daily Task Points + Squad Task Points + Round Subscription Points 1. Moneyline Predictions and Winning Streaks: Up to 32 Points per Game Before the Multiplier Before the squad multiplier, a correct prediction earns 2 points and an incorrect prediction earns 1 point. With consecutive correct predictions, points per game increase to 2, 4, 8, 16, and 32 points . The fifth and subsequent consecutive correct predictions earn 32 points each . Note: Only moneyline markets count toward prediction results and winning streaks. Over/under and spread markets earn additional points through tasks. Winning streaks follow the game start order fixed on the campaign page. Games with the same start time follow the page’s fixed order, regardless of when orders are placed or markets settle. 2. Squad Multiplier: Activate Five Members for Up to 64 Points per Game Active Members at Tip-Off Moneyline Points Multiplier 0–1 active members / No squad ×1.0 2 members ×1.2 3 members ×1.6 4 members ×1.8 5 members ×2.0 Notes: Member activation: A member becomes active only after a moneyline prediction has been placed during the current round and after the member who joined the squad has settled and been confirmed as valid, regardless of whether the prediction is correct or incorrect. Only",
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "최소 과제 10 USDT 거래만 채우기 — 순위 경쟁은 피하기",
+   "steps": [
+    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
+    "최소 거래량 10 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
+    "선물·레버리지 상품이면 1배로"
+   ],
+   "capital": "비용 ≈ 10 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "공지 최소 거래량 10 USDT"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 18:33",
+   "note": "wait"
+  },
+  "wait_from": "2026-12-31T18:33:28+09:00"
  },
  {
   "rules": [],
