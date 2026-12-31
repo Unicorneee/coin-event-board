@@ -1941,7 +1941,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:04"
+   "at": "2026-12-31 20:34"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2013,7 +2013,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:04"
+   "at": "2026-12-31 20:34"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3769,7 +3769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:04"
+   "at": "2026-12-31 20:34"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4529,7 +4529,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:04"
+   "at": "2026-12-31 20:34"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -7054,7 +7054,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:04"
+   "at": "2026-12-31 20:34"
   },
   "seen": "2026-12-31"
  },
@@ -7457,7 +7457,7 @@
    "reasons": [
     "5회 정답만으로 4 BNB 균등 분배 대상",
     "추가 과제도 거래액 50달러로 작음",
-    "알림 기준: 1인 최대 약 6,220원이지만 참여자가 늘면 줄어 5,000원을 넘는다고 보기 어려워 텔레그램으로는 알리지 않음"
+    "알림 기준: 1인 최대 약 6,360원이지만 참여자가 늘면 줄어 5,000원을 넘는다고 보기 어려워 텔레그램으로는 알리지 않음"
    ],
    "risks": [
     "참여자가 많으면 1인당 몫이 매우 작음",
@@ -9237,7 +9237,7 @@
    ],
    "capital": "드는 돈 없음. 하루 최대 6번(4시간마다 1번) 던지기. 1인당 보상은 참여 인원에 따라 달라짐",
    "reasons": [
-    "강력추천 기준 충족: 누구나 · 비용 거의 없음 · 조건만 채우면 받음 · 1인 약 6,730,000원",
+    "강력추천 기준 충족: 누구나 · 비용 거의 없음 · 조건만 채우면 받음 · 1인 약 6,715,000원",
     "거래나 입금 조건이 없다",
     "10점만 넘기면 균등 분배 대상이다"
    ],
@@ -9251,7 +9251,7 @@
    "note": "ok",
    "v": 21,
    "at": "2026-12-30 20:47",
-   "worth": "1인 약 6,730,000원"
+   "worth": "1인 약 6,715,000원"
   },
   "title_ko": "바이낸스 텔레그램 눈싸움: 5,000 USDC 분배",
   "pay": "확정",
@@ -10056,6 +10056,84 @@
   "period_basis": "게이트 공식 채널 글"
  },
  {
+  "summary": "2026-12-31 11:00 Activity : Candybomb Carnival — Trade to Share 110,000 USDT!",
+  "reward": "총 110,000 USDT",
+  "eligibility": "",
+  "how": "Go to the CandyBomb page and use the Join button. Bitget will start calculating your valid activity data upon successful join.",
+  "rules": [],
+  "detail": [
+   {
+    "h": "기간",
+    "items": [
+     "December 31 , 2026, 16:00 –January 7, 2027, 16:00 (UTC) CandyBomb Promotion details: Total Campaign Pool 110,000 USDT BTC,XRP,NEAR,PEPE,ENA and LINK spot tradin…"
+    ]
+   },
+   {
+    "h": "참여 방법",
+    "items": [
+     "Go to the CandyBomb page and use the Join button.",
+     "Bitget will start calculating your valid activity data upon successful join.",
+     "Spot trading volumes with zero transaction fees will not be calculated towards candy allocation.",
+     "Eligible spot trades: BTC/USDT, XRP/USDT,NEAR/USDT,PEPE/USDT,ENA/USDT and LINK/USDT"
+    ]
+   },
+   {
+    "h": "유의사항",
+    "items": [
+     "Participants must complete identity verification to be eligible for the rewards.",
+     "All participants must strictly comply with Bitget's terms and conditions.",
+     "Users must complete identity verification to participate in the promotion.",
+     "Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate."
+    ]
+   }
+  ],
+  "ex": "bitget",
+  "title": "Candybomb Carnival (Episode 27): Trade to share 110,000 USDT",
+  "url": "https://www.bitget.com/support/articles/12560603904786",
+  "posted": "2026-12-31",
+  "start": "2027-01-01",
+  "end": "2027-01-08",
+  "src": "공식 공지",
+  "period": "",
+  "api_event": true,
+  "api_ok": true,
+  "id": "bitget-75962d5ffb",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-31T20:34:54+09:00",
+  "seen": "2026-12-31",
+  "period_kst": "2027-01-01 01:00 ~ 2027-01-08 01:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "공지 원문 (시각 포함)",
+  "excerpt": true,
+  "nkey": "232ae287fd",
+  "ntext": "Candybomb Carnival (Episode 27): Trade to share 110,000 USDT 2026-12-31 11:00 Activity : Candybomb Carnival — Trade to Share 110,000 USDT! Promotion period: December 31 , 2026, 16:00 –January 7, 2027, 16:00 (UTC) CandyBomb Promotion details: Total Campaign Pool 110,000 USDT BTC,XRP,NEAR,PEPE,ENA and LINK spot trading pool (new users only) 10,000 USDT BTC,XRP,NEAR,PEPE,ENA and LINK spot trading pool (all users) 70,000 USDT BTC,XRP,NEAR,PEPE,ENA and LINK margin trading pool (all users) 20,000 USDT Futures trading pool (new futures users only) 10,000 USDT How to participate: 1. Go to the CandyBomb page and use the Join button. 2. Bitget will start calculating your valid activity data upon successful join. 3. Spot trading volumes with zero transaction fees will not be calculated towards candy allocation. 4. Eligible spot trades: BTC/USDT, XRP/USDT,NEAR/USDT,PEPE/USDT,ENA/USDT and LINK/USDT 5. Eligible margin trades: BTC/USDT, XRP/USDT,NEAR/USDT,PEPE/USDT,ENA/USDT and LINK/USDT 6. Eligible futures trades: all futures pairs 7. Base Candy rewards from eligible trading volume are weighted by trade timing and cumulative trading days. Earlier trades and more trading days receive higher multipliers. Please refer to the CandyBomb event page for details and final reward calculations. Notes: 1. Participants must complete identity verification to be eligible for the rewards. 2. All participants must strictly comply with Bitget's terms and conditions. 3. Users must complete identity verification to participate in the promotion. Sub-accounts, institutional users, PRO accounts, and market makers are not eligible to participate. 4. Bitget reserves the right to disqualify any user from participating in the promotion and confiscate their airdrop if any fraudulent conduct, illegal activities (e.g., using multiple accounts to claim airdrop), or other violations are found. 5. If a user engages in wash trading or any other fraudulent trading activity (including, but not limited to, self-trading and improper matched orders) to obtain promotional rewards, Bitget reserves the right to exclude such trading activity from the promotion's eligible trading volume. In serious cases, Bitget may disqualify the user from the promotion and reclaim or forfeit any rewards already granted. 6. Bitget reserves the right to amend, revise, or cancel this promotion at any time without prior notice, at its sole discretion. 7. Bitget reserves the right to the final interpretation of the promotion. Contact customer service if you have any questions. 8. Rewards will be automatically distributed within one to three working days after the promotion ends. Disclaimer Cryptocurrencies are subject to high market risk and volatility despite high growth potential. Users are strongly advised to do their research as they invest at their own risk. Thank you for supporting Bitget. *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable ",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "거래량 비례 배분 — 대상 종목을 원래 거래한다면 등록(Join)만 해두고, 보상 때문에 거래를 늘리지는 않기",
+   "steps": [
+    "이벤트 페이지에서 Join/등록 먼저 (등록 전 거래는 미집계)",
+    "대상 종목·상품(현물/선물)과 신규 전용 풀 여부 확인",
+    "평소 거래를 대상 종목으로"
+   ],
+   "capital": "보상 ≈ 풀 총액 × (내 거래량 ÷ 전체 거래량) — 소액 거래면 보상도 소액, 수수료가 더 클 수 있음",
+   "must": false,
+   "risks": [
+    "수수료가 보상보다 클 수 있음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "거래량 비례 배분형 (순위 경쟁 아님)",
+    "신규 이용자는 추가 보상 있음 (기존 회원도 참여 가능)"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 20:34",
+   "note": "wait"
+  },
+  "title_ko": "비트겟 캔디밤 27회 — 거래하고 총 110,000 USDT 나눠 받기",
+  "wait_from": "2026-12-31T20:34:55+09:00"
+ },
+ {
   "id": "bybit-holiday-referral",
   "ex": "bybit",
   "cat": "추천인",
@@ -10693,9 +10771,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 3.8% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.28% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 764.44% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 3.94% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.38% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 768.13% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10725,49 +10803,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.8%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.28%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 3.94%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.38%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 764.44%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 768.13%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.8% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.28% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 764.44% · 거래량 조건 없음"
+    "ETH 풀 연 3.94% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.38% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 768.13% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 20:04"
+   "at": "2026-12-31 20:34"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.8%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.28%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 3.94%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.38%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 764.44%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 768.13%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.8% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.28% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 764.44% · 거래량 조건 없음"
+    "ETH 풀 연 3.94% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.38% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 768.13% · 거래량 조건 없음"
    ]
   },
   "seen": "2026-12-31",
