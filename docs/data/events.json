@@ -1941,7 +1941,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 15:31"
+   "at": "2026-12-31 16:01"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2013,7 +2013,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 15:31"
+   "at": "2026-12-31 16:01"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3769,7 +3769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 15:31"
+   "at": "2026-12-31 16:01"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4529,7 +4529,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 15:31"
+   "at": "2026-12-31 16:01"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6993,7 +6993,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 12,008명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 12,052명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7054,7 +7054,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 15:31"
+   "at": "2026-12-31 16:01"
   },
   "seen": "2026-12-31"
  },
@@ -7150,6 +7150,61 @@
   },
   "title_ko": "업비트 ICNT 원화마켓 상장 — 선착순 거래 미션·랭킹",
   "pay": "순위"
+ },
+ {
+  "summary": "tokens in the Gate Trenches zone to unlock Premium Mystery Box draws and a New User Exclusive Fee Reba...",
+  "reward": "총 20,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Trenches Solana Lucky Mystery Box Phase 4: New Year Draws, New & Existing Users Share 20,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103519",
+  "posted": "2026-12-28",
+  "start": "",
+  "end": "2027-01-03",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-b321ac0d62",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-28T14:39:56+09:00",
+  "brief": "Trenches Solana Lucky Mystery Box Phase 4 is now live. Register for the campaign and trade Solana tokens in the Gate Trenches zone to unlock Premium Mystery Box draws and a New User Exclusive Fee Reba...\n[중문 요약] 打金狗 SOL 链幸运盲盒第四期：跨年抽盲盒，新老同享 20,000 USDT — 打金狗 SOL 链幸运盲盒第四期开启。活动期间，完成报名并交易打金狗专区 SOL 链代币，即可参与高级盲盒抽奖与新用户专享手续费返现券双重福利，共...\n[공식 채널 12-31] 🔥 Trenches Solana Lucky Mystery Box Phase 4 is On / 🎁 Start the Year by Unboxing Prizes! Trade Solana Tokens to Share the 20,000 $USDT Prize Pool / 🎲 Get 1 Premium Mystery Box Draw Per 500 $USDT Traded, 100% Win Rate, Instant Rewards / 🏆 Prizes Worth Up to 100 $USDT Waiting to be Unboxed / 🆕 New to Gate Trenches? Start with a Low-Barrier Bonus: Reach 100 $USDT in Cumulative Volume to Get 10 $USDT, Plus Join the Mystery Box Draws / ⚡️ Limited Prizes, First Come, First Served / ⏰ Ends at January 3, 2027, 08:00 AM (UTC) / 👉 Register First, Then Trade · Kick Off the New Year by Unboxing Big Prizes: https://www.gate.com/campaigns/7571Trenches",
+  "excerpt": true,
+  "nkey_prev": [
+   "6e40cdbc2c",
+   "5927c97b9a"
+  ],
+  "bkey": "5e3b3b8f50",
+  "nkey": "49cdc95a56",
+  "ntext": "Trenches Solana Lucky Mystery Box Phase 4 is now live. Register for the campaign and trade Solana tokens in the Gate Trenches zone to unlock Premium Mystery Box draws and a New User Exclusive Fee Reba... [중문 요약] 打金狗 SOL 链幸运盲盒第四期：跨年抽盲盒，新老同享 20,000 USDT — 打金狗 SOL 链幸运盲盒第四期开启。活动期间，完成报名并交易打金狗专区 SOL 链代币，即可参与高级盲盒抽奖与新用户专享手续费返现券双重福利，共... [공식 채널 12-31] 🔥 Trenches Solana Lucky Mystery Box Phase 4 is On / 🎁 Start the Year by Unboxing Prizes! Trade Solana Tokens to Share the 20,000 $USDT Prize Pool / 🎲 Get 1 Premium Mystery Box Draw Per 500 $USDT Traded, 100% Win Rate, Instant Rewards / 🏆 Prizes Worth Up to 100 $USDT Waiting to be Unboxed / 🆕 New to Gate Trenches? Start with a Low-Barrier Bonus: Reach 100 $USDT in Cumulative Volume to Get 10 $USDT, Plus Join the Mystery Box Draws / ⚡️ Limited Prizes, First Come, First Served / ⏰ Ends at January 3, 2027, 08:00 AM (UTC) / 👉 Register First, Then Trade · Kick Off the New Year by Unboxing Big Prizes: https://www.gate.com/campaigns/7571Trenches",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "선착순 소진",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "선착순 — 늦으면 보상 소진",
+    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 16:01"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
+  "seen": "2026-12-31",
+  "period_kst": "시작일 미기재 ~ 2027-01-03 17:00 (KST) · 공지 UTC 기준을 한국 시간으로 환산",
+  "period_basis": "게이트 공식 채널 글"
  },
  {
   "rules": [],
@@ -10691,7 +10746,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 15:31"
+   "at": "2026-12-31 16:01"
   },
   "api_ok": true,
   "api_strategy": {
@@ -14196,56 +14251,6 @@
    "at": "2026-12-29 20:02"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
- },
- {
-  "summary": "tokens in the Gate Trenches zone to unlock Premium Mystery Box draws and a New User Exclusive Fee Reba...",
-  "reward": "총 20,000 USDT",
-  "eligibility": "",
-  "how": "",
-  "rules": [],
-  "detail": [],
-  "ex": "gate",
-  "title": "Trenches Solana Lucky Mystery Box Phase 4: New Year Draws, New & Existing Users Share 20,000 USDT",
-  "url": "https://www.gate.com/announcements/article/103519",
-  "posted": "2026-12-28",
-  "start": "",
-  "end": "",
-  "src": "공식 API (Gate 공지)",
-  "period": "",
-  "id": "gate-b321ac0d62",
-  "cat": "거래량 이벤트",
-  "addedAt": "2026-12-28T14:39:56+09:00",
-  "brief": "Trenches Solana Lucky Mystery Box Phase 4 is now live. Register for the campaign and trade Solana tokens in the Gate Trenches zone to unlock Premium Mystery Box draws and a New User Exclusive Fee Reba...\n[중문 요약] 打金狗 SOL 链幸运盲盒第四期：跨年抽盲盒，新老同享 20,000 USDT — 打金狗 SOL 链幸运盲盒第四期开启。活动期间，完成报名并交易打金狗专区 SOL 链代币，即可参与高级盲盒抽奖与新用户专享手续费返现券双重福利，共...",
-  "excerpt": true,
-  "nkey_prev": [
-   "6e40cdbc2c"
-  ],
-  "bkey": "864999fb6f",
-  "nkey": "5927c97b9a",
-  "ntext": "Trenches Solana Lucky Mystery Box Phase 4 is now live. Register for the campaign and trade Solana tokens in the Gate Trenches zone to unlock Premium Mystery Box draws and a New User Exclusive Fee Reba... [중문 요약] 打金狗 SOL 链幸运盲盒第四期：跨年抽盲盒，新老同享 20,000 USDT — 打金狗 SOL 链幸运盲盒第四期开启。活动期间，完成报名并交易打金狗专区 SOL 链代币，即可参与高级盲盒抽奖与新用户专享手续费返现券双重福利，共...",
-  "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
-   "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
-   ],
-   "reasons": [
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
-   ],
-   "auto": true,
-   "rule": true,
-   "v": 21,
-   "at": "2026-12-29 08:53"
-  },
-  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음",
-  "seen": "2026-12-31"
  },
  {
   "summary": "The SOXL & SOXS trading challenge featuring popular semiconductor assets is here. Participate in daily check-ins, dual-pair trading, and long-and-short trading challenges to earn exciting rewards by c...",
