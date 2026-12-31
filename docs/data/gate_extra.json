@@ -1,5 +1,5 @@
 {
- "last": 25264,
+ "last": 25266,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -84,7 +84,12 @@
   "103558": "CFD 交易重启：回归交易享亏损补贴，单人最高得 1,361 USDT — CFD 老友专享，回归双重福利限时开启。交易解锁最高 1,311 USDT，交易亏损最高补贴 50 USDT。",
   "103557": "网格机器人交易赛第十三期，100,000 USDT 奖池等您瓜分 — 网格机器人挑战赛开启 ， 100,000 USDT 奖池等您来拿，最高 50 名玩家可获奖，无论新用户还是老用户皆可参赛。",
   "103567": "Gate ETF 交易夺宝 第十四期：单抽最高赢 1 SOL，交易进阶最高赢 900 USDT — Gate ETF 交易夺宝第十四期限时开启，完成交易或邀请好友任务即可参与抽奖，100% 中奖，单抽最高赢 1 SOL。VIP5+ 用户更享专属加码，解锁额外抽奖机会。...",
-  "103568": "BTC vs. ETH：乘势争锋，瓜分 $30,000 等值 NVDAG — BTC vs. ETH 乘势争锋已开启。选择阵营，完成指定任务即可解锁多重奖励，总奖池高达 $30,000 等值 NVDAG。新用户与活跃交易者还有额外福利，立即加入阵..."
+  "103568": "BTC vs. ETH：乘势争锋，瓜分 $30,000 等值 NVDAG — BTC vs. ETH 乘势争锋已开启。选择阵营，完成指定任务即可解锁多重奖励，总奖池高达 $30,000 等值 NVDAG。新用户与活跃交易者还有额外福利，立即加入阵...",
+  "103573": "合约交易挑战：瓜分 5,000 USDT，单人最高得 1,200 USDT — 官网用户专享，合约交易挑战限时开启。累计交易达标瓜分 2,000 USDT，冲榜争夺 3,000 USDT。",
+  "103572": "开包集章，赢取 5,000 USDT 现金奖励 — 在 Gate 实体收藏卡牌开包，集章达标最高可得 17 USDT。",
+  "103571": "Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。",
+  "103570": "合约跟单徽章冲榜赛，双榜前 10 瓜分 1,000 USDT — 为了让更多带单员和跟单用户的实力被看见，“合约跟单徽章冲榜赛”正式开启。活动分别设置跟单员榜单（合约跟单者盈利榜）和带单员榜单（合约...",
+  "103569": "美股 × 美股期权第三期：55,000 USDT 奖池来袭，最高领 140 USDT 股票体验金 — 美股 × 美股期权第三期重磅开启，55,000 USDT 奖池来袭。活动期间，完成美股买入或美股期权交易，即可解锁体验好礼，双市场达标最高领取 30 USDT 股票..."
  },
  "posts": {
   "103231": [
@@ -526,9 +531,15 @@
    "at": "2026-12-31T07:01:27",
    "text": "🧧 Keep Opening New Year Gift Coins with Friends\n🎁 Win Up to 50 $USDT Per Gift Coin. Token Crew Rewards are Up for Grabs!\n👉 Join Now: https://www.gate.com/referral/earn-together?gt_nav_bar=0\n🧲 Invite More and Earn More, with No Individual Reward Cap.\n⚡️ Team Up to Share 100,000 $USDT.",
    "art": []
+  },
+  {
+   "id": 25265,
+   "at": "2026-12-31T07:34:04",
+   "text": "🎆 At Midnight, You Say “Happy New Year!” I’ll Say “Open it!”\n🔥 Pick a Pack in the Gate App, Check the Card List and Make a Wish. Open It as the Fireworks Go Up.\n🎉 If You Pull Your Favorite, Who Sees It First?\n📱 Gate App 8.49.0+ → Exchange → Events → Recommended → Packs",
+   "art": []
   }
  ],
- "at": "2026-12-31T16:31:59+09:00",
+ "at": "2026-12-31T17:02:16+09:00",
  "news_at": "2026-12-31T16:32:01+09:00",
  "zwait": [],
  "zlast": 8709

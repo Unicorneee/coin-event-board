@@ -1941,7 +1941,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 16:32"
+   "at": "2026-12-31 17:02"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -2013,7 +2013,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 16:32"
+   "at": "2026-12-31 17:02"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3769,7 +3769,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 16:32"
+   "at": "2026-12-31 17:02"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4529,7 +4529,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 16:32"
+   "at": "2026-12-31 17:02"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6993,7 +6993,7 @@
   "how": "본인인증 → PoolX에서 BTC 0.0001~50개 잠그기 → 종료 후 BTC 돌려받기"
  },
  {
-  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 12,096명",
+  "summary": "바이빗 Token Splash — MON 총 1,376,000개 배분. 현재 참여자 12,139명",
   "reward": "총 1,376,000 MON",
   "eligibility": "",
   "how": "대상 코인 현물 거래 (최소 거래량은 이벤트 페이지에서 확인)",
@@ -7054,7 +7054,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 16:32"
+   "at": "2026-12-31 17:02"
   },
   "seen": "2026-12-31"
  },
@@ -10746,7 +10746,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2026-12-31 16:32"
+   "at": "2026-12-31 17:02"
   },
   "api_ok": true,
   "api_strategy": {
@@ -15134,6 +15134,246 @@
    "rule": true,
    "v": 21,
    "at": "2026-12-31 16:32"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "This limited-time challenge is exclusively for users who signed up on the Gate website. Meet the trading volume requirement to share 2,000 USDT and compete on the leaderboard for a share of another 3,...",
+  "reward": "총 5,000 USDT · 최대 1,200 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Futures Trading Challenge: Win Up to 1,200 USDT From a 5,000 USDT Prize Pool",
+  "url": "https://www.gate.com/announcements/article/103573",
+  "posted": "2026-12-31",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-cb400451fc",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-31T17:02:18+09:00",
+  "seen": "2026-12-31",
+  "brief": "This limited-time challenge is exclusively for users who signed up on the Gate website. Meet the trading volume requirement to share 2,000 USDT and compete on the leaderboard for a share of another 3,...\n[중문 요약] 合约交易挑战：瓜分 5,000 USDT，单人最高得 1,200 USDT — 官网用户专享，合约交易挑战限时开启。累计交易达标瓜分 2,000 USDT，冲榜争夺 3,000 USDT。",
+  "excerpt": true,
+  "nkey_prev": [
+   "3a14e7289c"
+  ],
+  "bkey": "5622885054",
+  "nkey": "534ab6bb79",
+  "ntext": "This limited-time challenge is exclusively for users who signed up on the Gate website. Meet the trading volume requirement to share 2,000 USDT and compete on the leaderboard for a share of another 3,... [중문 요약] 合约交易挑战：瓜分 5,000 USDT，单人最高得 1,200 USDT — 官网用户专享，合约交易挑战限时开启。累计交易达标瓜分 2,000 USDT，冲榜争夺 3,000 USDT。",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
+   "steps": [
+    "원문에서 과제별 보상 확인"
+   ],
+   "capital": "거래대금 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 17:02"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "Open packs on Gate Physical Collectible Cards and collect stamps to earn up to 17 USDT.",
+  "reward": "총 5,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Open Packs, Collect Stamps, and Win a Share of 5,000 USDT in Cash Rewards",
+  "url": "https://www.gate.com/announcements/article/103572",
+  "posted": "2026-12-31",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-f7c152ed2d",
+  "cat": "기타",
+  "addedAt": "2026-12-31T17:02:18+09:00",
+  "seen": "2026-12-31",
+  "brief": "Open packs on Gate Physical Collectible Cards and collect stamps to earn up to 17 USDT.\n[중문 요약] 开包集章，赢取 5,000 USDT 现金奖励 — 在 Gate 实体收藏卡牌开包，集章达标最高可得 17 USDT。",
+  "excerpt": true,
+  "nkey_prev": [
+   "2e4717c473"
+  ],
+  "bkey": "7edbcf6305",
+  "nkey": "3f0da2b744",
+  "ntext": "Open packs on Gate Physical Collectible Cards and collect stamps to earn up to 17 USDT. [중문 요약] 开包集章，赢取 5,000 USDT 现金奖励 — 在 Gate 实体收藏卡牌开包，集章达标最高可得 17 USDT。",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 17:02"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "Gate has announced a partnership with Plume, the Open Finance platform for institutional assets, to bring the BlackOpal LiquidStone II vault (nOPAL) to Gate Earn.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Partners with Plume to Launch nOPAL on Gate Earn, Expanding Access to Real-World Credit",
+  "url": "https://www.gate.com/announcements/article/103571",
+  "posted": "2026-12-31",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-49d6eeee3d",
+  "cat": "예치·Earn",
+  "addedAt": "2026-12-31T17:02:18+09:00",
+  "seen": "2026-12-31",
+  "brief": "Gate has announced a partnership with Plume, the Open Finance platform for institutional assets, to bring the BlackOpal LiquidStone II vault (nOPAL) to Gate Earn.\n[중문 요약] Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。",
+  "excerpt": true,
+  "nkey_prev": [
+   "bf30f5cf7e"
+  ],
+  "bkey": "dc0551d25e",
+  "nkey": "7c7b229d52",
+  "ntext": "Gate has announced a partnership with Plume, the Open Finance platform for institutional assets, to bring the BlackOpal LiquidStone II vault (nOPAL) to Gate Earn. [중문 요약] Gate 与 Plume 达成合作于 Gate Earn 上线 nOPAL，拓展现实世界信贷资产准入渠道 — Gate 宣布与面向机构资产的开放金融平台 Plume 达成合作，正式将 BlackOpal LiquidStone II 金库（nOPAL） 引入 Gate Earn。",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "보너스 이율 구간 상한까지만 단기 예치",
+   "steps": [
+    "공지의 보너스 이율 적용 구간(예치 상한)·대상 확인",
+    "상한까지만 예치 — 초과분은 기본 이율",
+    "종료일에 해지·환매 일정 확인"
+   ],
+   "capital": "",
+   "must": false,
+   "risks": [
+    "보너스 이율은 한도 소진 시 종료될 수 있음",
+    "보상 코인 가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 17:02"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "To give more lead traders and Copiers a chance to showcase their skills, the Contract Copy Trading Badge Leaderboard Competition is now live. The competition features two independent leaderboards: the...",
+  "reward": "총 1,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Futures Copy Trading Badge Challenge: Top 10 on each board share 1,000 USDT",
+  "url": "https://www.gate.com/announcements/article/103570",
+  "posted": "2026-12-31",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-ea1d95b93c",
+  "cat": "거래량 이벤트",
+  "addedAt": "2026-12-31T17:02:18+09:00",
+  "seen": "2026-12-31",
+  "brief": "To give more lead traders and Copiers a chance to showcase their skills, the Contract Copy Trading Badge Leaderboard Competition is now live. The competition features two independent leaderboards: the...\n[중문 요약] 合约跟单徽章冲榜赛，双榜前 10 瓜分 1,000 USDT — 为了让更多带单员和跟单用户的实力被看见，“合约跟单徽章冲榜赛”正式开启。活动分别设置跟单员榜单（合约跟单者盈利榜）和带单员榜单（合约...",
+  "excerpt": true,
+  "nkey_prev": [
+   "5be1725ce4"
+  ],
+  "bkey": "6cc2a21104",
+  "nkey": "6b1500f658",
+  "ntext": "To give more lead traders and Copiers a chance to showcase their skills, the Contract Copy Trading Badge Leaderboard Competition is now live. The competition features two independent leaderboards: the... [중문 요약] 合约跟单徽章冲榜赛，双榜前 10 瓜分 1,000 USDT — 为了让更多带单员和跟单用户的实力被看见，“合约跟单徽章冲榜赛”正式开启。活动分别设置跟单员榜单（合约跟单者盈利榜）和带单员榜单（合约...",
+  "strategy": {
+   "verdict": "비추천",
+   "summary": "순위 보상만 있는 대회 — 대형 거래자 위주라 개인은 수수료만 쓸 가능성이 큼",
+   "steps": [
+    "참가자 전원 보상(최소 거래량 과제)이 있는지 원문에서 확인 후, 없으면 패스"
+   ],
+   "capital": "순위권 거래량 × 수수료율 × 2",
+   "must": false,
+   "risks": [
+    "거래 수수료가 보상보다 커질 수 있음",
+    "가격 변동",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "순위 보상 위주, 최소 과제 보상 확인 안 됨"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 17:02"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "y U.S. stocks or trade U.S.",
+  "reward": "최대 140 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "U.S. Stocks × Stock Options Round 3: Earn Up to 140 USDT in Stock Trial Funds",
+  "url": "https://www.gate.com/announcements/article/103569",
+  "posted": "2026-12-31",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-81e2c30646",
+  "cat": "기타",
+  "addedAt": "2026-12-31T17:02:18+09:00",
+  "seen": "2026-12-31",
+  "brief": "U.S. Stocks × Stock Options Round 3 is here with a 55,000 USDT prize pool. Buy U.S. stocks or trade U.S. stock options to earn up to 30 USDT in Stock Trial Funds. Complete weekly options trading chec...\n[중문 요약] 美股 × 美股期权第三期：55,000 USDT 奖池来袭，最高领 140 USDT 股票体验金 — 美股 × 美股期权第三期重磅开启，55,000 USDT 奖池来袭。活动期间，完成美股买入或美股期权交易，即可解锁体验好礼，双市场达标最高领取 30 USDT 股票...",
+  "excerpt": true,
+  "nkey_prev": [
+   "74612358c4"
+  ],
+  "bkey": "4a72dbbee2",
+  "nkey": "d7946bd511",
+  "ntext": "U.S. Stocks × Stock Options Round 3 is here with a 55,000 USDT prize pool. Buy U.S. stocks or trade U.S. stock options to earn up to 30 USDT in Stock Trial Funds. Complete weekly options trading chec... [중문 요약] 美股 × 美股期权第三期：55,000 USDT 奖池来袭，最高领 140 USDT 股票体验金 — 美股 × 美股期权第三期重磅开启，55,000 USDT 奖池来袭。活动期间，完成美股买入或美股期权交易，即可解锁体验好礼，双市场达标最高领取 30 USDT 股票...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
+   "steps": [
+    "원문 공지에서 대상·과제·보상 확인"
+   ],
+   "capital": "공지 확인 필요",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2026-12-31 17:02"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
