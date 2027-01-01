@@ -1681,7 +1681,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 20:32"
+   "at": "2027-01-01 21:03"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -1753,7 +1753,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 20:32"
+   "at": "2027-01-01 21:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3509,7 +3509,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 20:32"
+   "at": "2027-01-01 21:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4269,7 +4269,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 20:32"
+   "at": "2027-01-01 21:03"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6789,7 +6789,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 20:32"
+   "at": "2027-01-01 21:03"
   },
   "seen": "2027-01-01"
  },
@@ -7192,7 +7192,7 @@
    "reasons": [
     "5회 정답만으로 4 BNB 균등 분배 대상",
     "추가 과제도 거래액 50달러로 작음",
-    "알림 기준: 1인 최대 약 6,260원이지만 참여자가 늘면 줄어 5,000원을 넘는다고 보기 어려워 텔레그램으로는 알리지 않음"
+    "알림 기준: 1인 최대 약 6,250원이지만 참여자가 늘면 줄어 5,000원을 넘는다고 보기 어려워 텔레그램으로는 알리지 않음"
    ],
    "risks": [
     "참여자가 많으면 1인당 몫이 매우 작음",
@@ -8972,7 +8972,7 @@
    ],
    "capital": "드는 돈 없음. 하루 최대 6번(4시간마다 1번) 던지기. 1인당 보상은 참여 인원에 따라 달라짐",
    "reasons": [
-    "강력추천 기준 충족: 누구나 · 비용 거의 없음 · 조건만 채우면 받음 · 1인 약 6,750,000원",
+    "강력추천 기준 충족: 누구나 · 비용 거의 없음 · 조건만 채우면 받음 · 1인 약 6,755,000원",
     "거래나 입금 조건이 없다",
     "10점만 넘기면 균등 분배 대상이다"
    ],
@@ -8986,7 +8986,7 @@
    "note": "ok",
    "v": 21,
    "at": "2026-12-30 20:47",
-   "worth": "1인 약 6,750,000원"
+   "worth": "1인 약 6,755,000원"
   },
   "title_ko": "바이낸스 텔레그램 눈싸움: 5,000 USDC 분배",
   "pay": "확정",
@@ -10559,7 +10559,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 20:32"
+   "at": "2027-01-01 21:03"
   },
   "api_ok": true,
   "api_strategy": {
@@ -13029,9 +13029,9 @@
  },
  {
   "summary": "2026-08-10 09:25 Dear Broker Partner, To further incentivize our partners to grow trading volume and drive user acquisition, Bitget is officially launching the New Broker Onboarding Trading Reward and the Broker Growth P…",
-  "reward": "The campaign is measured in calendar-month cycles (1st to the last day of each month), based on the broker's API trading records",
-  "eligibility": "Open to Bitget brokers who have completed onboarding; the broker and any clients receiving rebates from the broker must comply with Bitget's service and rebate……",
-  "how": "",
+  "reward": "60일 누적 거래량 3,000만 USDT 이상부터 1,500~12,000 USDT",
+  "eligibility": "가입 절차를 마친 비트겟 브로커 전용(제한 국가 제외)",
+  "how": "브로커 등록 → 담당자(BD)에게 참여 신청 → 60일 거래량 3,000만 USDT 이상 달성",
   "rules": [],
   "detail": [
    {
@@ -13071,28 +13071,30 @@
   "period_kst": "2026-08-01 ~ 2027-01-31 (공지에 시각 표기 없음)",
   "excerpt": true,
   "nkey": "689e7d7ea9",
-  "ntext": "Bitget New Broker Onboarding Trading Reward & Broker Growth Program Announcement 2026-08-10 09:25 Dear Broker Partner, To further incentivize our partners to grow trading volume and drive user acquisition, Bitget is officially launching the New Broker Onboarding Trading Reward and the Broker Growth Program . The campaign runs from August 1, 2026 to January 31, 2027. 1. New Broker Onboarding Trading Reward Applies to brokers newly onboarded on or after August 1, 2026 Once cumulative trading volume over any 60-day campaign window reaches a specified tier, the broker earns the corresponding USDT reward Each broker may only claim the single highest tier reward they qualify for; rewards are not stackable. See \"Terms & Conditions\" below for details Please contact your BD to register for this campaign 60-Day Cumulative Trading Volume (USDT) USDT Reward 30M ≤ Volume < 60M 1,500 60M ≤ Volume < 100M 2,500 100M ≤ Volume < 150M 4,000 150M ≤ Volume < 300M 5,500 Volume ≥ 300M 12,000 2. Broker Growth Program To support every broker in achieving long-term, sustainable business growth, Bitget is launching the Broker Growth Program, offering support across three pillars: 2.1 Trading Incentives Once you hit specific trading volume growth targets, you'll earn a corresponding Growth Fund; the Growth Fund accumulates as your trading volume continues to grow, supporting a long-term win-win partnership. 2.2 Customized Growth Services Including but not limited to Bitget co-branded trading competitions, new user incentive campaigns, and broker team competitions — the specific format will be evaluated and tailored by our dedicated Growth team based on your current broker type and business scale. 2.3 Customized Brand Promotion Leveraging Bitget's global brand resources, we provide omnichannel promotion support, including but not limited to exposure across Bitget community/social media, PR campaigns, Bitget co-sponsored trading competitions, and Bitget Academy tutorial content. If you'd like a customized growth plan tailored to you, please contact your Business Development and Key Account Manager for the full proposal. 3. Terms & Conditions Eligibility : Open to Bitget brokers who have completed onboarding; the broker and any clients receiving rebates from the broker must comply with Bitget's service and rebate terms as well as regional compliance requirements; restricted and sanctioned regions/countries are not eligible to participate. Stacking Rules : All rewards are non-stackable; a single participating entity (including affiliated entities) may only receive the highest tier reward it qualifies for. Rewards under this campaign cannot be combined with any other rebate, task, or special campaign reward running concurrently on the platform — if multiple incentives are met simultaneously, only the highest-value one applies. Splitting accounts, multiple registrations, or other means of claiming multiple rewards are prohibited. Data Tracking & Reward Distribution : The campaign",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "브로커 사업자용이라 개인 투자자는 할 필요가 없다.",
+   "steps": [
+    "브로커 등록",
+    "담당자(BD)에게 참여 신청",
+    "60일 거래량 3,000만 USDT 이상 달성"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "최소 구간이 60일 거래량 3,000만 USDT",
+   "reasons": [
+    "브로커만 참여할 수 있음",
+    "최소 거래량이 개인이 채우기 어려운 규모"
+   ],
+   "risks": [
+    "다른 리베이트·행사 보상과 중복 지급 안 됨"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 01:07",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
-  "wait_from": "2027-01-01T01:08:00+09:00"
+  "title_ko": "비트겟 신규 브로커 거래량 보상·성장 프로그램"
  },
  {
   "summary": "Bitget Support Center Bitget App Trade smarter Buy crypto Markets Trade Futures Stocks Earn Institution AI & more USDGO HodlerYield holding rewards promotion extended through January 31 and APR adjustment Latest news New…",
@@ -13725,9 +13727,9 @@
  },
  {
   "summary": "2025-04-28 12:43 You spoke, we listened! Our 2025 referral program is getting bigger and better.",
-  "reward": "up to 1500 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "1단계: 나와 친구 각각 15 USDT 상당 BGB 바우처+최대 500 USDT 박스",
+  "eligibility": "친구를 초대하는 회원과 초대 링크로 새로 가입한 친구",
+  "how": "초대 링크로 친구 가입 → 친구가 거래 500 USDT 초과·순입금 200 USDT 3일 유지 → 추천 페이지에서 보상 신청",
   "rules": [],
   "detail": [],
   "ex": "bitget",
@@ -13739,45 +13741,47 @@
   "api_ok": true,
   "id": "bitget-2263d78bd8",
   "cat": "추천인",
-  "addedAt": "2027-01-01T20:32:09+09:00",
+  "addedAt": "2027-01-01T21:03:04+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "dac606c58f",
-  "ntext": "Invite friends and earn together: BGB and 1500 USDT in Mystery Boxes up for grabs 2025-04-28 12:43 You spoke, we listened! Our 2025 referral program is getting bigger and better. Now, when you invite friends, both of you can win 30 USDT in BGB and Mystery Boxes worth up to 1500 USDT. Invite friends to complete the following tasks within 15 days of signing up. Trading Task 1: Reach a total spot and futures trading volume of over 500 USDT, make a net deposit of at least 200 USDT during the specified referral period, and ensure that the deposit remains in the account for three consecutive days. Trading task 2: Reach a total spot and futures trading volume of 50,000 USDT. What you will get: For task 1: You and your friend will each get 15 USDT in BGB crypto vouchers and a Mystery Box worth up to 500 USDT. For task 2: You and your friend will each get 15 USDT in BGB crypto vouchers and a Mystery Box worth up to 1000 USDT. Let's take a look at the following example: Your friend signs up via your referral link on April 29. They reach 500 USDT in trading volume the same day. Your friend then makes a net deposit of over 200 USDT through on-chain deposit at 1:00 PM on April 30 and holds it for three consecutive days. At this point, your friend is eligible for Task 1 incentives, and both of you will receive the incentives. If your friend's total trading volume reaches 50,000 USDT by 1:00 PM on May 4, they will be deemed to have completed Task 1 and be eligible for Task 2 incentives. Both of you will receive the incentives. All incentives must be claimed by you and your friend via Bitget referral page . After that, Bitget will review and distribute the incentives to eligible accounts. Additional information: More on the incentives: Mystery Boxes contain USDT, futures trading bonuses, spot fee rebate vouchers, and Earn APR vouchers. The Earn APR voucher provides a 100% boost to your interest rate. Trading bonuses and Mystery Boxes must be claimed and used within {7} days. Make sure to claim and use them before they expire! Valid deposit method: Only on-chain deposits will be considered valid. Internal transfers and Pop Grabs are not eligible. Incentives will be reviewed and distributed (if approved) within three working days after you claim them. You can track your incentives distribution progress under Referral History . If it shows Not Eligible , this means that the invitee did not pass the review. Contact customer service if you have any questions. Starting from March 9, 2024, stablecoin trading pairs will not be counted toward your referral trading volume. The complete exclusion list includes: USDC/USDT USDV/USDC TUSD/USDT CUSD/USDT DAI/USDT USTC/USDT CEUR/USDT USDV/USDT OGV/USDT PYUSD/ USDT EUR T/USDT *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject ",
   "strategy": {
-   "verdict": "소액만",
-   "summary": "친구가 가입·거래까지 해야 보상 — 실제로 초대할 사람이 있을 때만 의미 있음",
-   "steps": [
-    "이벤트 등록 후 내 추천 코드로 초대",
-    "친구의 인정 조건(본인확인·최소 거래액) 확인"
-   ],
-   "capital": "내 비용 없음 (친구 쪽 거래 필요)",
+   "verdict": "선택",
    "must": false,
-   "risks": [
-    "친구가 조건을 못 채우면 보상 없음",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "새로 가입할 친구가 있을 때만 의미 있다. 진행 여부를 먼저 확인해야 한다.",
+   "steps": [
+    "초대 링크로 친구 가입",
+    "친구가 거래 500 USDT 초과·순입금 200 USDT 3일 유지",
+    "추천 페이지에서 보상 신청"
    ],
+   "capital": "친구 수수료 약 0.25~0.5 USDT(500 × 선물 0.05%·현물 0.1% 가정) → 각 15 USDT 상당 바우처",
    "reasons": [
-    "친구 초대형",
-    "추첨 포함 — 해당 보상의 기대값은 당첨 확률에 좌우"
+    "신규 가입 친구가 가입 15일 안에 과제를 해야 함",
+    "2단계는 거래 50,000 USDT라 부담이 큼"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "2025-04 게시, 종료일이 원문에 없어 이미 바뀌었을 수 있음",
+    "박스 금액은 최대치라 실제로는 더 적을 수 있음",
+    "입금은 온체인 입금만 인정",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 친구 초대: 과제 달성 시 BGB와 미스터리 박스"
  },
  {
   "summary": "2025-05-15 11:00 We're excited to announce an update to our trading pairs within our Contract Groups. The following pairs will be transitioned from Group B to Group A on 2025-05-21 08:00 UTC+0 : 1000SATSUSDT ADAUSDT ARCU…",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
+  "reward": "이벤트 보상 없음(일부 거래쌍이 수수료가 유리한 A그룹으로 이동)",
+  "eligibility": "마켓메이커",
+  "how": "옮겨진 거래쌍 확인 → 해당 수수료 조건 확인",
   "rules": [],
   "detail": [],
   "ex": "bitget",
@@ -13788,42 +13792,41 @@
   "api_ok": true,
   "id": "bitget-2973b2b84f",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T20:32:07+09:00",
+  "addedAt": "2027-01-01T21:03:03+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "eee569a99c",
-  "ntext": "Update on Market Maker Trading Pairs for Contract Group A 2025-05-15 11:00 We're excited to announce an update to our trading pairs within our Contract Groups. The following pairs will be transitioned from Group B to Group A on 2025-05-21 08:00 UTC+0 : 1000SATSUSDT ADAUSDT ARCUSDT AUCTIONUSDT BGSCUSDT GUNUSDT HBARUSDT LAYERUSDT MOVEUSDT MUBARAKUSDT ORCAUSDT PARTIUSDT PIUSDT REZUSDT SAFEUSDT TAOUSDT TRUMPUSDT TUTUSDT VINEUSDT WIFUSDT The move to Group A allows Market Makers to benefit from a lower taker fee and a higher maker rebate, opening up enhanced trading opportunities. We hope this adjustment will further enhance your trading experience. Join Bitget, the World's Leading Crypto Exchange and Web 3 Company Sign up on Bitget now >>> Follow us on X >>> Join our Community >>> *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us on X Join our Community",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지의 과제·보상 구조 확인 후 수수료 대비 보상이 크면 참여",
-   "steps": [
-    "원문에서 과제별 보상 확인"
-   ],
-   "capital": "거래대금 × 수수료율 × 2",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "마켓메이커용 거래쌍 분류 안내라 개인 투자자는 할 일이 없다.",
+   "steps": [
+    "옮겨진 거래쌍 확인",
+    "해당 수수료 조건 확인"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "보상 없음",
+   "reasons": [
+    "혜택 대상이 마켓메이커",
+    "2025-05-21부터 적용된 변경"
+   ],
+   "risks": [],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 마켓메이커용 선물 A그룹 거래쌍 변경"
  },
  {
   "summary": "2025-06-23 09:00 We are excited to announce an upcoming update to the Bitget Liquidity Incentive Program . The following adjustments will take effect at 09:00 (UTC+ 8 ) on July 02 , 2025 .",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
+  "reward": "이벤트 보상 없음(메이커·테이커 수수료율과 API 한도 변경)",
+  "eligibility": "유동성 프로그램의 마켓메이커",
+  "how": "본인 등급 확인 → 바뀐 수수료율과 API 한도 확인",
   "rules": [],
   "detail": [],
   "ex": "bitget",
@@ -13834,40 +13837,41 @@
   "api_ok": true,
   "id": "bitget-9efb4eb9c6",
   "cat": "기타",
-  "addedAt": "2027-01-01T20:32:06+09:00",
+  "addedAt": "2027-01-01T21:03:02+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "e1151c6801",
-  "ntext": "Update to Bitget Liquidity Incentive Program 2025-06-23 09:00 We are excited to announce an upcoming update to the Bitget Liquidity Incentive Program . The following adjustments will take effect at 09:00 (UTC+ 8 ) on July 02 , 2025 . Key updates are: For spot trading, maker fees remain unchanged. Taker fees will now follow your PRO tier, allowing for lower rates. Tier Spot fee rates Maker (Unchanged) Taker (Updated) Tier1 −0.012% Follow your PRO tier fee Tier2 −0.010% Tier3 −0.008% Tier4 −0.005% Tier5 0.00% For futures trading , Group A and B will be combined . The original maker rebate will be further enhanced to -0.0065% from -0.005% and applied to all futures pairs . Taker fees will also follow your PRO tier . Tier Futures fee rates Maker (Original) Maker (Updated) Taker (Updated) Tier1 −0.005% −0.0065% Follow your PRO tier fee Tier2 −0.004% −0.0050% Tier3 −0.003% −0.003% Tier4 −0.001% −0.001% Tier5 0.0000 0.0000 New API rate limits will be implemented for UTA accounts and will vary according to your Market Maker level. There will be no changes to the parameters for classic accounts. Users will receive the rate limits corresponding to the higher of their spot or futures tiers. For benefits linked to PRO levels, the most advantageous parameters for the user will apply Tier API rate limit Spot Classic Accounts Futures Classic Accounts UTA Tier1 100/s 100/s 200/s Tier2 80/s 80/s 160/s Tier3 80/s 80/s 160/s Tier4 60/s 60/s 120/s Tier5 60/s 60/s 120/s These updates, aligned with the Bitget PRO Program , are designed to provide you with a more competitive and seamless trading experience. Join Bitget, the World's Leading Crypto Exchange and Web3 Company Sign up on Bitget now >>> Follow us on X >>> Join our Community >>> *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us on X Join our Community",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "마켓메이커용 수수료 제도 안내라 개인 투자자와 무관하다.",
+   "steps": [
+    "본인 등급 확인",
+    "바뀐 수수료율과 API 한도 확인"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "보상 없음",
+   "reasons": [
+    "마켓메이커 등급에만 적용",
+    "2025-07-02부터 적용된 변경"
+   ],
+   "risks": [],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 유동성 프로그램(마켓메이커) 수수료 변경"
  },
  {
   "summary": "2025-08-26 08:00 To better adapt to market conditions, Bitget will adjust the Weighted Maker Volume Weight and Market Making Score Weight in the Market Maker assessment rules under Liquidity Incentive Program.",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
+  "reward": "이벤트 보상 없음(평가 가중치 변경)",
+  "eligibility": "유동성 프로그램의 마켓메이커",
+  "how": "거래쌍별 바뀐 가중치 확인 → 마켓메이킹 전략에 반영",
   "rules": [],
   "detail": [],
   "ex": "bitget",
@@ -13878,40 +13882,41 @@
   "api_ok": true,
   "id": "bitget-fe0f01e4ac",
   "cat": "기타",
-  "addedAt": "2027-01-01T20:32:05+09:00",
+  "addedAt": "2027-01-01T21:03:00+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d6f08e5073",
-  "ntext": "Update of Market Maker Assessment Rule Weights 2025-08-26 08:00 To better adapt to market conditions, Bitget will adjust the Weighted Maker Volume Weight and Market Making Score Weight in the Market Maker assessment rules under Liquidity Incentive Program. This rule update will take effect on September 1, 2025, at 00:00 (UTC+0) . The details are as follows: Table 1: Weighted Maker Trading Volume Weight Spot: Spot trading pairs have been updated based on market liquidity. Type Weight-Updated Spot trading pair-Updated Core (A) 1 BTCUSDT, ETHUSDT, SOLUSDT, XRPUSDT Target (B) 5 USDT: SUIUSDT, DOGEUSDT, ADAUSDT, USDCUSDT, HYPEUSDT, FARTCOINUSDT, LINKUSDT, ABUSDT, LTCUSDT, BGBUSDT, PUMPUSDT, MYXUSDT, ENAUSDT, ENGUUSDT, PEPEUSDT, TRXUSDT, PPTUSDT, PIUSDT, BNBUSDT, PROVEUSDT, HBARUSDT,ZORAUSDT, IDOLUSDT, TAOUSDT, AVAXUSDT, UNIUSDT, ONDOUSDT, ARBUSDT, BONKUSDT, CRVUSDT, SOONUSDT, BCHUSDT, EGL1USDT USDC: BNBUSDC, BTCUSDC, ETHUSDC, FLOKIUSDC, APTUSDC, DAIUSDC, TONUSDC, USD1USDC, TRXUSDC Middle (C) 10 USDT: TRUMPUSDT,WIFUSDT, CFXUSDT, XLMUSDT, XCXUSDT, NEARUSDT, A47USDT, TONUSDT, SPKUSDT, VIRTUALUSDT, SAHARAUSDT, USDSUSDT, AAVEUSDT, SEIUSDT, LINKUSDC, CROSSUSDT, APTUSDT, LDOUSDT, MEMEFIUSDT, MUSDT, DOTUSDT, VINEUSDT, NODEUSDT, KASUSDT, NEROUSDT, CUSDT, RDACUSDT, ESPORTSUSDT, ERAUSDT, AI16ZUSDT, MOODENGUSDT, OPUSDT, ALEUSDT, BERAUSDT, CVXUSDT, ASRUSDT, RAYUSDT, INJUSDT, MOREUSDT, SHIBUSDT, NAORISUSDT, BANKUSDT, RHEAUSDT, ZBCNUSDT, NAKAUSDT, IPUSDT, WLDUSDT, AITECHUSDT, GOMININGUSDT, PENDLEUSDT, MGOUSDT, ICNTUSDT, PNUTUSDT USDC: SOLUSDC, DOTUSDC, XRPUSDC, USDEUSDC, ALGOUSDC, MINAUSDC, DOGEUSDC Others: BUSD1, USDTEUR, ETHEUR Rest (D) 20 Rest pairs + New Listing Futures ：Futures trading pairs and their weights have been updated based on market liquidity, add new RWA (D) group Middle (C) weight adjusted from 10 to 20 RWA (D) weight 60 Rest (E) weight adjusted from 20 to 30 Type Weight-Updated Futures trading pair-Updated Core (A) 1 BTCUSDT, ETHUSDT, SOLUSDT, XRPUSDT Target (B) 5 USDT: DOGEUSDT, ENAUSDT, SUIUSDT, ADAUSDT, PEPEUSDT, LINKUSDT, PENGUUSDT, FARTCOINUSDT, 1000BONKUSDT, LTCUSDT, HBARUSDT, SPKUSDT, BNBUSDT, XLMUSDT, AVAXUSDT, HYPEUSDT, BCHUSDT, WIFUSDT, ONDOUSDT, CFXUSDT, ZORAUSDT, PUMPUSDT, PROVEUSDT, AAVEUSDT, UNIUSDT, TAOUSDT, SEIUSDT, TRUMPUSDT, ARBUSDT, VINEUSDT, DOTUSDT, PIUSDT, WLDUSDT, MOODENGUSDT, SAHARAUSDT, SOONUSDT, NEARUSDT, LDOUSDT, HYPERUSDT, FETUSDT USDC: BTCUSDC, ETHUSDC Middle (C) 20 USDT: VIRTUALUSDT, OPUSDT, TONUSDT, CRVUSDT, APTUSDT, ETCUSDT, INJUSDT, XNYUSDT, SHIBUSDT, JUPUSDT, POPCATUSDT, FLOKIUSDT, SKLUSDT, ASRUSDT, ERAUSDT, APEUSDT, ENSUSDT, MAGICUSDT, CUSDT, CYBERUSDT, BGBUSDT, TREEUSDT, TIAUSDT, KASUSDT, TRXUSDT, BIOUSDT, AI16ZUSDT, BRETTUSDT, PNUTUSDT, RESOLVUSDT, SPXUSDT, ETHFIUSDT, NEWTUSDT, ESPORTSUSDT, OMNI1USDT, 1000000MOGUSDT, ALGOUSDT, IPUSDT, ALPINEUSDT, CKBUSDT, RENDERUSDT, GALAUSDT, FILUSDT, PENDLEUSDT, RAYUSDT, A2ZUSDT, GOATUSDT, TURBOUSDT, USELESSUSDT, NUSDT, POLUSDT, DOLOUSDT, FUNUSDT, MUSDT, SOPHUSDT, DIAUSDT, OGU",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "마켓메이커용 평가 규칙 안내라 개인 투자자와 무관하다.",
+   "steps": [
+    "거래쌍별 바뀐 가중치 확인",
+    "마켓메이킹 전략에 반영"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "보상 없음",
+   "reasons": [
+    "마켓메이커 평가에만 쓰이는 규칙",
+    "2025-09-01부터 적용된 변경"
+   ],
+   "risks": [],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 마켓메이커 평가 가중치 변경"
  },
  {
   "summary": "2026-02-12 16:00 To better adapt to market conditions and enhance your trading experience, Bitget will adjust the interest rate discounts for Crypto Loans and Margin Trading and expand the borrowing limits for Crypto Loa…",
-  "reward": "",
-  "eligibility": "",
-  "how": "",
+  "reward": "이벤트 보상 없음(PRO 등급의 이자 할인율·대출 한도 변경)",
+  "eligibility": "비트겟 PRO 1~6등급",
+  "how": "본인 PRO 등급 확인 → 바뀐 이자 할인율과 대출 한도 확인",
   "rules": [],
   "detail": [],
   "ex": "bitget",
@@ -13922,40 +13927,43 @@
   "api_ok": true,
   "id": "bitget-524e1c5070",
   "cat": "기타",
-  "addedAt": "2027-01-01T20:32:03+09:00",
+  "addedAt": "2027-01-01T21:02:59+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "cc03a03ff6",
-  "ntext": "PRO Perks Update Notice 2026-02-12 16:00 To better adapt to market conditions and enhance your trading experience, Bitget will adjust the interest rate discounts for Crypto Loans and Margin Trading and expand the borrowing limits for Crypto Loans for PRO Tiers 1 through 6. These changes take effect on 24 February 2026 at 16:00 (UTC 0). These updates are designed to provide our PRO users with more competitive financing options and greater flexibility. All other existing PRO benefits will remain unchanged. For full details, please visit the Bitget PRO . Adjusted PRO Perks : Interest Rate Discounts : Updated interest rate discounts for Crypto Loans and Margin Trading. Borrowing Limits: Increased Crypto Loan limits. The \"Increased borrow limit\" shown in the table indicates how many times higher a PRO user's limit is compared to a standard user limit. The specific adjustments per PRO tier are outlined in the following table: Before adjustment After adjustment PRO Tier Crypto Loans Margin Trading Crypto Loans Margin Trading Interest Rate Discount Increased Borrow Limit Interest Rate Discount Interest Rate Discount Increased Borrow Limit Interest Rate Discount PRO1 −15% 1.3 −15% −12% 2.6 −12% PRO2 –20% 1.6 –20% –15% 3.0 –15% PRO3 –25% 2.0 –25% –20% 3.0 –20% PRO4 –30% 2.3 –30% –22% 3.0 –22% PRO5 –35% 2.6 –35% –24% 3.0 –24% PRO6 –40% 3.0 –40% –25% 3.0 –25% Should you have any questions, please do not hesitate to contact your account manager or email institution@bitget.com. Join Bitget, the World's Leading Crypto Exchange and Web3 Company Sign up on Bitget now >>> Follow us on X >>> Join our Community >>> *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us on X Join our Community",
   "strategy": {
-   "verdict": "선택",
-   "summary": "공지 조건 확인 후 비용 대비 보상으로 판단",
-   "steps": [
-    "원문 공지에서 대상·과제·보상 확인"
-   ],
-   "capital": "공지 확인 필요",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "참여할 이벤트가 아니라 PRO 등급 혜택 변경 안내다.",
+   "steps": [
+    "본인 PRO 등급 확인",
+    "바뀐 이자 할인율과 대출 한도 확인"
    ],
-   "reasons": [],
-   "auto": true,
-   "rule": true,
+   "capital": "보상 없음. 대출·마진을 쓰면 이자가 듦",
+   "reasons": [
+    "2026-02-24부터 적용된 제도 변경 공지",
+    "할인율은 줄고 대출 한도는 늘어남"
+   ],
+   "risks": [
+    "빌려서 거래하면 손실이 커질 수 있음"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 PRO 등급의 대출·마진 이자 혜택 변경"
  },
  {
   "summary": "2026-03-16 00:08 Rank by volume Weekly Reward (USDT) 1 200 2 100 3 - 5 50 6 - 10 25 Long term campaign! Rewards will be distributed every week!",
-  "reward": "최대 600 USDT",
-  "eligibility": "",
-  "how": "",
+  "reward": "시장별 주간 순위 1~10위에게 25~200 USDT",
+  "eligibility": "VND·IDR·PHP 시장의 P2P 상인",
+  "how": "P2P 상인 신청 → 주간 상대 100명 이상·거래액 기준 충족 → 시장별 10위 안에 들기",
   "rules": [],
   "detail": [
    {
@@ -13977,46 +13985,44 @@
   "api_ok": true,
   "id": "bitget-c9fa642c6d",
   "cat": "기타",
-  "addedAt": "2027-01-01T20:32:02+09:00",
+  "addedAt": "2027-01-01T21:02:58+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d3ec4dad65",
-  "ntext": "Be a P2P Merchant and Earn Up to 600 USDT Weekly! 2026-03-16 00:08 Rank by volume Weekly Reward (USDT) 1 200 2 100 3 - 5 50 6 - 10 25 Long term campaign! Rewards will be distributed every week! To be eligible for the ranking rewards, there are a few conditions that you must meet: Trade with at least 100 unique users weekly, and at least half of users should buy USDT from you. Trade at least $100,000 P2P trading volume (VND/IDR merchants), $50,000 P2P trading volume (PHP merchants) weekly. All the P2P orders from the Buy USDT page and Sell USDT page will qualify for the reward. The weekly overall order completion rate is no lower than 90%（VND/IDR merchants), no lower than 85%(PHP merchants) . One week is defined as the current Thursday to the next Wednesday . This reward is limited to the top 10 merchants by unique trading users per week in each market. Each market can have 10 winners every week. Available for all of the VND/IDR/PHP market merchants. 1 merchant can get multiple rewards in different markets, which means up to 600 USDT weekly . Any act of creating fake trading volumes will be deemed invalid, and cheating merchants will be removed from the rankings. Want to be a P2P merchant? Click here to apply. * Merchants that meet the above basic requirements and satisfy the following advanced requirements at the same time will receive an additional featured ads reward of no less than 3 days: Weekly P2P trading volume is no less than 800,000 USDT ; The number of unique users for weekly P2P trading ranks among the top 3 in each market. Terms and Conditions: All P2P data will be automatically recorded by our system. Rewards will be distributed in USDT within seven working days after every Thursday. If a merchant qualifies for rewards from other P2P merchant campaigns, they will not receive this campaign reward. Bitget reserves the right to disqualify users who perform wash trading, the bulk registration of accounts, or trades that display attributes of self-dealing or market manipulation. Bitget reserves the right of final interpretation of the Terms and Conditions. Contact us if you have any questions. Join Bitget, the World's Leading Crypto Exchange and Web3 Company Sign up on Bitget now >>> Follow us on X >>> Join our Community >>> *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us on X Join our Community",
   "strategy": {
    "verdict": "비추천",
-   "summary": "가장 작은 과제부터 100,000 USDT 거래 — 개인에게는 수수료 부담이 보상보다 큼",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 100,000 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 100,000 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "베트남·인도네시아·필리핀 P2P 상인용 순위 보상이라 대상이 아니다.",
+   "steps": [
+    "P2P 상인 신청",
+    "주간 상대 100명 이상·거래액 기준 충족",
+    "시장별 10위 안에 들기"
    ],
+   "capital": "주간 P2P 거래 10만 달러(필리핀 5만 달러) 이상, 상대 100명 이상",
    "reasons": [
-    "공지 최소 거래량 100,000 USDT (개인 기준 과도)"
+    "해당 통화 시장의 상인만 대상",
+    "순위 보상뿐이고 필요한 거래액이 큼"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "P2P 거래는 사기 자금 유입과 계좌 정지 위험이 있음"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 P2P 상인 주간 순위 보상(최대 600 USDT)"
  },
  {
   "summary": "2026-04-30 10:00 The Bitget Futures Rush is now officially live! Introducing our new three-stage task system: start from beginner level and work your way up to advanced volume targets.",
-  "reward": "",
-  "eligibility": "Users who have not yet completed their first futures trade can register for the rising star challenge.",
-  "how": "Users must use the \"Register Now\" button to register for a stage in the promotion. By completing the tasks in each stage, you will get giveaway attempts.",
+  "reward": "과제별 추첨 기회, 경품은 금·BTC 등(당첨 보장 없음)",
+  "eligibility": "초대받은 사람만. 하위계정·마켓메이커·브로커·기관 제외",
+  "how": "초대 여부 확인 → 단계 등록 버튼 누르기 → 선물 거래 과제 달성 → 7일 안에 추첨 사용",
   "rules": [],
   "detail": [
    {
@@ -14065,46 +14071,47 @@
   "api_ok": true,
   "id": "bitget-4164c2cb1c",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T20:32:01+09:00",
+  "addedAt": "2027-01-01T21:02:56+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "920af84a30",
-  "ntext": "Bitget Futures Rush: Level up your trading to win gold and BTC 2026-04-30 10:00 The Bitget Futures Rush is now officially live! Introducing our new three-stage task system: start from beginner level and work your way up to advanced volume targets. Level up and unlock rewards at every stage. Complete designated trading tasks to earn giveaway attempts and win great rewards of gold, BTC, and more. Register now and start marching to the top! Register now How it works: Progress through the three stages and unlock bigger rewards: the rising star challenge → the elite challenge → the champion challenge. As the difficulty increases with each level, the rewards also get bigger. By completing the tasks in each stage, you will get giveaway attempts. The more attempts you accumulate, the bigger your chance of winning the grand rewards. How to participate: Users must use the \"Register Now\" button to register for a stage in the promotion. By completing the tasks in each stage, you will get giveaway attempts. You can use them one by one or all at once. Once received, the giveaway attempts are valid for seven days. Unused attempts will be invalidated after expiration. Eligible futures: USDT-M Futures, Coin-M Futures, and USDC-M Futures. Trading volumes from futures bots and futures copy trading are also counted. Excludes: stock futures and ETF trading. The time frame for daily futures trading volume calculation is from 12:00 AM to 11:59 PM (UTC+8). Promotion rules: Stage 1: The rising star challenge Eligibility: Users who have not yet completed their first futures trade can register for the rising star challenge. You will have seven days to complete the challenge after registration. Task: Make a net deposit of at least 100 USDT before your first trade and complete your first futures trade with a volume of at least 100 USDT. You will get one giveaway attempt. Stage 2: The futures elite challenge Eligibility: Within seven days after you complete the rising star challenge, you may register for the futures elite challenge. Tasks: Reach a total futures trading volume of 2,000 USDT or more to get one giveaway attempt. Reach a total futures trading volume of 10,000 USDT or more to get two giveaway attempts. Stage 3: The futures champion challenge Eligibility: Within seven days after you complete the futures elite challenge or make your first futures trade, you may register for the futures champion challenge. You will have 30 days to complete this challenge. Tasks: Reach a trading volume of 20,000 USDT or more in precious metals or commodities during the promotion to win two giveaway attempts. ( Eligible trading pairs: XAGUSDT, XAUUSDT, XAUTUSDT, PAXGUSDT, COPPERUSDT, XPTUSDT, XPDUSDT, CLUSDT, BZUSDT, and NATGASUSDT) Reach a daily futures trading volume of at least 10,000 USDT for at least five days each week to get two attempts. (You can complete this task three times.) Reach a 30-day futures trading volume of 500,000 USDT or more to get four giveaway attempts. Reach a …(뒤쪽 조건) Users who are not invited are not eligible to participate or receive rewards. / Sub-accounts, market makers, brokers, and institutional accounts are not eligible to register for the promotion. / Users who are not invited are not eligible to participate or receive rewards.",
   "strategy": {
-   "verdict": "소액만",
-   "summary": "최소 과제 100 USDT 거래만 채우기 — 그 이상 거래는 수수료가 보상보다 커질 수 있음",
-   "steps": [
-    "공지의 등록(Join/참여하기) 버튼 먼저 클릭 — 등록 전 거래는 대부분 무효",
-    "최소 거래량 100 USDT만 채우기 (매수 후 즉시 매도, 지정가 위주)",
-    "선물·레버리지 상품이면 1배로"
-   ],
-   "capital": "비용 ≈ 100 USDT × 내 수수료율 (매수·매도 합산 거래량 기준. 매수만 인정되면 되팔 때 수수료 추가)",
+   "verdict": "비추천",
    "must": false,
-   "risks": [
-    "거래 수수료가 보상보다 커질 수 있음",
-    "가격 변동",
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "초대받은 사람만 되고 보상이 추첨이라 일부러 거래할 이유가 없다.",
+   "steps": [
+    "초대 여부 확인",
+    "단계 등록 버튼 누르기",
+    "선물 거래 과제 달성",
+    "7일 안에 추첨 사용"
    ],
+   "capital": "1단계는 순입금 100·선물 거래 100 USDT(첫 선물 이용자). 2단계는 2,000 USDT 이상",
    "reasons": [
-    "공지 최소 거래량 100 USDT"
+    "초대받지 않으면 참여도 보상도 불가",
+    "1단계는 선물 거래를 한 번도 안 한 사람만 가능",
+    "보상이 추첨이라 금액이 정해져 있지 않음"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "선물은 원금 손실과 강제 청산 위험이 있음",
+    "추첨 기회는 받은 뒤 7일이 지나면 사라짐"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 선물 러시: 3단계 거래 과제와 금·BTC 추첨"
  },
  {
   "summary": "2026-07-14 11:00 The zero-fee spot margin trading promotion for USDGO/USDT and USDC/USDT is now live on Bitget. Start time: Upon publication of this announcement End time: TBD Details: Enjoy zero transaction fees on both…",
-  "reward": "거래 수수료 무료 (대상 거래쌍·기간 한정)",
-  "eligibility": "",
-  "how": "",
+  "reward": "USDGO/USDT·USDC/USDT 현물 마진 주문의 메이커·테이커 수수료 0%",
+  "eligibility": "원문에 대상 제한 표시 없음(지역 제한 가능, 원문 확인)",
+  "how": "행사가 아직 진행 중인지 확인 → 두 거래쌍 중 선택 → 마진 주문으로 거래",
   "rules": [],
   "detail": [
    {
@@ -14126,37 +14133,40 @@
   "api_ok": true,
   "id": "bitget-d056940aaf",
   "cat": "수수료",
-  "addedAt": "2027-01-01T20:31:59+09:00",
+  "addedAt": "2027-01-01T21:02:55+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "18541f0612",
-  "ntext": "Bitget launches zero-fee promotion for USDGO/USDT and USDC/USDT spot margin trading 2026-07-14 11:00 The zero-fee spot margin trading promotion for USDGO/USDT and USDC/USDT is now live on Bitget. Start time: Upon publication of this announcement End time: TBD Details: Enjoy zero transaction fees on both maker and taker margin orders for USDGO/USDT and USDC/USDT . API users are also eligible for zero fees, but their trading volume will not be counted toward any promotions. During the zero-fee promotion for USDGO/USDT and USDC/USDT , fee rebates are not available. Trading volume for USDGO/USDT and USDC/USDT will not count toward your VIP level. Once the promotion ends, standard transaction fees will resume. For more details, visit the fee overview page. Notes: Bitget will strictly review and take appropriate measures against fraudulent behavior, including wash trading and self-trading. Bitget reserves the right to amend, revise, or cancel this promotion at any time without prior notice, at its sole discretion. Bitget reserves the right to the final interpretation of the promotion. Contact customer service if you have any questions. Disclaimer Cryptocurrencies are subject to high market risk and volatility despite their high growth potential. Users are strongly advised to conduct their own research and invest at their own risk. *The information in this announcement is time-sensitive. Please refer to the publication date. The platform shall not be liable for any direct or indirect losses resulting from changes in circumstances or outdated information. *Cryptocurrencies are subject to high market risk and volatility despite high growth potential. This content is intended for global users. This content does not constitute financial advisory. You are strongly advised to conduct your own independent research before making any investment decisions. Past performance is not indicative of future results. For details, please refer to Bitget's Terms of Use. Restrictions may apply. Follow us on X Join our Community",
   "strategy": {
-   "verdict": "추천",
-   "summary": "평소 하던 거래를 해당 거래쌍·기간으로 옮기면 비용 절감",
-   "steps": [
-    "대상 거래쌍·기간 확인",
-    "평소 매매를 대상 거래쌍에서 실행"
-   ],
-   "capital": "추가 비용 없음",
+   "verdict": "선택",
    "must": false,
-   "risks": [
-    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   "summary": "원래 이 거래를 하는 사람만 수수료를 아낀다. 일부러 빌려서 거래할 이유는 없다.",
+   "steps": [
+    "행사가 아직 진행 중인지 확인",
+    "두 거래쌍 중 선택",
+    "마진 주문으로 거래"
    ],
+   "capital": "거래 수수료 0이지만 마진은 빌리는 거래라 이자가 들 수 있음. 따로 주는 보상은 없음",
    "reasons": [
-    "수수료 무료: 추가 비용 없이 혜택"
+    "혜택은 수수료 면제뿐이고 지급되는 보상은 없음"
    ],
-   "auto": true,
-   "rule": true,
+   "risks": [
+    "종료일 미정(2026-07-14 게시)이라 언제든 끝날 수 있음",
+    "마진거래는 이자와 손실 위험이 있음",
+    "이 거래량은 VIP 등급과 다른 행사에 반영되지 않음",
+    "해외 거래소 — 한국 이용자 참여 가능 여부는 이벤트 화면에서 확인"
+   ],
+   "auto": false,
+   "rule": false,
+   "note": "ok",
    "v": 21,
-   "at": "2027-01-01 20:32",
-   "note": "wait"
+   "at": "2027-01-01 20:46"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T20:32:20+09:00"
+  "title_ko": "비트겟 USDGO·USDC 현물 마진거래 수수료 0% 행사"
  },
  {
   "id": "digitalx-welcome",
