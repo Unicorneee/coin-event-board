@@ -1681,7 +1681,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 14:55"
+   "at": "2027-01-01 15:26"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -1753,7 +1753,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 14:55"
+   "at": "2027-01-01 15:26"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3509,7 +3509,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 14:55"
+   "at": "2027-01-01 15:26"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4269,7 +4269,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 14:55"
+   "at": "2027-01-01 15:26"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6789,7 +6789,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 14:55"
+   "at": "2027-01-01 15:26"
   },
   "seen": "2027-01-01"
  },
@@ -10506,9 +10506,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 4.08% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.52% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 757.28% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 4.16% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.58% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 755.37% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10538,49 +10538,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.08%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.52%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.16%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.58%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 757.28%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 755.37%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.08% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.52% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 757.28% · 거래량 조건 없음"
+    "ETH 풀 연 4.16% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.58% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 755.37% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 14:55"
+   "at": "2027-01-01 15:26"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 4.08%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.52%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.16%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.58%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 757.28%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 755.37%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 4.08% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.52% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 757.28% · 거래량 조건 없음"
+    "ETH 풀 연 4.16% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.58% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 755.37% · 거래량 조건 없음"
    ]
   },
   "seen": "2027-01-01",
@@ -13738,7 +13738,7 @@
   "api_ok": true,
   "id": "bitget-2973b2b84f",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T14:55:32+09:00",
+  "addedAt": "2027-01-01T15:26:05+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "eee569a99c",
@@ -13760,14 +13760,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 14:55",
+   "at": "2027-01-01 15:26",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T14:55:42+09:00"
+  "wait_from": "2027-01-01T15:26:15+09:00"
  },
  {
   "summary": "2025-06-23 09:00 We are excited to announce an upcoming update to the Bitget Liquidity Incentive Program . The following adjustments will take effect at 09:00 (UTC+ 8 ) on July 02 , 2025 .",
@@ -13784,7 +13784,7 @@
   "api_ok": true,
   "id": "bitget-9efb4eb9c6",
   "cat": "기타",
-  "addedAt": "2027-01-01T14:55:30+09:00",
+  "addedAt": "2027-01-01T15:26:04+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "e1151c6801",
@@ -13804,14 +13804,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 14:55",
+   "at": "2027-01-01 15:26",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T14:55:42+09:00"
+  "wait_from": "2027-01-01T15:26:15+09:00"
  },
  {
   "summary": "2025-08-26 08:00 To better adapt to market conditions, Bitget will adjust the Weighted Maker Volume Weight and Market Making Score Weight in the Market Maker assessment rules under Liquidity Incentive Program.",
@@ -13828,7 +13828,7 @@
   "api_ok": true,
   "id": "bitget-fe0f01e4ac",
   "cat": "기타",
-  "addedAt": "2027-01-01T14:55:29+09:00",
+  "addedAt": "2027-01-01T15:26:03+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d6f08e5073",
@@ -13848,14 +13848,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 14:55",
+   "at": "2027-01-01 15:26",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T14:55:42+09:00"
+  "wait_from": "2027-01-01T15:26:15+09:00"
  },
  {
   "summary": "2026-02-12 16:00 To better adapt to market conditions and enhance your trading experience, Bitget will adjust the interest rate discounts for Crypto Loans and Margin Trading and expand the borrowing limits for Crypto Loa…",
@@ -13872,7 +13872,7 @@
   "api_ok": true,
   "id": "bitget-524e1c5070",
   "cat": "기타",
-  "addedAt": "2027-01-01T14:55:28+09:00",
+  "addedAt": "2027-01-01T15:26:01+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "cc03a03ff6",
@@ -13892,14 +13892,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 14:55",
+   "at": "2027-01-01 15:26",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T14:55:42+09:00"
+  "wait_from": "2027-01-01T15:26:15+09:00"
  },
  {
   "summary": "2026-03-16 00:08 Rank by volume Weekly Reward (USDT) 1 200 2 100 3 - 5 50 6 - 10 25 Long term campaign! Rewards will be distributed every week!",
@@ -13927,7 +13927,7 @@
   "api_ok": true,
   "id": "bitget-c9fa642c6d",
   "cat": "기타",
-  "addedAt": "2027-01-01T14:55:27+09:00",
+  "addedAt": "2027-01-01T15:26:00+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d3ec4dad65",
@@ -13953,14 +13953,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 14:55",
+   "at": "2027-01-01 15:26",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T14:55:42+09:00"
+  "wait_from": "2027-01-01T15:26:15+09:00"
  },
  {
   "summary": "2026-04-30 10:00 The Bitget Futures Rush is now officially live! Introducing our new three-stage task system: start from beginner level and work your way up to advanced volume targets.",
@@ -14015,7 +14015,7 @@
   "api_ok": true,
   "id": "bitget-4164c2cb1c",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T14:55:25+09:00",
+  "addedAt": "2027-01-01T15:25:59+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "920af84a30",
@@ -14041,14 +14041,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 14:55",
+   "at": "2027-01-01 15:26",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T14:55:42+09:00"
+  "wait_from": "2027-01-01T15:26:15+09:00"
  },
  {
   "summary": "2026-07-14 11:00 The zero-fee spot margin trading promotion for USDGO/USDT and USDC/USDT is now live on Bitget. Start time: Upon publication of this announcement End time: TBD Details: Enjoy zero transaction fees on both…",
@@ -14076,7 +14076,7 @@
   "api_ok": true,
   "id": "bitget-d056940aaf",
   "cat": "수수료",
-  "addedAt": "2027-01-01T14:55:24+09:00",
+  "addedAt": "2027-01-01T15:25:57+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "18541f0612",
@@ -14099,14 +14099,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 14:55",
+   "at": "2027-01-01 15:26",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T14:55:42+09:00"
+  "wait_from": "2027-01-01T15:26:15+09:00"
  },
  {
   "id": "digitalx-welcome",
@@ -16251,6 +16251,62 @@
    "rule": true,
    "v": 21,
    "at": "2027-01-01 11:20"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "n the Trenches zone to unlock three",
+  "reward": "총 20,000 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Returning User Exclusive, Daily Check-in, and Tradin..."
+    ]
+   }
+  ],
+  "ex": "gate",
+  "title": "Trenches 7-Day Check-in Sprint Phase 9: New Year Daily Check-ins, Share 20,000 USDT in Triple Reward...",
+  "url": "https://www.gate.com/announcements/article/103584",
+  "posted": "2027-01-01",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-e98c5b1beb",
+  "cat": "거래량 이벤트",
+  "addedAt": "2027-01-01T15:26:07+09:00",
+  "seen": "2027-01-01",
+  "brief": "Trenches 7-Day Check-in Sprint Phase 9 is now live. During the campaign, trade Robinhood chain tokens in the Trenches zone to unlock three rewards: Returning User Exclusive, Daily Check-in, and Tradin...\n[중문 요약] 打金狗 7 日打卡冲刺第九期：新年每日打卡，三重好礼共享 20,000 USDT — 打金狗 7 日打卡冲刺第九期开启。活动期间，在打金狗专区交易 Robinhood 链代币，即可参与回归专享、每日打卡及交易空投三重好礼，共享 20,000 USDT 总...",
+  "excerpt": true,
+  "nkey_prev": [
+   "494df7e8d8"
+  ],
+  "bkey": "e5f84ceb67",
+  "nkey": "1d03950910",
+  "ntext": "Trenches 7-Day Check-in Sprint Phase 9 is now live. During the campaign, trade Robinhood chain tokens in the Trenches zone to unlock three rewards: Returning User Exclusive, Daily Check-in, and Tradin... [중문 요약] 打金狗 7 日打卡冲刺第九期：新年每日打卡，三重好礼共享 20,000 USDT — 打金狗 7 日打卡冲刺第九期开启。活动期间，在打金狗专区交易 Robinhood 链代币，即可参与回归专享、每日打卡及交易空投三重好礼，共享 20,000 USDT 总...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "오랫동안 거래하지 않은 고객 전용 — 대상이면 신청 후 보상 수령, 아니면 패스",
+   "steps": [
+    "대상 조건(최근 거래 이력·가입 시점) 확인",
+    "대상이면 신청 후 지급된 보상의 오픈 조건·기한 확인"
+   ],
+   "capital": "신청만 (오픈 조건에 거래가 붙으면 그 비용)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "휴면·복귀 고객 전용"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2027-01-01 15:26"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
