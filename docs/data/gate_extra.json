@@ -1,5 +1,5 @@
 {
- "last": 25278,
+ "last": 25279,
  "cn": {
   "103374": "Gate 抽卡首发福利，首包买一送 1，最高 1,000 USDT 现金豪礼 — Gate 实体收藏卡牌上线。为庆祝开包首发，Gate 推出首购和晒卡两重福利。首次购买卡包，即可获得 0.01–1,000 USDT 随机现金奖励。前 1,000 名首购用户保...",
   "103406": "Gate 事件市场 NBA 交易争霸赛：邀友、10 天打卡、交易冲榜，瓜分 55,000 USDT — 报名参与 Gate 事件市场 NBA 交易争霸赛第二期，邀友达标每次得 20 USDT，累计 10 天交易打卡可得 20 USDT，交易冲榜再瓜分 35,000 USDT。",
@@ -91,7 +91,10 @@
   "103570": "合约跟单徽章冲榜赛，双榜前 10 瓜分 1,000 USDT — 为了让更多带单员和跟单用户的实力被看见，“合约跟单徽章冲榜赛”正式开启。活动分别设置跟单员榜单（合约跟单者盈利榜）和带单员榜单（合约...",
   "103569": "美股 × 美股期权第三期：55,000 USDT 奖池来袭，最高领 140 USDT 股票体验金 — 美股 × 美股期权第三期重磅开启，55,000 USDT 奖池来袭。活动期间，完成美股买入或美股期权交易，即可解锁体验好礼，双市场达标最高领取 30 USDT 股票...",
   "103576": "Gate Live 直播挖矿计划-收益发放通知（12.21-12.27） — 2026 年 12 月 21 日至 2026 年 12 月 27 日期间，Gate Live 主播专享直播挖矿返佣及策略返佣已结算，发放奖励已以 USDT 的形式发放到各主播【资产】-【现货】...",
-  "103578": "Gate 广场新人创作福利：发布首帖领 10 USDT，持续创作最高赢 50 USDT — 还没在 Gate 广场发过帖？2027 年 1 月新人创作福利开启。首次发布 Gate 广场原创内容，即有机会领取 10 USDT 仓位体验券；持续创作、积累阅读与互动，逐..."
+  "103578": "Gate 广场新人创作福利：发布首帖领 10 USDT，持续创作最高赢 50 USDT — 还没在 Gate 广场发过帖？2027 年 1 月新人创作福利开启。首次发布 Gate 广场原创内容，即有机会领取 10 USDT 仓位体验券；持续创作、积累阅读与互动，逐...",
+  "103582": "Gate Live 新人开播礼：开播领 100 USDT，推荐奖励限时升级 — Gate Live 新人开播奖励，开播即可获 VIP 升级体验券，优质直播赢最高 100 USDT 现金与粉丝扶持。推荐好友入驻再享 20 USDT 现金奖励—— 开播即收益，多重...",
+  "103581": "Gate Live 主播回归季：回归即享专属现金&流量扶持 — Gate Live 限时开启老主播回归活动。回归开播享专属流量扶持，累计开播解锁阶梯奖励，更有主播排行榜等您挑战。",
+  "103579": "Gate 广场发帖有奖：首帖领红包，周周赢现金 — Gate 广场「发帖有奖」创作激励活动正式开启。围绕每日市场热点，分享行情分析、交易策略、实战收益及投资心得，发帖领红包、持续创作攒积分、优..."
  },
  "posts": {
   "103231": [
@@ -564,10 +567,16 @@
    "at": "2026-12-31T18:02:01",
    "text": "🎆 𝙃𝙖𝙥𝙥𝙮 𝙉𝙚𝙬 𝙔𝙚𝙖𝙧 2027 🎆\n🥳 2026 has been a Remarkable Year of Collaboration, Innovation and Breakthroughs for Gate.\n🎇 None of This Would have been Possible Without the Continued Trust and Support of Our Global Users, Community Members and Industry Partners.\n🤩 May 2027 Bring You Happiness, Success and New Opportunities. Here's to Another Year of Shared Achievements and Growth Together! 💙",
    "art": []
+  },
+  {
+   "id": 25279,
+   "at": "2027-01-01T02:01:42",
+   "text": "Happy New Year! 🎁 Which Pokémon card did you always hope to pull as a kid?\nCheck the card list in the Gate App and open a pack with USDT. Make the first pull of 2027 a gift for yourself.\nGate App 8.49.0+ → Exchange → Events → Recommended → Packs",
+   "art": []
   }
  ],
- "at": "2027-01-01T10:50:10+09:00",
+ "at": "2027-01-01T11:20:45+09:00",
  "news_at": "2027-01-01T10:50:12+09:00",
  "zwait": [],
- "zlast": 8714
+ "zlast": 8715
 }

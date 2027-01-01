@@ -1681,7 +1681,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 10:50"
+   "at": "2027-01-01 11:20"
   },
   "api_ok": true,
   "period_kst": "2026-12-10 21:00 ~ 2026-12-24 21:00 (KST)",
@@ -1753,7 +1753,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 10:50"
+   "at": "2027-01-01 11:20"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -3509,7 +3509,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 10:50"
+   "at": "2027-01-01 11:20"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -4269,7 +4269,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 10:50"
+   "at": "2027-01-01 11:20"
   },
   "api_strategy": {
    "verdict": "선택",
@@ -6789,7 +6789,7 @@
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 10:50"
+   "at": "2027-01-01 11:20"
   },
   "seen": "2027-01-01"
  },
@@ -10506,9 +10506,9 @@
    {
     "h": "예치 풀 (공식 API 실시간)",
     "items": [
-     "ETH 예치 풀 — 연 3.85% · 1인 최대 300 ETH",
-     "BTC 예치 풀 — 연 2.37% · 1인 최대 10 BTC",
-     "STRATO 예치 풀 — 연 753.94% · 1인 최대 500,000 STRATO"
+     "ETH 예치 풀 — 연 4.21% · 1인 최대 300 ETH",
+     "BTC 예치 풀 — 연 2.59% · 1인 최대 10 BTC",
+     "STRATO 예치 풀 — 연 754.08% · 1인 최대 500,000 STRATO"
     ]
    },
    {
@@ -10538,49 +10538,49 @@
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.85%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.37%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.21%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.59%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 753.94%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 754.08%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.85% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.37% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 753.94% · 거래량 조건 없음"
+    "ETH 풀 연 4.21% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.59% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 754.08% · 거래량 조건 없음"
    ],
    "must": false,
    "auto": true,
    "rule": true,
    "api": true,
    "v": 21,
-   "at": "2027-01-01 10:50"
+   "at": "2027-01-01 11:20"
   },
   "api_ok": true,
   "api_strategy": {
    "verdict": "선택",
    "summary": "ETH·BTC를 이미 갖고 있을 때만 — 달러 코인 풀이 없고, 보상 때문에 새로 사면 가격 위험이 더 큼",
    "steps": [
-    "ETH 풀: 연 3.85%, 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀: 연 2.37%, 최근 거래량 60,000 USDT 이상 필요",
+    "ETH 풀: 연 4.21%, 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀: 연 2.59%, 최근 거래량 60,000 USDT 이상 필요",
     "보유 중인 코인만 예치하고 받은 토큰은 매도 시점을 미리 정하기"
    ],
    "capital": "보유 코인 예치 (해지 가능) · 보상 = 예치 비중 × 풀 총량",
    "risks": [
-    "STRATO 풀은 표시 이율(연 753.94%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
+    "STRATO 풀은 표시 이율(연 754.08%)이 높아 보여도 STRATO 가격이 떨어지면 손실",
     "보상 토큰 가격 급락",
     "참여자가 늘면 실제 이율 하락",
     "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
    ],
    "reasons": [
-    "ETH 풀 연 3.85% · 최근 거래량 60,000 USDT 이상 필요",
-    "BTC 풀 연 2.37% · 최근 거래량 60,000 USDT 이상 필요",
-    "STRATO 풀 연 753.94% · 거래량 조건 없음"
+    "ETH 풀 연 4.21% · 최근 거래량 60,000 USDT 이상 필요",
+    "BTC 풀 연 2.59% · 최근 거래량 60,000 USDT 이상 필요",
+    "STRATO 풀 연 754.08% · 거래량 조건 없음"
    ]
   },
   "seen": "2027-01-01",
@@ -13738,7 +13738,7 @@
   "api_ok": true,
   "id": "bitget-2973b2b84f",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T10:50:21+09:00",
+  "addedAt": "2027-01-01T11:20:55+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "eee569a99c",
@@ -13760,14 +13760,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 10:50",
+   "at": "2027-01-01 11:21",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T10:50:31+09:00"
+  "wait_from": "2027-01-01T11:21:05+09:00"
  },
  {
   "summary": "2025-06-23 09:00 We are excited to announce an upcoming update to the Bitget Liquidity Incentive Program . The following adjustments will take effect at 09:00 (UTC+ 8 ) on July 02 , 2025 .",
@@ -13784,7 +13784,7 @@
   "api_ok": true,
   "id": "bitget-9efb4eb9c6",
   "cat": "기타",
-  "addedAt": "2027-01-01T10:50:19+09:00",
+  "addedAt": "2027-01-01T11:20:54+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "e1151c6801",
@@ -13804,14 +13804,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 10:50",
+   "at": "2027-01-01 11:21",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T10:50:31+09:00"
+  "wait_from": "2027-01-01T11:21:05+09:00"
  },
  {
   "summary": "2025-08-26 08:00 To better adapt to market conditions, Bitget will adjust the Weighted Maker Volume Weight and Market Making Score Weight in the Market Maker assessment rules under Liquidity Incentive Program.",
@@ -13828,7 +13828,7 @@
   "api_ok": true,
   "id": "bitget-fe0f01e4ac",
   "cat": "기타",
-  "addedAt": "2027-01-01T10:50:18+09:00",
+  "addedAt": "2027-01-01T11:20:52+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d6f08e5073",
@@ -13848,14 +13848,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 10:50",
+   "at": "2027-01-01 11:21",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T10:50:31+09:00"
+  "wait_from": "2027-01-01T11:21:05+09:00"
  },
  {
   "summary": "2026-02-12 16:00 To better adapt to market conditions and enhance your trading experience, Bitget will adjust the interest rate discounts for Crypto Loans and Margin Trading and expand the borrowing limits for Crypto Loa…",
@@ -13872,7 +13872,7 @@
   "api_ok": true,
   "id": "bitget-524e1c5070",
   "cat": "기타",
-  "addedAt": "2027-01-01T10:50:17+09:00",
+  "addedAt": "2027-01-01T11:20:51+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "cc03a03ff6",
@@ -13892,14 +13892,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 10:50",
+   "at": "2027-01-01 11:21",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T10:50:31+09:00"
+  "wait_from": "2027-01-01T11:21:05+09:00"
  },
  {
   "summary": "2026-03-16 00:08 Rank by volume Weekly Reward (USDT) 1 200 2 100 3 - 5 50 6 - 10 25 Long term campaign! Rewards will be distributed every week!",
@@ -13927,7 +13927,7 @@
   "api_ok": true,
   "id": "bitget-c9fa642c6d",
   "cat": "기타",
-  "addedAt": "2027-01-01T10:50:15+09:00",
+  "addedAt": "2027-01-01T11:20:50+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "d3ec4dad65",
@@ -13953,14 +13953,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 10:50",
+   "at": "2027-01-01 11:20",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T10:50:31+09:00"
+  "wait_from": "2027-01-01T11:21:05+09:00"
  },
  {
   "summary": "2026-04-30 10:00 The Bitget Futures Rush is now officially live! Introducing our new three-stage task system: start from beginner level and work your way up to advanced volume targets.",
@@ -14015,7 +14015,7 @@
   "api_ok": true,
   "id": "bitget-4164c2cb1c",
   "cat": "거래량 이벤트",
-  "addedAt": "2027-01-01T10:50:14+09:00",
+  "addedAt": "2027-01-01T11:20:48+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "920af84a30",
@@ -14041,14 +14041,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 10:50",
+   "at": "2027-01-01 11:20",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T10:50:31+09:00"
+  "wait_from": "2027-01-01T11:21:05+09:00"
  },
  {
   "summary": "2026-07-14 11:00 The zero-fee spot margin trading promotion for USDGO/USDT and USDC/USDT is now live on Bitget. Start time: Upon publication of this announcement End time: TBD Details: Enjoy zero transaction fees on both…",
@@ -14076,7 +14076,7 @@
   "api_ok": true,
   "id": "bitget-d056940aaf",
   "cat": "수수료",
-  "addedAt": "2027-01-01T10:50:13+09:00",
+  "addedAt": "2027-01-01T11:20:47+09:00",
   "seen": "2027-01-01",
   "excerpt": true,
   "nkey": "18541f0612",
@@ -14099,14 +14099,14 @@
    "auto": true,
    "rule": true,
    "v": 21,
-   "at": "2027-01-01 10:50",
+   "at": "2027-01-01 11:20",
    "note": "wait"
   },
   "tries": 1,
   "start": "",
   "end": "",
   "period": "",
-  "wait_from": "2027-01-01T10:50:31+09:00"
+  "wait_from": "2027-01-01T11:21:05+09:00"
  },
  {
   "id": "digitalx-welcome",
@@ -16048,6 +16048,209 @@
    "rule": true,
    "v": 21,
    "at": "2027-01-01 01:07"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "자동 수집된 공지입니다. 조건·보상은 '원문 공지 열기'로 확인하세요.",
+  "reward": "최대 100 USDT",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [
+   {
+    "h": "보상",
+    "items": [
+     "Start streaming to receive a VIP upgrade trial voucher.",
+     "Deliver high-quality streams to win up to 100 USDT cash rewards and fan support."
+    ]
+   }
+  ],
+  "ex": "gate",
+  "title": "Gate Live New Streamer Launch Gift: Win Up to 100 USDT & Limited-Time Referral Boost",
+  "url": "https://www.gate.com/announcements/article/103582",
+  "posted": "2027-01-01",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-3331f0ca22",
+  "cat": "추천인",
+  "addedAt": "2027-01-01T11:20:56+09:00",
+  "seen": "2027-01-01",
+  "brief": "Gate Live New Streamer Rewards: Start streaming to receive a VIP upgrade trial voucher. Deliver high-quality streams to win up to 100 USDT cash rewards and fan support.\n[중문 요약] Gate Live 新人开播礼：开播领 100 USDT，推荐奖励限时升级 — Gate Live 新人开播奖励，开播即可获 VIP 升级体验券，优质直播赢最高 100 USDT 现金与粉丝扶持。推荐好友入驻再享 20 USDT 现金奖励—— 开播即收益，多重...",
+  "excerpt": true,
+  "nkey_prev": [
+   "198dd9d10a"
+  ],
+  "bkey": "89667444a3",
+  "nkey": "70cba1f7a7",
+  "ntext": "Gate Live New Streamer Rewards: Start streaming to receive a VIP upgrade trial voucher. Deliver high-quality streams to win up to 100 USDT cash rewards and fan support. [중문 요약] Gate Live 新人开播礼：开播领 100 USDT，推荐奖励限时升级 — Gate Live 新人开播奖励，开播即可获 VIP 升级体验券，优质直播赢最高 100 USDT 现金与粉丝扶持。推荐好友入驻再享 20 USDT 现金奖励—— 开播即收益，多重...",
+  "strategy": {
+   "verdict": "소액만",
+   "summary": "친구가 가입·거래까지 해야 보상 — 실제로 초대할 사람이 있을 때만 의미 있음",
+   "steps": [
+    "이벤트 등록 후 내 추천 코드로 초대",
+    "친구의 인정 조건(본인확인·최소 거래액) 확인"
+   ],
+   "capital": "내 비용 없음 (친구 쪽 거래 필요)",
+   "must": false,
+   "risks": [
+    "친구가 조건을 못 채우면 보상 없음",
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "친구 초대형"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2027-01-01 11:20"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "Gate Live has launched a limited-time event for returning streamers. Go live again to receive an exclusive Exposure Bonus, unlock tiered rewards through cumulative streaming, and take on the Streamer...",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Live Comeback Season : Exclusive Cash Rewards & Traffic Boosts",
+  "url": "https://www.gate.com/announcements/article/103581",
+  "posted": "2027-01-01",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-ecb5f6f221",
+  "cat": "신규·복귀",
+  "addedAt": "2027-01-01T11:20:56+09:00",
+  "seen": "2027-01-01",
+  "brief": "Gate Live has launched a limited-time event for returning streamers. Go live again to receive an exclusive Exposure Bonus, unlock tiered rewards through cumulative streaming, and take on the Streamer...\n[중문 요약] Gate Live 主播回归季：回归即享专属现金&流量扶持 — Gate Live 限时开启老主播回归活动。回归开播享专属流量扶持，累计开播解锁阶梯奖励，更有主播排行榜等您挑战。",
+  "excerpt": true,
+  "nkey_prev": [
+   "c69ef7a94e"
+  ],
+  "bkey": "dd55bae8cb",
+  "nkey": "27a4eced85",
+  "ntext": "Gate Live has launched a limited-time event for returning streamers. Go live again to receive an exclusive Exposure Bonus, unlock tiered rewards through cumulative streaming, and take on the Streamer... [중문 요약] Gate Live 主播回归季：回归即享专属现金&流量扶持 — Gate Live 限时开启老主播回归活动。回归开播享专属流量扶持，累计开播解锁阶梯奖励，更有主播排行榜等您挑战。",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "신규 대상이면 입금·첫 거래 같은 저비용 과제만",
+   "steps": [
+    "대상 조건(가입일·거래 이력) 확인",
+    "소액 과제부터 수행"
+   ],
+   "capital": "소액 입금 + 첫 거래 수수료",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2027-01-01 11:20"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "To boost activity and consistent streaming, Gate Live is launching the Weekly Guaranteed Ranking Incentive Program , rewarding streamers for regular broadcasts, audience growth, and earnings.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Weekly Global Streamer Growth Program: Guaranteed Reward",
+  "url": "https://www.gate.com/announcements/article/103580",
+  "posted": "2027-01-01",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-8f7efbd705",
+  "cat": "기타",
+  "addedAt": "2027-01-01T11:20:56+09:00",
+  "seen": "2027-01-01",
+  "brief": "To boost activity and consistent streaming, Gate Live is launching the Weekly Guaranteed Ranking Incentive Program , rewarding streamers for regular broadcasts, audience growth, and earnings.",
+  "excerpt": true,
+  "nkey_prev": [],
+  "bkey": "69b37d2383",
+  "nkey": "7f7fcb1231",
+  "ntext": "To boost activity and consistent streaming, Gate Live is launching the Weekly Guaranteed Ranking Incentive Program , rewarding streamers for regular broadcasts, audience growth, and earnings.",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "글·방송 등 콘텐츠 활동형 — 해당 활동을 하는 사람만 의미 있음, 거래로 노릴 이벤트 아님",
+   "steps": [
+    "참여 등록",
+    "공지의 게시·방송 조건(팔로워·조회수 등) 확인",
+    "보상 지급 방식(바우처·현금) 확인"
+   ],
+   "capital": "거래 자본 불필요 (활동 시간)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "콘텐츠 활동형"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2027-01-01 11:20"
+  },
+  "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
+ },
+ {
+  "summary": "Gate Square's Post to Earn campaign is officially live! Share your market analysis, trading strategies, trade reviews, and investment insights around daily trending topics.",
+  "reward": "",
+  "eligibility": "",
+  "how": "",
+  "rules": [],
+  "detail": [],
+  "ex": "gate",
+  "title": "Gate Square Post to Earn: Post & Win Cash Weekly",
+  "url": "https://www.gate.com/announcements/article/103579",
+  "posted": "2027-01-01",
+  "start": "",
+  "end": "",
+  "src": "공식 API (Gate 공지)",
+  "period": "",
+  "id": "gate-564ede35be",
+  "cat": "예치·Earn",
+  "addedAt": "2027-01-01T11:20:56+09:00",
+  "seen": "2027-01-01",
+  "brief": "Gate Square's Post to Earn campaign is officially live! Share your market analysis, trading strategies, trade reviews, and investment insights around daily trending topics. Claim a red packet, earn po...\n[중문 요약] Gate 广场发帖有奖：首帖领红包，周周赢现金 — Gate 广场「发帖有奖」创作激励活动正式开启。围绕每日市场热点，分享行情分析、交易策略、实战收益及投资心得，发帖领红包、持续创作攒积分、优...",
+  "excerpt": true,
+  "nkey_prev": [
+   "b6e3852bd0"
+  ],
+  "bkey": "c83ebd44fc",
+  "nkey": "9d861a2777",
+  "ntext": "Gate Square's Post to Earn campaign is officially live! Share your market analysis, trading strategies, trade reviews, and investment insights around daily trending topics. Claim a red packet, earn po... [중문 요약] Gate 广场发帖有奖：首帖领红包，周周赢现金 — Gate 广场「发帖有奖」创作激励活动正式开启。围绕每日市场热点，分享行情分析、交易策略、实战收益及投资心得，发帖领红包、持续创作攒积分、优...",
+  "strategy": {
+   "verdict": "선택",
+   "summary": "글·방송 등 콘텐츠 활동형 — 해당 활동을 하는 사람만 의미 있음, 거래로 노릴 이벤트 아님",
+   "steps": [
+    "참여 등록",
+    "공지의 게시·방송 조건(팔로워·조회수 등) 확인",
+    "보상 지급 방식(바우처·현금) 확인"
+   ],
+   "capital": "거래 자본 불필요 (활동 시간)",
+   "must": false,
+   "risks": [
+    "해외 거래소 — 한국 거주자 참여 가능 여부·입출금 리스크 확인"
+   ],
+   "reasons": [
+    "콘텐츠 활동형"
+   ],
+   "auto": true,
+   "rule": true,
+   "v": 21,
+   "at": "2027-01-01 11:20"
   },
   "kr": "한국은 게이트 이용 제한 지역 — 서비스 전부 또는 일부가 제한될 수 있음"
  }
