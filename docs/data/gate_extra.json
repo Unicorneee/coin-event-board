@@ -484,14 +484,6 @@
  },
  "wait": [
   {
-   "id": 25271,
-   "at": "2026-12-31T09:01:13",
-   "text": "👻 Binder or Buyback?\nA Gate User pulled this 2004 Gengar ex from a Sapphire pack. PSA 8 · Then estimated at $9,999\n🟢 A · Keep it on page one\n🟢 B · Sell it back if the price is right\n📝 Gate App → Exchange → Events → Recommended → Packs\n👉 Learn More: https://www.gate.com/announcements/article/103372",
-   "art": [
-    "103372"
-   ]
-  },
-  {
    "id": 25272,
    "at": "2026-12-31T09:33:59",
    "text": "📍 Gate CFD | Choose Your Pricing Mode\nExplore Gold, Forex, Indices, Stocks and Commodities with a Choice Between Zero-Fee and ECN Modes:\n🤔 Zero-Fee: Eligible Accounts Pay No Trading Commissions with All-In Spreads\n🤔 ECN: Spreads and Commissions are Calculated Separately, with Fees Visible Per Trade\n✅ Switch Modes on The App or Website; Your Setting Syncs Across Both\n👉 Explore Gate CFD: https://www.gate.com/cfd\n⚠️ Zero-Fee Waives Trading Commissions Only. Variable Spreads and Applicable Overnight Fees Still Apply. CFDs are High-Risk Leveraged Products and Do Not Confer Ownership of the Underlying Assets. Understand the Trading Rules and Manage Position Sizes Carefully.",
@@ -534,8 +526,8 @@
    "art": []
   }
  ],
- "at": "2027-01-02T18:01:00+09:00",
- "news_at": "2027-01-02T17:30:24+09:00",
+ "at": "2027-01-02T18:31:37+09:00",
+ "news_at": "2027-01-02T18:31:38+09:00",
  "zwait": [],
  "zlast": 8736
 }
